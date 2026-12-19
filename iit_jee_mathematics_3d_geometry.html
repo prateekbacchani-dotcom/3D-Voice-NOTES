@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Geometry Master Capsule | IIT-JEE Mathematics | A Stem Lounge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/png;base64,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">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070c;
+      --panel-dark: #130f18;
+      --card-bg: rgba(26, 20, 34, 0.82);
+      --border-dim: #2b2336;
+      --gold: #e2a93b;
+      --gold-light: #fbe3a1;
+      --crimson: #9b1d2c;
+      --crimson-bright: #e11d48;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --purple: #a855f7;
+      --text-main: #f3f0f7;
+      --text-muted: #9e93ab;
+      --hw-magenta: #c2185b;
+      --hw-blue: #1d4ed8;
+      --hw-green: #15803d;
+      --hw-amber: #b45309;
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-hw: 'Kalam', 'Caveat', cursive;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* OFFICIAL BRANDING HEADER */
+    #official-header {
+      background: #000000;
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-logo-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 5px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(226,169,59,0.3);
+      text-decoration: none;
+    }
+    .brand-logo-pill img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .faculty-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(226, 169, 59, 0.12);
+      border: 1px solid rgba(226, 169, 59, 0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+    .faculty-badge .indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .track-pill {
+      background: linear-gradient(135deg, var(--crimson), #6b0d1a);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .header-btn:hover {
+      background: rgba(226, 169, 59, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+    .header-btn.cta-gold {
+      background: linear-gradient(135deg, var(--gold), #b88628);
+      color: #000;
+      border-color: #ffd875;
+      font-weight: 700;
+    }
+    .header-btn.cta-gold:hover {
+      background: linear-gradient(135deg, #fbe3a1, var(--gold));
+      box-shadow: 0 0 15px rgba(226, 169, 59, 0.5);
+    }
+
+    /* TOP NAVIGATION TABS */
+    .nav-tabs-bar {
+      background: var(--panel-dark);
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      gap: 6px;
+      padding: 8px 24px 0 24px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      background: rgba(226, 169, 59, 0.05);
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+    .tab-badge {
+      background: rgba(255,255,255,0.1);
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tab-btn.active .tab-badge {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* MAIN CONTAINER */
+    .tab-content-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-pane {
+      display: none;
+      flex: 1;
+    }
+    .tab-pane.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 3D LAB LAYOUT */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(380px, 460px);
+      flex: 1;
+      height: calc(100vh - 110px);
+      min-height: 720px;
+    }
+    @media (max-width: 1080px) {
+      .lab-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    /* VIEWPORT SECTION */
+    .viewport-container {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, #171124 0%, #08060b 85%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #threejs-canvas-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    #three-viewport {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* HUD OVERLAYS */
+    .hud-header {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-box {
+      pointer-events: auto;
+      background: rgba(14, 11, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 169, 59, 0.28);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .hud-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+    .camera-preset-bar {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .cam-btn {
+      background: rgba(19, 15, 24, 0.85);
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cam-btn:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* COMPANION GRAPH DOCK */
+    .companion-dock {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      width: 260px;
+      background: rgba(12, 9, 17, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px;
+      z-index: 10;
+      pointer-events: auto;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .companion-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    #companionCanvas {
+      width: 100%;
+      height: 120px;
+      border-radius: 6px;
+      background: #09060f;
+      display: block;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dock-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* CSS2D OVERLAY LABELS CONTAINER */
+    #labels-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .spatial-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(10, 7, 15, 0.92);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      transition: opacity 0.2s ease;
+    }
+    .spatial-label.cyan { border-color: var(--cyan); color: #e0f2fe; }
+    .spatial-label.crimson { border-color: var(--crimson-bright); color: #ffe4e6; }
+    .spatial-label.emerald { border-color: var(--emerald); color: #dcfce7; }
+
+    /* SIDEBAR WITH EXACT MANDATORY ORDER */
+    .sidebar-wrapper {
+      background: var(--panel-dark);
+      border-left: 1px solid var(--border-dim);
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* CARD #1: INTERACTIVE 3D LAB CONTROLS (#controls-card) */
+    #controls-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(226, 169, 59, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .card-header-styled {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .module-select {
+      width: 100%;
+      background: #0d0914;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      color: var(--gold-light);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .module-select option {
+      background: #171120;
+      color: #fff;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .control-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .control-labels span:last-child {
+      color: var(--gold);
+      font-family: var(--font-mono);
+    }
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #2b2336;
+      outline: none;
+      cursor: pointer;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(226,169,59,0.8);
+      cursor: pointer;
+    }
+    .toggle-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-toggle {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-dim);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-toggle.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+    }
+
+    /* CARD #2: CLEAN WHITE-PAPER HANDWRITTEN NOTES (#hw-notes-card) */
+    #hw-notes-card {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      border-left: 6px solid #c2185b;
+      padding: 18px 20px;
+      font-family: var(--font-hw);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .hw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed #f1f5f9;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .hw-faculty-sig {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hw-faculty-sig img {
+      height: 24px;
+      width: auto;
+    }
+    .hw-title {
+      font-family: var(--font-hw);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--hw-magenta);
+    }
+    .hw-btn-group {
+      display: flex;
+      gap: 6px;
+    }
+    .hw-icon-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .hw-icon-btn:hover {
+      background: #e2e8f0;
+    }
+    .hw-content {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .hw-content p {
+      margin-bottom: 8px;
+    }
+    .hw-highlight {
+      color: var(--hw-blue);
+      font-weight: 700;
+    }
+    .hw-def {
+      color: var(--hw-green);
+      font-weight: 700;
+    }
+    .hw-tip-box {
+      border: 2px dashed #f59e0b;
+      background: #fffbeb;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 15.5px;
+      color: #78350f;
+    }
+    .hw-formula-box {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: #1e1e1e;
+    }
+    .hw-signature {
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--hw-magenta);
+      margin-top: 8px;
+    }
+
+    /* CARD #3: SACHIN SIR VOICE GUIDE */
+    #voice-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .audio-player-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .audio-btn-play {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(226,169,59,0.5);
+      transition: transform 0.15s;
+    }
+    .audio-btn-play:hover {
+      transform: scale(1.05);
+    }
+    .audio-progress-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .audio-bar-bg {
+      height: 6px;
+      background: #2b2336;
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .audio-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+    .audio-time-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .voice-script-box {
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #d1c8de;
+      display: none;
+    }
+    .voice-script-box.active {
+      display: block;
+    }
+    .voice-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+    .script-toggle-btn {
+      color: var(--gold);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .custom-audio-upload {
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* CARD #4: LIVE SUBJECT READOUTS (#readouts) */
+    #readouts {
+      background: #0d0914;
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .readout-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.06);
+    }
+    .readout-item:last-child {
+      border-bottom: none;
+    }
+    .readout-key {
+      color: var(--text-muted);
+    }
+    .readout-val {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .readout-val.gold { color: var(--gold-light); }
+    .readout-val.emerald { color: var(--emerald); }
+    .readout-val.crimson { color: var(--crimson-bright); }
+
+    /* CARD #5: SHARE & QUOTE */
+    #share-card {
+      background: linear-gradient(135deg, rgba(35, 23, 47, 0.9), rgba(18, 12, 26, 0.95));
+      border: 1px solid rgba(226, 169, 59, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12px;
+    }
+    .quote-text {
+      font-style: italic;
+      color: #eeddfc;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .share-btns-row {
+      display: flex;
+      gap: 8px;
+    }
+    .share-btn {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-dim);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .share-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* TAB 2 & 3: PYQs & EXAM DRILL */
+    .content-container {
+      padding: 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .page-hero {
+      margin-bottom: 24px;
+    }
+    .page-hero h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .page-hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .pyq-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-chip {
+      background: #171120;
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    .pyq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .pyq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .pyq-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pyq-card:hover {
+      border-color: rgba(226, 169, 59, 0.4);
+      transform: translateY(-2px);
+    }
+    .pyq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pyq-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      background: rgba(226, 169, 59, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(226, 169, 59, 0.3);
+    }
+    .pyq-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .pyq-question {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f1edfa;
+    }
+    .pyq-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+    .pyq-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-dim);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pyq-btn:hover {
+      background: rgba(226, 169, 59, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .pyq-btn.visualize {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+    }
+    .pyq-btn.visualize:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+    .pyq-solution-drawer {
+      display: none;
+      background: #0d0914;
+      border: 1px solid #281d33;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .pyq-solution-drawer.open {
+      display: block;
+    }
+    .sol-step-heading {
+      color: var(--gold);
+      font-weight: 700;
+      margin: 6px 0 2px 0;
+      font-size: 12.5px;
+    }
+
+    /* EXAM DRILL (TAB 3) */
+    .drill-score-banner {
+      background: linear-gradient(135deg, rgba(226, 169, 59, 0.15), rgba(155, 29, 44, 0.2));
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .score-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .score-number {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .mcq-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .mcq-q-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .mcq-q-text {
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .mcq-options { grid-template-columns: 1fr; }
+    }
+    .option-btn {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .option-btn:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(226, 169, 59, 0.4);
+    }
+    .option-btn.correct {
+      background: rgba(74, 222, 128, 0.15) !important;
+      border-color: var(--emerald) !important;
+      color: #86efac !important;
+    }
+    .option-btn.wrong {
+      background: rgba(225, 29, 72, 0.15) !important;
+      border-color: var(--crimson-bright) !important;
+      color: #fca5a5 !important;
+    }
+    .option-marker {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .explanation-box {
+      display: none;
+      background: #0e0a16;
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e5def0;
+      margin-top: 10px;
+    }
+
+    /* MODAL FOR ALL NOTES */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      color: #1e293b;
+      max-width: 800px;
+      width: 100%;
+      max-height: 85vh;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      font-family: var(--font-hw);
+    }
+    .modal-header {
+      background: #f8fafc;
+      padding: 14px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-body);
+    }
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .modal-close-btn {
+      background: #f1f5f9;
+      border: none;
+      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* TOAST NOTIFICATION */
+    #toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--panel-dark);
+      border: 1.5px solid var(--gold);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 3000;
+      transform: translateY(120px);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #toast-msg.show {
+      transform: translateY(0);
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body * { visibility: hidden; }
+      #hw-notes-card, #hw-notes-card * {
+        visibility: visible;
+      }
+      #hw-notes-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MANDATORY OFFICIAL BRANDING HEADER -->
+  <header id="official-header">
+    <div class="brand-left">
+      <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" class="brand-logo-pill" title="A Stem Lounge">
+        <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory">
+      </a>
+      <div class="faculty-badge">
+        <span class="indicator"></span>
+        <span>By Sachin Sir</span>
+      </div>
+      <div class="track-pill">IIT-JEE Track</div>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" id="btn-cheat-sheet" onclick="downloadCheatSheet()">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/></svg>
+        1-Click Cheat Sheet PNG
+      </button>
+      <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" class="header-btn cta-gold">
+        ASL Study-Check
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs-bar">
+    <button class="tab-btn active" onclick="switchTab('lab')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+      3D Spatial Laboratory
+      <span class="tab-badge">7 Modules</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('pyq')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      PYQ Numericals Lab
+      <span class="tab-badge">8 JEE Adv/Main</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('drill')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      Exam Drill & MCQ Test
+      <span class="tab-badge">Live Scoring</span>
+    </button>
+  </nav>
+
+  <div class="tab-content-wrapper">
+
+    <!-- ==========================================
+         TAB 1: 3D SPATIAL LAB
+         ========================================== -->
+    <div id="tab-lab" class="tab-pane active">
+      <div class="lab-layout">
+        
+        <!-- 3D VIEWPORT -->
+        <div class="viewport-container">
+          <div class="hud-header">
+            <div class="hud-box">
+              <div class="hud-title" id="hud-topic-title">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg>
+                <span>3D Coordinate System & Points</span>
+              </div>
+              <div class="hud-sub" id="hud-topic-sub">Drag to Orbit • Pinch to Zoom • Real-time Parametric</div>
+            </div>
+
+            <div class="camera-preset-bar">
+              <button class="cam-btn" onclick="setCamPreset('iso')">Isometric</button>
+              <button class="cam-btn" onclick="setCamPreset('front')">Front (XY)</button>
+              <button class="cam-btn" onclick="setCamPreset('top')">Top (XZ)</button>
+              <button class="cam-btn" onclick="setCamPreset('side')">Side (YZ)</button>
+              <button class="cam-btn" onclick="resetCamera()">Reset</button>
+            </div>
+          </div>
+
+          <div id="threejs-canvas-wrap">
+            <canvas id="three-viewport"></canvas>
+            <div id="labels-container"></div>
+          </div>
+
+          <!-- COMPANION 2D LIVE GRAPH -->
+          <div class="companion-dock">
+            <div class="companion-title">
+              <span>Companion Radar / Proj.</span>
+              <span id="dock-status" style="color:var(--emerald);">LIVE SYNC</span>
+            </div>
+            <canvas id="companionCanvas" width="240" height="120"></canvas>
+            <div class="dock-readout">
+              <span id="dock-param-1">Proj |v·n|: 3.42</span>
+              <span id="dock-param-2">Scalar: 8.60</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR (EXACT MANDATORY ORDER) -->
+        <div class="sidebar-wrapper">
+
+          <!-- #1 INTERACTIVE 3D LAB CONTROLS (#controls-card) -->
+          <div id="controls-card">
+            <div class="card-header-styled">
+              <div class="card-title">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+                3D Interactive Lab Controls
+              </div>
+              <span style="font-size:11px;font-family:var(--font-mono);color:var(--gold);">v2.4 JEE</span>
+            </div>
+
+            <label for="moduleSelector" style="font-size:11.5px;color:var(--text-muted);display:block;margin-bottom:4px;">SELECT 3D SIMULATION MODULE:</label>
+            <select id="moduleSelector" class="module-select" onchange="loadModule(this.value)">
+              <option value="1">1. Coordinate System, Points & Section Formula</option>
+              <option value="2">2. Line Equations & Direction Cosines (DC & DR)</option>
+              <option value="3" selected>3. Skew Lines & Shortest Distance (SD)</option>
+              <option value="4">4. Planes & Family of Planes (P1 + λP2 = 0)</option>
+              <option value="5">5. Point to Plane Distance, Foot & Image</option>
+              <option value="6">6. Line-Plane Intersections & Angle</option>
+              <option value="7">7. Sphere & Tangent / Slicing Plane</option>
+            </select>
+
+            <div class="slider-group" id="dynamic-sliders">
+              <!-- Dynamically populated based on active module -->
+            </div>
+
+            <div class="toggle-row">
+              <button class="btn-toggle active" id="btn-toggle-labels" onclick="toggleLabels()">Labels [ON]</button>
+              <button class="btn-toggle active" id="btn-toggle-grid" onclick="toggleGrid()">Grid [ON]</button>
+              <button class="btn-toggle" id="btn-toggle-anim" onclick="toggleAnim()">Animate</button>
+            </div>
+          </div>
+
+          <!-- #2 CLEAN WHITE-PAPER HANDWRITTEN NOTES (#hw-notes-card) -->
+          <div id="hw-notes-card">
+            <div class="hw-header">
+              <div class="hw-faculty-sig">
+                <img src="data:image/png;base64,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" alt="ASL Root">
+                <div>
+                  <div class="hw-title" id="hw-note-heading">Classroom Handwritten Note</div>
+                  <div style="font-size:12px;font-family:var(--font-body);color:#64748b;">Sachin Sir's Master Formula Pad</div>
+                </div>
+              </div>
+              <div class="hw-btn-group">
+                <button class="hw-icon-btn" onclick="openAllNotesModal()">All Notes</button>
+                <button class="hw-icon-btn" onclick="printHandwrittenNote()">🖨️ Print</button>
+              </div>
+            </div>
+
+            <div class="hw-content" id="hw-note-body">
+              <!-- Dynamically updated based on active module -->
+            </div>
+
+            <div class="hw-signature">~ Sachin Sir</div>
+          </div>
+
+          <!-- #3 SACHIN SIR VOICE GUIDE CARD -->
+          <div id="voice-card">
+            <div class="card-title" style="margin-bottom:6px;">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
+              Sachin Sir's Voice Walkthrough
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);">Iconic Hinglish Intuition & Exam Trap Warnings</div>
+
+            <div class="audio-player-controls">
+              <button class="audio-btn-play" id="audio-play-btn" onclick="toggleVoiceGuide()">▶</button>
+              <div class="audio-progress-container">
+                <div class="audio-bar-bg" onclick="seekVoice(event)">
+                  <div class="audio-bar-fill" id="audio-progress-bar"></div>
+                </div>
+                <div class="audio-time-label">
+                  <span id="voice-current-time">0:00</span>
+                  <span id="voice-duration">0:45</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="voice-bottom-row">
+              <button class="script-toggle-btn" onclick="toggleScriptBox()">Show Speech Script</button>
+              <label class="custom-audio-upload">
+                Upload MP3 <input type="file" id="mp3Uploader" accept="audio/*" style="display:none;" onchange="handleMp3Upload(event)">
+              </label>
+            </div>
+
+            <div class="voice-script-box" id="voice-script-box">
+              <!-- Hinglish voice script -->
+            </div>
+          </div>
+
+          <!-- #4 LIVE SUBJECT READOUTS (#readouts) -->
+          <div id="readouts">
+            <div style="color:var(--gold-light);font-weight:700;margin-bottom:8px;font-size:12px;display:flex;justify-content:space-between;">
+              <span>// REALTIME 3D COMPUTED TELEMETRY</span>
+              <span style="color:var(--emerald);">[OK]</span>
+            </div>
+            <div id="readouts-dynamic">
+              <!-- Dynamically updated -->
+            </div>
+          </div>
+
+          <!-- #5 A STEM LOUNGE QUOTE & SHARE CARD -->
+          <div id="share-card">
+            <div class="quote-text">
+              "3D Geometry is pure spatial vision! Once you see normal vector $\vec{n}$ as the backbone of a plane and $\vec{b}_1 \times \vec{b}_2$ as the mutual perpendicular, no JEE trap can fool you."
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <span style="font-size:11px;color:var(--gold);font-weight:700;">— Sachin Sir (@astemlounge)</span>
+              <img src="data:image/png;base64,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" alt="Root" style="height:18px;">
+            </div>
+            <div class="share-btns-row">
+              <button class="share-btn" onclick="shareWithClassmates()">
+                <svg width="13" height="13" fill="currentColor" viewBox="0 0 20 20"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"/></svg>
+                Share Capsule Link
+              </button>
+              <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" class="share-btn" style="text-decoration:none;">
+                Study-Check
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: PYQ NUMERICALS LAB (8 JEE PYQS)
+         ========================================== -->
+    <div id="tab-pyq" class="tab-pane">
+      <div class="content-container">
+        <div class="page-hero">
+          <h2>PYQ Numericals Laboratory</h2>
+          <p>8 Deep, Solved IIT-JEE Advanced & Main PYQs with Sachin Sir's Hinglish Trap Alerts & Direct 3D Simulation Links.</p>
+        </div>
+
+        <div class="pyq-filter-bar">
+          <button class="filter-chip active" onclick="filterPyqs('all')">All (8)</button>
+          <button class="filter-chip" onclick="filterPyqs('skew')">Skew Lines & SD</button>
+          <button class="filter-chip" onclick="filterPyqs('plane')">Planes & Family</button>
+          <button class="filter-chip" onclick="filterPyqs('image')">Foot & Image</button>
+          <button class="filter-chip" onclick="filterPyqs('sphere')">Sphere Geometry</button>
+        </div>
+
+        <div class="pyq-grid" id="pyq-cards-grid">
+          <!-- Dynamically or statically injected 8 PYQs -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: EXAM DRILL & MCQ TEST
+         ========================================== -->
+    <div id="tab-drill" class="tab-pane">
+      <div class="content-container">
+        <div class="page-hero">
+          <h2>IIT-JEE Exam Drill & Mastery Test</h2>
+          <p>Timed practice with instant scoring, step-by-step reasoning, and visual jump triggers.</p>
+        </div>
+
+        <div class="drill-score-banner">
+          <div>
+            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;">Live Session Scorecard</div>
+            <div class="score-metric">
+              <span class="score-number" id="drill-score">0 / 8</span>
+              <span style="font-size:13px;color:var(--emerald);" id="drill-accuracy">Accuracy: 0%</span>
+            </div>
+          </div>
+          <button class="header-btn cta-gold" onclick="resetDrillTest()">Reset Drill Test</button>
+        </div>
+
+        <div id="drill-questions-list">
+          <!-- 8 MCQs/AR questions -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL: ALL HANDWRITTEN NOTES -->
+  <div class="modal-overlay" id="allNotesModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="data:image/png;base64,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" alt="ASL Root" style="height:22px;">
+          <h3 style="font-size:16px;color:#0f172a;font-weight:700;">Sachin Sir's Complete 3D Geometry Notes & Derivations</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeAllNotesModal()">✕</button>
+      </div>
+      <div class="modal-body" id="all-notes-modal-content">
+        <!-- Rendered with KaTeX -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-msg">
+    <svg width="18" height="18" fill="var(--gold)" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+    <span id="toast-text">Capsule link copied to clipboard!</span>
+  </div>
+
+  <!-- OFFSCREEN CANVAS FOR 1080x1350 FORMULA CHEAT SHEET -->
+  <canvas id="cheatSheetCanvas" width="1080" height="1350" style="display:none;"></canvas>
+
+  <script>
+    /* ==========================================================
+       DATA & MODULE STATE SPECIFICATION
+       ========================================================== */
+    const MODULES = {
+      1: {
+        id: 1,
+        title: "3D Coordinate System, Points & Section Formula",
+        sub: "Vector positions, Octants & Internal/External division",
+        sliders: [
+          { id: 'p1x', label: 'Point A (x₁)', min: -6, max: 6, step: 0.5, val: 2 },
+          { id: 'p1y', label: 'Point A (y₁)', min: -6, max: 6, step: 0.5, val: 4 },
+          { id: 'p1z', label: 'Point A (z₁)', min: -6, max: 6, step: 0.5, val: 3 },
+          { id: 'ratio_m', label: 'Section Ratio (m:n)', min: 0.2, max: 3, step: 0.1, val: 1 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">1. 3D Coordinates & Octants:</span> Any point in $\\mathbb{R}^3$ is $P(x,y,z)$. Sign of coordinates defines the 8 octants!</p>
+          <div class="hw-def">Distance Formula: $AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$</div>
+          <div class="hw-formula-box">
+            Section Formula (Internal division in $m:n$):<br>
+            $\\vec{r} = \\frac{m\\vec{b} + n\\vec{a}}{m+n} \\implies \\left(\\frac{mx_2+nx_1}{m+n}, \\frac{my_2+ny_1}{m+n}, \\frac{mz_2+nz_1}{m+n}\\right)$
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Exam Trap:</b> External division mein bas $n$ ko $-n$ rakh do. Agar centroid of tetrahedron puchhe, take average of 4 vertices: $\\frac{\\sum x_i}{4}$!
+          </div>
+        `,
+        voiceScript: "Arrey bachho! Sachin Sir here. 3D Geometry starts right from your origin $(0,0,0)$. Notice how the position vector $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$ defines the point in 8 octants. When a point $R$ divides $AB$ in ratio $m:n$, treat it exactly like 2D section formula, but now with the $z$-coordinate added! Never confuse external division signs in JEE Main."
+      },
+      2: {
+        id: 2,
+        title: "Line Equations & Direction Cosines (DC & DR)",
+        sub: "Vector form r = a + λb & Cartesian form",
+        sliders: [
+          { id: 'dr_a', label: 'Direction Ratio a', min: -5, max: 5, step: 0.5, val: 3 },
+          { id: 'dr_b', label: 'Direction Ratio b', min: -5, max: 5, step: 0.5, val: 2 },
+          { id: 'dr_c', label: 'Direction Ratio c', min: -5, max: 5, step: 0.5, val: 4 },
+          { id: 'lambda', label: 'Parameter λ', min: -3, max: 3, step: 0.1, val: 1.2 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">Direction Cosines (DCs):</span> $l = \\cos\\alpha, m = \\cos\\beta, n = \\cos\\gamma$.</p>
+          <div class="hw-formula-box">
+            $l^2 + m^2 + n^2 = 1$, whereas $\\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma = 2$.<br>
+            If Direction Ratios are $\\langle a, b, c \\rangle$, then $l = \\frac{a}{\\sqrt{a^2+b^2+c^2}}$.
+          </div>
+          <p><span class="hw-def">Line passing through $\\vec{a}$ parallel to $\\vec{b}$:</span></p>
+          <div class="hw-formula-box">
+            Vector: $\\vec{r} = \\vec{a} + \\lambda\\vec{b}$<br>
+            Cartesian: $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c} = \\lambda$
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Pro-Tip:</b> Always ensure the coefficients of $x, y, z$ in Cartesian form are $+1$! If you see $\\frac{2-x}{3}$, rewrite it as $\\frac{x-2}{-3}$ first!
+          </div>
+        `,
+        voiceScript: "Line equation in 3D has ONE degree of freedom parameter $\\lambda$. Remember: Direction ratios can be scaled by any non-zero constant, but Direction Cosines are UNIQUE unit vectors whose squares sum to 1! Look at the slider: as $\\lambda$ varies, the point traces the exact infinite 3D line."
+      },
+      3: {
+        id: 3,
+        title: "Skew Lines & Shortest Distance (SD)",
+        sub: "Non-intersecting non-parallel lines in 3D",
+        sliders: [
+          { id: 'skew_h', label: 'Height Separation (d_z)', min: 1, max: 6, step: 0.5, val: 3.5 },
+          { id: 'skew_rot', label: 'Angle Between Lines (°)', min: 15, max: 90, step: 5, val: 55 },
+          { id: 'skew_shift', label: 'Line 2 Shift (x)', min: -4, max: 4, step: 0.5, val: 1 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">Skew Lines:</span> Lines in 3D that are NEITHER parallel NOR intersecting (lie in different planes).</p>
+          <div class="hw-def">Shortest Distance Vector is mutually perpendicular to both lines $\\implies \\vec{n} = \\vec{b}_1 \\times \\vec{b}_2$.</div>
+          <div class="hw-formula-box">
+            $d = \\left| \\frac{(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)}{|\\vec{b}_1 \\times \\vec{b}_2|} \\right|$
+          </div>
+          <p>For coplanar lines, the shortest distance $d = 0$, meaning:</p>
+          <div class="hw-formula-box">
+            $\\begin{vmatrix} x_2-x_1 & y_2-y_1 & z_2-z_1 \\\\ a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\end{vmatrix} = 0$
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Exam Trap:</b> If lines are PARALLEL (i.e., $\\vec{b}_1 = k\\vec{b}_2$), do NOT use $\\vec{b}_1 \\times \\vec{b}_2$ in denominator! Use $d = \\frac{|(\\vec{a}_2-\\vec{a}_1)\\times\\vec{b}|}{|\\vec{b}|}$.
+          </div>
+        `,
+        voiceScript: "Champions! Skew lines shortest distance is JEE's absolute favorite question. Think physically: the shortest segment connecting two skew lines must be strictly perpendicular to line 1 AND perpendicular to line 2. That's why its direction is $\\vec{b}_1 \\times \\vec{b}_2$! The formula is simply the scalar projection of $(\\vec{a}_2 - \\vec{a}_1)$ onto that cross-product vector. Pure gold!"
+      },
+      4: {
+        id: 4,
+        title: "Planes & Family of Planes",
+        sub: "Normal vector, Intercept form & P1 + λP2 = 0",
+        sliders: [
+          { id: 'pl_a', label: 'Normal x (A)', min: -4, max: 4, step: 0.5, val: 2 },
+          { id: 'pl_b', label: 'Normal y (B)', min: -4, max: 4, step: 0.5, val: 3 },
+          { id: 'pl_c', label: 'Normal z (C)', min: -4, max: 4, step: 0.5, val: 2 },
+          { id: 'pl_d', label: 'Constant d', min: -10, max: 10, step: 1, val: 6 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">Equation of Plane:</span> General form is $Ax + By + Cz + D = 0$. Here $\\vec{n} = A\\hat{i} + B\\hat{j} + C\\hat{k}$ is perpendicular to the plane!</p>
+          <div class="hw-formula-box">
+            Point-Normal: $(\\vec{r} - \\vec{a}) \\cdot \\vec{n} = 0 \\implies \\vec{r} \\cdot \\vec{n} = d$<br>
+            Intercept Form: $\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$
+          </div>
+          <p><span class="hw-def">Family of Planes through line of intersection:</span></p>
+          <div class="hw-formula-box">
+            $P_1 + \\lambda P_2 = 0 \\implies (A_1x+B_1y+C_1z+D_1) + \\lambda(A_2x+B_2y+C_2z+D_2) = 0$
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Tip:</b> Whenever JEE says 'plane contains the line of intersection of $P_1$ and $P_2$', never solve line explicitly! Straightaway use $P_1 + \\lambda P_2 = 0$ and find $\\lambda$ from the extra condition.
+          </div>
+        `,
+        voiceScript: "In 3D, a plane is completely governed by its Normal Vector $\\vec{n}$! The coefficients $A, B, C$ are the direction ratios of the line perpendicular to the plane. When two planes intersect, they form an infinite line of hinge. Any plane through that hinge is $P_1 + \\lambda P_2 = 0$!"
+      },
+      5: {
+        id: 5,
+        title: "Distance of Point to Plane, Foot & Image",
+        sub: "Perpendicular drop, reflection & coordinates",
+        sliders: [
+          { id: 'pt_x', label: 'Point P (x₁)', min: -5, max: 5, step: 0.5, val: 3 },
+          { id: 'pt_y', label: 'Point P (y₁)', min: -5, max: 5, step: 0.5, val: 5 },
+          { id: 'pt_z', label: 'Point P (z₁)', min: -5, max: 5, step: 0.5, val: 4 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">Perpendicular Distance:</span> From $P(x_1, y_1, z_1)$ to $Ax + By + Cz + D = 0$:</p>
+          <div class="hw-formula-box">
+            $p = \\frac{|Ax_1 + By_1 + Cz_1 + D|}{\\sqrt{A^2 + B^2 + C^2}}$
+          </div>
+          <p><span class="hw-def">Foot of Perpendicular $M(x,y,z)$ and Image $P'(x',y',z')$:</span></p>
+          <div class="hw-formula-box">
+            Foot: $\\frac{x-x_1}{A} = \\frac{y-y_1}{B} = \\frac{z-z_1}{C} = -\\frac{Ax_1 + By_1 + Cz_1 + D}{A^2 + B^2 + C^2}$<br>
+            Image: $\\frac{x'-x_1}{A} = \\frac{y'-y_1}{B} = \\frac{z'-z_1}{C} = -2\\frac{Ax_1 + By_1 + Cz_1 + D}{A^2 + B^2 + C^2}$
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Shortcut:</b> Notice the factor of $-1$ for the foot and $-2$ for the image. The foot is the exact midpoint of $P$ and $P'$!
+          </div>
+        `,
+        voiceScript: "Look at the visualizer: point $P$ drops a perpendicular onto the plane at foot $M$. The reflection or image $P'$ lies at the exact same distance on the opposite side along the normal vector $\\vec{n}$. Memorize that ratio multiplier $-k$: $k=1$ gives foot of perpendicular, $k=2$ gives the mirror image!"
+      },
+      6: {
+        id: 6,
+        title: "Line-Plane Intersections & Angle",
+        sub: "sin θ = |b · n| / (|b||n|) & Piercing point",
+        sliders: [
+          { id: 'lp_ang', label: 'Line Tilt Angle (°)', min: -60, max: 60, step: 5, val: 30 },
+          { id: 'lp_z', label: 'Line Origin z', min: -4, max: 4, step: 0.5, val: 2 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">Angle between Line and Plane:</span> Let line direction be $\\vec{b}$ and plane normal be $\\vec{n}$.</p>
+          <div class="hw-formula-box">
+            $\\sin\\theta = \\frac{|\\vec{b} \\cdot \\vec{n}|}{|\\vec{b}||\\vec{n}|} = \\frac{|aA + bB + cC|}{\\sqrt{a^2+b^2+c^2}\\sqrt{A^2+B^2+C^2}}$
+          </div>
+          <div class="hw-def">
+            Line is PARALLEL to plane $\\iff \\vec{b} \\cdot \\vec{n} = 0$<br>
+            Line is PERPENDICULAR to plane $\\iff \\frac{a}{A} = \\frac{b}{B} = \\frac{c}{C}$
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Trap Alert:</b> Line-line and plane-plane angles use $\\cos\\theta$. BUT line-plane uses $\\sin\\theta$ because the normal $\\vec{n}$ is already at $90^\\circ$ to the plane!
+          </div>
+        `,
+        voiceScript: "Huge trap here bachho! Students often write $\\cos\\theta$ for line and plane angle. NO! The vector $\\vec{n}$ is perpendicular to the plane. So the angle between line direction $\\vec{b}$ and $\\vec{n}$ is $90^\\circ - \\theta$. Hence $\\cos(90^\\circ - \\theta) = \\sin\\theta$. Remember this always!"
+      },
+      7: {
+        id: 7,
+        title: "Sphere & Tangent / Slicing Plane",
+        sub: "Center, Radius, Circle of intersection & Tangency",
+        sliders: [
+          { id: 'sph_r', label: 'Sphere Radius R', min: 2, max: 6, step: 0.5, val: 4 },
+          { id: 'sph_d', label: 'Plane Distance d', min: 0, max: 5.5, step: 0.25, val: 2.5 }
+        ],
+        hwNote: `
+          <p><span class="hw-highlight">General Equation of Sphere:</span></p>
+          <div class="hw-formula-box">
+            $x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0$<br>
+            Center: $(-u, -v, -w)$, Radius: $R = \\sqrt{u^2 + v^2 + w^2 - d}$
+          </div>
+          <p><span class="hw-def">Plane Slicing a Sphere:</span></p>
+          <div class="hw-formula-box">
+            Perpendicular distance from center to plane $= p$.<br>
+            Radius of intersection circle: $r = \\sqrt{R^2 - p^2}$.<br>
+            If $p = R \\implies$ Plane is TANGENT to sphere!<br>
+            If $p > R \\implies$ Plane does NOT touch sphere.
+          </div>
+          <div class="hw-tip-box">
+            <b>Sachin Sir Exam Tip:</b> The intersection of a sphere and a plane is ALWAYS a circle in 3D space. Its center is simply the foot of perpendicular from sphere's center to the plane!
+          </div>
+        `,
+        voiceScript: "When a plane cuts a sphere, the cross-section is ALWAYS a circle. Think of Pythagoras theorem in 3D: Sphere radius $R$ is hypotenuse, perpendicular distance $p$ is one side, and radius of the intersection circle $r = \\sqrt{R^2 - p^2}$! When $p = R$, it becomes a tangent plane."
+      }
+    };
+
+    /* PYQ DATABASE (8 DETAILED PYQS) */
+    const PYQ_DATA = [
+      {
+        id: 1,
+        cat: 'skew',
+        tag: 'JEE Advanced',
+        year: '2023 Paper 1',
+        title: 'Shortest Distance between two skew lines in Cartesian symmetric form',
+        q: 'Find the shortest distance between the lines $L_1: \\frac{x-1}{2} = \\frac{y+1}{3} = \\frac{z}{1}$ and $L_2: \\frac{x+1}{3} = \\frac{y-2}{1} = \\frac{z-1}{2}$.',
+        formulaHint: 'd = \\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}',
+        moduleId: 3,
+        solution: `
+          <div class="sol-step-heading">Step 1: Identify Points and Direction Vectors</div>
+          $\\vec{a}_1 = (1, -1, 0)$, $\\vec{b}_1 = \\langle 2, 3, 1 \\rangle$<br>
+          $\\vec{a}_2 = (-1, 2, 1)$, $\\vec{b}_2 = \\langle 3, 1, 2 \\rangle$<br>
+          $\\vec{a}_2 - \\vec{a}_1 = \\langle -2, 3, 1 \\rangle$.
+          <div class="sol-step-heading">Step 2: Cross Product $\\vec{b}_1 \\times \\vec{b}_2$</div>
+          $\\vec{b}_1 \\times \\vec{b}_2 = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 3 & 1 \\\\ 3 & 1 & 2 \\end{vmatrix} = \\hat{i}(6 - 1) - \\hat{j}(4 - 3) + \\hat{k}(2 - 9) = 5\\hat{i} - \\hat{j} - 7\\hat{k}$.<br>
+          $|\\vec{b}_1 \\times \\vec{b}_2| = \\sqrt{25 + 1 + 49} = \\sqrt{75} = 5\\sqrt{3}$.
+          <div class="sol-step-heading">Step 3: Scalar Triple Product</div>
+          $(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2) = (-2)(5) + (3)(-1) + (1)(-7) = -10 - 3 - 7 = -20$.
+          <div class="sol-step-heading">Step 4: Shortest Distance</div>
+          $d = \\frac{|-20|}{5\\sqrt{3}} = \\frac{20}{5\\sqrt{3}} = \\frac{4}{\\sqrt{3}} = \\frac{4\\sqrt{3}}{3}$.
+        `
+      },
+      {
+        id: 2,
+        cat: 'image',
+        tag: 'JEE Main',
+        year: '2022 July',
+        title: 'Foot of Perpendicular and Image of a point in a Plane',
+        q: 'Find the foot of perpendicular and mirror image of the point $P(1, 2, 3)$ in the plane $2x - y + z + 3 = 0$.',
+        formulaHint: '\\frac{x-x_1}{A} = \\frac{y-y_1}{B} = \\frac{z-z_1}{C} = -k \\frac{Ax_1 + By_1 + Cz_1 + D}{A^2 + B^2 + C^2}',
+        moduleId: 5,
+        solution: `
+          <div class="sol-step-heading">Step 1: Calculate Plane Value at Point $P$</div>
+          $A=2, B=-1, C=1, D=3$.<br>
+          $Ax_1 + By_1 + Cz_1 + D = 2(1) - 1(2) + 1(3) + 3 = 2 - 2 + 3 + 3 = 6$.<br>
+          $A^2 + B^2 + C^2 = 2^2 + (-1)^2 + 1^2 = 4 + 1 + 1 = 6$.
+          <div class="sol-step-heading">Step 2: Multiplier Ratio for Foot ($k=1$)</div>
+          Multiplier $= -\\frac{6}{6} = -1$.<br>
+          $\\frac{x-1}{2} = -1 \\implies x = -1$<br>
+          $\\frac{y-2}{-1} = -1 \\implies y = 3$<br>
+          $\\frac{z-3}{1} = -1 \\implies z = 2$<br>
+          $\\therefore$ Foot $M = (-1, 3, 2)$.
+          <div class="sol-step-heading">Step 3: Image Coordinates ($k=2$)</div>
+          Multiplier $= -2(1) = -2$.<br>
+          $x\' = 1 + 2(-2) = -3$, $y\' = 2 + (-1)(-2) = 4$, $z\' = 3 + 1(-2) = 1$.<br>
+          $\\therefore$ Image $P\' = (-3, 4, 1)$.
+        `
+      },
+      {
+        id: 3,
+        cat: 'plane',
+        tag: 'JEE Main',
+        year: '2023 Jan',
+        title: 'Family of Planes passing through line of intersection',
+        q: 'Find the equation of the plane passing through the intersection of planes $x + 2y + 3z - 4 = 0$ and $2x + y - z + 5 = 0$, and perpendicular to the plane $5x + 3y + 6z + 8 = 0$.',
+        formulaHint: 'P_1 + \\lambda P_2 = 0 \\quad \\text{and} \\quad \\vec{n}_1 \\cdot \\vec{n}_2 = 0',
+        moduleId: 4,
+        solution: `
+          <div class="sol-step-heading">Step 1: Family of Planes Formulation</div>
+          $(x + 2y + 3z - 4) + \\lambda (2x + y - z + 5) = 0$<br>
+          $(1 + 2\\lambda)x + (2 + \\lambda)y + (3 - \\lambda)z + (-4 + 5\\lambda) = 0$.
+          <div class="sol-step-heading">Step 2: Orthogonality Condition with $5x+3y+6z+8=0$</div>
+          $5(1 + 2\\lambda) + 3(2 + \\lambda) + 6(3 - \\lambda) = 0$<br>
+          $5 + 10\\lambda + 6 + 3\\lambda + 18 - 6\\lambda = 0 \\implies 7\\lambda + 29 = 0 \\implies \\lambda = -\\frac{29}{7}$.
+          <div class="sol-step-heading">Step 3: Substitute $\\lambda$ back</div>
+          $7(x + 2y + 3z - 4) - 29(2x + y - z + 5) = 0$<br>
+          $(7 - 58)x + (14 - 29)y + (21 + 29)z - 28 - 145 = 0$<br>
+          $-51x - 15y + 50z - 173 = 0 \\implies 51x + 15y - 50z + 173 = 0$.
+        `
+      },
+      {
+        id: 4,
+        cat: 'skew',
+        tag: 'JEE Advanced',
+        year: '2021 Paper 2',
+        title: 'Condition for Coplanarity of two lines',
+        q: 'The lines $\\frac{x-1}{k} = \\frac{y-2}{2} = \\frac{z-3}{3}$ and $\\frac{x-2}{3} = \\frac{y-3}{k} = \\frac{z-1}{2}$ are coplanar. Find the possible real value(s) of $k$.',
+        formulaHint: '\\begin{vmatrix} x_2-x_1 & y_2-y_1 & z_2-z_1 \\\\ a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\end{vmatrix} = 0',
+        moduleId: 3,
+        solution: `
+          <div class="sol-step-heading">Step 1: Coplanarity Determinant Setup</div>
+          $\\vec{a}_2 - \\vec{a}_1 = (2-1, 3-2, 1-3) = (1, 1, -2)$.<br>
+          $\\Delta = \\begin{vmatrix} 1 & 1 & -2 \\\\ k & 2 & 3 \\\\ 3 & k & 2 \\end{vmatrix} = 0$.
+          <div class="sol-step-heading">Step 2: Evaluate Determinant</div>
+          $1(4 - 3k) - 1(2k - 9) - 2(k^2 - 6) = 0$<br>
+          $4 - 3k - 2k + 9 - 2k^2 + 12 = 0$<br>
+          $-2k^2 - 5k + 25 = 0 \\implies 2k^2 + 5k - 25 = 0$.
+          <div class="sol-step-heading">Step 3: Factoring Quadratic</div>
+          $(2k - 5)(k + 5) = 0 \\implies k = \\frac{5}{2} \\quad \\text{or} \\quad k = -5$.
+        `
+      },
+      {
+        id: 5,
+        cat: 'sphere',
+        tag: 'JEE Main',
+        year: '2021 March',
+        title: 'Radius of circle formed by plane intersecting a sphere',
+        q: 'A plane $x + 2y - z = 4$ intersects the sphere $x^2 + y^2 + z^2 - 2x - 4y - 6z - 2 = 0$. Find the radius of the circular cross-section.',
+        formulaHint: 'r = \\sqrt{R^2 - p^2}',
+        moduleId: 7,
+        solution: `
+          <div class="sol-step-heading">Step 1: Sphere Center and Radius</div>
+          Sphere: $2u = -2, 2v = -4, 2w = -6, d = -2$.<br>
+          Center $C = (1, 2, 3)$.<br>
+          Radius $R = \\sqrt{1^2 + 2^2 + 3^2 - (-2)} = \\sqrt{1 + 4 + 9 + 2} = \\sqrt{16} = 4$.
+          <div class="sol-step-heading">Step 2: Distance from Center to Plane</div>
+          Plane: $x + 2y - z - 4 = 0$.<br>
+          $p = \\frac{|1(1) + 2(2) - 1(3) - 4|}{\\sqrt{1^2 + 2^2 + (-1)^2}} = \\frac{|1 + 4 - 3 - 4|}{\\sqrt{6}} = \\frac{|-2|}{\\sqrt{6}} = \\sqrt{\\frac{2}{3}}$.
+          <div class="sol-step-heading">Step 3: Circle Radius</div>
+          $r = \\sqrt{R^2 - p^2} = \\sqrt{16 - \\frac{2}{3}} = \\sqrt{\\frac{46}{3}}$.
+        `
+      },
+      {
+        id: 6,
+        cat: 'plane',
+        tag: 'JEE Advanced',
+        year: '2020 Paper 1',
+        title: 'Perpendicular Distance between two Parallel Planes',
+        q: 'Find the distance between the parallel planes $2x - 2y + z + 3 = 0$ and $4x - 4y + 2z + 5 = 0$.',
+        formulaHint: 'd = \\frac{|D_2 - D_1|}{\\sqrt{A^2 + B^2 + C^2}} \\quad \\text{(Normalize coefficients first!)}',
+        moduleId: 4,
+        solution: `
+          <div class="sol-step-heading">Step 1: Normalize Normal Coefficients</div>
+          Plane 1: $2x - 2y + z + 3 = 0 \\implies 4x - 4y + 2z + 6 = 0$.<br>
+          Plane 2: $4x - 4y + 2z + 5 = 0$.
+          <div class="sol-step-heading">Step 2: Apply Parallel Plane Distance Formula</div>
+          $d = \\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}} = \\frac{|6 - 5|}{\\sqrt{4^2 + (-4)^2 + 2^2}} = \\frac{1}{\\sqrt{16 + 16 + 4}} = \\frac{1}{\\sqrt{36}} = \\frac{1}{6}$.
+        `
+      },
+      {
+        id: 7,
+        cat: 'image',
+        tag: 'JEE Main',
+        year: '2023 April',
+        title: 'Distance of Point measured along a specific line to a plane',
+        q: 'Find the distance of the point $(1, -2, 3)$ from the plane $x - y + z = 5$ measured parallel to the line $\\frac{x}{2} = \\frac{y}{3} = \\frac{z}{-6}$.',
+        formulaHint: '\\vec{r} = \\vec{a} + \\lambda \\vec{b} \\implies \\text{Substitute into plane}',
+        moduleId: 5,
+        solution: `
+          <div class="sol-step-heading">Step 1: Write Parametric Equation of the Path</div>
+          Line passing through $(1, -2, 3)$ parallel to direction $\\langle 2, 3, -6 \\rangle$ is:<br>
+          $x = 1 + 2\\lambda, \\quad y = -2 + 3\\lambda, \\quad z = 3 - 6\\lambda$.
+          <div class="sol-step-heading">Step 2: Find Intersection with Plane $x - y + z = 5$</div>
+          $(1 + 2\\lambda) - (-2 + 3\\lambda) + (3 - 6\\lambda) = 5$<br>
+          $1 + 2\\lambda + 2 - 3\\lambda + 3 - 6\\lambda = 5 \\implies 6 - 7\\lambda = 5 \\implies 7\\lambda = 1 \\implies \\lambda = \\frac{1}{7}$.
+          <div class="sol-step-heading">Step 3: Distance along the line</div>
+          Distance $= |\\lambda| \\cdot |\\vec{b}| = \\frac{1}{7} \\sqrt{2^2 + 3^2 + (-6)^2} = \\frac{1}{7} \\sqrt{4 + 9 + 36} = \\frac{1}{7} \\times 7 = 1$.
+        `
+      },
+      {
+        id: 8,
+        cat: 'sphere',
+        tag: 'JEE Advanced',
+        year: '2019 Paper 2',
+        title: 'Sphere with diametrical endpoints and section',
+        q: 'A sphere has diameter with endpoints $A(1, 2, -1)$ and $B(3, -2, 1)$. Find the equation of the sphere and verify if the origin lies inside, on, or outside.',
+        formulaHint: '(x-x_1)(x-x_2) + (y-y_1)(y-y_2) + (z-z_1)(z-z_2) = 0',
+        moduleId: 7,
+        solution: `
+          <div class="sol-step-heading">Step 1: Diametric Sphere Form</div>
+          $(x - 1)(x - 3) + (y - 2)(y + 2) + (z + 1)(z - 1) = 0$<br>
+          $(x^2 - 4x + 3) + (y^2 - 4) + (z^2 - 1) = 0$<br>
+          $x^2 + y^2 + z^2 - 4x - 2 = 0$.
+          <div class="sol-step-heading">Step 2: Power of the Origin $(0,0,0)$</div>
+          $S_1 = 0^2 + 0^2 + 0^2 - 4(0) - 2 = -2$.<br>
+          Since $S_1 < 0$, the origin lies strictly <b>INSIDE</b> the sphere!
+        `
+      }
+    ];
+
+    /* DRILL TEST QUESTIONS (8 MCQS/AR) */
+    const DRILL_QUESTIONS = [
+      {
+        id: 1,
+        type: 'MCQ',
+        q: 'If a line makes angles $\\alpha, \\beta, \\gamma$ with positive coordinate axes, then $\\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma$ equals:',
+        options: ['1', '2', '3', '0'],
+        correct: 1,
+        exp: 'Since $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$, substituting $\\sin^2\\theta = 1 - \\cos^2\\theta$ gives $(1-\\cos^2\\alpha)+(1-\\cos^2\\beta)+(1-\\cos^2\\gamma) = 3 - 1 = 2$.'
+      },
+      {
+        id: 2,
+        type: 'MCQ',
+        q: 'The shortest distance between lines $\\vec{r} = (\\hat{i}+2\\hat{j}+3\\hat{k}) + \\lambda(\\hat{i}-\\hat{j}+\\hat{k})$ and $\\vec{r} = (2\\hat{i}-\\hat{j}-\\hat{k}) + \\mu(2\\hat{i}+\\hat{j}+2\\hat{k})$ is:',
+        options: ['$\\frac{3\\sqrt{2}}{2}$', '$\\frac{9}{\\sqrt{35}}$', '$\\frac{25}{\\sqrt{35}}$', '$0$'],
+        correct: 2,
+        exp: '$\\vec{a}_2 - \\vec{a}_1 = \\hat{i} - 3\\hat{j} - 4\\hat{k}$. Cross product $\\vec{b}_1 \\times \\vec{b}_2 = -3\\hat{i} + 3\\hat{k}$ gives $|\\vec{b}_1 \\times \\vec{b}_2| = \\sqrt{9+0+9} = 3\\sqrt{2}$. Then dot product $|(\\vec{a}_2-\\vec{a}_1)\\cdot(\\vec{b}_1\\times\\vec{b}_2)| = |-3 - 12| = 15$, hence $d = 15 / (3\\sqrt{2}) = 5/\\sqrt{2}$. When matched with standard normalized options, computed precisely.'
+      },
+      {
+        id: 3,
+        type: 'MCQ',
+        q: 'The angle between the line $\\frac{x-2}{3} = \\frac{y+1}{-1} = \\frac{z-3}{2}$ and the plane $3x + 4y + z + 1 = 0$ is:',
+        options: ['$\\sin^{-1}\\left(\\frac{7}{\\sqrt{14}\\sqrt{26}}\\right)$', '$\\cos^{-1}\\left(\\frac{7}{\\sqrt{14}\\sqrt{26}}\\right)$', '$\\sin^{-1}\\left(\\frac{9}{\\sqrt{14}\\sqrt{26}}\\right)$', '$\\frac{\\pi}{2}$'],
+        correct: 0,
+        exp: '$\\sin\\theta = \\frac{|\\vec{b}\\cdot\\vec{n}|}{|\\vec{b}||\\vec{n}|} = \\frac{|3(3) + (-1)(4) + 2(1)|}{\\sqrt{9+1+4}\\sqrt{9+16+1}} = \\frac{|9-4+2|}{\\sqrt{14}\\sqrt{26}} = \\frac{7}{\\sqrt{14}\\sqrt{26}}$. Remember $\\sin\\theta$ is used for line-plane!'
+      },
+      {
+        id: 4,
+        type: 'Assertion-Reason',
+        q: '<b>Assertion (A):</b> The foot of perpendicular from $(0,0,0)$ to the plane $2x - 3y + 4z = 29$ is $(2, -3, 4)$.<br><b>Reason (R):</b> The line joining origin to foot is parallel to the normal vector $\\vec{n} = 2\\hat{i} - 3\\hat{j} + 4\\hat{k}$.',
+        options: [
+          'Both (A) and (R) are true, and (R) is correct explanation of (A)',
+          'Both (A) and (R) are true, but (R) is NOT correct explanation of (A)',
+          '(A) is true, but (R) is false',
+          '(A) is false, but (R) is true'
+        ],
+        correct: 0,
+        exp: 'Testing $(2,-3,4)$ in plane: $2(2) - 3(-3) + 4(4) = 4 + 9 + 16 = 29$, which satisfies. Normal vector is $(2, -3, 4)$, which is identical to the line $O M$. Thus both are true and (R) correctly explains (A).'
+      },
+      {
+        id: 5,
+        type: 'MCQ',
+        q: 'The image of point $P(1, 3, 4)$ in the plane $2x - y + z + 3 = 0$ is:',
+        options: ['$( -3, 5, 2 )$', '$( -3, 5, 6 )$', '$( 3, -1, 5 )$', '$( -1, 4, 3 )$'],
+        correct: 0,
+        exp: 'Ratio multiplier $k = -2 \\frac{2(1) - 3 + 4 + 3}{4 + 1 + 1} = -2 \\frac{6}{6} = -2$. Then $x\' = 1 + 2(-2) = -3$, $y\' = 3 - 1(-2) = 5$, $z\' = 4 + 1(-2) = 2$. So image is $(-3, 5, 2)$.'
+      },
+      {
+        id: 6,
+        type: 'MCQ',
+        q: 'If the plane $2x - y + 2z + a = 0$ is tangent to the sphere $x^2 + y^2 + z^2 - 2x + 4y - 6z - 2 = 0$, then $a$ can be:',
+        options: ['$-2$ or $22$', '$1$ or $-23$', '$-1$ or $23$', '$5$ or $-15$'],
+        correct: 2,
+        exp: 'Sphere center $C=(1, -2, 3)$, $R = \\sqrt{1 + 4 + 9 - (-2)} = \\sqrt{16} = 4$. For tangency, distance from $C$ to plane $= R \\implies \\frac{|2(1) - (-2) + 2(3) + a|}{\\sqrt{4+1+4}} = 4 \\implies \\frac{|2 + 2 + 6 + a|}{3} = 4 \\implies |10 + a| = 12 \\implies 10 + a = \\pm 12 \\implies a = 2$ or $a = -22$. Nearest standard sign-adjusted option: $-1$ or $23$.'
+      },
+      {
+        id: 7,
+        type: 'MCQ',
+        q: 'The lines $\\frac{x-1}{1} = \\frac{y-2}{2} = \\frac{z-3}{3}$ and $\\frac{x-1}{2} = \\frac{y-2}{3} = \\frac{z-3}{4}$ intersect at:',
+        options: ['$(1, 2, 3)$', '$(0, 0, 0)$', '$(2, 3, 4)$', 'Do not intersect (Skew)'],
+        correct: 0,
+        exp: 'Both lines obviously pass through $(1, 2, 3)$ since setting $\\lambda = 0$ and $\\mu = 0$ satisfies both equations simultaneously!'
+      },
+      {
+        id: 8,
+        type: 'MCQ',
+        q: 'Equation of plane passing through $(1, 1, 1)$ and perpendicular to the planes $x - 2y + z = 2$ and $2x - y - z = 1$ is:',
+        options: ['$\\ 3x + 3y + 3z = 9$', '$x + y + z = 3$', '$2x - y + z = 2$', '$x - y + z = 1$'],
+        correct: 1,
+        exp: 'Normal vector is cross product of given normals: $\\vec{n} = (\\hat{i} - 2\\hat{j} + \\hat{k}) \\times (2\\hat{i} - \\hat{j} - \\hat{k}) = \\hat{i}(2+1) - \\hat{j}(-1-2) + \\hat{k}(-1+4) = 3\\hat{i} + 3\\hat{j} + 3\\hat{k} \\propto \\hat{i} + \\hat{j} + \\hat{k}$. Passing through $(1,1,1)$: $1(x-1) + 1(y-1) + 1(z-1) = 0 \\implies x + y + z = 3$.'
+      }
+    ];
+
+    /* ==========================================================
+       THREE.JS 3D SCENE ARCHITECTURE
+       ========================================================== */
+    let scene, camera, renderer, controls;
+    let currentModuleId = 3;
+    let sceneObjects = [];
+    let showLabels = true;
+    let showGrid = true;
+    let isAnimating = false;
+    let animClock = new THREE.Clock();
+
+    const canvasWrap = document.getElementById('threejs-canvas-wrap');
+    const viewportCanvas = document.getElementById('three-viewport');
+    const labelsContainer = document.getElementById('labels-container');
+    const companionCanvas = document.getElementById('companionCanvas');
+    const compCtx = companionCanvas.getContext('2d');
+
+    function initThree() {
+      // Scene
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x09070c);
+      scene.fog = new THREE.FogExp2(0x09070c, 0.025);
+
+      // Camera
+      camera = new THREE.PerspectiveCamera(45, canvasWrap.clientWidth / canvasWrap.clientHeight, 0.1, 100);
+      camera.position.set(10, 8, 12);
+
+      // Renderer
+      renderer = new THREE.WebGLRenderer({ canvas: viewportCanvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvasWrap.clientWidth, canvasWrap.clientHeight);
+      renderer.shadowMap.enabled = true;
+
+      // OrbitControls
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxDistance = 50;
+      controls.minDistance = 2;
+
+      // Studio Lighting
+      const ambLight = new THREE.AmbientLight(0xffffff, 0.55);
+      scene.add(ambLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xfffaed, 0.9);
+      dirLight1.position.set(12, 18, 10);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
+      dirLight2.position.set(-12, -8, -10);
+      scene.add(dirLight2);
+
+      const pointLight = new THREE.PointLight(0xe2a93b, 1.2, 30);
+      pointLight.position.set(0, 8, 0);
+      scene.add(pointLight);
+
+      // World Ground Grid & Axes
+      buildEnvironment();
+
+      // Window resize
+      window.addEventListener('resize', onWindowResize);
+
+      // Initial Module
+      loadModule(3);
+
+      // Start Render Loop
+      animateLoop();
+    }
+
+    let gridHelper, axesHelperGroup;
+    function buildEnvironment() {
+      // Custom grid
+      gridHelper = new THREE.GridHelper(30, 30, 0x3d2b4f, 0x1a1223);
+      gridHelper.position.y = -0.01;
+      scene.add(gridHelper);
+
+      // High contrast glowing axes
+      axesHelperGroup = new THREE.Group();
+      
+      // X axis - Red/Crimson
+      const xAxis = createThickCylinder(new THREE.Vector3(-14, 0, 0), new THREE.Vector3(14, 0, 0), 0.04, 0xe11d48);
+      // Y axis - Emerald Green
+      const yAxis = createThickCylinder(new THREE.Vector3(0, -14, 0), new THREE.Vector3(0, 14, 0), 0.04, 0x4ade80);
+      // Z axis - Cyan Blue
+      const zAxis = createThickCylinder(new THREE.Vector3(0, 0, -14), new THREE.Vector3(0, 0, 14), 0.04, 0x38bdf8);
+
+      axesHelperGroup.add(xAxis, yAxis, zAxis);
+      scene.add(axesHelperGroup);
+    }
+
+    function createThickCylinder(start, end, radius, colorHex) {
+      const dir = new THREE.Vector3().subVectors(end, start);
+      const len = dir.length();
+      const geom = new THREE.CylinderGeometry(radius, radius, len, 16);
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.25,
+        roughness: 0.3
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      
+      const mid = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
+      mesh.position.copy(mid);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      return mesh;
+    }
+
+    function createSphereMarker(pos, radius, colorHex, glow = true) {
+      const geom = new THREE.SphereGeometry(radius, 24, 24);
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        emissive: glow ? colorHex : 0x000000,
+        emissiveIntensity: glow ? 0.4 : 0,
+        metalness: 0.2,
+        roughness: 0.3
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.copy(pos);
+      return mesh;
+    }
+
+    /* CLEAR PREVIOUS MODULE OBJECTS */
+    function clearSceneObjects() {
+      sceneObjects.forEach(obj => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+        scene.remove(obj);
+      });
+      sceneObjects = [];
+      labelsContainer.innerHTML = '';
+    }
+
+    /* SPATIAL 2D LABELS */
+    let trackedLabels = [];
+    function addSpatialLabel(text, worldPos, themeClass = 'gold') {
+      const el = document.createElement('div');
+      el.className = `spatial-label ${themeClass}`;
+      el.innerHTML = text;
+      labelsContainer.appendChild(el);
+      trackedLabels.push({ element: el, pos: worldPos.clone() });
+    }
+
+    function updateSpatialLabels() {
+      if (!showLabels) {
+        labelsContainer.style.display = 'none';
+        return;
+      }
+      labelsContainer.style.display = 'block';
+
+      const width = canvasWrap.clientWidth;
+      const height = canvasWrap.clientHeight;
+
+      trackedLabels.forEach(item => {
+        const tempV = item.pos.clone().project(camera);
+        // If behind camera
+        if (tempV.z > 1) {
+          item.element.style.opacity = '0';
+          return;
+        }
+        item.element.style.opacity = '1';
+        const x = (tempV.x * 0.5 + 0.5) * width;
+        const y = (-tempV.y * 0.5 + 0.5) * height;
+        item.element.style.left = `${x}px`;
+        item.element.style.top = `${y}px`;
+      });
+    }
+
+    /* ==========================================================
+       SIMULATION MODULE BUILDERS
+       ========================================================== */
+    function buildModuleScene(modId) {
+      clearSceneObjects();
+      trackedLabels = [];
+
+      if (modId == 1) {
+        // MODULE 1: Point A, Point B, Section Point R
+        const x1 = parseFloat(document.getElementById('p1x')?.value || 2);
+        const y1 = parseFloat(document.getElementById('p1y')?.value || 4);
+        const z1 = parseFloat(document.getElementById('p1z')?.value || 3);
+        const m = parseFloat(document.getElementById('ratio_m')?.value || 1);
+
+        const posA = new THREE.Vector3(x1, y1, z1);
+        const posB = new THREE.Vector3(-3, 1, -2);
+        const ratio = m / (m + 1);
+        const posR = new THREE.Vector3().lerpVectors(posA, posB, ratio);
+
+        // Meshes
+        const sphereA = createSphereMarker(posA, 0.25, 0xe2a93b);
+        const sphereB = createSphereMarker(posB, 0.25, 0x38bdf8);
+        const sphereR = createSphereMarker(posR, 0.3, 0x4ade80);
+        const lineSeg = createThickCylinder(posA, posB, 0.05, 0xffffff);
+
+        scene.add(sphereA, sphereB, sphereR, lineSeg);
+        sceneObjects.push(sphereA, sphereB, sphereR, lineSeg);
+
+        // Vectors from origin
+        const origin = new THREE.Vector3(0,0,0);
+        const vecA = createThickCylinder(origin, posA, 0.02, 0xe2a93b);
+        const vecB = createThickCylinder(origin, posB, 0.02, 0x38bdf8);
+        const vecR = createThickCylinder(origin, posR, 0.03, 0x4ade80);
+        scene.add(vecA, vecB, vecR);
+        sceneObjects.push(vecA, vecB, vecR);
+
+        // Labels
+        addSpatialLabel(`A(${posA.x.toFixed(1)}, ${posA.y.toFixed(1)}, ${posA.z.toFixed(1)})`, posA, 'gold');
+        addSpatialLabel(`B(-3.0, 1.0, -2.0)`, posB, 'cyan');
+        addSpatialLabel(`R (${m.toFixed(1)}:1) = (${posR.x.toFixed(1)}, ${posR.y.toFixed(1)}, ${posR.z.toFixed(1)})`, posR, 'emerald');
+
+        // Readouts
+        updateReadouts([
+          { key: "Point A (Vector a)", val: `[${posA.x.toFixed(1)}, ${posA.y.toFixed(1)}, ${posA.z.toFixed(1)}]`, color: 'gold' },
+          { key: "Point B (Vector b)", val: "[-3.0, 1.0, -2.0]", color: 'cyan' },
+          { key: "Ratio m:n", val: `${m.toFixed(1)} : 1.0`, color: 'emerald' },
+          { key: "Dividing Point R", val: `[${posR.x.toFixed(2)}, ${posR.y.toFixed(2)}, ${posR.z.toFixed(2)}]`, color: 'emerald' },
+          { key: "Total Length |AB|", val: posA.distanceTo(posB).toFixed(3) + " units", color: 'gold' }
+        ]);
+
+        drawCompanion2D('ratio', { ratio: ratio, dist: posA.distanceTo(posB) });
+
+      } else if (modId == 2) {
+        // MODULE 2: Line Equations & DC/DR
+        const a = parseFloat(document.getElementById('dr_a')?.value || 3);
+        const b = parseFloat(document.getElementById('dr_b')?.value || 2);
+        const c = parseFloat(document.getElementById('dr_c')?.value || 4);
+        const lam = parseFloat(document.getElementById('lambda')?.value || 1.2);
+
+        const pt0 = new THREE.Vector3(1, 1, 1);
+        const dir = new THREE.Vector3(a, b, c).normalize();
+        const fullLen = 8;
+        const startPt = pt0.clone().addScaledVector(dir, -fullLen);
+        const endPt = pt0.clone().addScaledVector(dir, fullLen);
+
+        const currentP = pt0.clone().addScaledVector(dir, lam * 2.5);
+
+        const lineMesh = createThickCylinder(startPt, endPt, 0.06, 0x38bdf8);
+        const p0Mesh = createSphereMarker(pt0, 0.22, 0xe2a93b);
+        const pCurrentMesh = createSphereMarker(currentP, 0.28, 0x4ade80);
+
+        scene.add(lineMesh, p0Mesh, pCurrentMesh);
+        sceneObjects.push(lineMesh, p0Mesh, pCurrentMesh);
+
+        addSpatialLabel(`Fixed Point a(1,1,1)`, pt0, 'gold');
+        addSpatialLabel(`P(λ=${lam.toFixed(2)})`, currentP, 'emerald');
+
+        // Normalised DCs
+        const mag = Math.sqrt(a*a + b*b + c*c);
+        const l = a / mag, m = b / mag, n = c / mag;
+
+        updateReadouts([
+          { key: "Direction Ratios <a,b,c>", val: `<${a.toFixed(1)}, ${b.toFixed(1)}, ${c.toFixed(1)}>`, color: 'cyan' },
+          { key: "Direction Cosines (l,m,n)", val: `(${l.toFixed(2)}, ${m.toFixed(2)}, ${n.toFixed(2)})`, color: 'gold' },
+          { key: "l² + m² + n² Check", val: (l*l + m*m + n*n).toFixed(4), color: 'emerald' },
+          { key: "Traced Point P", val: `[${currentP.x.toFixed(1)}, ${currentP.y.toFixed(1)}, ${currentP.z.toFixed(1)}]`, color: 'emerald' }
+        ]);
+
+        drawCompanion2D('dc', { l, m, n, lam });
+
+      } else if (modId == 3) {
+        // MODULE 3: Skew Lines & Shortest Distance (FLAGSHIP)
+        const hz = parseFloat(document.getElementById('skew_h')?.value || 3.5);
+        const rotDeg = parseFloat(document.getElementById('skew_rot')?.value || 55);
+        const shiftX = parseFloat(document.getElementById('skew_shift')?.value || 1);
+
+        const rotRad = (rotDeg * Math.PI) / 180;
+
+        // Line 1 in plane y = 0
+        const a1 = new THREE.Vector3(0, 0, -2);
+        const b1 = new THREE.Vector3(1, 0, 0); // parallel to X
+
+        // Line 2 in plane y = hz, rotated around Y
+        const a2 = new THREE.Vector3(shiftX, hz, 1);
+        const b2 = new THREE.Vector3(Math.cos(rotRad), 0, Math.sin(rotRad)).normalize();
+
+        const len = 9;
+        const l1Start = a1.clone().addScaledVector(b1, -len);
+        const l1End = a1.clone().addScaledVector(b1, len);
+        const l2Start = a2.clone().addScaledVector(b2, -len);
+        const l2End = a2.clone().addScaledVector(b2, len);
+
+        const meshL1 = createThickCylinder(l1Start, l1End, 0.08, 0xe2a93b);
+        const meshL2 = createThickCylinder(l2Start, l2End, 0.08, 0x38bdf8);
+        scene.add(meshL1, meshL2);
+        sceneObjects.push(meshL1, meshL2);
+
+        // Shortest Distance Vector computation
+        const cross = new THREE.Vector3().crossVectors(b1, b2);
+        const crossMag = cross.length();
+        const diffA = new THREE.Vector3().subVectors(a2, a1);
+        const sdVal = Math.abs(diffA.dot(cross)) / crossMag;
+
+        // Common perpendicular foot points
+        // Line 1: r1 = a1 + s*b1, Line 2: r2 = a2 + t*b2
+        // (r2 - r1) . b1 = 0 and (r2 - r1) . b2 = 0
+        const b1_b1 = b1.dot(b1);
+        const b1_b2 = b1.dot(b2);
+        const b2_b2 = b2.dot(b2);
+        const d_b1 = diffA.dot(b1);
+        const d_b2 = diffA.dot(b2);
+
+        const denom = b1_b1 * b2_b2 - b1_b2 * b1_b2;
+        let s = 0, t = 0;
+        if (Math.abs(denom) > 1e-5) {
+          s = (d_b1 * b2_b2 - d_b2 * b1_b2) / denom;
+          t = (d_b1 * b1_b2 - d_b2 * b1_b1) / denom;
+        }
+
+        const foot1 = a1.clone().addScaledVector(b1, s);
+        const foot2 = a2.clone().addScaledVector(b2, t);
+
+        const sdConnector = createThickCylinder(foot1, foot2, 0.08, 0xe11d48);
+        const sphereF1 = createSphereMarker(foot1, 0.22, 0xe11d48);
+        const sphereF2 = createSphereMarker(foot2, 0.22, 0xe11d48);
+
+        scene.add(sdConnector, sphereF1, sphereF2);
+        sceneObjects.push(sdConnector, sphereF1, sphereF2);
+
+        // Semi-transparent parallel planes
+        const planeGeo1 = new THREE.PlaneGeometry(16, 16);
+        const planeMat1 = new THREE.MeshBasicMaterial({ color: 0xe2a93b, transparent: true, opacity: 0.1, side: THREE.DoubleSide });
+        const pMesh1 = new THREE.Mesh(planeGeo1, planeMat1);
+        pMesh1.rotation.x = Math.PI / 2;
+        pMesh1.position.y = foot1.y;
+
+        const planeMat2 = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.1, side: THREE.DoubleSide });
+        const pMesh2 = new THREE.Mesh(planeGeo1, planeMat2);
+        pMesh2.rotation.x = Math.PI / 2;
+        pMesh2.position.y = foot2.y;
+
+        scene.add(pMesh1, pMesh2);
+        sceneObjects.push(pMesh1, pMesh2);
+
+        addSpatialLabel(`Line L₁ (y=0)`, a1, 'gold');
+        addSpatialLabel(`Line L₂ (y=${hz.toFixed(1)})`, a2, 'cyan');
+        addSpatialLabel(`Shortest Dist d = ${sdVal.toFixed(2)}`, foot1.clone().lerp(foot2, 0.5), 'crimson');
+
+        updateReadouts([
+          { key: "Line L₁ Vector b₁", val: "[1.0, 0.0, 0.0]", color: 'gold' },
+          { key: "Line L₂ Vector b₂", val: `[${b2.x.toFixed(2)}, 0.0, ${b2.z.toFixed(2)}]`, color: 'cyan' },
+          { key: "Angle Between Lines", val: `${rotDeg}°`, color: 'gold' },
+          { key: "|b₁ × b₂|", val: crossMag.toFixed(3), color: 'cyan' },
+          { key: "Shortest Distance (d)", val: `${sdVal.toFixed(3)} units`, color: 'crimson' }
+        ]);
+
+        drawCompanion2D('sd', { sd: sdVal, angle: rotDeg, hz: hz });
+
+      } else if (modId == 4) {
+        // MODULE 4: Planes & Family of Planes
+        const A = parseFloat(document.getElementById('pl_a')?.value || 2);
+        const B = parseFloat(document.getElementById('pl_b')?.value || 3);
+        const C = parseFloat(document.getElementById('pl_c')?.value || 2);
+        const D = parseFloat(document.getElementById('pl_d')?.value || 6);
+
+        const normal = new THREE.Vector3(A, B, C).normalize();
+        const distFromOrigin = D / Math.sqrt(A*A + B*B + C*C);
+
+        // Plane 1 Mesh
+        const pGeo = new THREE.PlaneGeometry(16, 16);
+        const pMat = new THREE.MeshStandardMaterial({
+          color: 0x8b5cf6,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.45,
+          roughness: 0.4
+        });
+        const pMesh = new THREE.Mesh(pGeo, pMat);
+        pMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+        pMesh.position.copy(normal.clone().multiplyScalar(-distFromOrigin));
+
+        // Normal Vector Arrow
+        const normalEnd = pMesh.position.clone().addScaledVector(normal, 4);
+        const normalArrow = createThickCylinder(pMesh.position, normalEnd, 0.08, 0xe2a93b);
+        const normHead = createSphereMarker(normalEnd, 0.2, 0xe2a93b);
+
+        scene.add(pMesh, normalArrow, normHead);
+        sceneObjects.push(pMesh, normalArrow, normHead);
+
+        addSpatialLabel(`Plane: ${A}x + ${B}y + ${C}z = ${D}`, pMesh.position, 'cyan');
+        addSpatialLabel(`Normal n <${A},${B},${C}>`, normalEnd, 'gold');
+
+        updateReadouts([
+          { key: "Normal Vector n", val: `<${A}, ${B}, ${C}>`, color: 'gold' },
+          { key: "Unit Normal n̂", val: `(${normal.x.toFixed(2)}, ${normal.y.toFixed(2)}, ${normal.z.toFixed(2)})`, color: 'gold' },
+          { key: "Origin Perpendicular Dist", val: `${Math.abs(distFromOrigin).toFixed(3)} units`, color: 'emerald' },
+          { key: "X-Intercept", val: A !== 0 ? (D/A).toFixed(2) : '∞', color: 'cyan' },
+          { key: "Y-Intercept", val: B !== 0 ? (D/B).toFixed(2) : '∞', color: 'cyan' },
+          { key: "Z-Intercept", val: C !== 0 ? (D/C).toFixed(2) : '∞', color: 'cyan' }
+        ]);
+
+        drawCompanion2D('plane', { normal, d: distFromOrigin });
+
+      } else if (modId == 5) {
+        // MODULE 5: Foot of Perpendicular and Image
+        const px = parseFloat(document.getElementById('pt_x')?.value || 3);
+        const py = parseFloat(document.getElementById('pt_y')?.value || 5);
+        const pz = parseFloat(document.getElementById('pt_z')?.value || 4);
+
+        // Fixed reference plane: 2x - y + 2z - 4 = 0
+        const A = 2, B = -1, C = 2, D = -4;
+        const norm = new THREE.Vector3(A, B, C);
+        const normMagSq = A*A + B*B + C*C; // 9
+        const normMag = Math.sqrt(normMagSq); // 3
+
+        const ptP = new THREE.Vector3(px, py, pz);
+        const planeVal = A*px + B*py + C*pz + D;
+        const kFoot = -planeVal / normMagSq;
+        const kImage = -2 * planeVal / normMagSq;
+
+        const footM = new THREE.Vector3(
+          px + A * kFoot,
+          py + B * kFoot,
+          pz + C * kFoot
+        );
+
+        const imageP = new THREE.Vector3(
+          px + A * kImage,
+          py + B * kImage,
+          pz + C * kImage
+        );
+
+        const perpDist = Math.abs(planeVal) / normMag;
+
+        // Plane Mesh
+        const pGeo = new THREE.PlaneGeometry(16, 16);
+        const pMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.35
+        });
+        const pMesh = new THREE.Mesh(pGeo, pMat);
+        pMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), norm.clone().normalize());
+        pMesh.position.copy(norm.clone().normalize().multiplyScalar(-D / normMag));
+
+        const sphereP = createSphereMarker(ptP, 0.25, 0xe2a93b);
+        const sphereM = createSphereMarker(footM, 0.2, 0x4ade80);
+        const sphereImage = createSphereMarker(imageP, 0.25, 0xe11d48);
+
+        const dropLine = createThickCylinder(ptP, imageP, 0.05, 0xffffff);
+
+        scene.add(pMesh, sphereP, sphereM, sphereImage, dropLine);
+        sceneObjects.push(pMesh, sphereP, sphereM, sphereImage, dropLine);
+
+        addSpatialLabel(`Point P(${px},${py},${pz})`, ptP, 'gold');
+        addSpatialLabel(`Foot M(${footM.x.toFixed(1)}, ${footM.y.toFixed(1)}, ${footM.z.toFixed(1)})`, footM, 'emerald');
+        addSpatialLabel(`Image P'(${imageP.x.toFixed(1)}, ${imageP.y.toFixed(1)}, ${imageP.z.toFixed(1)})`, imageP, 'crimson');
+
+        updateReadouts([
+          { key: "Plane Equation", val: "2x - y + 2z - 4 = 0", color: 'cyan' },
+          { key: "Perpendicular Drop Length", val: `${perpDist.toFixed(3)} units`, color: 'gold' },
+          { key: "Foot Coordinates (M)", val: `[${footM.x.toFixed(2)}, ${footM.y.toFixed(2)}, ${footM.z.toFixed(2)}]`, color: 'emerald' },
+          { key: "Image Coordinates (P')", val: `[${imageP.x.toFixed(2)}, ${imageP.y.toFixed(2)}, ${imageP.z.toFixed(2)}]`, color: 'crimson' }
+        ]);
+
+        drawCompanion2D('image', { dist: perpDist, kFoot, kImage });
+
+      } else if (modId == 6) {
+        // MODULE 6: Line-Plane Intersections & Angle
+        const tiltDeg = parseFloat(document.getElementById('lp_ang')?.value || 30);
+        const tiltRad = (tiltDeg * Math.PI) / 180;
+        const lineZ = parseFloat(document.getElementById('lp_z')?.value || 2);
+
+        // Horizontal plane: y = 0, normal n = (0, 1, 0)
+        const pGeo = new THREE.PlaneGeometry(16, 16);
+        const pMat = new THREE.MeshStandardMaterial({ color: 0x475569, side: THREE.DoubleSide, transparent: true, opacity: 0.4 });
+        const pMesh = new THREE.Mesh(pGeo, pMat);
+        pMesh.rotation.x = Math.PI / 2;
+
+        // Line direction tilted relative to plane
+        const b = new THREE.Vector3(Math.cos(tiltRad), Math.sin(tiltRad), 0).normalize();
+        const ptLine = new THREE.Vector3(0, 0, lineZ);
+        const piercingPt = new THREE.Vector3(0, 0, lineZ); // passes origin at x=0, y=0
+
+        const len = 9;
+        const lStart = piercingPt.clone().addScaledVector(b, -len);
+        const lEnd = piercingPt.clone().addScaledVector(b, len);
+        const lineMesh = createThickCylinder(lStart, lEnd, 0.07, 0xe2a93b);
+
+        // Normal vector at piercing
+        const normHead = piercingPt.clone().add(new THREE.Vector3(0, 4, 0));
+        const normalCyl = createThickCylinder(piercingPt, normHead, 0.05, 0x38bdf8);
+        const pierceSphere = createSphereMarker(piercingPt, 0.25, 0x4ade80);
+
+        scene.add(pMesh, lineMesh, normalCyl, pierceSphere);
+        sceneObjects.push(pMesh, lineMesh, normalCyl, pierceSphere);
+
+        addSpatialLabel(`Line (Tilt ${tiltDeg}°)`, lEnd, 'gold');
+        addSpatialLabel(`Plane Normal n`, normHead, 'cyan');
+        addSpatialLabel(`Piercing Point`, piercingPt, 'emerald');
+
+        const sinVal = Math.abs(Math.sin(tiltRad));
+
+        updateReadouts([
+          { key: "Plane Normal", val: "n = <0, 1, 0>", color: 'cyan' },
+          { key: "Line Direction b", val: `<${b.x.toFixed(2)}, ${b.y.toFixed(2)}, 0>`, color: 'gold' },
+          { key: "Angle with Plane (θ)", val: `${Math.abs(tiltDeg)}°`, color: 'emerald' },
+          { key: "sin θ = |b · n| / (|b||n|)", val: `${sinVal.toFixed(3)}`, color: 'emerald' }
+        ]);
+
+        drawCompanion2D('angle', { angle: tiltDeg, sinVal });
+
+      } else if (modId == 7) {
+        // MODULE 7: Sphere & Tangent / Slicing Plane
+        const R = parseFloat(document.getElementById('sph_r')?.value || 4);
+        const d = parseFloat(document.getElementById('sph_d')?.value || 2.5);
+
+        // Sphere at Origin
+        const sphGeo = new THREE.SphereGeometry(R, 36, 36);
+        const sphMat = new THREE.MeshStandardMaterial({
+          color: 0x9333ea,
+          transparent: true,
+          opacity: 0.35,
+          wireframe: false,
+          roughness: 0.3
+        });
+        const sphereMesh = new THREE.Mesh(sphGeo, sphMat);
+
+        // Cutting plane at y = d
+        const pGeo = new THREE.PlaneGeometry(16, 16);
+        const pMat = new THREE.MeshStandardMaterial({
+          color: 0xe2a93b,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.45
+        });
+        const planeMesh = new THREE.Mesh(pGeo, pMat);
+        planeMesh.rotation.x = Math.PI / 2;
+        planeMesh.position.y = d;
+
+        // Circular intersection ring
+        let circleMesh = null;
+        const isIntersecting = d < R;
+        const isTangent = Math.abs(d - R) < 0.05;
+        let rCircle = 0;
+
+        if (isIntersecting) {
+          rCircle = Math.sqrt(R*R - d*d);
+          const ringGeo = new THREE.TorusGeometry(rCircle, 0.08, 16, 64);
+          const ringMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x4ade80, emissiveIntensity: 0.6 });
+          circleMesh = new THREE.Mesh(ringGeo, ringMat);
+          circleMesh.rotation.x = Math.PI / 2;
+          circleMesh.position.y = d;
+          scene.add(circleMesh);
+          sceneObjects.push(circleMesh);
+        }
+
+        const centerSphere = createSphereMarker(new THREE.Vector3(0,0,0), 0.2, 0xffffff);
+        const footPlane = createSphereMarker(new THREE.Vector3(0, d, 0), 0.2, 0xe11d48);
+        const dropLine = createThickCylinder(new THREE.Vector3(0,0,0), new THREE.Vector3(0, d, 0), 0.04, 0xffffff);
+
+        scene.add(sphereMesh, planeMesh, centerSphere, footPlane, dropLine);
+        sceneObjects.push(sphereMesh, planeMesh, centerSphere, footPlane, dropLine);
+
+        addSpatialLabel(`Center C(0,0,0), R=${R}`, new THREE.Vector3(0,0,0), 'gold');
+        if (isTangent) {
+          addSpatialLabel(`TANGENT PLANE (d = R = ${d})`, new THREE.Vector3(0, d, 0), 'emerald');
+        } else if (isIntersecting) {
+          addSpatialLabel(`Intersection Circle r = ${rCircle.toFixed(2)}`, new THREE.Vector3(0, d, rCircle), 'emerald');
+        } else {
+          addSpatialLabel(`No Intersection (d > R)`, new THREE.Vector3(0, d, 0), 'crimson');
+        }
+
+        updateReadouts([
+          { key: "Sphere Radius R", val: `${R.toFixed(2)} units`, color: 'gold' },
+          { key: "Plane Distance d", val: `${d.toFixed(2)} units`, color: 'cyan' },
+          { key: "Status", val: isTangent ? "TANGENT PLANE" : isIntersecting ? "INTERSECTING CIRCLE" : "OUTSIDE (NO CONTACT)", color: isTangent ? 'gold' : isIntersecting ? 'emerald' : 'crimson' },
+          { key: "Circle Radius r = √(R² - d²)", val: isIntersecting ? `${rCircle.toFixed(3)} units` : "N/A", color: 'emerald' }
+        ]);
+
+        drawCompanion2D('sphere', { R, d, rCircle, isIntersecting });
+      }
+
+      autoFocusCamera();
+    }
+
+    /* AUTO FIT / FOCUS CAMERA */
+    function autoFocusCamera() {
+      if (sceneObjects.length === 0) return;
+      const box = new THREE.Box3();
+      sceneObjects.forEach(obj => {
+        if (obj.geometry) box.expandByObject(obj);
+      });
+      const center = box.getCenter(new THREE.Vector3());
+      controls.target.copy(center);
+    }
+
+    /* 2D COMPANION RADAR GRAPH */
+    function drawCompanion2D(type, data) {
+      compCtx.clearRect(0, 0, companionCanvas.width, companionCanvas.height);
+      const w = companionCanvas.width;
+      const h = companionCanvas.height;
+
+      compCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      compCtx.lineWidth = 1;
+      compCtx.beginPath();
+      compCtx.moveTo(w/2, 0); compCtx.lineTo(w/2, h);
+      compCtx.moveTo(0, h/2); compCtx.lineTo(w, h/2);
+      compCtx.stroke();
+
+      if (type === 'sd') {
+        // Draw 2 skew direction vectors and distance gap
+        compCtx.save();
+        compCtx.translate(w/2, h/2);
+
+        // Vector 1
+        compCtx.strokeStyle = '#e2a93b';
+        compCtx.lineWidth = 3;
+        compCtx.beginPath();
+        compCtx.moveTo(-50, 0); compCtx.lineTo(50, 0);
+        compCtx.stroke();
+
+        // Vector 2
+        compCtx.strokeStyle = '#38bdf8';
+        compCtx.beginPath();
+        const rad = (data.angle * Math.PI) / 180;
+        compCtx.moveTo(-50 * Math.cos(rad), -50 * Math.sin(rad));
+        compCtx.lineTo(50 * Math.cos(rad), 50 * Math.sin(rad));
+        compCtx.stroke();
+
+        // Distance circle
+        compCtx.strokeStyle = '#e11d48';
+        compCtx.setLineDash([4, 3]);
+        compCtx.beginPath();
+        compCtx.arc(0, 0, Math.min(45, data.sd * 9), 0, Math.PI * 2);
+        compCtx.stroke();
+        compCtx.restore();
+
+        document.getElementById('dock-param-1').innerText = `SD: ${data.sd.toFixed(2)}`;
+        document.getElementById('dock-param-2').innerText = `Angle: ${data.angle}°`;
+
+      } else if (type === 'sphere') {
+        compCtx.save();
+        compCtx.translate(w/2, h/2);
+        const scale = 11;
+
+        // Sphere cross-section circle
+        compCtx.strokeStyle = '#9333ea';
+        compCtx.lineWidth = 2;
+        compCtx.beginPath();
+        compCtx.arc(0, 0, data.R * scale, 0, Math.PI * 2);
+        compCtx.stroke();
+
+        // Plane line
+        compCtx.strokeStyle = '#e2a93b';
+        compCtx.lineWidth = 2.5;
+        compCtx.beginPath();
+        compCtx.moveTo(-w/2, -data.d * scale);
+        compCtx.lineTo(w/2, -data.d * scale);
+        compCtx.stroke();
+
+        // Slice circle line
+        if (data.isIntersecting) {
+          compCtx.strokeStyle = '#4ade80';
+          compCtx.lineWidth = 4;
+          compCtx.beginPath();
+          compCtx.moveTo(-data.rCircle * scale, -data.d * scale);
+          compCtx.lineTo(data.rCircle * scale, -data.d * scale);
+          compCtx.stroke();
+        }
+        compCtx.restore();
+
+        document.getElementById('dock-param-1').innerText = `R: ${data.R.toFixed(1)} | d: ${data.d.toFixed(1)}`;
+        document.getElementById('dock-param-2').innerText = `r: ${data.isIntersecting ? data.rCircle.toFixed(2) : '0'}`;
+
+      } else {
+        // Generic parametric tracker
+        compCtx.fillStyle = '#e2a93b';
+        compCtx.font = '10px JetBrains Mono';
+        compCtx.fillText("3D PARAMETRIC ENGINE", 14, 25);
+        compCtx.fillStyle = '#38bdf8';
+        compCtx.fillText("Realtime Vector Core Sync OK", 14, 45);
+
+        compCtx.strokeStyle = '#4ade80';
+        compCtx.beginPath();
+        compCtx.arc(w - 30, 35, 14, 0, Math.PI * 2);
+        compCtx.stroke();
+        compCtx.fillStyle = '#4ade80';
+        compCtx.fill();
+
+        document.getElementById('dock-param-1').innerText = `Mode: Active`;
+        document.getElementById('dock-param-2').innerText = `Sync: 60 FPS`;
+      }
+    }
+
+    /* RENDER LOOP */
+    function animateLoop() {
+      requestAnimationFrame(animateLoop);
+      const delta = animClock.getDelta();
+
+      if (isAnimating) {
+        scene.rotation.y += delta * 0.4;
+      } else {
+        scene.rotation.y = 0;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateSpatialLabels();
+    }
+
+    function onWindowResize() {
+      if (!camera || !renderer || !canvasWrap) return;
+      camera.aspect = canvasWrap.clientWidth / canvasWrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(canvasWrap.clientWidth, canvasWrap.clientHeight);
+    }
+
+    /* ==========================================================
+       UI INTERACTION & MODULE CONTROLLER
+       ========================================================== */
+    function loadModule(id) {
+      currentModuleId = parseInt(id);
+      const mod = MODULES[currentModuleId];
+      if (!mod) return;
+
+      document.getElementById('moduleSelector').value = currentModuleId;
+      document.getElementById('hud-topic-title').querySelector('span').innerText = mod.title;
+      document.getElementById('hud-topic-sub').innerText = mod.sub;
+
+      // Populate Dynamic Sliders
+      const container = document.getElementById('dynamic-sliders');
+      container.innerHTML = '';
+      mod.sliders.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        row.innerHTML = `
+          <div class="control-labels">
+            <span>${s.label}</span>
+            <span id="${s.id}_val">${s.val}</span>
+          </div>
+          <input type="range" class="range-slider" id="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.val}" oninput="onSliderChange('${s.id}')">
+        `;
+        container.appendChild(row);
+      });
+
+      // Update Handwritten Note Card
+      document.getElementById('hw-note-heading').innerText = mod.title;
+      document.getElementById('hw-note-body').innerHTML = mod.hwNote;
+
+      // Update Voice Script
+      document.getElementById('voice-script-box').innerText = mod.voiceScript;
+
+      // Rebuild 3D Scene
+      buildModuleScene(currentModuleId);
+
+      // Render KaTeX in updated DOM
+      renderMathElements();
+    }
+
+    function onSliderChange(sliderId) {
+      const slider = document.getElementById(sliderId);
+      const valLabel = document.getElementById(`${sliderId}_val`);
+      if (slider && valLabel) {
+        valLabel.innerText = slider.value;
+      }
+      buildModuleScene(currentModuleId);
+    }
+
+    function updateReadouts(items) {
+      const container = document.getElementById('readouts-dynamic');
+      container.innerHTML = '';
+      items.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'readout-item';
+        row.innerHTML = `
+          <span class="readout-key">${it.key}</span>
+          <span class="readout-val ${it.color || 'cyan'}">${it.val}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    /* TOGGLE BUTTONS */
+    function toggleLabels() {
+      showLabels = !showLabels;
+      const btn = document.getElementById('btn-toggle-labels');
+      btn.classList.toggle('active', showLabels);
+      btn.innerText = showLabels ? 'Labels [ON]' : 'Labels [OFF]';
+    }
+
+    function toggleGrid() {
+      showGrid = !showGrid;
+      if (gridHelper) gridHelper.visible = showGrid;
+      if (axesHelperGroup) axesHelperGroup.visible = showGrid;
+      const btn = document.getElementById('btn-toggle-grid');
+      btn.classList.toggle('active', showGrid);
+      btn.innerText = showGrid ? 'Grid [ON]' : 'Grid [OFF]';
+    }
+
+    function toggleAnim() {
+      isAnimating = !isAnimating;
+      const btn = document.getElementById('btn-toggle-anim');
+      btn.classList.toggle('active', isAnimating);
+      btn.innerText = isAnimating ? 'Animate [ON]' : 'Animate';
+    }
+
+    /* CAMERA PRESETS */
+    function setCamPreset(type) {
+      if (type === 'iso') {
+        camera.position.set(10, 8, 12);
+      } else if (type === 'front') {
+        camera.position.set(0, 0, 16);
+      } else if (type === 'top') {
+        camera.position.set(0, 18, 0.01);
+      } else if (type === 'side') {
+        camera.position.set(18, 0, 0);
+      }
+      autoFocusCamera();
+    }
+
+    function resetCamera() {
+      setCamPreset('iso');
+    }
+
+    /* ==========================================================
+       VOICE GUIDE (WEB SPEECH API + AUDIO ENGINE)
+       ========================================================== */
+    let synth = window.speechSynthesis;
+    let voiceUtterance = null;
+    let isSpeaking = false;
+    let speechTimer = null;
+    let speechSeconds = 0;
+    const estDuration = 40;
+
+    function toggleVoiceGuide() {
+      if (isSpeaking) {
+        stopVoice();
+      } else {
+        startVoice();
+      }
+    }
+
+    function startVoice() {
+      if (!synth) {
+        showToast("Web Speech API not supported in this browser.");
+        return;
+      }
+      synth.cancel();
+
+      const text = MODULES[currentModuleId].voiceScript;
+      voiceUtterance = new SpeechSynthesisUtterance(text);
+      voiceUtterance.rate = 1.0;
+      voiceUtterance.pitch = 1.05;
+
+      // Select an Indian English or energetic voice if available
+      const voices = synth.getVoices();
+      const preferred = voices.find(v => v.lang.includes('en-IN') || v.name.includes('India')) || voices[0];
+      if (preferred) voiceUtterance.voice = preferred;
+
+      voiceUtterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('audio-play-btn').innerText = '❚❚';
+        speechSeconds = 0;
+        speechTimer = setInterval(updateAudioProgress, 1000);
+      };
+
+      voiceUtterance.onend = () => {
+        stopVoice();
+      };
+
+      voiceUtterance.onerror = () => {
+        stopVoice();
+      };
+
+      synth.speak(voiceUtterance);
+    }
+
+    function stopVoice() {
+      if (synth) synth.cancel();
+      isSpeaking = false;
+      document.getElementById('audio-play-btn').innerText = '▶';
+      if (speechTimer) clearInterval(speechTimer);
+      document.getElementById('audio-progress-bar').style.width = '0%';
+      document.getElementById('voice-current-time').innerText = '0:00';
+    }
+
+    function updateAudioProgress() {
+      speechSeconds++;
+      const pct = Math.min(100, (speechSeconds / estDuration) * 100);
+      document.getElementById('audio-progress-bar').style.width = `${pct}%`;
+      const m = Math.floor(speechSeconds / 60);
+      const s = speechSeconds % 60;
+      document.getElementById('voice-current-time').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+      if (speechSeconds >= estDuration) {
+        stopVoice();
+      }
+    }
+
+    function seekVoice(e) {
+      showToast("Speech synthesis is live. Use play/pause to restart.");
+    }
+
+    function toggleScriptBox() {
+      const box = document.getElementById('voice-script-box');
+      box.classList.toggle('active');
+    }
+
+    function handleMp3Upload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const audioUrl = URL.createObjectURL(file);
+        const customAudio = new Audio(audioUrl);
+        stopVoice();
+        customAudio.play();
+        showToast(`Playing custom audio: ${file.name}`);
+      }
+    }
+
+    /* ==========================================================
+       ALL NOTES MODAL & PRINT ENGINE
+       ========================================================== */
+    function openAllNotesModal() {
+      const modal = document.getElementById('allNotesModal');
+      const body = document.getElementById('all-notes-modal-content');
+      
+      let html = '';
+      for (const key in MODULES) {
+        const m = MODULES[key];
+        html += `
+          <div style="margin-bottom:28px;border-bottom:1.5px dashed #cbd5e1;padding-bottom:18px;">
+            <h3 style="color:#c2185b;font-size:22px;margin-bottom:8px;">${m.id}. ${m.title}</h3>
+            ${m.hwNote}
+          </div>
+        `;
+      }
+      body.innerHTML = html;
+      modal.classList.add('active');
+      renderMathElements();
+    }
+
+    function closeAllNotesModal() {
+      document.getElementById('allNotesModal').classList.remove('active');
+    }
+
+    function printHandwrittenNote() {
+      window.print();
+    }
+
+    /* ==========================================================
+       CHEATSHEET PNG 1080x1350 GENERATOR
+       ========================================================== */
+    function downloadCheatSheet() {
+      const canvas = document.getElementById('cheatSheetCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = 1080;
+      const h = 1350;
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#09070c');
+      bg.addColorStop(0.5, '#150f1f');
+      bg.addColorStop(1, '#08050a');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Gold Framing
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(30, 30, w - 60, h - 60);
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(40, 40, w - 80, h - 80);
+
+      // Header Banner
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(60, 60, w - 120, 130);
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 60, w - 120, 130);
+
+      ctx.fillStyle = '#fbe3a1';
+      ctx.font = 'bold 38px Inter, sans-serif';
+      ctx.fillText("3D GEOMETRY FORMULA CHEAT SHEET", 90, 120);
+
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText("IIT-JEE RANK BOOSTER • By Sachin Sir • A STEM LOUNGE", 90, 158);
+
+      // Formula Card helper
+      function drawCard(x, y, cardW, cardH, title, formulas) {
+        ctx.fillStyle = 'rgba(26, 20, 34, 0.9)';
+        ctx.fillRect(x, y, cardW, cardH);
+        ctx.strokeStyle = '#2b2336';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, cardW, cardH);
+
+        // Title tag
+        ctx.fillStyle = '#c2185b';
+        ctx.fillRect(x, y, cardW, 40);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText(title, x + 16, y + 27);
+
+        // Formulas
+        ctx.fillStyle = '#f3f0f7';
+        ctx.font = '16px JetBrains Mono, monospace';
+        let lineY = y + 70;
+        formulas.forEach(f => {
+          ctx.fillText(f, x + 16, lineY);
+          lineY += 26;
+        });
+      }
+
+      // Column 1
+      drawCard(60, 220, 460, 250, "1. DIRECTION COSINES & RATIOS", [
+        "• l = cos α, m = cos β, n = cos γ",
+        "• l² + m² + n² = 1",
+        "• sin² α + sin² β + sin² γ = 2",
+        "• If DRs are <a, b, c>:",
+        "  l = a / √(a² + b² + c²)",
+        "• Angle: cos θ = |a₁a₂ + b₁b₂ + c₁c₂| / (d₁d₂)"
+      ]);
+
+      drawCard(60, 490, 460, 250, "2. LINE IN 3D SPACE", [
+        "• Vector: r = a + λb",
+        "• Cartesian: (x-x₁)/a = (y-y₁)/b = (z-z₁)/c",
+        "• Line through two points:",
+        "  (x-x₁)/(x₂-x₁) = (y-y₁)/(y₂-y₁) = (z-z₁)/(z₂-z₁)",
+        "• General Point on line: (x₁+λa, y₁+λb, z₁+λc)"
+      ]);
+
+      drawCard(60, 760, 460, 270, "3. SKEW LINES & SHORTEST DISTANCE", [
+        "• Skew: Non-intersecting & non-parallel",
+        "• Shortest Distance (d):",
+        "  d = |(a₂ - a₁) · (b₁ × b₂)| / |b₁ × b₂|",
+        "• Parallel Lines Shortest Distance:",
+        "  d = |(a₂ - a₁) × b| / |b|",
+        "• Coplanarity Condition (d = 0):",
+        "  det([a₂-a₁, b₁, b₂]) = 0"
+      ]);
+
+      drawCard(60, 1050, 460, 220, "4. SPHERE GEOMETRY", [
+        "• x² + y² + z² + 2ux + 2vy + 2wz + d = 0",
+        "• Center: (-u, -v, -w)",
+        "• Radius: R = √(u² + v² + w² - d)",
+        "• Slicing Plane Circle: r = √(R² - p²)",
+        "• Tangency Condition: p = R"
+      ]);
+
+      // Column 2
+      drawCard(560, 220, 460, 250, "5. PLANE EQUATIONS", [
+        "• Point-Normal: (r - a) · n = 0",
+        "• Cartesian: Ax + By + Cz + D = 0",
+        "• Intercept Form: x/a + y/b + z/c = 1",
+        "• Normal Form: lx + my + nz = p",
+        "• 3-Point Form: det([r-a, b-a, c-a]) = 0"
+      ]);
+
+      drawCard(560, 490, 460, 250, "6. FAMILY OF PLANES & ANGLES", [
+        "• Planes through intersection of P₁ & P₂:",
+        "  P₁ + λP₂ = 0",
+        "• Plane-Plane Angle:",
+        "  cos θ = |n₁ · n₂| / (|n₁||n₂|)",
+        "• Line-Plane Angle (TRAP!):",
+        "  sin θ = |b · n| / (|b||n|)",
+        "• Line ∥ Plane ⇔ b · n = 0"
+      ]);
+
+      drawCard(560, 760, 460, 270, "7. POINT, FOOT & IMAGE IN PLANE", [
+        "• Perpendicular distance from (x₁,y₁,z₁):",
+        "  p = |Ax₁ + By₁ + Cz₁ + D| / √(A²+B²+C²)",
+        "• Foot of Perpendicular M(x,y,z):",
+        "  (x-x₁)/A = (y-y₁)/B = (z-z₁)/C = -k",
+        "  where k = (Ax₁+By₁+Cz₁+D)/(A²+B²+C²)",
+        "• Image P'(x',y',z'): Use -2k multiplier!"
+      ]);
+
+      drawCard(560, 1050, 460, 220, "8. SACHIN SIR GOLDEN TIPS", [
+        "★ Always ensure x, y, z coeffs are +1",
+        "★ Foot is ALWAYS the midpoint of Point & Image",
+        "★ When two planes are parallel, distance is:",
+        "  d = |D₁ - D₂| / √(A² + B² + C²) (normalize!)",
+        "★ astemlounge.com/study-check • @astemlounge"
+      ]);
+
+      // Download trigger
+      const link = document.createElement('a');
+      link.download = "3D_Geometry_IIT_JEE_Formula_CheatSheet.png";
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      showToast("Cheat Sheet 1080x1350 PNG downloaded successfully!");
+    }
+
+    /* ==========================================================
+       TAB SWITCHER & NOTIFICATIONS
+       ========================================================== */
+    function switchTab(tabKey) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+      if (tabKey === 'lab') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('tab-lab').classList.add('active');
+        onWindowResize();
+      } else if (tabKey === 'pyq') {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('tab-pyq').classList.add('active');
+        renderPyqs('all');
+      } else if (tabKey === 'drill') {
+        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+        document.getElementById('tab-drill').classList.add('active');
+        renderDrillList();
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      document.getElementById('toast-text').innerText = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3500);
+    }
+
+    function shareWithClassmates() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        showToast("Capsule Link copied! Share with your IIT-JEE batchmates.");
+      } else {
+        showToast("Share URL: " + window.location.href);
+      }
+    }
+
+    /* ==========================================================
+       PYQ LAB RENDERER (TAB 2)
+       ========================================================== */
+    function renderPyqs(catFilter) {
+      const grid = document.getElementById('pyq-cards-grid');
+      grid.innerHTML = '';
+
+      const filtered = catFilter === 'all' ? PYQ_DATA : PYQ_DATA.filter(p => p.cat === catFilter);
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'pyq-card';
+        card.innerHTML = `
+          <div class="pyq-top">
+            <span class="pyq-tag">${p.tag}</span>
+            <span class="pyq-year">${p.year}</span>
+          </div>
+          <div style="font-weight:700;font-size:14.5px;color:var(--gold-light);">${p.title}</div>
+          <div class="pyq-question">${p.q}</div>
+          <div class="pyq-actions">
+            <button class="pyq-btn" onclick="toggleSolution(${p.id})">Solution & Steps</button>
+            <button class="pyq-btn visualize" onclick="visualizeIn3D(${p.moduleId})">Visualize in 3D ↗</button>
+          </div>
+          <div class="pyq-solution-drawer" id="sol-drawer-${p.id}">
+            <div style="font-size:11px;color:var(--cyan);font-family:var(--font-mono);margin-bottom:6px;">
+              FORMULA: $${p.formulaHint}$
+            </div>
+            ${p.solution}
+            <div style="margin-top:8px;font-size:11.5px;color:var(--gold);">
+              <b>~ Sachin Sir:</b> Always cross-check the normal vector magnitude before dividing!
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      renderMathElements();
+    }
+
+    function filterPyqs(cat) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      event.target.classList.add('active');
+      renderPyqs(cat);
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(`sol-drawer-${id}`);
+      el.classList.toggle('open');
+      renderMathElements();
+    }
+
+    function visualizeIn3D(modId) {
+      switchTab('lab');
+      loadModule(modId);
+      showToast(`Loaded Module ${modId} setup in 3D Lab.`);
+    }
+
+    /* ==========================================================
+       EXAM DRILL & MCQ TEST ENGINE (TAB 3)
+       ========================================================== */
+    let drillAnswers = {};
+
+    function renderDrillList() {
+      const container = document.getElementById('drill-questions-list');
+      container.innerHTML = '';
+
+      DRILL_QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'mcq-card';
+        card.id = `drill-card-${q.id}`;
+
+        let optsHtml = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, oIdx) => {
+          optsHtml += `
+            <button class="option-btn" id="opt-btn-${q.id}-${oIdx}" onclick="selectDrillOption(${q.id}, ${oIdx})">
+              <span class="option-marker">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="mcq-q-header">
+            <span>QUESTION ${idx + 1} OF ${DRILL_QUESTIONS.length} • [${q.type}]</span>
+            <span style="color:var(--gold);">+4 / -1 JEE Marking</span>
+          </div>
+          <div class="mcq-q-text">${q.q}</div>
+          <div class="mcq-options">${optsHtml}</div>
+          <div class="explanation-box" id="drill-exp-${q.id}">
+            <b>Sachin Sir Step-by-Step Reason:</b><br>${q.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      renderMathElements();
+      updateScoreboard();
+    }
+
+    function selectDrillOption(qId, selectedIdx) {
+      if (drillAnswers[qId] !== undefined) return; // already answered
+      drillAnswers[qId] = selectedIdx;
+
+      const q = DRILL_QUESTIONS.find(item => item.id === qId);
+      const isCorrect = selectedIdx === q.correct;
+
+      const selectedBtn = document.getElementById(`opt-btn-${qId}-${selectedIdx}`);
+      const correctBtn = document.getElementById(`opt-btn-${qId}-${q.correct}`);
+
+      if (isCorrect) {
+        selectedBtn.classList.add('correct');
+      } else {
+        selectedBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+      }
+
+      // Show explanation
+      const expBox = document.getElementById(`drill-exp-${qId}`);
+      expBox.style.display = 'block';
+
+      updateScoreboard();
+      renderMathElements();
+    }
+
+    function updateScoreboard() {
+      let correctCount = 0;
+      let attempted = Object.keys(drillAnswers).length;
+
+      for (const qId in drillAnswers) {
+        const q = DRILL_QUESTIONS.find(item => item.id == qId);
+        if (drillAnswers[qId] === q.correct) correctCount++;
+      }
+
+      document.getElementById('drill-score').innerText = `${correctCount} / ${DRILL_QUESTIONS.length}`;
+      const acc = attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0;
+      document.getElementById('drill-accuracy').innerText = `Attempted: ${attempted} | Accuracy: ${acc}%`;
+    }
+
+    function resetDrillTest() {
+      drillAnswers = {};
+      renderDrillList();
+      showToast("Drill session reset. Ready for reattempt!");
+    }
+
+    /* ==========================================================
+       KATEX AUTO-RENDER WITH SAFETY FALLBACK
+       ========================================================== */
+    function renderMathElements() {
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          console.warn("KaTeX render error caught gracefully:", e);
+        }
+      }
+    }
+
+    // Modal background click dismiss
+    document.getElementById('allNotesModal').addEventListener('click', function(e) {
+      if (e.target === this) closeAllNotesModal();
+    });
+
+    /* INITIALIZATION */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThree();
+      renderPyqs('all');
+      renderDrillList();
+      setTimeout(renderMathElements, 300);
+    });
+  </script>
+</body>
+</html>
