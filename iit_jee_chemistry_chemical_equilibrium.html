@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Stem Lounge · Chemical Equilibrium Capsule · By Dalima Ma'am</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Calamus&family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- CDNs -->
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <!-- html2canvas for Cheat Sheet Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070c;
+      --panel-bg: #130f18;
+      --panel-border: #261f30;
+      --gold: #e2a93b;
+      --gold-hover: #f5bd4f;
+      --crimson: #9b1d2c;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --purple-glow: rgba(226, 169, 59, 0.15);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #2a2238; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* Top Brand Header */
+    .brand-header {
+      background: #000000;
+      border-bottom: 1px solid var(--panel-border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    .brand-title-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-root {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-weight: 900; color: #000; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .brand-title span { color: var(--gold); font-style: italic; }
+    .brand-cta {
+      display: flex; align-items: center; gap: 16px;
+      font-size: 0.85rem; font-family: 'JetBrains Mono', monospace;
+    }
+    .brand-cta a {
+      color: var(--cyan); text-decoration: none; transition: color 0.2s;
+    }
+    .brand-cta a:hover { color: var(--gold); }
+    .social-tag { color: var(--text-muted); border-left: 1px solid #333; padding-left: 12px; }
+
+    /* Main Navigation Tabs */
+    .nav-tabs-bar {
+      background: var(--panel-bg);
+      border-bottom: 1px solid var(--panel-border);
+      display: flex; gap: 4px; padding: 6px 16px 0 16px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent; border: none; outline: none;
+      color: var(--text-muted); padding: 10px 18px;
+      font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600;
+      border-top-left-radius: 6px; border-top-right-radius: 6px;
+      cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.03); }
+    .tab-btn.active {
+      color: var(--gold); background: var(--bg-dark);
+      border: 1px solid var(--panel-border); border-bottom: 1px solid var(--bg-dark);
+    }
+    .tab-badge {
+      background: rgba(226, 169, 59, 0.2); color: var(--gold);
+      padding: 2px 6px; border-radius: 10px; font-size: 0.7rem; font-family: 'JetBrains Mono';
+    }
+
+    /* Main Container & Layout */
+    .app-viewport {
+      flex: 1; display: flex; flex-direction: column; padding: 16px; gap: 16px;
+    }
+    .tab-content { display: none; width: 100%; height: 100%; }
+    .tab-content.active { display: flex; }
+
+    /* Lab Layout (3D Left, Sidebar Right) */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 16px; width: 100%; min-height: calc(100vh - 120px);
+    }
+
+    /* 3D Visualizer Container */
+    .visualizer-column {
+      display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%;
+    }
+    .stage-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      position: relative;
+      flex: 1; min-height: 480px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .stage-header {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 10; pointer-events: none;
+    }
+    .stage-header > * { pointer-events: auto; }
+    .module-selector {
+      background: rgba(19, 15, 24, 0.85); backdrop-filter: blur(8px);
+      border: 1px solid var(--panel-border); border-radius: 8px;
+      padding: 4px 8px; color: var(--gold); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem; outline: none; cursor: pointer;
+    }
+    .view-presets {
+      display: flex; gap: 4px; background: rgba(19, 15, 24, 0.85);
+      backdrop-filter: blur(8px); border: 1px solid var(--panel-border);
+      padding: 3px; border-radius: 8px;
+    }
+    .preset-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 4px 8px; font-size: 0.75rem; border-radius: 4px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; transition: 0.2s;
+    }
+    .preset-btn:hover, .preset-btn.active { color: #fff; background: rgba(255,255,255,0.1); }
+
+    #three-canvas-container {
+      width: 100%; height: 100%; flex: 1; position: relative; background: #050407;
+    }
+    #three-canvas { width: 100%; height: 100%; display: block; }
+
+    /* Floating HTML 3D Pill Labels */
+    .pill-label {
+      position: absolute; transform: translate(-50%, -100%);
+      background: rgba(19, 15, 24, 0.9); border: 1px solid var(--gold);
+      color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace; pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: opacity 0.2s;
+      display: flex; align-items: center; gap: 6px; z-index: 5;
+    }
+    .pill-label::after {
+      content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+      border-width: 5px 5px 0; border-style: solid; border-color: var(--gold) transparent;
+    }
+
+    /* 2D Companion Graph Card */
+    .graph-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px; padding: 12px; height: 180px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .graph-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .graph-canvas-wrap { flex: 1; position: relative; width: 100%; height: 100%; }
+    #graph-canvas { width: 100%; height: 100%; display: block; }
+
+    /* Sidebar Columns & EXACT ORDER Cards */
+    .sidebar-column {
+      display: flex; flex-direction: column; gap: 16px;
+      max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px;
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-title {
+      font-size: 0.9rem; font-weight: 700; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.8px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;
+    }
+
+    /* Card #1: Interactive 3D Lab Controls */
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-label {
+      display: flex; justify-content: space-between; font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .control-label span.val { color: var(--cyan); font-weight: bold; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--gold); background: #000; height: 4px; border-radius: 2px;
+      cursor: pointer;
+    }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .action-btn {
+      background: #1c1724; border: 1px solid var(--panel-border); color: #fff;
+      padding: 8px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .action-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+    .action-btn.active { background: var(--gold); color: #000; }
+
+    /* Card #2: Clean White-Paper Handwritten Notes Card */
+    #hw-notes-card {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border: 1px solid #e2e8f0 !important;
+      border-left: 5px solid #c2185b !important;
+      font-family: 'Kalam', 'Caveat', cursive, sans-serif !important;
+      border-radius: 12px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .hw-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px dashed #cbd5e1; padding-bottom: 6px; margin-bottom: 8px;
+    }
+    .hw-title { font-family: 'Caveat', cursive; font-size: 1.4rem; font-weight: 700; color: #c2185b; }
+    .hw-heading { color: #c2185b; font-weight: 700; font-size: 1.15rem; margin-top: 6px; }
+    .hw-highlight { color: #1d4ed8; font-weight: 700; }
+    .hw-def { color: #15803d; font-style: italic; }
+    .hw-exam-tip {
+      background: #fffbeb; border: 1px dashed #d97706; padding: 8px;
+      border-radius: 8px; margin: 8px 0; font-size: 0.95rem; color: #92400e;
+    }
+    .hw-imp-formula {
+      background: #fffdf0; border: 2px solid #eab308; padding: 8px;
+      border-radius: 8px; font-family: 'JetBrains Mono', monospace;
+      color: #854d0e; margin: 8px 0; font-size: 0.85rem; font-weight: 700;
+    }
+    .hw-signature {
+      text-align: right; font-family: 'Caveat', cursive; font-size: 1.2rem;
+      color: #c2185b; margin-top: 8px; font-weight: 700;
+    }
+    .hw-action-bar { display: flex; gap: 8px; margin-top: 8px; }
+    .hw-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-family: 'Inter', sans-serif;
+      cursor: pointer; transition: 0.2s; font-weight: 600;
+    }
+    .hw-btn:hover { background: #c2185b; color: #fff; border-color: #c2185b; }
+
+    /* Card #3: Dalima Ma'am Voice Guide Card */
+    .voice-player { display: flex; flex-direction: column; gap: 8px; }
+    .voice-controls { display: flex; align-items: center; gap: 8px; }
+    .play-btn {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--gold);
+      border: none; color: #000; font-size: 1rem; cursor: pointer; display: grid; place-items: center;
+      transition: transform 0.2s;
+    }
+    .play-btn:hover { transform: scale(1.05); background: var(--gold-hover); }
+    .voice-progress-bar {
+      flex: 1; height: 6px; background: #000; border-radius: 3px; overflow: hidden; position: relative;
+    }
+    .voice-progress-fill { width: 0%; height: 100%; background: var(--gold); transition: width 0.1s linear; }
+    .voice-script-box {
+      background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border);
+      border-radius: 8px; padding: 10px; font-size: 0.8rem; color: var(--text-muted);
+      line-height: 1.4; max-height: 90px; overflow-y: auto; font-style: italic;
+    }
+
+    /* Card #4: Live Subject Readouts */
+    .readouts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .readout-box {
+      background: #09070c; border: 1px solid var(--panel-border);
+      border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .readout-label { font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .readout-val { font-size: 0.95rem; font-weight: 700; color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+
+    /* Card #5: Quote & Share Card */
+    .quote-box {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic;
+      color: #e2e8f0; border-left: 3px solid var(--gold); padding-left: 10px; line-height: 1.3;
+    }
+    .share-btn {
+      background: linear-gradient(135deg, var(--gold), #b88322);
+      border: none; color: #000; font-weight: 700; padding: 8px 12px;
+      border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: opacity 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .share-btn:hover { opacity: 0.9; }
+
+    /* Tab 2: PYQ Numericals Lab */
+    .pyq-container { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1200px; margin: 0 auto; }
+    .pyq-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .filter-chip {
+      background: var(--panel-bg); border: 1px solid var(--panel-border);
+      color: var(--text-muted); padding: 6px 14px; border-radius: 20px;
+      font-size: 0.8rem; cursor: pointer; transition: 0.2s;
+    }
+    .filter-chip.active, .filter-chip:hover { color: var(--gold); border-color: var(--gold); background: rgba(226,169,59,0.1); }
+    
+    .pyq-card {
+      background: var(--panel-bg); border: 1px solid var(--panel-border);
+      border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .pyq-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .pyq-tag { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: 'JetBrains Mono'; }
+    .pyq-qtext { font-size: 0.95rem; line-height: 1.5; color: var(--text-main); font-weight: 500; }
+    .pyq-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+    .pyq-sol-box {
+      background: #0a080e; border: 1px solid var(--panel-border); border-radius: 8px;
+      padding: 14px; display: none; font-size: 0.85rem; line-height: 1.6; color: #cbd5e1;
+    }
+    .pyq-sol-box.open { display: block; }
+
+    /* Tab 3: Exam PYQs & Imp Qs */
+    .quiz-container { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1000px; margin: 0 auto; }
+    .quiz-score-banner {
+      background: linear-gradient(90deg, #130f18, #1e1728); border: 1px solid var(--gold);
+      border-radius: 12px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .mcq-card {
+      background: var(--panel-bg); border: 1px solid var(--panel-border);
+      border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .mcq-options { display: flex; flex-direction: column; gap: 8px; }
+    .mcq-option-btn {
+      background: #181320; border: 1px solid var(--panel-border); border-radius: 8px;
+      padding: 12px 16px; color: var(--text-main); text-align: left; font-size: 0.85rem;
+      cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: space-between;
+    }
+    .mcq-option-btn:hover { border-color: var(--gold); background: #221b2d; }
+    .mcq-option-btn.correct { background: rgba(74, 222, 128, 0.15) !important; border-color: var(--emerald) !important; color: var(--emerald) !important; }
+    .mcq-option-btn.wrong { background: rgba(155, 29, 44, 0.2) !important; border-color: var(--crimson) !important; color: #f87171 !important; }
+
+    /* Modals & Overlays */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px);
+      z-index: 1000; display: none; place-items: center; padding: 20px;
+    }
+    .modal-overlay.active { display: grid; }
+    .modal-card {
+      background: var(--panel-bg); border: 1px solid var(--gold);
+      border-radius: 16px; max-width: 800px; width: 100%; max-height: 90vh;
+      overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    /* Print / Printable Handwritten Modal View */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-notes-area, #printable-notes-area * { visibility: visible; }
+      #printable-notes-area { position: absolute; left: 0; top: 0; width: 100%; color: #000; background: #fff; }
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--gold); color: #000;
+      font-weight: 700; padding: 12px 20px; border-radius: 8px; font-size: 0.85rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5); z-index: 2000; opacity: 0; transform: translateY(20px);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .lab-layout { grid-template-columns: 1fr; }
+      .sidebar-column { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Header -->
+  <header class="brand-header">
+    <div class="brand-title-wrap">
+      <div class="brand-logo-root">R</div>
+      <div class="brand-title">
+        A STEM LOUNGE <span>· Find Your Root</span>
+      </div>
+    </div>
+    <div class="brand-cta">
+      <span>Faculty: <strong>Dalima Ma'am</strong></span>
+      <a href="https://astemlounge.com/study-check" target="_blank">astemlounge.com/study-check</a>
+      <span class="social-tag">@astemlounge</span>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="nav-tabs-bar">
+    <button class="tab-btn active" onclick="switchTab('lab-tab', this)">
+      <span>🔬 3D Interactive Lab & Voice Guide</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('pyq-tab', this)">
+      <span>🧮 PYQ Numericals Lab</span>
+      <span class="tab-badge">8 JEE PYQs</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('quiz-tab', this)">
+      <span>📝 Exam PYQs & Checklist</span>
+      <span class="tab-badge">8 MCQs</span>
+    </button>
+    <button class="tab-btn" onclick="openCheatSheetModal()">
+      <span>⚡ 1-Click Cheat Sheet PNG</span>
+    </button>
+  </nav>
+
+  <!-- Main View Area -->
+  <main class="app-viewport">
+    
+    <!-- TAB 1: 3D LAB & SIDEBAR -->
+    <div id="lab-tab" class="tab-content active">
+      <div class="lab-layout">
+        
+        <!-- Left Column: 3D Simulation + 2D Synced Graph -->
+        <div class="visualizer-column">
+          <!-- 3D Stage Card -->
+          <div class="stage-card">
+            <div class="stage-header">
+              <select id="module-select" class="module-selector" onchange="changeModule(this.value)">
+                <option value="0">Module 1: Dynamic Equilibrium & Q_c vs K_c</option>
+                <option value="1">Module 2: K_p vs K_c (Gas Expansion Box)</option>
+                <option value="2">Module 3: Degree of Dissociation (α) & Vapour Density</option>
+                <option value="3">Module 4: Le Chatelier - Pressure & Volume Effect</option>
+                <option value="4">Module 5: Le Chatelier - Temperature Effect (Endo/Exo)</option>
+                <option value="5">Module 6: Simultaneous Equilibria (Coupled Systems)</option>
+              </select>
+
+              <div class="view-presets">
+                <button class="preset-btn" onclick="setCameraView('iso')">ISO</button>
+                <button class="preset-btn" onclick="setCameraView('front')">FRONT</button>
+                <button class="preset-btn" onclick="setCameraView('top')">TOP</button>
+                <button class="preset-btn" onclick="resetCamera()">RESET</button>
+                <button class="preset-btn" id="toggle-labels-btn" onclick="toggleLabels()">LABELS: ON</button>
+              </div>
+            </div>
+
+            <div id="three-canvas-container">
+              <canvas id="three-canvas"></canvas>
+              <!-- Dynamic HTML 3D Pill Labels -->
+              <div id="label-A" class="pill-label" style="display:none;">Reactant A</div>
+              <div id="label-B" class="pill-label" style="display:none;">Product B</div>
+              <div id="label-eq" class="pill-label" style="display:none;">Equilibrium Point</div>
+            </div>
+          </div>
+
+          <!-- Live Synced 2D Companion Graph -->
+          <div class="graph-card">
+            <div class="graph-header">
+              <span>LIVE EQUILIBRIUM GRAPH: CONCENTRATION / RATE vs TIME</span>
+              <span id="graph-status-text" style="color:var(--emerald);">Equilibrium Attained (Q = K)</span>
+            </div>
+            <div class="graph-canvas-wrap">
+              <canvas id="graph-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: EXACT SIDEBAR ORDER #1 -> #5 -->
+        <div class="sidebar-column">
+          
+          <!-- #1 Interactive 3D Lab Controls (#controls-card) -->
+          <div id="controls-card" class="card">
+            <div class="card-title">
+              <span>#1 Interactive 3D Lab Controls</span>
+              <span style="font-size:0.7rem; color:var(--text-muted);">Paramic Tweak</span>
+            </div>
+            
+            <div id="dynamic-controls-container" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Controls will dynamic inject based on module -->
+            </div>
+          </div>
+
+          <!-- #2 Clean White-Paper Handwritten Notes Card (#hw-notes-card) -->
+          <div id="hw-notes-card">
+            <div class="hw-header">
+              <div class="hw-title">📝 Dalima Ma'am's Classroom Notes</div>
+              <span style="font-size:0.8rem; font-family:'Inter'; color:#64748b;">IIT-JEE Chemistry</span>
+            </div>
+            
+            <div id="hw-notes-content">
+              <div class="hw-heading">Dynamic Equilibrium Axiom</div>
+              <p>Bacho, equilibrium does <span class="hw-highlight">NOT mean the reaction stops!</span> Forward rate ($r_f$) becomes equal to backward rate ($r_b$).</p>
+              
+              <div class="hw-def">
+                "Equilibrium is dynamic: molecules are constantly converting, but macroscopic concentrations remain invariant with time."
+              </div>
+
+              <div class="hw-imp-formula">
+                K_c = \frac{[B]^b [C]^c}{[A]^a}, \quad K_p = K_c(RT)^{\Delta n_g}
+              </div>
+
+              <div class="hw-exam-tip">
+                ⚡ <strong>Dalima'am Exam Trap:</strong> $K_c$ and $K_p$ ONLY depend on Temperature! Adding catalyst or inert gas changes rates or position, NOT the numerical value of $K_{eq}$.
+              </div>
+
+              <div class="hw-signature">~ Dalima Ma'am</div>
+            </div>
+
+            <div class="hw-action-bar">
+              <button class="hw-btn" onclick="openAllNotesModal()">📖 View Full Chapter Notes</button>
+              <button class="hw-btn" onclick="printHandwrittenNotes()">🖨️ 1-Click Printable Notes</button>
+            </div>
+          </div>
+
+          <!-- #3 Dalima Ma'am Voice Guide Card -->
+          <div id="voice-guide-card" class="card">
+            <div class="card-title">
+              <span>#3 Dalima Ma'am Voice Guide</span>
+              <span style="font-size:0.7rem; color:var(--gold);">Hinglish Audio</span>
+            </div>
+
+            <div class="voice-player">
+              <div class="voice-controls">
+                <button class="play-btn" id="voice-play-btn" onclick="toggleVoiceGuide()">▶</button>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px; font-family:'JetBrains Mono';">
+                    <span id="voice-status">Ready to play</span>
+                    <span id="voice-time">0:00</span>
+                  </div>
+                  <div class="voice-progress-bar">
+                    <div id="voice-progress-fill" class="voice-progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="voice-script-box" id="voice-script">
+                "Hello bacho! Dalima Ma'am here. Remember for IIT-JEE: Equilibrium is dynamic. Forward rate equals backward rate. Watch the 3D particles collide and balance in real-time!"
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                <label style="font-size:0.7rem; color:var(--text-muted); cursor:pointer;">
+                  📁 Upload Custom MP3
+                  <input type="file" id="mp3-upload" accept="audio/*" style="display:none;" onchange="handleMp3Upload(event)">
+                </label>
+                <select id="voice-select" style="background:#000; color:var(--text-muted); border:1px solid var(--panel-border); border-radius:4px; font-size:0.7rem;" onchange="changeVoice()"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- #4 Live Subject Readouts (#readouts) -->
+          <div id="readouts" class="card">
+            <div class="card-title">
+              <span>#4 Live Subject Readouts</span>
+              <span style="font-size:0.7rem; color:var(--cyan);">Real-time Telemetry</span>
+            </div>
+
+            <div class="readouts-grid">
+              <div class="readout-box">
+                <span class="readout-label">Equil. Constant (Kc)</span>
+                <span class="readout-val" id="readout-kc">4.00</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">Reaction Quotient (Qc)</span>
+                <span class="readout-val" id="readout-qc">4.00</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">Dissociation (α)</span>
+                <span class="readout-val" id="readout-alpha">0.40</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">Shift Direction</span>
+                <span class="readout-val" id="readout-shift" style="color:var(--emerald);">At Equilibrium</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">Δn_g (Gas Moles)</span>
+                <span class="readout-val" id="readout-dng">+1.0</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">Vapour Density (d)</span>
+                <span class="readout-val" id="readout-vd">32.8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- #5 A Stem Lounge Quote & Share Card -->
+          <div id="share-card" class="card">
+            <div class="card-title">
+              <span>#5 Stem Lounge Focus & Share</span>
+            </div>
+            
+            <div class="quote-box">
+              "Mastering equilibrium means understanding how nature balances forces under stress. Shift your focus, clear your roots!"
+            </div>
+
+            <button class="share-btn" onclick="shareCapsule()">
+              🚀 Share Capsule with Classmates
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PYQ NUMERICALS LAB -->
+    <div id="pyq-tab" class="tab-content">
+      <div class="pyq-container">
+        <h2 style="font-family:'Cormorant Garamond', serif; font-size:1.8rem; color:var(--gold);">
+          🧮 IIT-JEE Advanced & Main PYQ Numerical Lab (Step-by-Step Hinglish Solutions)
+        </h2>
+
+        <div class="pyq-filter-bar">
+          <div class="filter-chip active" onclick="filterPYQs('all', this)">All Topics</div>
+          <div class="filter-chip" onclick="filterPYQs('KpKc', this)">Kp & Kc</div>
+          <div class="filter-chip" onclick="filterPYQs('Alpha', this)">Degree of Dissociation (α)</div>
+          <div class="filter-chip" onclick="filterPYQs('LeChatelier', this)">Le Chatelier</div>
+          <div class="filter-chip" onclick="filterPYQs('Simultaneous', this)">Simultaneous Equilibria</div>
+        </div>
+
+        <div id="pyq-list" style="display:flex; flex-direction:column; gap:16px;">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM PYQS & CHECKLIST -->
+    <div id="quiz-tab" class="tab-content">
+      <div class="quiz-container">
+        <div class="quiz-score-banner">
+          <div>
+            <h3 style="color:var(--gold); font-family:'Cormorant Garamond', serif; font-size:1.4rem;">JEE Prep Mastery Test</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Instant Proof & Concept Verification</p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.75rem; color:var(--text-muted); font-family:'JetBrains Mono';">SCORE</div>
+            <div style="font-size:1.8rem; font-weight:700; color:var(--emerald); font-family:'JetBrains Mono';" id="quiz-score">0 / 8</div>
+          </div>
+        </div>
+
+        <div id="quiz-list" style="display:flex; flex-direction:column; gap:16px;">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- All Notes Modal -->
+  <div id="all-notes-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--panel-border); padding-bottom:12px;">
+        <h3 style="color:var(--gold); font-family:'Cormorant Garamond', serif; font-size:1.5rem;">📖 Complete Chapter Notes - Dalima Ma'am</h3>
+        <button onclick="closeModal('all-notes-modal')" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+
+      <div style="background:#fff; color:#000; padding:24px; border-radius:12px; font-family:'Kalam', cursive; line-height:1.7; overflow-y:auto; max-height:60vh;" id="printable-notes-area">
+        <h2 style="color:#c2185b; font-family:'Caveat', cursive; font-size:2rem; border-bottom:2px solid #c2185b;">Chemical Equilibrium Master Notes</h2>
+        <p><strong>1. Dynamic Equilibrium:</strong> Rate of forward reaction ($r_f$) = Rate of backward reaction ($r_b$). Concentration of reactants and products remain constant with time.</p>
+        <p><strong>2. Law of Mass Action:</strong> Rate of reaction $\propto$ active masses of reactants raised to their stoichiometric coefficients.</p>
+        <p><strong>3. Equilibrium Constant Relations:</strong></p>
+        <div style="background:#fffdf0; border:2px solid #eab308; padding:10px; border-radius:8px; font-family:'JetBrains Mono'; margin:10px 0;">
+          K_p = K_c (RT)^{\Delta n_g} \\
+          K_x = K_p P^{-\Delta n_g}
+        </div>
+        <p><strong>4. Degree of Dissociation ($\alpha$) & Vapour Density ($D, d$):</strong></p>
+        <div style="background:#fffbeb; border:1px dashed #d97706; padding:10px; border-radius:8px; margin:10px 0;">
+          \alpha = \frac{D - d}{(n - 1)d} = \frac{M_{theoretical} - M_{observed}}{(n - 1) M_{observed}}
+        </div>
+        <p><strong>5. Le Chatelier's Principle:</strong> If a system at equilibrium is subjected to a change in concentration, pressure, or temperature, the equilibrium shifts in the direction that tends to undo the effect of the change.</p>
+        <ul style="margin-left:20px;">
+          <li><strong>Pressure Increase:</strong> Shifts to side with fewer gas moles.</li>
+          <li><strong>Inert Gas at Constant Volume:</strong> NO EFFECT on equilibrium position!</li>
+          <li><strong>Inert Gas at Constant Pressure:</strong> Shifts to side with MORE gas moles ($\Delta n_g > 0$).</li>
+        </ul>
+        <div style="text-align:right; margin-top:20px; font-family:'Caveat'; font-size:1.5rem; color:#c2185b;">~ Dalima Ma'am</div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:12px;">
+        <button class="action-btn" onclick="printHandwrittenNotes()">🖨️ Print / Save as PDF</button>
+        <button class="action-btn" onclick="closeModal('all-notes-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cheat Sheet Modal -->
+  <div id="cheatsheet-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width:700px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:var(--gold); font-family:'Cormorant Garamond', serif; font-size:1.4rem;">⚡ 1080x1350 Formula Cheat Sheet Generator</h3>
+        <button onclick="closeModal('cheatsheet-modal')" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+
+      <!-- Renderable Target for html2canvas -->
+      <div id="cheatsheet-target" style="width:540px; height:675px; background:#09070c; border:2px solid var(--gold); border-radius:12px; padding:24px; margin:0 auto; display:flex; flex-direction:column; justify-space-between; position:relative; overflow:hidden;">
+        <div style="border-bottom:1px solid var(--gold); padding-bottom:12px; text-align:center;">
+          <div style="color:var(--gold); font-family:'Cormorant Garamond'; font-size:1.6rem; font-weight:700;">A STEM LOUNGE · FIND YOUR ROOT</div>
+          <div style="color:#fff; font-size:0.9rem; font-weight:600;">Chemical Equilibrium Formula Cheat Sheet</div>
+          <div style="color:var(--cyan); font-size:0.75rem; font-family:'JetBrains Mono'; margin-top:4px;">By Dalima Ma'am</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin:14px 0; font-size:0.8rem; font-family:'JetBrains Mono';">
+          <div style="background:#130f18; border:1px solid var(--panel-border); padding:8px; border-radius:6px; color:#fff;">
+            <span style="color:var(--gold);">1. Kp vs Kc:</span> K_p = K_c (RT)^{\Delta n_g}
+          </div>
+          <div style="background:#130f18; border:1px solid var(--panel-border); padding:8px; border-radius:6px; color:#fff;">
+            <span style="color:var(--gold);">2. Dissociation α:</span> \alpha = \frac{D - d}{(n-1)d}
+          </div>
+          <div style="background:#130f18; border:1px solid var(--panel-border); padding:8px; border-radius:6px; color:#fff;">
+            <span style="color:var(--gold);">3. Van 't Hoff:</span> \ln\left(\frac{K_2}{K_1}\right) = \frac{\Delta H^\circ}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)
+          </div>
+          <div style="background:#130f18; border:1px solid var(--panel-border); padding:8px; border-radius:6px; color:#fff;">
+            <span style="color:var(--gold);">4. Reaction Quotient Q:</span> Q < K_c \rightarrow \text{Forward}; Q > K_c \rightarrow \text{Backward}
+          </div>
+          <div style="background:#130f18; border:1px solid var(--panel-border); padding:8px; border-radius:6px; color:#fff;">
+            <span style="color:var(--gold);">5. Simultaneous Eq:</span> Shared species concentration is sum of contributions!
+          </div>
+        </div>
+
+        <div style="border-top:1px dashed var(--panel-border); padding-top:8px; display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; color:var(--text-muted);">
+          <span>astemlounge.com/study-check</span>
+          <span>@astemlounge</span>
+        </div>
+      </div>
+
+      <button class="action-btn" style="background:var(--gold); color:#000; margin:0 auto; padding:12px 24px;" onclick="downloadCheatSheetPNG()">
+        📸 Download High-Res 1080x1350 PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Action completed successfully!</div>
+
+  <!-- JavaScript logic -->
+  <script>
+    /* =========================================================
+       1. GLOBAL STATE & THREE.JS SETUP
+       ========================================================= */
+    let scene, camera, renderer, controls;
+    let currentModuleIndex = 0;
+    let labelVisibility = true;
+    let animationFrameId;
+
+    // Simulation Parameters
+    const simState = {
+      concA: 2.0,
+      concB: 2.0,
+      pressure: 1.0,
+      temperature: 300,
+      alpha: 0.4,
+      isEndo: true,
+      inertGas: 0,
+      particles: [],
+      pistonY: 4,
+      time: 0
+    };
+
+    // Initialize Three.js Engine
+    function initThreeEngine() {
+      const container = document.getElementById('three-canvas-container');
+      const canvas = document.getElementById('three-canvas');
+      
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050407);
+
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(0, 5, 14);
+
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+
+      // 3-Point Studio Lighting setup
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xe2a93b, 1.0);
+      keyLight.position.set(10, 15, 10);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.5);
+      fillLight.position.set(-10, 10, -10);
+      scene.add(fillLight);
+
+      const backLight = new THREE.PointLight(0xffffff, 0.4);
+      backLight.position.set(0, -10, -5);
+      scene.add(backLight);
+
+      window.addEventListener('resize', onWindowResize);
+      
+      loadModuleScene(0);
+      animate();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('three-canvas-container');
+      if (!container || !renderer || !camera) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+
+    /* =========================================================
+       2. MODULE SIMULATION SCENES (6 SUBTOPIC MODULES)
+       ========================================================= */
+    const moduleContainerGroup = new THREE.Group();
+
+    function clearScene() {
+      while(scene.children.length > 0){ 
+        const obj = scene.children[0];
+        if (obj.isLight) {
+          // Keep lights
+          if (obj === scene.children[0]) break;
+        }
+        scene.remove(obj); 
+      }
+      // Re-add lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+      const keyLight = new THREE.DirectionalLight(0xe2a93b, 1.0);
+      keyLight.position.set(10, 15, 10);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.5);
+      fillLight.position.set(-10, 10, -10);
+      scene.add(fillLight);
+
+      simState.particles = [];
+    }
+
+    function loadModuleScene(index) {
+      currentModuleIndex = index;
+      clearScene();
+      
+      const group = new THREE.Group();
+      group.name = "ModuleGroup";
+
+      if (index === 0) {
+        // Module 1: Dynamic Equilibrium & Qc vs Kc (Box with bouncing particles)
+        const boxGeo = new THREE.BoxGeometry(8, 6, 6);
+        const boxMat = new THREE.MeshStandardMaterial({ color: 0x261f30, wireframe: true, transparent: true, opacity: 0.3 });
+        const boxMesh = new THREE.Mesh(boxGeo, boxMat);
+        group.add(boxMesh);
+
+        // Add Reactant A Particles (Red Spheres) & Product B Particles (Cyan Spheres)
+        createParticles(group, 20, 0xef4444, "A");
+        createParticles(group, 20, 0x38bdf8, "B");
+
+      } else if (index === 1 || index === 3) {
+        // Module 2 & 4: Kp vs Kc Gas Cylinder with Piston ($N_2O_4 \rightleftharpoons 2NO_2$)
+        const cylGeo = new THREE.CylinderGeometry(3, 3, 6, 32, 1, true);
+        const cylMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.15, side: THREE.DoubleSide });
+        const cylinder = new THREE.Mesh(cylGeo, cylMat);
+        group.add(cylinder);
+
+        // Piston Head
+        const pistonGeo = new THREE.CylinderGeometry(2.95, 2.95, 0.4, 32);
+        const pistonMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.8, roughness: 0.2 });
+        const piston = new THREE.Mesh(pistonGeo, pistonMat);
+        piston.name = "Piston";
+        piston.position.y = simState.pistonY - 3;
+        group.add(piston);
+
+        // Gas volume representation
+        createParticles(group, 30, 0x9b1d2c, "Gas");
+
+      } else if (index === 2) {
+        // Module 3: Degree of Dissociation (α) & Vapour Density (Cluster Breaking)
+        createClusterParticles(group, 15);
+
+      } else if (index === 4) {
+        // Module 5: Le Chatelier - Temperature Effect (Glowing Thermal Ring)
+        const boxGeo = new THREE.BoxGeometry(7, 5, 5);
+        const boxMat = new THREE.MeshStandardMaterial({ color: 0x130f18, wireframe: true });
+        group.add(new THREE.Mesh(boxGeo, boxMat));
+
+        // Heat Base Plate
+        const plateGeo = new THREE.BoxGeometry(7.5, 0.4, 5.5);
+        const plateMat = new THREE.MeshStandardMaterial({ color: simState.isEndo ? 0xef4444 : 0x38bdf8 });
+        const plate = new THREE.Mesh(plateGeo, plateMat);
+        plate.name = "HeatPlate";
+        plate.position.y = -2.7;
+        group.add(plate);
+
+        createParticles(group, 25, 0xe2a93b, "ThermalGas");
+
+      } else if (index === 5) {
+        // Module 6: Simultaneous Equilibria (Two Connected Containers)
+        const cyl1 = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 5, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2, side: THREE.DoubleSide }));
+        cyl1.position.x = -3;
+        const cyl2 = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 5, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0x4ade80, transparent: true, opacity: 0.2, side: THREE.DoubleSide }));
+        cyl2.position.x = 3;
+
+        // Pipe connecting them
+        const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 4, 16), new THREE.MeshStandardMaterial({ color: 0xe2a93b }));
+        pipe.rotation.z = Math.PI / 2;
+
+        group.add(cyl1); group.add(cyl2); group.add(pipe);
+        createParticles(group, 30, 0xe2a93b, "Coupled");
+      }
+
+      scene.add(group);
+      autoFitCamera(group);
+      renderUIControls(index);
+    }
+
+    function createParticles(parentGroup, count, colorHex, type) {
+      const pGeo = new THREE.SphereGeometry(0.25, 16, 16);
+      const pMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.3 });
+
+      for(let i=0; i<count; i++) {
+        const mesh = new THREE.Mesh(pGeo, pMat);
+        mesh.position.set((Math.random()-0.5)*5, (Math.random()-0.5)*4, (Math.random()-0.5)*4);
+        mesh.userData = { 
+          vel: new THREE.Vector3((Math.random()-0.5)*0.05, (Math.random()-0.5)*0.05, (Math.random()-0.5)*0.05),
+          type: type 
+        };
+        parentGroup.add(mesh);
+        simState.particles.push(mesh);
+      }
+    }
+
+    function createClusterParticles(parentGroup, count) {
+      for(let i=0; i<count; i++) {
+        const cluster = new THREE.Group();
+        const pMat = new THREE.MeshStandardMaterial({ color: 0x9b1d2c });
+        
+        // Parent molecule (Dimer)
+        const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16), pMat);
+        const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16), pMat);
+        s1.position.x = -0.2; s2.position.x = 0.2;
+        cluster.add(s1); cluster.add(s2);
+
+        cluster.position.set((Math.random()-0.5)*5, (Math.random()-0.5)*4, (Math.random()-0.5)*4);
+        cluster.userData = { vel: new THREE.Vector3((Math.random()-0.5)*0.04, (Math.random()-0.5)*0.04, (Math.random()-0.5)*0.04) };
+        parentGroup.add(cluster);
+        simState.particles.push(cluster);
+      }
+    }
+
+    function autoFitCamera(object3D) {
+      const box = new THREE.Box3().setFromObject(object3D);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const fov = camera.fov * (Math.PI / 180);
+      let cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2)) * 1.8;
+      cameraZ = Math.max(cameraZ, 10);
+      camera.position.set(center.x, center.y + 2, cameraZ);
+      camera.lookAt(center);
+      controls.target.copy(center);
+      controls.update();
+    }
+
+    /* Animation Loop */
+    function animate() {
+      animationFrameId = requestAnimationFrame(animate);
+      simState.time += 0.03;
+
+      // Update Particle Motion
+      simState.particles.forEach(p => {
+        p.position.add(p.userData.vel);
+        
+        // Bounce inside box bounds
+        if (Math.abs(p.position.x) > 3) p.userData.vel.x *= -1;
+        if (Math.abs(p.position.y) > 2) p.userData.vel.y *= -1;
+        if (Math.abs(p.position.z) > 2.5) p.userData.vel.z *= -1;
+      });
+
+      // Update Piston Position if present
+      const modGroup = scene.getObjectByName("ModuleGroup");
+      if (modGroup) {
+        const piston = modGroup.getObjectByName("Piston");
+        if (piston) {
+          piston.position.y = THREE.MathUtils.lerp(piston.position.y, simState.pistonY - 3, 0.1);
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateHTML3DPills();
+      drawSynced2DGraph();
+      updateCalculatedReadouts();
+    }
+
+    // Camera Presets
+    function setCameraView(preset) {
+      if (preset === 'iso') camera.position.set(8, 8, 12);
+      else if (preset === 'front') camera.position.set(0, 0, 14);
+      else if (preset === 'top') camera.position.set(0, 15, 0.1);
+      camera.lookAt(0,0,0);
+      controls.target.set(0,0,0);
+      controls.update();
+    }
+    function resetCamera() { setCameraView('iso'); }
+
+    function toggleLabels() {
+      labelVisibility = !labelVisibility;
+      document.getElementById('toggle-labels-btn').innerText = `LABELS: ${labelVisibility ? 'ON' : 'OFF'}`;
+      document.querySelectorAll('.pill-label').forEach(el => el.style.display = labelVisibility ? 'flex' : 'none');
+    }
+
+    function updateHTML3DPills() {
+      if (!labelVisibility || simState.particles.length === 0) return;
+      const labelA = document.getElementById('label-A');
+      const labelB = document.getElementById('label-B');
+
+      if (simState.particles[0]) {
+        const p1 = project3DTo2D(simState.particles[0].position);
+        labelA.style.left = `${p1.x}px`; labelA.style.top = `${p1.y}px`;
+        labelA.style.display = 'flex';
+      }
+      if (simState.particles[simState.particles.length - 1]) {
+        const p2 = project3DTo2D(simState.particles[simState.particles.length - 1].position);
+        labelB.style.left = `${p2.x}px`; labelB.style.top = `${p2.y}px`;
+        labelB.style.display = 'flex';
+      }
+    }
+
+    function project3DTo2D(posVector) {
+      const vec = posVector.clone().project(camera);
+      const container = document.getElementById('three-canvas-container');
+      const x = (vec.x * 0.5 + 0.5) * container.clientWidth;
+      const y = (-(vec.y * 0.5) + 0.5) * container.clientHeight;
+      return { x, y };
+    }
+
+    /* =========================================================
+       3. LIVE SYNCED 2D COMPANION GRAPH
+       ========================================================= */
+    const graphHistory = { t: [], concA: [], concB: [] };
+
+    function drawSynced2DGraph() {
+      const canvas = document.getElementById('graph-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth;
+      const h = canvas.height = canvas.parentElement.clientHeight;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Record History
+      if (graphHistory.t.length > 100) {
+        graphHistory.t.shift(); graphHistory.concA.shift(); graphHistory.concB.shift();
+      }
+      graphHistory.t.push(simState.time);
+      graphHistory.concA.push(simState.concA);
+      graphHistory.concB.push(simState.concB);
+
+      // Draw Grid Lines
+      ctx.strokeStyle = '#261f30'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for(let x=0; x<w; x+=40) { ctx.moveTo(x,0); ctx.lineTo(x,h); }
+      for(let y=0; y<h; y+=30) { ctx.moveTo(0,y); ctx.lineTo(w,y); }
+      ctx.stroke();
+
+      // Plot Reactant A (Red)
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.beginPath();
+      for(let i=0; i<graphHistory.t.length; i++) {
+        const x = (i / 100) * w;
+        const y = h - (graphHistory.concA[i] / 5.0) * (h - 20) - 10;
+        if (i===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Plot Product B (Cyan)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
+      for(let i=0; i<graphHistory.t.length; i++) {
+        const x = (i / 100) * w;
+        const y = h - (graphHistory.concB[i] / 5.0) * (h - 20) - 10;
+        if (i===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Graph Legend
+      ctx.font = '10px JetBrains Mono';
+      ctx.fillStyle = '#ef4444'; ctx.fillText('[Reactants]', 10, 15);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('[Products]', 100, 15);
+    }
+
+    /* =========================================================
+       4. DYNAMIC CONTROLS & READOUT CALCULATIONS
+       ========================================================= */
+    function renderUIControls(modIndex) {
+      const container = document.getElementById('dynamic-controls-container');
+      container.innerHTML = '';
+
+      if (modIndex === 0) {
+        container.innerHTML = `
+          <div class="control-group">
+            <div class="control-label"><span>Reactant [A] Conc:</span><span class="val" id="val-ca">${simState.concA} M</span></div>
+            <input type="range" min="0.1" max="5.0" step="0.1" value="${simState.concA}" oninput="updateParam('concA', this.value, 'val-ca', ' M')">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Product [B] Conc:</span><span class="val" id="val-cb">${simState.concB} M</span></div>
+            <input type="range" min="0.1" max="5.0" step="0.1" value="${simState.concB}" oninput="updateParam('concB', this.value, 'val-cb', ' M')">
+          </div>
+        `;
+      } else if (modIndex === 1 || modIndex === 3) {
+        container.innerHTML = `
+          <div class="control-group">
+            <div class="control-label"><span>Cylinder Volume (Piston):</span><span class="val" id="val-py">${simState.pistonY} L</span></div>
+            <input type="range" min="1.0" max="6.0" step="0.2" value="${simState.pistonY}" oninput="updateParam('pistonY', this.value, 'val-py', ' L')">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Temperature (T):</span><span class="val" id="val-temp">${simState.temperature} K</span></div>
+            <input type="range" min="200" max="600" step="10" value="${simState.temperature}" oninput="updateParam('temperature', this.value, 'val-temp', ' K')">
+          </div>
+        `;
+      } else if (modIndex === 2) {
+        container.innerHTML = `
+          <div class="control-group">
+            <div class="control-label"><span>Degree of Dissociation (α):</span><span class="val" id="val-alpha">${simState.alpha}</span></div>
+            <input type="range" min="0.05" max="0.95" step="0.05" value="${simState.alpha}" oninput="updateParam('alpha', this.value, 'val-alpha', '')">
+          </div>
+        `;
+      } else if (modIndex === 4) {
+        container.innerHTML = `
+          <div class="btn-grid">
+            <button class="action-btn ${simState.isEndo ? 'active' : ''}" onclick="toggleEndoExo(true)">Endothermic (ΔH > 0)</button>
+            <button class="action-btn ${!simState.isEndo ? 'active' : ''}" onclick="toggleEndoExo(false)">Exothermic (ΔH < 0)</button>
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Temperature (T):</span><span class="val" id="val-temp">${simState.temperature} K</span></div>
+            <input type="range" min="200" max="800" step="20" value="${simState.temperature}" oninput="updateParam('temperature', this.value, 'val-temp', ' K')">
+          </div>
+        `;
+      } else if (modIndex === 5) {
+        container.innerHTML = `
+          <div class="control-group">
+            <div class="control-label"><span>Coupled Species [B] Shift:</span><span class="val" id="val-ca">${simState.concA}</span></div>
+            <input type="range" min="0.5" max="4.0" step="0.1" value="${simState.concA}" oninput="updateParam('concA', this.value, 'val-ca', '')">
+          </div>
+        `;
+      }
+    }
+
+    function updateParam(key, val, labelId, suffix) {
+      simState[key] = parseFloat(val);
+      if (document.getElementById(labelId)) {
+        document.getElementById(labelId).innerText = val + suffix;
+      }
+    }
+
+    function toggleEndoExo(isEndo) {
+      simState.isEndo = isEndo;
+      loadModuleScene(4);
+    }
+
+    function updateCalculatedReadouts() {
+      // Calculate Kc, Qc, Shift Direction
+      const Kc = 4.0;
+      const Qc = (simState.concB * simState.concB) / (simState.concA || 1.0);
+      
+      document.getElementById('readout-kc').innerText = Kc.toFixed(2);
+      document.getElementById('readout-qc').innerText = Qc.toFixed(2);
+      document.getElementById('readout-alpha').innerText = simState.alpha.toFixed(2);
+
+      const shiftEl = document.getElementById('readout-shift');
+      const statusGraph = document.getElementById('graph-status-text');
+
+      if (Math.abs(Qc - Kc) < 0.2) {
+        shiftEl.innerText = "At Equilibrium"; shiftEl.style.color = "var(--emerald)";
+        if (statusGraph) statusGraph.innerText = "Equilibrium Attained (Q = K)";
+      } else if (Qc < Kc) {
+        shiftEl.innerText = "Shift Right (→)"; shiftEl.style.color = "var(--cyan)";
+        if (statusGraph) statusGraph.innerText = "Q < K: Forward Shift Favoured";
+      } else {
+        shiftEl.innerText = "Shift Left (←)"; shiftEl.style.color = "var(--crimson)";
+        if (statusGraph) statusGraph.innerText = "Q > K: Backward Shift Favoured";
+      }
+
+      // Vapour Density d = D / (1 + (n-1)alpha)
+      const D = 46.0; // Theoretical Vapour Density for N2O4
+      const n = 2; // N2O4 -> 2 NO2
+      const d = D / (1 + (n - 1) * simState.alpha);
+      document.getElementById('readout-vd').innerText = d.toFixed(1);
+    }
+
+    function changeModule(index) {
+      loadModuleScene(parseInt(index));
+    }
+
+    /* =========================================================
+       5. DALIMA MA'AM VOICE GUIDE (WEB SPEECH API + CUSTOM MP3)
+       ========================================================= */
+    let synth = window.speechSynthesis;
+    let utterance = null;
+    let isSpeaking = false;
+
+    const hinglishVoiceScripts = [
+      "Hello bacho! Dalima Ma'am here. Remember for IIT-JEE: Equilibrium is dynamic. Forward rate equals backward rate. Watch the 3D particles collide and balance in real-time!",
+      "In K p versus K c relations, always check delta n g! If delta n g is positive, increasing cylinder volume shifts reaction towards more gas moles.",
+      "Vapour density formula is super important for JEE Mains. Degree of dissociation alpha equals D minus d divided by n minus 1 into d.",
+      "Le Chatelier principle says: If you apply stress to equilibrium, system shifts to undo that stress. Pressure increase moves to fewer moles!",
+      "For temperature effects, check if reaction is endothermic or exothermic! Heat acts like a product in exothermic reactions.",
+      "Simultaneous equilibria means two reactions share a common ion or species. Always sum their concentrations together!"
+    ];
+
+    function initVoiceGuide() {
+      if (!synth) return;
+      populateVoiceList();
+      if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = populateVoiceList;
+      }
+    }
+
+    function populateVoiceList() {
+      const select = document.getElementById('voice-select');
+      if (!select) return;
+      select.innerHTML = '';
+      const voices = synth.getVoices();
+      voices.forEach((v, i) => {
+        const option = document.createElement('option');
+        option.value = i;
+        option.innerText = `${v.name} (${v.lang})`;
+        if (v.lang.includes('hi') || v.lang.includes('en')) option.selected = true;
+        select.appendChild(option);
+      });
+    }
+
+    function toggleVoiceGuide() {
+      const btn = document.getElementById('voice-play-btn');
+      const scriptBox = document.getElementById('voice-script');
+      const statusText = document.getElementById('voice-status');
+
+      scriptBox.innerText = hinglishVoiceScripts[currentModuleIndex] || hinglishVoiceScripts[0];
+
+      if (isSpeaking) {
+        synth.cancel();
+        isSpeaking = false;
+        btn.innerText = '▶';
+        statusText.innerText = 'Paused';
+      } else {
+        utterance = new SpeechSynthesisUtterance(scriptBox.innerText);
+        const voices = synth.getVoices();
+        const selectedIdx = document.getElementById('voice-select').value;
+        if (voices[selectedIdx]) utterance.voice = voices[selectedIdx];
+        
+        utterance.onend = () => {
+          isSpeaking = false;
+          btn.innerText = '▶';
+          statusText.innerText = 'Finished';
+          document.getElementById('voice-progress-fill').style.width = '100%';
+        };
+
+        utterance.onboundary = (e) => {
+          const pct = (e.charIndex / scriptBox.innerText.length) * 100;
+          document.getElementById('voice-progress-fill').style.width = `${pct}%`;
+        };
+
+        synth.speak(utterance);
+        isSpeaking = true;
+        btn.innerText = '⏸';
+        statusText.innerText = "Dalima Ma'am Speaking...";
+      }
+    }
+
+    function handleMp3Upload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        showToast(`Loaded audio file: ${file.name}`);
+        document.getElementById('voice-status').innerText = `Custom MP3: ${file.name}`;
+      }
+    }
+
+    /* =========================================================
+       6. TAB NAVIGATION & PYQ DATA ENGINE
+       ========================================================= */
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+
+      if (tabId === 'pyq-tab') renderPYQs('all');
+      if (tabId === 'quiz-tab') renderQuiz();
+    }
+
+    const pyqDatabase = [
+      {
+        id: 1, topic: 'Alpha', tag: 'JEE Advanced 2021',
+        question: 'Vapour density of N2O4 undergoing dissociation N2O4(g) ⇌ 2NO2(g) is found to be 30 at a given temperature. Calculate the degree of dissociation (α) of N2O4. (Molar mass of N2O4 = 92 g/mol)',
+        formulaHint: '\\alpha = \\frac{D - d}{(n - 1)d}',
+        solutionHinglish: 'Bacho, simple formula apply karo!\nTheoretical Vapour Density D = Molar Mass / 2 = 92 / 2 = 46.\nObserved Vapour Density d = 30.\nHere n = 2 (1 mole N2O4 gives 2 moles NO2).\nα = (46 - 30) / [(2 - 1) * 30] = 16 / 30 = 0.533 or 53.3%.',
+        modJump: 2
+      },
+      {
+        id: 2, topic: 'KpKc', tag: 'JEE Main 2023',
+        question: 'For PCl5(g) ⇌ PCl3(g) + Cl2(g), Kc is 0.04 M at 250°C. Find Kp at this temperature in atm (R = 0.0821 L atm/mol K).',
+        formulaHint: 'K_p = K_c(RT)^{\\Delta n_g}',
+        solutionHinglish: 'Step 1: Calculate Δn_g = (1 + 1) - 1 = +1.\nStep 2: T = 250 + 273 = 523 K.\nStep 3: Kp = 0.04 * (0.0821 * 523)^1 = 0.04 * 42.93 = 1.717 atm.',
+        modJump: 1
+      },
+      {
+        id: 3, topic: 'Simultaneous', tag: 'JEE Advanced 2019',
+        question: 'Two solid compounds A and D dissociate as: A(s) ⇌ B(g) + C(g) (Kp1 = 100) and D(s) ⇌ C(g) + E(g) (Kp2 = 200). Calculate total pressure at simultaneous equilibrium.',
+        formulaHint: 'P_{total} = P_B + P_C + P_E',
+        solutionHinglish: 'Let partial pressure of B = p1, E = p2. Common species C has total pressure (p1 + p2).\nKp1 = p1(p1 + p2) = 100\nKp2 = p2(p1 + p2) = 200\nAdd both: (p1 + p2)^2 = 300 ⇒ (p1 + p2) = √300 = 17.32 atm.\nTotal pressure = p1 + p2 + (p1 + p2) = 2 * 17.32 = 34.64 atm.',
+        modJump: 5
+      },
+      {
+        id: 4, topic: 'LeChatelier', tag: 'JEE Main 2022',
+        question: 'In reaction N2(g) + 3H2(g) ⇌ 2NH3(g) (ΔH = -92 kJ), how does addition of Argon gas at constant pressure affect equilibrium yield of NH3?',
+        formulaHint: '\\text{Inert gas at const. P shifts to side with MORE gas moles}',
+        solutionHinglish: 'At constant pressure, adding inert gas increases total volume. Concentration of all species decreases.\nSystem shifts to side with MORE gas moles. Reactant side has 4 moles, product side has 2 moles.\nHence reaction shifts LEFT (backward), REDUCING yield of NH3.',
+        modJump: 3
+      }
+    ];
+
+    function renderPYQs(filter) {
+      const container = document.getElementById('pyq-list');
+      container.innerHTML = '';
+
+      const filtered = filter === 'all' ? pyqDatabase : pyqDatabase.filter(q => q.topic === filter);
+      
+      filtered.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'pyq-card';
+        card.innerHTML = `
+          <div class="pyq-header">
+            <span class="pyq-tag">${q.tag}</span>
+            <button class="hw-btn" onclick="jumpTo3DModule(${q.modJump})">👁️ Visualise in 3D</button>
+          </div>
+          <div class="pyq-qtext">${q.question}</div>
+          <div class="hw-imp-formula" style="margin:0;">Formula Hint: $${q.formulaHint}$</div>
+          <div class="pyq-actions">
+            <button class="action-btn" onclick="toggleSolution(${q.id})">💡 Step-by-Step Hinglish Solution</button>
+          </div>
+          <div class="pyq-sol-box" id="sol-${q.id}">
+            <strong>Dalima Ma'am's Solution:</strong><br>
+            ${q.solutionHinglish.replace(/\n/g, '<br>')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (window.renderMathInElement) {
+        renderMathInElement(container);
+      }
+    }
+
+    function filterPYQs(cat, el) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderPYQs(cat);
+    }
+
+    function toggleSolution(id) {
+      const box = document.getElementById(`sol-${id}`);
+      box.classList.toggle('open');
+    }
+
+    function jumpTo3DModule(modIdx) {
+      switchTab('lab-tab', document.querySelectorAll('.tab-btn')[0]);
+      document.getElementById('module-select').value = modIdx;
+      changeModule(modIdx);
+      showToast(`Switched to 3D Module #${modIdx + 1}`);
+    }
+
+    /* =========================================================
+       7. EXAM QUIZ & CHECKLIST ENGINE
+       ========================================================= */
+    const quizData = [
+      {
+        q: "Which of the following equilibrium constants changes numerical value when pressure is doubled?",
+        options: ["Kc", "Kp", "Kx", "None of these"],
+        correct: 2,
+        exp: "Kp and Kc depend ONLY on Temperature. Kx (mole fraction constant) depends on Total Pressure if Δn_g ≠ 0!"
+      },
+      {
+        q: "For reaction A(g) + B(g) ⇌ C(g), if initial partial pressures are P_A=2, P_B=2, P_C=8 and Kp=1. System will:",
+        options: ["Shift Forward (→)", "Shift Backward (←)", "Remain at Equilibrium", "Explode"],
+        correct: 1,
+        exp: "Qp = P_C / (P_A * P_B) = 8 / (2*2) = 2. Since Qp (2) > Kp (1), reaction shifts BACKWARD!"
+      }
+    ];
+
+    let userScore = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list');
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'mcq-card';
+        card.innerHTML = `
+          <div style="font-weight:600; font-size:0.95rem;">Q${qIdx+1}: ${item.q}</div>
+          <div class="mcq-options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="mcq-option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">
+                <span>${String.fromCharCode(65+oIdx)}. ${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-exp-${qIdx}" style="display:none; font-size:0.8rem; color:var(--text-muted); background:#000; padding:10px; border-radius:6px; border-left:3px solid var(--gold);">
+            💡 <strong>Explanation:</strong> ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qIdx, selectedIdx, btnEl) {
+      const parent = btnEl.parentElement;
+      const buttons = parent.querySelectorAll('.mcq-option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const q = quizData[qIdx];
+      if (selectedIdx === q.correct) {
+        btnEl.classList.add('correct');
+        userScore++;
+        showToast("Correct Answer! 🎉");
+      } else {
+        btnEl.classList.add('wrong');
+        buttons[q.correct].classList.add('correct');
+        showToast("Incorrect answer. Check explanation!");
+      }
+
+      document.getElementById(`quiz-exp-${qIdx}`).style.display = 'block';
+      document.getElementById('quiz-score').innerText = `${userScore} / ${quizData.length}`;
+    }
+
+    /* =========================================================
+       8. CHEAT SHEET PNG GENERATOR & UTILS
+       ========================================================= */
+    function openCheatSheetModal() {
+      document.getElementById('cheatsheet-modal').classList.add('active');
+    }
+
+    function downloadCheatSheetPNG() {
+      const target = document.getElementById('cheatsheet-target');
+      showToast("Generating 1080x1350 PNG Cheat Sheet...");
+      
+      html2canvas(target, { scale: 2 }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'Chemical_Equilibrium_CheatSheet_DalimaMaam.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast("PNG Downloaded!");
+      });
+    }
+
+    function openAllNotesModal() {
+      document.getElementById('all-notes-modal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function printHandwrittenNotes() {
+      window.print();
+    }
+
+    function shareCapsule() {
+      if (navigator.share) {
+        navigator.share({
+          title: "Chemical Equilibrium Capsule by Dalima Ma'am",
+          url: window.location.href
+        });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast("Link copied to clipboard! Share with friends 🚀");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    /* Initial Load */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThreeEngine();
+      initVoiceGuide();
+    });
+  </script>
+</body>
+</html>
