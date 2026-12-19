@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Wave Optics · 3D Chapter Capsule | IIT-JEE Physics · A Stem Lounge</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<!-- KaTeX CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/contrib/auto-render.min.js"></script>
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<style>
+/* CSS Reset & Variables */
+:root {
+  --bg-obsidian: #09070c;
+  --bg-panel: #130f18;
+  --bg-card: #181322;
+  --bg-stage: radial-gradient(circle at center, #181228 0%, #0b0814 100%);
+  --gold: #e2a93b;
+  --gold-glow: rgba(226, 169, 59, 0.25);
+  --crimson: #9b1d2c;
+  --cyan: #38bdf8;
+  --emerald: #4ade80;
+  --magenta: #c2185b;
+  --royal: #0284c7;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-dark: #2a2238;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  max-width: 100vw;
+  line-height: 1.5;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0b0812; }
+::-webkit-scrollbar-thumb { background: #332644; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Header */
+.official-header {
+  background: #000000;
+  border-bottom: 1px solid #1f1a28;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-titles {
+  display: flex;
+  flex-direction: column;
+}
+.faculty-sig {
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: var(--gold);
+  line-height: 1;
+}
+.sub-tag {
+  font-size: 10.5px;
+  color: var(--cyan);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.track-badge {
+  background: rgba(155, 29, 44, 0.25);
+  border: 1px solid var(--crimson);
+  color: #ff8595;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+.study-btn {
+  background: linear-gradient(135deg, var(--gold), #b87c1e);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+  white-space: nowrap;
+}
+.study-btn:hover { transform: scale(1.03); }
+
+/* Navigation Tabs */
+.main-nav {
+  display: flex;
+  background: #110c1a;
+  border-bottom: 1px solid var(--border-dark);
+  padding: 6px 12px;
+  overflow-x: auto;
+  gap: 8px;
+  scrollbar-width: none;
+}
+.main-nav::-webkit-scrollbar { display: none; }
+.nav-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.nav-tab-btn.active {
+  background: #231936;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Main Container Layout */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* 3D Lab Layout Grid */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* 3D Viewport Column */
+.viewport-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Module Selector Tabs */
+.module-tabs-wrapper {
+  background: #0f0a17;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-dark);
+  overflow-x: auto;
+  display: flex;
+  gap: 6px;
+}
+.module-pill {
+  background: #1a1424;
+  border: 1px solid #2d243a;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.module-pill.active {
+  background: var(--crimson);
+  border-color: #ff6b7e;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(155,29,44,0.4);
+}
+
+/* Camera Bar Above Canvas */
+.camera-toolbar {
+  background: #161022;
+  border-bottom: 1px solid var(--border-dark);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cam-btn-group {
+  display: flex;
+  gap: 4px;
+}
+.cam-btn {
+  background: #241a33;
+  border: 1px solid #372b4c;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.cam-btn:hover {
+  background: #34264a;
+  color: var(--gold);
+}
+
+/* Canvas Stage */
+.canvas-holder {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+  background: var(--bg-stage);
+  touch-action: none;
+}
+#three-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* On-Stage Overlay Badges */
+.stage-hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hud-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(11,8,18,0.85);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border-left: 3px solid var(--cyan);
+}
+.hud-sub {
+  font-size: 11px;
+  color: #cbd5e1;
+  background: rgba(11,8,18,0.7);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Ultra-Compact Parameter Bar */
+.telemetry-strip {
+  background: #0f0b18;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 40px;
+}
+.param-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: #191224;
+  border: 1px solid #2d223f;
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #cbd5e1;
+}
+.param-pill b {
+  color: var(--gold);
+}
+
+/* Graph Canvas Strip */
+.graph-section {
+  padding: 10px 14px;
+  background: #110d1c;
+}
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.graph-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+#companion-graph {
+  width: 100%;
+  height: 160px;
+  background: #090610;
+  border: 1px solid #231b30;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Right Sidebar */
+.sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 1. Lab Controls Card */
+.sidebar-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.card-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-dark);
+}
+.card-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.control-row {
+  margin-bottom: 12px;
+}
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+.control-val {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--gold);
+}
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  background: #251b34;
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(226,169,59,0.8);
+}
+.toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.toggle-btn {
+  background: #1c152a;
+  border: 1px solid #332649;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.15s;
+}
+.toggle-btn.active {
+  background: rgba(226,169,59,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* 2. White Paper Notes Card */
+#hw-notes-card {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid var(--magenta);
+  border-radius: 8px;
+  padding: 18px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.notes-brand-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  border-bottom: 2px dashed #cbd5e1;
+  padding-bottom: 8px;
+}
+.notes-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notes-head-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+.notes-sec-heading {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 19px;
+  color: var(--magenta);
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+.notes-body p {
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+.notes-body ul {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+.notes-body li {
+  margin-bottom: 4px;
+}
+.key-term {
+  color: var(--royal);
+  font-weight: 600;
+}
+.def-box {
+  background: #f0fdf4;
+  border-left: 3px solid #16a34a;
+  padding: 6px 10px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #14532d;
+  border-radius: 0 4px 4px 0;
+}
+.imp-formula-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  color: #92400e;
+}
+.formula-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #b45309;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.exam-tip-box {
+  background: #fff7ed;
+  border: 1px dashed #f97316;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 13.5px;
+  color: #9a3412;
+}
+.faculty-signature-line {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+.fac-sig-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #b91c1c;
+}
+.notes-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.notes-action-btn {
+  flex: 1;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.15s;
+  text-align: center;
+}
+.notes-action-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* 3. Prateek Sir Voice Guide Card */
+.audio-card {
+  background: linear-gradient(135deg, #1b1226, #120c1c);
+  border: 1px solid #36254c;
+}
+.audio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.audio-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.audio-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+.audio-play-btn:hover { transform: scale(1.06); }
+.audio-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #2b1f3c;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.audio-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #ff6b7e);
+  transition: width 0.2s linear;
+}
+.voice-script-box {
+  background: #0f0a17;
+  border: 1px solid #281d38;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+  max-height: 80px;
+  overflow-y: auto;
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+/* 4. Stem Lounge Quote & Share Card */
+.share-card {
+  background: #150f21;
+  border: 1px solid #2e2144;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #e2e8f0;
+  margin-bottom: 10px;
+}
+.share-btn {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* PYQ Numericals Lab Tab */
+.pyq-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+}
+.filter-chip {
+  background: #171122;
+  border: 1px solid #2e2340;
+  color: #94a3b8;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.filter-chip.active {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.pyq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 14px;
+}
+.pyq-item-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+.pyq-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.pyq-badge {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.pyq-topic {
+  font-size: 11px;
+  color: #a78bfa;
+}
+.pyq-question {
+  font-size: 13.5px;
+  color: #f1f5f9;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.pyq-hint-box {
+  background: #110d1c;
+  border-left: 3px solid var(--gold);
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #fde68a;
+  margin-bottom: 10px;
+  display: none;
+}
+.pyq-solution-box {
+  background: #0d0917;
+  border: 1px solid #271a3d;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  margin-top: 8px;
+  display: none;
+  line-height: 1.6;
+}
+.pyq-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.pyq-btn {
+  flex: 1;
+  background: #1d162a;
+  border: 1px solid #332649;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+}
+.pyq-btn:hover { background: #281e3a; color: var(--gold); }
+.pyq-jump-btn {
+  background: rgba(155, 29, 44, 0.25);
+  border: 1px solid var(--crimson);
+  color: #ff99a6;
+}
+
+/* Exam Quiz Tab */
+.quiz-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+.quiz-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.quiz-opt {
+  background: #181125;
+  border: 1px solid #2e2243;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.quiz-opt:hover {
+  background: #251b38;
+}
+.quiz-opt.correct {
+  background: rgba(74, 222, 128, 0.2);
+  border-color: var(--emerald);
+  color: #86efac;
+}
+.quiz-opt.incorrect {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+.score-widget {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 16px;
+  position: sticky;
+  top: 70px;
+}
+
+/* Modal for All Notes */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 16px;
+}
+.modal-paper {
+  background: #ffffff;
+  color: #1e293b;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 24px;
+  position: relative;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f1f5f9;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 900px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .canvas-holder {
+    height: 52vh;
+    min-height: 360px;
+  }
+  .quiz-container {
+    grid-template-columns: 1fr;
+  }
+  .score-widget {
+    position: static;
+  }
+  .notes-brand-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+</style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><style id="asl-layout-guard-v2">*, *::before, *::after { box-sizing: border-box !important; }html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin-left: 0 !important; margin-right: 0 !important; }main, section, aside, article, header, footer, nav, div { min-width: 0; }header, main, section, aside, #sidebar, .sidebar, #hw-notes-card, .card, .side-card { max-width: 100% !important; }canvas { max-width: 100% !important; }#hw-notes-card, .hw-body, .hw-tip-box, .hw-imp-box { overflow-wrap: break-word !important; word-wrap: break-word !important; }header img { max-height: 40px !important; width: auto !important; max-width: 60vw !important; object-fit: contain !important; }@media (max-width: 1024px) { main, .lab-grid, .main-grid, .container, .layout, .workspace, .grid-layout { grid-template-columns: minmax(0, 1fr) !important; } }</style></head>
+<body>
+
+<!-- Header -->
+<header class="official-header">
+  <div class="header-left">
+    <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory" style="height:36px;width:auto;display:block;background:#000000;">
+    <div class="header-titles">
+      <span class="faculty-sig">By Prateek Sir</span>
+      <span class="sub-tag">Wave Optics · 3D Capsule</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="track-badge">IIT-JEE ADVANCED</span>
+    <a href="https://astemlounge.com/study-check" target="_blank" class="study-btn">Study Check</a>
+  </div>
+</header>
+
+<!-- Main Navigation -->
+<nav class="main-nav">
+  <button class="nav-tab-btn active" onclick="switchMainTab('lab')">⚛ 3D Interactive Lab</button>
+  <button class="nav-tab-btn" onclick="switchMainTab('pyq')">⚡ PYQ Numericals Lab (8)</button>
+  <button class="nav-tab-btn" onclick="switchMainTab('exam')">🎯 Exam PYQs & Checklist</button>
+  <button class="nav-tab-btn" onclick="generateCheatSheet()">📥 1-Click Formula Sheet (HD)</button>
+</nav>
+
+<main class="app-container">
+
+  <!-- TAB 1: 3D INTERACTIVE LAB -->
+  <section id="tab-lab" class="tab-content active">
+    <div class="lab-grid">
+      
+      <!-- 3D Viewport Column -->
+      <div class="viewport-card">
+        <!-- 7 Subtopic Pills -->
+        <div class="module-tabs-wrapper">
+          <button class="module-pill active" onclick="loadModule(0)">1. Huygens Principle</button>
+          <button class="module-pill" onclick="loadModule(1)">2. Standard YDSE</button>
+          <button class="module-pill" onclick="loadModule(2)">3. Thin Film Shift</button>
+          <button class="module-pill" onclick="loadModule(3)">4. Thin Film Interference</button>
+          <button class="module-pill" onclick="loadModule(4)">5. Single Slit Diffraction</button>
+          <button class="module-pill" onclick="loadModule(5)">6. Rayleigh Criterion</button>
+          <button class="module-pill" onclick="loadModule(6)">7. Polarization & Malus</button>
+        </div>
+
+        <!-- Camera Preset Toolbar -->
+        <div class="camera-toolbar">
+          <div class="cam-btn-group">
+            <button class="cam-btn" onclick="setCameraView('iso')">3D Iso</button>
+            <button class="cam-btn" onclick="setCameraView('front')">Front</button>
+            <button class="cam-btn" onclick="setCameraView('top')">Top</button>
+            <button class="cam-btn" onclick="resetCamera()">Reset</button>
+          </div>
+          <div class="cam-btn-group">
+            <button class="cam-btn" id="anim-toggle-btn" onclick="togglePlayPause()">⏸ Pause</button>
+            <button class="cam-btn" onclick="toggleLabels()">Labels: ON</button>
+          </div>
+        </div>
+
+        <!-- Canvas Holder -->
+        <div class="canvas-holder" id="canvas-container">
+          <div class="stage-hud">
+            <span class="hud-title" id="hud-module-title">YDSE Interference Engine</span>
+            <span class="hud-sub" id="hud-module-sub">Real-time Phase Superposition & Wavefronts</span>
+          </div>
+          <canvas id="three-canvas"></canvas>
+        </div>
+
+        <!-- Ultra-compact Parameter Bar -->
+        <div class="telemetry-strip" id="telemetry-bar">
+          <!-- Dynamically filled -->
+        </div>
+
+        <!-- Companion Graph Canvas -->
+        <div class="graph-section">
+          <div class="graph-header">
+            <span class="graph-title" id="graph-heading">Screen Intensity Profile $I(y)$</span>
+            <span style="font-size:11px; color:#94a3b8; font-family:'JetBrains Mono';">Real-Time Wavefront Superposition</span>
+          </div>
+          <canvas id="companion-graph" width="800" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- Right Sidebar Column -->
+      <aside class="sidebar-col">
+        
+        <!-- #1 Lab Controls Card -->
+        <div class="sidebar-card" id="controls-card">
+          <div class="card-header-bar">
+            <span class="card-label">⚙ Lab Controls</span>
+            <span style="font-size:11px; color:var(--gold); font-family:'JetBrains Mono';">Interactive Mode</span>
+          </div>
+          <div id="dynamic-controls">
+            <!-- Dynamic Controls inserted by active module -->
+          </div>
+        </div>
+
+        <!-- #2 Clean White-Paper Notes Card -->
+        <div id="hw-notes-card">
+          <div class="notes-brand-bar">
+            <div class="notes-brand-left">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAABXCAYAAAAUJSsTAAAYBUlEQVR42u2ceXiV1bX/P3u/7xmSkzMkIQFkJgbCIPMkMitCKYoVvPrjIlZah6u3Vmn11lqr1nq9tnVoa7W1Tm1pa1uVKlhEEMSIyixTGMIUwpyQnJOTnJzpfdfvjxMCkVELGknW8+SB5znn3edd67vXvPZWNCGS6q1CpIxkcAdmq/4oX3fVGN5Lnc8CTx5YQ6JsE8nQLiRShh0NouwYyWiIrK89i25zWTMIZ13wofUSK1lCYt9yrIrtSKI6xaA2UdoEwwlWDJ3dHe/4lxsN7+cFCIniV6R250Kssg2QjKANJ8pwgTYQARAQQSmNFasiY+SDODpe1QzC2aDout9IdOs/oeYQaBNtuhFl1AndPp5VOw4ZF+Cf9M9Gxbf+SpqdyjUSemuq1K7+HToeRrv9KEc6oupkexwAoJTGTkZxdx7b6Pgxv2oAWHsXSOW//gtDEhhpmYhtgW2BMsBOYMcjaKcH1Kf2lyTB6cOZN67R8fSV0gQpXy6h9+7HVApMD2InQSmUUkgshLgCpPWehnL7Qayj1lZp7EQUs1UfVPqFqkmAIJVrJfTOTRLf/JJITbGcrXWDhQ9hiIVoR0rIygArhpWI4uxyJYHJbytXhzFYtcHUZ0idN1DYYpPWaWyj3FznZFdIxWqpfPMGtNKI04vZqg/p+VdgtB33uX8vsvwRiRf9DZ2WidhJlDawo2Hwt8U3eCa69Wglsd0S/Oc30cnqVDgqkoJAkogrgH/y240yEDknmqCy+intvQDtzEAjWHuWEl50L1Vz/kNim1/8zJohNcUS3zYP7fIiYqOUwqoNYnQYSeCqOUq3Hq0Aqt75HjoeAsNdB0CdQ07U4mwzpNGa2XPmE4y0HMSKgdJoRwba6UFCO4kse4rQq+MkVvT8GYMRK56LJKrAcKDsBMl4lPTBd+Ad9VT9zg4v+m+Riq3g9NT5gzoAEUQ7cOeNb3ogaF/blONEIWIjYoPpwnAHIB4isvyXhOfPEInvOS0Y8T3L0I40JBnFwkHm+Mdxdfu2Kl+2QgBqV/9MrN1L0O5AKlKqV0kNyVqM7K6onCGqyYHgyOwM9qfidZEUGNqBkZaFdXA1VW/ditRsOSkQEt0lds1BlG1jm14CVzyLyh2p3v/WXeIOZGPvny+1a2eh3YE60I/NDRS2lcRz0X826qjvnIFgZnZGtIGioXzteASseMq2u3xQs5/Q23cisd0nBiJ8EIlWYjn9BMb/EuXtqeYMu0q6XXcVGV07q+B7j2K4PIg0fFxpEzsaxNlxDEa7CapJgqAy81AOLyIWKJXKYh3pZAz7HyS9BSRqUhGkIwOq91Cz7NcnTs4iB7BEERj9GMrXXc0fNUU6XDaMnLEjVdWiu0QngqAd9eHoEQAkHgZ/B9JHPNToSzPnDoS0Tkr72oKVSIWJ2sCOHMYM5OGf8CziuQAS1YCgnF4Sez9Gancepw1Gq/5kff0FVE5/tXTGnXI5WfR68PvK2rNQkqVL0E7vMY5YpTQgVoVktMY/9hco5aXJggDgbDMA24qlnDNgaIOqwodRrvbK/42/KgJ5EK9GGU5UPERyz4fHg+lqq3ROP7X5F7+VLq++ReTZmSkrtepZDMOoT8fQBkpsrNoKdMu++CfNUsrT9StRoDynILg6jUEZaSjsVNzuSMeu2EFsw29EKS++iS8o8bZFklGUNontW3XCdfa9OU8CP/kppTOm4ulWoKJFLwnB7SinB4UCO4kdDWFpJ56B38E37kWldOZXphxzzndKeMHNYh1YiXJ4UkBYccwW7Yjm3kXtYZM2l7ak8q/TMCSCbjUI72W/a/BO4Q0bxRh3E2n+TFTRW0okSPAvE0VbYQSVcgXeNrg6jsbdbTIqrdNXrjx/zgt4nl7TEZHUjkVQDjex/cVktQlzcNkq2J+dFRh1N1ZtGOVIO+75jJt+QW14H8W3TU5FVweLxMzOw7hgCM78K/GNfoTA1W+ptH7fV40FAImVilRvTv1FS+RL1wSA2mU/leimVzDSWiBiIbEw7i6jcbX9YY9ljz+9cchTD6nQm1PE9OTiufSZ+nd67+qbpc/Cd/D3GY96/7eNeoeLhIlv/ofES97HCu1CrERq02kHyh3A8HfAmdsLR6u+qOz+6gsHAaBq4a1ilxai0rNRYpNI2mRP+1CtfuhJaTdqKC36O4ntXoe7+w0KoPTVOZI540do4MDT99F5+n80WhCsPfOl6uMnUDWHUKYDZTjrwnJA7FQSacWxxQLDjfa1w9V2CK78iShvN/WFMhb5+GGJbZ2NNp3YyTiBrz0GXKLev/teGfnyLxu8i/S/XqLb1+DuNaxRa4FVOk9CC76P1hqUI5UXkepno0gNGZhpx+x5OwWIFQftwnnhxC+2qZM+5H7lv/Tn4G2HHa2getO7qJx0TLeL8Nq19bZz3f0/l5riNVi2Ysc3RzReExQpkdCK3+Bq3RN3weVk9P463n6T8fS6GmfeOJwdL8doUQB2MhWUiJX613BjODNAEpiB9l98e1O3uVQBRDf8Toz01gC0G3MJO/75bsp/bN8mxvBb0NqNcWE38mZMbbRaoNI71L9b9ZYtUrn3EPHqWuJxRf6UsSk+1/1KomWbUQ4jZZ60AckoFgbekT/BbD9RNY5ooqKKxTd9X8a89pwqvOZWGTD/IyxsSu75Nj1+9N0G71izbavsnLOI6O79JIJhrOoakrEEdiJZX7oQW3B6M3C28IMoDKcDlMJ0mKAVOExsbWA4TLShMZwmDnca2jARp4HpdqWeOWJCFNiJJFZtlFhliNihCiL7DxLeuY/LjVzmRncT6NuTlkMHk9urE86MEIRWktizBDu8H226jpZTYlXYnpYERj6MajFQfaGO+XS04r7HJLdXAbk3/x8uNMk0N45NbyiVmYGUHhiwYdYrK3ou2020cDmJRDkKUGhAn8CmpsJhGzuVS9TXlY5WdaU+QrfrhKDrv6XQKEw0qm6NBEkiJKnFQnAQIOuCniwd2JZO115Fm4ljVGozvSOxLfOIl65KTfsZ7lSHD4USwYpVYbYZRMbw+1Huo1rUaECIbN8urgkzUYcOU2NVsHn6Nxj49CNq+Z33SZ+/LyVWfQAnaZh40A5HnSDl07L9lO1TJ2VSGsCV6sBhakjaSDxKgggJEhh4cOe24u3MJP6eXcgZ2pdWwwbg7ZaaY5XISokVzSO6oxC7ej/adKAc6aldj6CwkXgEWztIu2ga7l7/rb6UPOFMqPjpFyXnh/+H39mOuETYcMN4+q3ZT2jVu/jIRTmciGXXRR8apTVKK7CPQHEmjbpjtEI42gBSBgmJECOMxounbXsWd0yj5YhBtBzaj+zefZTyZxwPZFWxVC68Bzm8HtORdnT2SWwQC7GsVM2sZS+8A+9AZQ9QX1qydia0cMxUuWTVRpwqgAJidg0acBpebDtRt101WmtsK06cGpLEAOOYxP/Mgz2FgcaNQqGJ4OwzkM1X9aXl0H5kDRn8meRi7V8k0R0LsUI7kURtyo04vZi+DjjbDcdsd+oBh8bhmA9W+BO9rwkakVpQZv04i1IqNdwFaMOBZUWoJYwrvTVLugZoNXoI/u75ONPTEcuus0sqZVpOxJ0ADhNMhcPpxJHlx44m8N/4EGRmoQpfOm+n1E9LW371vFT5CkSyR4vlG9bwzz9CbP8ICfu6i/ScLBv/90mRvQcLzmqRcf1GOezrIZuf+r0AJEsXyRfJf6NAfv7FV8mIjTtxGQHEOtqoV9pA7Di1xNh049cY8PAPlfJ5Upv60MdSu+cjkoeLkWgl2pmBkd0Nd5tB6NbDPjNfhwvXSPoNDyNzv4e181GS4TiBMQ+icoeq8x6Ems1bRF88A5etOLZNrJSBLbUkvB4OP3sPba/8Wioaqd4u1Ut/RnzfUpSdQGsDTFcqxLQToJ3orHzS8ifg7HL9GfEnVhWUFcrejyKse2YB416eRvX7M7GTmsC4J1G5l6jzGoQNDz0hHR5/jgxHa+xE4ogKgEpi+dKofuVRsoYOOjpftPgusSs/wRVog21rrIQgkbJUT1mbKLGRZBTbiqP97Unvfi2OLtPU6SqgFX8YJb6CAZRuaMuBLV76Xhsltv4PqKwC/JNmn1M5felT2T3eKybOEcdaF+NoTdgKU/nYPXQ4BgAA7+gnlQSrqCwuFjPDxttSUb3iaeyywylHLpKab3J6UDUHCS3+EYmSueLoMPGkglTKS+TD+wive4VWF3QkLasf8bAD7fZhhXZhlcwV4xTPf6U1oeLD5eIcfxvp2lMfBSnDJGqVs2zEQEbPPRqtHJi/UHbNXkxw0zac7gPkdI6Q3dOJJ4u62dS6iQulU/NG8RrETCNj4HdwXHjtafmU2h0SfOtWVE0ZpicdK2GjlInEqzE7jMYz8onzE4Tlt98n3f40mwxHy5QpUhqwSDrAuXmuoVpk2lt/86LkPzeX0M79+EemU9q3guweXnQ6WDEbKyH1ZxEU1Jsio1VfvENmovy9zphHqfhEQkvuR0K7U2ccDBMlFuLIwD95/jmT1Zd6PmFg4Q5ceLCTdbmAqYlIOVtvn0w0VGnJqOmSce99vNfeg2vNX2DWDwn09RKPBolWVGFFE6ns1IoisTBWvAYy8/COeAjfuJfVZwEAQGX1UYFvzFHu3tMRMw07GsJO1GIFS7D3LpTzThP2vjlPfNPuwWNkI1ay/m0sU1g79VL6vrGUaDRM8Lc/pu3VR+2xRHZKYvcHJMrWkQxuh1gI5crCzC7A1XE0xgVjzgpPIiGsXYslvn8VVm0FGUPuQnnOzQGTLw2E9yffLAMWfojbbIEkkvUprdZOauyDuFu0JfLGk/gu6nHeZ7FfCoMSrMbqdY2oYBCU4+hBP6VBJ0mmmURef5LMIf2bRBnhc/mE/e+8K0uuniFLr/+OlL7x1me2lTv+PlsiwRK04W5w0lJrTY0VYu8jtzUZAD6zJuye/aZsfPwFhq8rQZPERkhisaxXN8Z9cOYJzYLh18iwtVtxGZn1/iAVmpax8vLhjHj1t02qkHZGzJa88rq0n/Ue1e8vwomJU/tTdXOdatlVxLZT9uAPKJh5y2nXixRvEWPIDMykOqazohGVBH8Gxup/KJXtb1IFzFNmzLv/9rq0++Miqm9+gDgmGUaLVC/EtlMNEQtEC36dQ9aswjP6we2z5tAhcRiHozVSV6bQ2qDaOsSOaZPo3cQAOKUmLJ70LemzuJB0MnAavrpWogIrWfd/gyN9RW04qLYOUv7U/XSa8f9OXacZfovE167C1J66Q+AaJAFZmeh1/6ivkjYlOqFjlr3lHQcvLiJgtMZh+FJWw7KIWGXEsCE9HVFWPYS22DiVm46zPjjlj5UvWSo1a5fjOAIAoExNLSFWjOlOUwTgpCCoNi12pRV0IWGFQCBilRMlwcqxQ4i9+2tKf34LUalCKaMOBQun9hFeuYQ9s08eLRX/4XUghjKO+VlLABd50yfRVOmkIereH0wh5nIRUwlWjh1EfNEzjHrtBRUY2F91vH6K8gwcSULCKG3UpVmCA5ONj/3+pD82pHAnbrz1ZQq0JmnX4CnoQ86o4aoZhE9R26uvUObHf8H66HlGvfaiCgxoGLfvmj6MuMRQdfNjYlm4tJ+hRbsoW7TkOG0o+fNrEj64BcNIq88NtGEQI8LqYR1pynTKZC0tL09lFHQ74Q7tdMN1KiO/Hwm7BvSRxrrCwGL9CbRh2x9nYyrdYDBFkhYKD52vm9gMwuelzdcNISrhet8gVhK3zmTQsq0E16yRo47+UP6wNXtx4as/a6y0QUKq8fQfQOag/qoZhM9J3e6+XXlzu2LbkaP3Cxka7Bo2PPp8/fc2/envW2PR1HTaEVVQhiZGhA3DO9PU6d/uJ6ye1J9aCaPNOm1IJklXmfRftJZIceqanW7zN+EiDbGkgSkydRadrp3QDMK/u0C/u2+7wJneEjsZr0u8QJkOkvEyNj/zF6o3Fkn1qqU4tO9oC1MbJCTMks6ZZPTooZpB+HdT7lYt9q+6rBe1EkSZqeXspIULL32X7mDVA7/CUNIgN0+ZolraTxlHM52l9mbPu2egtQcsu+HSiQQj1h/CKW7EPtYUJXA4suk4ZXwzAmcLBF/v3uqjQV2I2pUowwSxMXDA3jLkQDmKo40bZRjEpJrC/BZ4unRRzRCcxUb/RXd/GwuNkqOT/3Y0krpa51jzpTUJorRrNkVnH4TcsaPUB/ntiNshlGHUA/FpkmQCh9GCDpPGNkv/bIMAUHD7VOIkUPrEyyqdMkVLumSTnp/fbIrOBQg5Q/pgKj+STJwYBEOTJEruiAHNkj9XIHi82X20cqbmQdXxS4stGJhUbd3VLPlzBUJZ0YZPEnYl2nCc8L5qsW1ceBmx4VCz5M8VCOse+z0G9smP8ImNMlzUlG1n1cyHpFn8ZxmEtQ/8XAav3IRbHzPWeCIcrCQeowVdX5hD6atzmoE4GyDUFG+VJdfdKp2ffBmPI3C8Hijd0D8oDaJIw0mLW/6X4uf+2OSB+FxhohwOsX32m1Lyj7cYvvoAViyI25WDHYuQJILJsQ17wSKZyqDRWNRi4EhdNpuIUUOQj/p15aIf3Err8WNVkwehdsc2CReXQNLCmZuNPy9fqSwfANWbNsmBD1dROncRI9eXET20C4WBkzQsEkQJ43a2ZlHHDMbuDEOy7soZVxqqczusoiJAY1x4IVJ+mEhwB+m6FcphEo2VkwQ+6N6WLjdfR96MaU1vAu/AgsXyyaNPc1k52MEIsWAVMQ7jc7bC0aY12EKidD819j4UCQxcGLgBF65ANvNba1peejH97rwtsP7pl4KdnnqJjPQLCEW2UfKdWzGcJh0efx6FweZvfoPud1zPB/91L0OX7QDieFQWOBxE4xUkiOFt240VlxVw4dQrT3iwW8qDevvrb1r7FiwlWRXB3aYFrUcOptMN130lwVMlb7wlpfPe58LJ42g1tu6ijGAVVTt3iO+7TxP/ZAUJYoALT8duLGpt4O/VlaxuF+Lv2pms7j2UykzdPRpeu16MMd8iTaUTjYdwF/RALZ+l1j34hHR+4gU0JmsnX8bFLz2uAMre/0A2Pftnhi7eRDRShseRC0AiUUOUSkwySRs8iI/bucjskY8dS1D6r0UMXldCeiCXpX1a481rD0BF8TZMTwb97rudQK9e54cmbXvmZYn4B0ht9iVSOPV22TfvHTm1n6hCek+RZGCwxH2DxCq4QqqLigRgw8NPSdjXU+K+AbJg2JTj1qndsV0+uul7Evb1FiswTOzMUSI9r5Va38VS6esoQV8nqfb1lLCvQKT/dbLtmZNf/y97y/LPCwDWPfiElPhyZeHl10rok7WnjV6qNxWJTLxDYr5+YvkvFitvvFStXV//XPEvn0+dyM8eLbFWwyS8seiEa2564lmp9vWReOZgObTgPalcsUrW/vhnIl+/Q+L+oVLp6yQff+vu8z+aOjT/XdnnayvrH378tMxWLl8hH954p8RyRkjMN1CswFCJd7hUgivWNHh2+3OzpMrXXSTnUgn68sW+6GoJLlt1wvVX3vmAHPS1lJXf/XGDz8sLl8pHN86Uw77u8t41N53fQMTzvi4bfvLEKZmsLtokiybdIGFfX6ny5YnlGyZ29kiJ5FwsZe8tPe7Z3X99PXV3RYcJUvzrl0SumillvgL58KbviVRFjjcpfa8VO+/KE75D1br1Yg+YIh/eOPP8BOKTHz0mH910zymZK/3bmxL29ZFyXyuR9hNEhn1brOxRUu3rLkWPPn3CZ/fPW5jShPyr6z8/sHCxfHDTd2Xx9DtEdu65ooFZ+tkzUu7rIjWbNp30Xf41YrIU/+5P5x8QKx/4xSmZ2jt7rhzwtRO5/BbZ9twfRCpCVC5bIVW+niJ9p57cWe4v6xjPGSXxnFFSu337aQVXs2WLVAUGSWjF6lN+d9kPHhGpDDedhCK0eo0c9g2U9T9tCFT54kI56Gsvq+568JQCK7z2NjnoayX75rx9RrtX+k+X6BkA1qRIJtwpu1+ZfZxQyhYVykF/eyn506unDmFLD/auyh0gi8dPOyPBzp9wfTMADfzA/Hdl3zsnvogpsmWLHPb1kD2vvnFaoZUtWCKVvr5S/u6S0353+59fawbhM0VU7SfIxp88eUZCO/D2Qnl73NRmAZ9tWn7bvTJvyKQzFqyUHuwrZRX+ZsmdTX9RVmnGu00WORxqFsbnoLPSWVM5mcmt00dR9NKfm83Ml00VK1c1g/A56P8D2cgEQ735M30AAAAASUVORK5CYII=" alt="A Stem Lounge" style="height:26px;width:auto;">
+              <span class="notes-head-title">Prateek Sir's Classroom Board</span>
+            </div>
+            <span style="font-size:11px; font-weight:700; color:var(--magenta); text-transform:uppercase;">Core Concept Note</span>
+          </div>
+
+          <div class="notes-body" id="notes-content-body">
+            <!-- Injected per topic -->
+          </div>
+
+          <div class="faculty-signature-line">
+            <span class="fac-sig-text">~ Prateek Sir</span>
+          </div>
+
+          <div class="notes-btn-row">
+            <button class="notes-action-btn" onclick="openAllNotesModal()">📖 Open Master Notes</button>
+            <button class="notes-action-btn" onclick="window.print()">🖨 Print Notes</button>
+          </div>
+        </div>
+
+        <!-- #3 Prateek Sir Voice Guide Card -->
+        <div class="sidebar-card audio-card">
+          <div class="audio-header">
+            <span class="audio-title">🎙 Prateek Sir Hinglish Audio Guide</span>
+            <span style="font-size:11px; color:#cbd5e1;">AI Faculty Speech</span>
+          </div>
+          <div class="audio-controls">
+            <button class="audio-play-btn" id="voice-play-btn" onclick="toggleVoiceSpeech()">▶</button>
+            <div class="audio-progress-bar">
+              <div class="audio-progress-fill" id="voice-progress"></div>
+            </div>
+          </div>
+          <div class="voice-script-box" id="voice-script-text">
+            "Bachho, dhyan se dekho! Wave optics me optical path aur geometric path difference ka difference hi JEE ka favourite trap hai. Jab bhi medium change ho, wavelength compress hokar lambda by mu ho jati hai!"
+          </div>
+          <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between;">
+            <label style="font-size:10.5px; color:#94a3b8; cursor:pointer;">
+              📁 Custom Audio file: <input type="file" id="mp3-upload" accept="audio/*" style="display:none;" onchange="handleAudioUpload(this)">
+              <span style="color:var(--cyan); text-decoration:underline;">Upload MP3</span>
+            </label>
+            <button style="background:none; border:none; color:var(--gold); font-size:11px; cursor:pointer;" onclick="toggleScriptVisibility()">Toggle Script</button>
+          </div>
+          <audio id="custom-audio-player" style="display:none;"></audio>
+        </div>
+
+        <!-- #4 Stem Lounge Quote & Share Card -->
+        <div class="share-card">
+          <img src="data:image/png;base64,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" alt="A Stem Lounge" style="height:26px;width:auto;margin:0 auto 6px auto;display:block;">
+          <p class="quote-text">"Light does not merely illuminate reality; through interference and diffraction, it writes the underlying quantum geometry of the universe."</p>
+          <div style="font-size:11.5px; color:#94a3b8; margin-bottom:10px;">IIT-JEE Physics Lounge · Prateek Sir</div>
+          <button class="share-btn" onclick="shareWithClassmates()">
+            🔗 Share with JEE Aspirants
+          </button>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: PYQ NUMERICALS LAB -->
+  <section id="tab-pyq" class="tab-content">
+    <div style="margin-bottom:14px;">
+      <h2 style="font-family:'Cormorant Garamond', serif; font-size:24px; color:var(--gold);">IIT-JEE PYQ Numericals Lab (8 Curated Traps)</h2>
+      <p style="font-size:13px; color:#94a3b8;">High-yield numerical problems with Hinglish intuition, trap warnings, and 3D simulation links.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="pyq-filters">
+      <button class="filter-chip active" onclick="filterPYQ('all')">All Subtopics (8)</button>
+      <button class="filter-chip" onclick="filterPYQ('ydse')">YDSE & Film Shift</button>
+      <button class="filter-chip" onclick="filterPYQ('thinfilm')">Thin Film Interference</button>
+      <button class="filter-chip" onclick="filterPYQ('diffraction')">Diffraction & Resolving</button>
+      <button class="filter-chip" onclick="filterPYQ('polarization')">Polarization & Malus</button>
+    </div>
+
+    <div class="pyq-grid" id="pyq-list">
+      <!-- 8 PYQ Cards injected via JavaScript -->
+    </div>
+  </section>
+
+  <!-- TAB 3: EXAM PYQS & CHECKLIST -->
+  <section id="tab-exam" class="tab-content">
+    <div style="margin-bottom:14px;">
+      <h2 style="font-family:'Cormorant Garamond', serif; font-size:24px; color:var(--gold);">Exam Readiness Quiz & Topic Checklist</h2>
+      <p style="font-size:13px; color:#94a3b8;">Instant score feedback with full explanations and 3D concept connections.</p>
+    </div>
+
+    <div class="quiz-container">
+      <div id="quiz-questions-col">
+        <!-- 8 MCQs/AR Questions injected here -->
+      </div>
+      
+      <div>
+        <div class="score-widget">
+          <h3 style="font-size:16px; color:var(--gold); margin-bottom:8px;">Live Scorecard</h3>
+          <div style="font-size:32px; font-weight:700; font-family:'JetBrains Mono';" id="score-display">0 / 8</div>
+          <p style="font-size:12px; color:#94a3b8; margin-top:4px;" id="score-feedback">Solve questions to evaluate your rank readiness.</p>
+          
+          <hr style="border:none; border-top:1px solid var(--border-dark); margin:14px 0;">
+
+          <h4 style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">Subtopic Checklist:</h4>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+            <label><input type="checkbox" checked disabled> Wavefronts & Huygens Reflection</label>
+            <label><input type="checkbox" checked disabled> YDSE Fringe Width & Ratios</label>
+            <label><input type="checkbox" checked disabled> Mica Sheet Path Shift</label>
+            <label><input type="checkbox" checked disabled> Thin Film Phase Jump (Stokes)</label>
+            <label><input type="checkbox" checked disabled> Single Slit Fraunhofer Minima</label>
+            <label><input type="checkbox" checked disabled> Rayleigh Criterion for Telescope</label>
+            <label><input type="checkbox" checked disabled> Brewster Law & Malus Cascades</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Hidden Canvas for 1080x1350 Cheat Sheet Export -->
+<canvas id="export-sheet-canvas" width="1080" height="1350" style="display:none;"></canvas>
+
+<!-- Modal For All Notes -->
+<div class="modal-backdrop" id="all-notes-modal">
+  <div class="modal-paper">
+    <button class="modal-close-btn" onclick="closeAllNotesModal()">✕</button>
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px; border-bottom:2px solid #e2e8f0; padding-bottom:10px;">
+      <img src="data:image/png;base64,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" alt="A Stem Lounge" style="height:32px;width:auto;">
+      <h2 style="font-family:'Cormorant Garamond', serif; font-size:24px; color:#0f172a;">Wave Optics: Complete Master Classroom Notes</h2>
+    </div>
+    <div id="modal-notes-body" style="font-size:14.5px; line-height:1.7; color:#1e293b;">
+      <!-- Compiled Full Notes loaded dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+/* ========================================================
+   GLOBAL CONFIGURATION & STATE
+   ======================================================== */
+const state = {
+  activeModule: 1, // 0 to 6
+  isAnimating: true,
+  showLabels: true,
+  cameraView: 'iso',
+  time: 0,
+  // Common Physics Parameters
+  lambda: 600, // nm
+  slitDist_d: 0.25, // mm
+  screenDist_D: 1.0, // m
+  filmThickness_t: 2.5, // microns
+  filmIndex_mu: 1.5,
+  slitWidth_a: 0.12, // mm
+  rayleighAngle: 1.22,
+  polarizerAngle: 45, // deg
+  brewsterAngle: 56.3 // deg for mu=1.5
+};
+
+/* ========================================================
+   THREE.JS ENGINE SETUP
+   ======================================================== */
+const container = document.getElementById('canvas-container');
+const canvas = document.getElementById('three-canvas');
+let scene, camera, renderer, controls;
+let activeMeshGroup = new THREE.Group();
+
+function initThree() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c0816);
+  scene.fog = new THREE.FogExp2(0x0c0816, 0.04);
+
+  camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+  camera.position.set(5, 4, 7);
+
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.maxDistance = 25;
+  controls.minDistance = 2;
+
+  // 3-Point Vivid Studio Lighting
+  const ambient = new THREE.AmbientLight(0xffffff, 0.95);
+  scene.add(ambient);
+
+  const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x181228, 0.85);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfff1cf, 1.3);
+  keyLight.position.set(6, 10, 8);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.8);
+  rimLight.position.set(-8, -4, -6);
+  scene.add(rimLight);
+
+  // Subtle floor grid
+  const gridHelper = new THREE.GridHelper(16, 24, 0x2e2345, 0x181226);
+  gridHelper.position.y = -2;
+  scene.add(gridHelper);
+
+  scene.add(activeMeshGroup);
+
+  window.addEventListener('resize', onWindowResize);
+}
+
+function onWindowResize() {
+  if (!container || !renderer || !camera) return;
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width, height);
+}
+
+/* ========================================================
+   MODULE BUILDERS (7 HIGH-VISIBILITY 3D LABS)
+   ======================================================== */
+
+// Clear Mesh Group
+function clearMeshGroup() {
+  while (activeMeshGroup.children.length > 0) {
+    const obj = activeMeshGroup.children[0];
+    if (obj.geometry) obj.geometry.dispose();
+    if (obj.material) {
+      if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+      else obj.material.dispose();
+    }
+    activeMeshGroup.remove(obj);
+  }
+}
+
+// 0. Huygens Principle: Reflection & Refraction
+function buildModule0_Huygens() {
+  clearMeshGroup();
+  updateHUD("Huygens Wavefront Principle", "Secondary Wavelets forming Reflected & Refracted Envelopes");
+
+  // Interface Plane (Reflecting/Refracting Boundary)
+  const planeGeo = new THREE.PlaneGeometry(10, 6);
+  const planeMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    roughness: 0.3,
+    metalness: 0.2,
+    transparent: true,
+    opacity: 0.65,
+    side: THREE.DoubleSide
+  });
+  const planeMesh = new THREE.Mesh(planeGeo, planeMat);
+  planeMesh.rotation.x = -Math.PI / 2;
+  planeMesh.position.y = 0;
+  activeMeshGroup.add(planeMesh);
+
+  // Interface Line marker
+  const lineGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-5, 0.02, 0),
+    new THREE.Vector3(5, 0.02, 0)
+  ]);
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xe2a93b, linewidth: 2 });
+  activeMeshGroup.add(new THREE.Line(lineGeo, lineMat));
+
+  // Incident Wavefront Lines
+  const waveGroup = new THREE.Group();
+  waveGroup.name = "wavefronts";
+  for (let i = 0; i < 5; i++) {
+    const wfGeo = new THREE.PlaneGeometry(0.08, 4);
+    const wfMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide });
+    const wf = new THREE.Mesh(wfGeo, wfMat);
+    wf.rotation.x = Math.PI / 2;
+    wf.rotation.z = Math.PI / 4;
+    wf.position.set(-3 + i * 1.0, 0.05, -2 + i * 1.0);
+    waveGroup.add(wf);
+  }
+  activeMeshGroup.add(waveGroup);
+
+  // Expanding Wavelet Spheres / Hemispheres at boundary
+  const waveletGroup = new THREE.Group();
+  waveletGroup.name = "wavelets";
+  [-2, -0.8, 0.4, 1.6].forEach((xPos, idx) => {
+    const sphereGeo = new THREE.RingGeometry(0.1, 0.15, 32);
+    const sphereMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide, transparent: true, opacity: 0.8 });
+    const wavelet = new THREE.Mesh(sphereGeo, sphereMat);
+    wavelet.rotation.x = -Math.PI / 2;
+    wavelet.position.set(xPos, 0.04, 0);
+    wavelet.userData = { radiusFactor: (4 - idx) * 0.4 };
+    waveletGroup.add(wavelet);
+  });
+  activeMeshGroup.add(waveletGroup);
+}
+
+// 1. Standard YDSE Simulation
+function buildModule1_YDSE() {
+  clearMeshGroup();
+  updateHUD("Young's Double Slit Experiment", "Interference of Coherent Wavefronts & Screen Profile");
+
+  // Double Slit Screen
+  const slitBoardGeo = new THREE.BoxGeometry(0.1, 3, 5);
+  const slitBoardMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+  const slitBoard = new THREE.Mesh(slitBoardGeo, slitBoardMat);
+  slitBoard.position.set(-3.5, 0, 0);
+  activeMeshGroup.add(slitBoard);
+
+  // Slit Aperture Indicators (Glowing)
+  const d_vis = (state.slitDist_d / 0.5) * 1.2;
+  const sMat = new THREE.MeshBasicMaterial({ color: 0xe2a93b });
+  const s1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 16), sMat);
+  s1.position.set(-3.45, 0, d_vis / 2);
+  s1.name = "slit1";
+  activeMeshGroup.add(s1);
+
+  const s2 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 16), sMat);
+  s2.position.set(-3.45, 0, -d_vis / 2);
+  s2.name = "slit2";
+  activeMeshGroup.add(s2);
+
+  // Cylindrical Wavefronts emanating from S1 and S2
+  const wavesGroup = new THREE.Group();
+  wavesGroup.name = "ydse_waves";
+  for (let r = 0.5; r < 4.5; r += 0.5) {
+    const ringGeo = new THREE.RingGeometry(r, r + 0.04, 32, 1, -Math.PI/2, Math.PI);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.35 });
+    
+    const ring1 = new THREE.Mesh(ringGeo, ringMat);
+    ring1.rotation.y = Math.PI / 2;
+    ring1.position.set(-3.45, 0, d_vis / 2);
+    wavesGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(ringGeo, ringMat.clone());
+    ring2.rotation.y = Math.PI / 2;
+    ring2.position.set(-3.45, 0, -d_vis / 2);
+    wavesGroup.add(ring2);
+  }
+  activeMeshGroup.add(wavesGroup);
+
+  // Observation Screen
+  const screenGeo = new THREE.PlaneGeometry(3.5, 5);
+  // Generate Interference Fringe Texture dynamically
+  const screenTex = createInterferenceTexture(state.slitDist_d, state.lambda);
+  const screenMat = new THREE.MeshBasicMaterial({ map: screenTex, side: THREE.DoubleSide });
+  const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+  screenMesh.rotation.y = -Math.PI / 2;
+  screenMesh.position.set(3.5, 0, 0);
+  screenMesh.name = "screen_mesh";
+  activeMeshGroup.add(screenMesh);
+
+  // Ray indicators to point P
+  const rayMat1 = new THREE.LineDashedMaterial({ color: 0x4ade80, dashSize: 0.2, gapSize: 0.1 });
+  const rayMat2 = new THREE.LineDashedMaterial({ color: 0xff6b7e, dashSize: 0.2, gapSize: 0.1 });
+  
+  const ray1Geo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-3.45, 0, d_vis/2),
+    new THREE.Vector3(3.5, 0.8, 0)
+  ]);
+  const ray2Geo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-3.45, 0, -d_vis/2),
+    new THREE.Vector3(3.5, 0.8, 0)
+  ]);
+  const ray1 = new THREE.Line(ray1Geo, rayMat1);
+  const ray2 = new THREE.Line(ray2Geo, rayMat2);
+  ray1.computeLineDistances();
+  ray2.computeLineDistances();
+  ray1.name = "ray1";
+  ray2.name = "ray2";
+  activeMeshGroup.add(ray1);
+  activeMeshGroup.add(ray2);
+}
+
+// 2. YDSE with Thin Mica Film Shift
+function buildModule2_ThinFilmShift() {
+  clearMeshGroup();
+  updateHUD("YDSE with Thin Film Shift", "Optical Path Difference Delta x = (mu - 1)t Shifts Pattern Upward");
+
+  // Base YDSE elements
+  buildModule1_YDSE();
+  updateHUD("YDSE: Mica Film Shift", "Central Fringe Shifts by y0 = (D/d)(mu-1)t (Unchanged Fringe Width)");
+
+  // Mica Film Slab in front of Upper Slit (S1)
+  const d_vis = (state.slitDist_d / 0.5) * 1.2;
+  const filmGeo = new THREE.BoxGeometry(0.15, 0.8, 0.4);
+  const filmMat = new THREE.MeshPhysicalMaterial({
+    color: 0x38bdf8,
+    transmission: 0.8,
+    opacity: 0.9,
+    transparent: true,
+    roughness: 0.1,
+    ior: state.filmIndex_mu
+  });
+  const filmMesh = new THREE.Mesh(filmGeo, filmMat);
+  filmMesh.position.set(-3.0, 0, d_vis / 2);
+  filmMesh.name = "mica_film";
+  activeMeshGroup.add(filmMesh);
+
+  // Label / Badge for Slab
+  const badgeGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.5);
+  const badgeMat = new THREE.MeshBasicMaterial({ color: 0xe2a93b });
+  const badge = new THREE.Mesh(badgeGeo, badgeMat);
+  badge.position.set(-3.0, 0.5, d_vis/2);
+  activeMeshGroup.add(badge);
+}
+
+// 3. Thin Film Interference (Air Wedge / Parallel Film)
+function buildModule3_ThinFilm() {
+  clearMeshGroup();
+  updateHUD("Thin Film Interference", "Stokes Phase Reversal (pi) + Path Difference 2 mu t cos(r)");
+
+  // Upper Air Medium
+  // Glass Film Slab
+  const filmGeo = new THREE.BoxGeometry(7, 0.8, 4);
+  const filmMat = new THREE.MeshPhysicalMaterial({
+    color: 0x60a5fa,
+    transmission: 0.7,
+    roughness: 0.1,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.75
+  });
+  const film = new THREE.Mesh(filmGeo, filmMat);
+  film.position.set(0, 0, 0);
+  activeMeshGroup.add(film);
+
+  // Incident Ray Path (Split at top boundary, reflected 1, refracted & reflected 2 at bottom)
+  const rayGroup = new THREE.Group();
+  rayGroup.name = "film_rays";
+
+  // Ray 1: Incident ray -> hits top interface at ( -1.5, 0.4, 0 )
+  const incPoints = [new THREE.Vector3(-3.5, 2.5, 0), new THREE.Vector3(-1.5, 0.4, 0)];
+  rayGroup.add(createGlowingRay(incPoints, 0xe2a93b));
+
+  // Reflected Ray 1 from top interface (Experiences pi phase change!)
+  const ref1Points = [new THREE.Vector3(-1.5, 0.4, 0), new THREE.Vector3(0.5, 2.5, 0)];
+  rayGroup.add(createGlowingRay(ref1Points, 0xef4444)); // Red indicating pi shift
+
+  // Refracted Ray into medium -> hits bottom interface at ( -0.8, -0.4, 0 )
+  const refrPoints = [new THREE.Vector3(-1.5, 0.4, 0), new THREE.Vector3(-0.5, -0.4, 0)];
+  rayGroup.add(createGlowingRay(refrPoints, 0x38bdf8));
+
+  // Reflected Ray from bottom interface -> hits top interface at ( 0.5, 0.4, 0 )
+  const botRefPoints = [new THREE.Vector3(-0.5, -0.4, 0), new THREE.Vector3(0.5, 0.4, 0)];
+  rayGroup.add(createGlowingRay(botRefPoints, 0x38bdf8));
+
+  // Transmitted back into air (Parallel to Reflected Ray 1)
+  const ref2Points = [new THREE.Vector3(0.5, 0.4, 0), new THREE.Vector3(2.5, 2.5, 0)];
+  rayGroup.add(createGlowingRay(ref2Points, 0x4ade80));
+
+  activeMeshGroup.add(rayGroup);
+}
+
+// 4. Single Slit Fraunhofer Diffraction
+function buildModule4_Diffraction() {
+  clearMeshGroup();
+  updateHUD("Single Slit Fraunhofer Diffraction", "Central Maximum Width = 2 lambda D / a with Secondary Maxima Decay");
+
+  // Single Slit Obstacle
+  const slitAperture = (state.slitWidth_a / 0.2) * 1.0;
+  const plateTop = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2, 4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+  plateTop.position.set(-3.5, 1 + slitAperture/2, 0);
+  activeMeshGroup.add(plateTop);
+
+  const plateBot = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2, 4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+  plateBot.position.set(-3.5, -(1 + slitAperture/2), 0);
+  activeMeshGroup.add(plateBot);
+
+  // Screen on right with diffraction pattern texture
+  const screenGeo = new THREE.PlaneGeometry(4, 5);
+  const diffTex = createDiffractionTexture(state.slitWidth_a, state.lambda);
+  const screenMat = new THREE.MeshBasicMaterial({ map: diffTex, side: THREE.DoubleSide });
+  const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+  screenMesh.rotation.y = -Math.PI / 2;
+  screenMesh.position.set(3.5, 0, 0);
+  screenMesh.name = "diff_screen";
+  activeMeshGroup.add(screenMesh);
+
+  // Light beam cone radiating from slit to screen
+  const coneGeo = new THREE.CylinderGeometry(1.6, 0.1, 7, 32, 1, true);
+  coneGeo.rotateZ(Math.PI / 2);
+  const coneMat = new THREE.MeshBasicMaterial({
+    color: 0x38bdf8,
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.DoubleSide
+  });
+  const cone = new THREE.Mesh(coneGeo, coneMat);
+  cone.position.set(0, 0, 0);
+  activeMeshGroup.add(cone);
+}
+
+// 5. Resolving Power & Rayleigh Criterion (Airy Discs)
+function buildModule5_Rayleigh() {
+  clearMeshGroup();
+  updateHUD("Rayleigh Criterion for Resolution", "Theta_min = 1.22 lambda / D : Central Airy Maxima Overlaps 1st Minimum");
+
+  // Circular Aperture Ring / Lens Mount
+  const lensGeo = new THREE.TorusGeometry(1.2, 0.12, 16, 40);
+  const lensMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.8, roughness: 0.2 });
+  const lens = new THREE.Mesh(lensGeo, lensMat);
+  lens.rotation.y = Math.PI / 2;
+  lens.position.set(-2, 0, 0);
+  activeMeshGroup.add(lens);
+
+  // Two distant source light beams converging through lens
+  const rayMatA = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+  const rayMatB = new THREE.LineBasicMaterial({ color: 0xff6b7e });
+  const sep = (state.rayleighAngle - 1.22) * 1.5;
+
+  const b1 = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-5, 1 + sep/2, 0),
+    new THREE.Vector3(-2, 0.6, 0),
+    new THREE.Vector3(3.5, 0.2 + sep/4, 0)
+  ]);
+  const b2 = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-5, -(1 + sep/2), 0),
+    new THREE.Vector3(-2, -0.6, 0),
+    new THREE.Vector3(3.5, -(0.2 + sep/4), 0)
+  ]);
+  activeMeshGroup.add(new THREE.Line(b1, rayMatA));
+  activeMeshGroup.add(new THREE.Line(b2, rayMatB));
+
+  // Circular Screen with Two Airy Disk patterns
+  const screenGeo = new THREE.CircleGeometry(2.2, 48);
+  const airyTex = createAiryTexture(sep);
+  const screenMat = new THREE.MeshBasicMaterial({ map: airyTex, side: THREE.DoubleSide });
+  const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+  screenMesh.rotation.y = -Math.PI / 2;
+  screenMesh.position.set(3.5, 0, 0);
+  screenMesh.name = "airy_screen";
+  activeMeshGroup.add(screenMesh);
+}
+
+// 6. Polarization, Malus's Law & Brewster Angle
+function buildModule6_Polarization() {
+  clearMeshGroup();
+  updateHUD("Polarization & Malus's Law", "I = I0 cos^2(theta) Transmission & Brewster's Angle Reflection");
+
+  // Polarizer 1 (Fixed Vertical transmission axis)
+  const pol1Geo = new THREE.CylinderGeometry(1.4, 1.4, 0.1, 32);
+  const polMat1 = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    transparent: true,
+    opacity: 0.85,
+    metalness: 0.5
+  });
+  const pol1 = new THREE.Mesh(pol1Geo, polMat1);
+  pol1.rotation.z = Math.PI / 2;
+  pol1.position.set(-2, 0, 0);
+  activeMeshGroup.add(pol1);
+
+  // Polarizer 1 Vertical Axis Indicator
+  const axis1Geo = new THREE.CylinderGeometry(0.04, 0.04, 2.5);
+  const axisMat = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
+  const axis1 = new THREE.Mesh(axis1Geo, axisMat);
+  axis1.position.set(-1.95, 0, 0);
+  activeMeshGroup.add(axis1);
+
+  // Analyzer (Rotatable Polarizer 2)
+  const pol2 = new THREE.Mesh(pol1Geo.clone(), polMat1.clone());
+  pol2.rotation.z = Math.PI / 2;
+  pol2.position.set(2, 0, 0);
+  activeMeshGroup.add(pol2);
+
+  // Analyzer Axis (Rotates with state.polarizerAngle)
+  const axis2 = new THREE.Mesh(axis1Geo.clone(), new THREE.MeshBasicMaterial({ color: 0xe2a93b }));
+  axis2.position.set(2.05, 0, 0);
+  axis2.rotation.x = (state.polarizerAngle * Math.PI) / 180;
+  axis2.name = "analyzer_axis";
+  activeMeshGroup.add(axis2);
+
+  // Oscillating Electric Vector Wave ribbon
+  const waveCurve = new THREE.Curve();
+  const numPts = 100;
+  const pts = [];
+  const rad = (state.polarizerAngle * Math.PI) / 180;
+  const transmittedAmp = Math.cos(rad);
+
+  for (let i = 0; i <= numPts; i++) {
+    const x = -5 + (i / numPts) * 9;
+    let y = 0;
+    let z = 0;
+    const phase = x * 3;
+
+    if (x < -2) {
+      // Unpolarized / randomly oriented or dual component
+      y = Math.sin(phase) * 0.7;
+      z = Math.cos(phase) * 0.7;
+    } else if (x >= -2 && x < 2) {
+      // Plane Polarized along Y
+      y = Math.sin(phase) * 0.8;
+      z = 0;
+    } else {
+      // After Analyzer: Rotated along axis angle with cosine amplitude
+      const amp = 0.8 * transmittedAmp;
+      y = amp * Math.sin(phase) * Math.cos(rad);
+      z = amp * Math.sin(phase) * Math.sin(rad);
+    }
+    pts.push(new THREE.Vector3(x, y, z));
+  }
+  const ribbonGeo = new THREE.BufferGeometry().setFromPoints(pts);
+  const ribbonMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 2 });
+  const ribbonLine = new THREE.Line(ribbonGeo, ribbonMat);
+  ribbonLine.name = "em_wave_ribbon";
+  activeMeshGroup.add(ribbonLine);
+}
+
+// Helper: Glowing Ray Line
+function createGlowingRay(points, colorHex) {
+  const geo = new THREE.BufferGeometry().setFromPoints(points);
+  const mat = new THREE.LineBasicMaterial({ color: colorHex, linewidth: 3 });
+  return new THREE.Line(geo, mat);
+}
+
+// Helper: Update HUD overlay text
+function updateHUD(title, sub) {
+  const t = document.getElementById('hud-module-title');
+  const s = document.getElementById('hud-module-sub');
+  if (t) t.textContent = title;
+  if (s) s.textContent = sub;
+}
+
+/* ========================================================
+   TEXTURE GENERATORS FOR 3D SCREENS (PERFECT RESOLUTION)
+   ======================================================== */
+function createInterferenceTexture(d_val, lambda_val, shift = 0) {
+  const cvs = document.createElement('canvas');
+  cvs.width = 512;
+  cvs.height = 512;
+  const ctx = cvs.getContext('2d');
+  const imgData = ctx.createImageData(512, 512);
+
+  // beta = lambda * D / d
+  const fringeFactor = (d_val / (lambda_val * 1e-3)) * 0.4;
+  for (let y = 0; y < 512; y++) {
+    const yNorm = (y - 256 + shift) / 25;
+    const phase = fringeFactor * yNorm;
+    const intensity = Math.pow(Math.cos(phase), 2); // I = I0 cos^2(delta/2)
+    const val = Math.floor(intensity * 255);
+
+    for (let x = 0; x < 512; x++) {
+      const idx = (y * 512 + x) * 4;
+      imgData.data[idx] = Math.floor(val * 0.9);     // R
+      imgData.data[idx + 1] = Math.floor(val * 0.7); // G
+      imgData.data[idx + 2] = val;                  // B
+      imgData.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return new THREE.CanvasTexture(cvs);
+}
+
+function createDiffractionTexture(a_val, lambda_val) {
+  const cvs = document.createElement('canvas');
+  cvs.width = 512;
+  cvs.height = 512;
+  const ctx = cvs.getContext('2d');
+  const imgData = ctx.createImageData(512, 512);
+
+  const betaFactor = (a_val / (lambda_val * 1e-3)) * 0.8;
+  for (let y = 0; y < 512; y++) {
+    const yNorm = (y - 256) / 20;
+    const beta = betaFactor * yNorm;
+    let intensity = 1.0;
+    if (Math.abs(beta) > 0.001) {
+      intensity = Math.pow(Math.sin(beta) / beta, 2);
+    }
+    const val = Math.floor(intensity * 255);
+
+    for (let x = 0; x < 512; x++) {
+      const idx = (y * 512 + x) * 4;
+      imgData.data[idx] = Math.floor(val * 0.2);
+      imgData.data[idx + 1] = Math.floor(val * 0.75);
+      imgData.data[idx + 2] = val;
+      imgData.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return new THREE.CanvasTexture(cvs);
+}
+
+function createAiryTexture(separation) {
+  const cvs = document.createElement('canvas');
+  cvs.width = 512;
+  cvs.height = 512;
+  const ctx = cvs.getContext('2d');
+  ctx.fillStyle = '#080511';
+  ctx.fillRect(0, 0, 512, 512);
+
+  const centerA = 256 - separation * 40;
+  const centerB = 256 + separation * 40;
+
+  for (let x = 0; x < 512; x++) {
+    for (let y = 0; y < 512; y++) {
+      const rA = Math.hypot(x - 256, y - centerA) / 10;
+      const rB = Math.hypot(x - 256, y - centerB) / 10;
+      
+      const airyA = rA === 0 ? 1 : Math.pow(Math.sin(rA) / rA, 2);
+      const airyB = rB === 0 ? 1 : Math.pow(Math.sin(rB) / rB, 2);
+      const total = Math.min(1.0, airyA + airyB);
+
+      if (total > 0.05) {
+        ctx.fillStyle = `rgba(56, 189, 248, ${total})`;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+  return new THREE.CanvasTexture(cvs);
+}
+
+/* ========================================================
+   2D COMPANION GRAPH ENGINE (Real-Time Synced)
+   ======================================================== */
+const graphCanvas = document.getElementById('companion-graph');
+const gCtx = graphCanvas.getContext('2d');
+
+function drawCompanionGraph() {
+  if (!graphCanvas) return;
+  const w = graphCanvas.width;
+  const h = graphCanvas.height;
+  gCtx.clearRect(0, 0, w, h);
+
+  // Background Grid Lines
+  gCtx.strokeStyle = '#1b1429';
+  gCtx.lineWidth = 1;
+  for (let x = 0; x < w; x += 40) {
+    gCtx.beginPath(); gCtx.moveTo(x, 0); gCtx.lineTo(x, h); gCtx.stroke();
+  }
+  for (let y = 0; y < h; y += 30) {
+    gCtx.beginPath(); gCtx.moveTo(0, y); gCtx.lineTo(w, y); gCtx.stroke();
+  }
+
+  // Center Axis
+  gCtx.strokeStyle = '#372b4c';
+  gCtx.beginPath();
+  gCtx.moveTo(0, h - 25);
+  gCtx.lineTo(w, h - 25);
+  gCtx.stroke();
+
+  gCtx.beginPath();
+  gCtx.moveTo(w / 2, 0);
+  gCtx.lineTo(w / 2, h);
+  gCtx.stroke();
+
+  // Graph Curves according to current module
+  gCtx.lineWidth = 2.5;
+
+  if (state.activeModule === 0 || state.activeModule === 1 || state.activeModule === 2) {
+    // Interference: Equal Spaced, Equal Height Maxima (I = 4 I0 cos^2(delta/2))
+    gCtx.strokeStyle = '#e2a93b';
+    gCtx.beginPath();
+    const fringeW = Math.max(12, (state.lambda * 1e-3 * state.screenDist_D / state.slitDist_d) * 45);
+    const shiftPix = state.activeModule === 2 ? ((state.filmIndex_mu - 1) * state.filmThickness_t * 12) : 0;
+    
+    for (let x = 0; x < w; x++) {
+      const xRel = x - w / 2 - shiftPix;
+      const phase = (xRel / fringeW) * Math.PI;
+      const intensity = Math.pow(Math.cos(phase), 2);
+      const yPlot = (h - 30) - intensity * (h - 55);
+      if (x === 0) gCtx.moveTo(x, yPlot);
+      else gCtx.lineTo(x, yPlot);
+    }
+    gCtx.stroke();
+
+    // Maxima Markers
+    gCtx.fillStyle = '#4ade80';
+    gCtx.font = '10px JetBrains Mono';
+    gCtx.fillText("Central Bright (I = 4 I₀)", w / 2 + shiftPix - 55, 20);
+
+  } else if (state.activeModule === 4) {
+    // Diffraction: Rapidly decaying secondary maxima [sin(beta)/beta]^2
+    gCtx.strokeStyle = '#38bdf8';
+    gCtx.beginPath();
+    const betaScale = (state.slitWidth_a / (state.lambda * 1e-3)) * 0.08;
+    
+    for (let x = 0; x < w; x++) {
+      const u = (x - w / 2) * betaScale;
+      let intensity = 1.0;
+      if (Math.abs(u) > 0.001) {
+        intensity = Math.pow(Math.sin(u) / u, 2);
+      }
+      const yPlot = (h - 30) - intensity * (h - 55);
+      if (x === 0) gCtx.moveTo(x, yPlot);
+      else gCtx.lineTo(x, yPlot);
+    }
+    gCtx.stroke();
+
+    gCtx.fillStyle = '#38bdf8';
+    gCtx.font = '10px JetBrains Mono';
+    gCtx.fillText("Central Max (Width = 2λD/a)", w / 2 - 70, 20);
+    gCtx.fillText("1st Min (a sinθ = λ)", w / 2 + 100, h - 35);
+
+  } else if (state.activeModule === 5) {
+    // Rayleigh Resolution: Two Airy profiles overlapping
+    const sep = (state.rayleighAngle - 1.22) * 60;
+    
+    // Star 1
+    gCtx.strokeStyle = '#38bdf8';
+    gCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const u = (x - (w / 2 - sep / 2)) * 0.08;
+      const I1 = u === 0 ? 1 : Math.pow(Math.sin(u) / u, 2);
+      const yPlot = (h - 30) - I1 * (h - 70);
+      if (x === 0) gCtx.moveTo(x, yPlot);
+      else gCtx.lineTo(x, yPlot);
+    }
+    gCtx.stroke();
+
+    // Star 2
+    gCtx.strokeStyle = '#ff6b7e';
+    gCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const u = (x - (w / 2 + sep / 2)) * 0.08;
+      const I2 = u === 0 ? 1 : Math.pow(Math.sin(u) / u, 2);
+      const yPlot = (h - 30) - I2 * (h - 70);
+      if (x === 0) gCtx.moveTo(x, yPlot);
+      else gCtx.lineTo(x, yPlot);
+    }
+    gCtx.stroke();
+
+  } else if (state.activeModule === 6) {
+    // Malus's Law: I(theta) = I0 * cos^2(theta)
+    gCtx.strokeStyle = '#4ade80';
+    gCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const theta = (x / w) * Math.PI; // 0 to 180 deg
+      const intensity = Math.pow(Math.cos(theta), 2);
+      const yPlot = (h - 30) - intensity * (h - 55);
+      if (x === 0) gCtx.moveTo(x, yPlot);
+      else gCtx.lineTo(x, yPlot);
+    }
+    gCtx.stroke();
+
+    // Current angle indicator dot
+    const curX = (state.polarizerAngle / 180) * w;
+    const curI = Math.pow(Math.cos((state.polarizerAngle * Math.PI) / 180), 2);
+    const curY = (h - 30) - curI * (h - 55);
+
+    gCtx.fillStyle = '#e2a93b';
+    gCtx.beginPath();
+    gCtx.arc(curX, curY, 6, 0, Math.PI * 2);
+    gCtx.fill();
+    gCtx.font = '11px JetBrains Mono';
+    gCtx.fillText(`θ = ${state.polarizerAngle}° | I = ${(curI * 100).toFixed(1)}% I₀`, curX - 40, curY - 12);
+  } else {
+    // Thin film constructive / destructive curve vs thickness
+    gCtx.strokeStyle = '#e2a93b';
+    gCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const tNorm = x * 0.05;
+      const phase = (4 * Math.PI * 1.5 * tNorm) / (state.lambda * 1e-3) + Math.PI;
+      const intensity = 0.5 + 0.5 * Math.cos(phase);
+      const yPlot = (h - 30) - intensity * (h - 55);
+      if (x === 0) gCtx.moveTo(x, yPlot);
+      else gCtx.lineTo(x, yPlot);
+    }
+    gCtx.stroke();
+  }
+}
+
+/* ========================================================
+   TELEMETRY, CONTROLS & NOTES CONTENT INJECTION
+   ======================================================== */
+
+// Dynamic content for all 7 modules
+const moduleData = [
+  {
+    name: "Huygens Principle & Wavefronts",
+    sub: "Reflection & Refraction Laws Derived via Secondary Wavelets",
+    telemetry: () => `
+      <div class="param-pill">Speed in Medium: <b>v = c/μ</b></div>
+      <div class="param-pill">Snell's Law: <b>sin i / sin r = μ₂/μ₁</b></div>
+      <div class="param-pill">Wavelength: <b>λ' = λ₀/μ</b></div>
+      <div class="param-pill">Frequency: <b>ν = constant</b></div>
+    `,
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Refractive Index (μ)</span><span class="control-val" id="val-mu">${state.filmIndex_mu}</span></div>
+        <input type="range" min="1.0" max="2.4" step="0.05" value="${state.filmIndex_mu}" oninput="updateParam('filmIndex_mu', this.value); document.getElementById('val-mu').innerText=this.value;">
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>Angle of Incidence (i)</span><span class="control-val" id="val-i">45°</span></div>
+        <input type="range" min="10" max="80" step="1" value="45" oninput="document.getElementById('val-i').innerText=this.value+'°';">
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Huygens' Principle & Wavefront Dynamics</div>
+      <p>A <span class="key-term">wavefront</span> is the locus of all adjacent points having the same phase of oscillation. Rays of light are always perpendicular to the wavefront.</p>
+      
+      <div class="def-box">
+        <b>Huygens Postulates:</b> Each point on a primary wavefront acts as a secondary source of spherical wavelets spreading out in all directions at the wave speed in that medium. The envelope tangential to these wavelets gives the new wavefront.
+      </div>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Snell's Law via Wave Theory)</div>
+        $$\\frac{\\sin i}{\\sin r} = \\frac{v_1 \\tau}{v_2 \\tau} = \\frac{v_1}{v_2} = \\frac{\\mu_2}{\\mu_1}$$
+        $$\\lambda_n = \\frac{\\lambda_0}{\\mu}, \\quad \\nu = \\text{constant (source dependent)}$$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> Reflection reverses the direction of propagation, but does NOT change wavelength, speed, or frequency. In refraction, frequency remains invariant, but wave speed $v$ and wavelength $\\lambda$ decrease by factor $\\mu$!
+      </div>
+    `,
+    voiceScript: "Bachho, Huygens principle me frequency source par depend karti hai, isiliye denser medium me ghuste hi speed aur wavelength compress hoti hai par frequency invariant rehti hai!"
+  },
+
+  {
+    name: "Young's Double Slit Experiment (YDSE)",
+    sub: "Division of Wavefront Interference & Standard Fringe Width",
+    telemetry: () => {
+      const beta = ((state.lambda * 1e-9 * state.screenDist_D) / (state.slitDist_d * 1e-3) * 1e3).toFixed(2);
+      const theta = ((state.lambda * 1e-9) / (state.slitDist_d * 1e-3) * 1e3).toFixed(3);
+      return `
+        <div class="param-pill">Fringe Width β: <b>${beta} mm</b></div>
+        <div class="param-pill">Angular Width θ: <b>${theta} mrad</b></div>
+        <div class="param-pill">λ: <b>${state.lambda} nm</b></div>
+        <div class="param-pill">Slit Sep d: <b>${state.slitDist_d} mm</b></div>
+      `;
+    },
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Wavelength (λ)</span><span class="control-val" id="val-lambda">${state.lambda} nm</span></div>
+        <input type="range" min="400" max="750" step="10" value="${state.lambda}" oninput="updateParam('lambda', this.value); document.getElementById('val-lambda').innerText=this.value+' nm';">
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>Slit Separation (d)</span><span class="control-val" id="val-d">${state.slitDist_d} mm</span></div>
+        <input type="range" min="0.10" max="0.80" step="0.02" value="${state.slitDist_d}" oninput="updateParam('slitDist_d', this.value); document.getElementById('val-d').innerText=this.value+' mm';">
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>Screen Distance (D)</span><span class="control-val" id="val-D">${state.screenDist_D} m</span></div>
+        <input type="range" min="0.5" max="2.5" step="0.1" value="${state.screenDist_D}" oninput="updateParam('screenDist_D', this.value); document.getElementById('val-D').innerText=this.value+' m';">
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Young's Double Slit Experiment (YDSE)</div>
+      <p>Two coherent pinholes/slits $S_1$ and $S_2$ produce sustained interference. Optical path difference at screen height $y$ is $\\Delta x = d \\sin\\theta \\approx \\frac{yd}{D}$.</p>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Fringe Conditions & Spacing)</div>
+        $$\\text{Bright Fringe (Maxima): } \\Delta x = n\\lambda, \\quad y_n = \\frac{n\\lambda D}{d}$$
+        $$\\text{Dark Fringe (Minima): } \\Delta x = \\left(n - \\frac{1}{2}\\right)\\lambda, \\quad y_n' = \\left(n - \\frac{1}{2}\\right)\\frac{\\lambda D}{d}$$
+        $$\\text{Fringe Width: } \\beta = \\frac{\\lambda D}{d}, \\quad \\text{Angular Width: } \\theta = \\frac{\\lambda}{d}$$
+      </div>
+
+      <div class="def-box">
+        <b>Intensity Distribution:</b> For two equal coherent sources of intensity $I_0$:
+        $$I = 4I_0 \\cos^2\\left(\\frac{\\Delta \\phi}{2}\\right), \\quad \\text{where } \\Delta \\phi = \\frac{2\\pi}{\\lambda}\\Delta x$$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> Angular fringe width $\\theta = \\lambda/d$ is INDEPENDENT of screen distance $D$! Agar pure apparatus ko water $(\\mu = 4/3)$ me dubo diya jaye, toh $\\beta' = \\beta/\\mu$ ho jata hai!
+      </div>
+    `,
+    voiceScript: "YDSE me sabse bada trap: Agar pure experiment ko liquid me daal doge to fringe width compress hogi beta dash equal to beta by mu, par angular width screen distance D par depend bilkul nahi karti!"
+  },
+
+  {
+    name: "YDSE: Thin Transparent Film Shift",
+    sub: "Optical Path Difference Delta x = (mu - 1)t & Zero Fringe Relocation",
+    telemetry: () => {
+      const shift = (((state.screenDist_D / (state.slitDist_d * 1e-3)) * (state.filmIndex_mu - 1) * (state.filmThickness_t * 1e-6)) * 1e3).toFixed(2);
+      const nShift = (((state.filmIndex_mu - 1) * (state.filmThickness_t * 1e-6)) / (state.lambda * 1e-9)).toFixed(2);
+      return `
+        <div class="param-pill">Shift y₀: <b>${shift} mm</b></div>
+        <div class="param-pill">Fringes Shifted N: <b>${nShift}</b></div>
+        <div class="param-pill">Film μ: <b>${state.filmIndex_mu}</b></div>
+        <div class="param-pill">Thickness t: <b>${state.filmThickness_t} μm</b></div>
+      `;
+    },
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Film Thickness (t)</span><span class="control-val" id="val-t">${state.filmThickness_t} μm</span></div>
+        <input type="range" min="0.5" max="6.0" step="0.2" value="${state.filmThickness_t}" oninput="updateParam('filmThickness_t', this.value); document.getElementById('val-t').innerText=this.value+' μm';">
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>Refractive Index (μ)</span><span class="control-val" id="val-fmu">${state.filmIndex_mu}</span></div>
+        <input type="range" min="1.1" max="2.0" step="0.05" value="${state.filmIndex_mu}" oninput="updateParam('filmIndex_mu', this.value); document.getElementById('val-fmu').innerText=this.value;">
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Insertion of Thin Mica Sheet in YDSE</div>
+      <p>When a transparent sheet of thickness $t$ and refractive index $\\mu$ is placed in the path of light from $S_1$, the optical path increases by $(\\mu - 1)t$.</p>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Central Fringe Shift)</div>
+        $$\\Delta x = \\frac{yd}{D} - (\\mu - 1)t = 0 \\implies y_0 = \\frac{D}{d}(\\mu - 1)t$$
+        $$\\text{Number of fringes shifted: } N = \\frac{y_0}{\\beta} = \\frac{(\\mu - 1)t}{\\lambda}$$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> Notice carefully! The fringe width $\\beta = \\lambda D / d$ remains 100% UNCHANGED. The entire interference envelope shifts rigidly towards the slit having the mica plate. If both slits are covered with films of $(\\mu_1, t_1)$ and $(\\mu_2, t_2)$, the net shift is $y = \\frac{D}{d}[(\\mu_1-1)t_1 - (\\mu_2-1)t_2]$.
+      </div>
+    `,
+    voiceScript: "Dhyan se note karo bachho: Mica sheet dalne se fringe width beta badalta NAHI hai! Pura interference pattern us slit ki taraf shift hota hai jisme sheet lagayi gayi hai. Net shift formula hai D by d times mu minus 1 into t."
+  },
+
+  {
+    name: "Thin Film Interference & Stokes Phase Reversal",
+    sub: "Cosine Law: 2 mu t cos(r) with Half-Wave Reflection Phase Jump",
+    telemetry: () => `
+      <div class="param-pill">Path Diff: <b>2μt cos(r) ± λ/2</b></div>
+      <div class="param-pill">Boundary Jump: <b>π (at rarer→denser)</b></div>
+      <div class="param-pill">Wedge Fringes: <b>β = λ / (2θ)</b></div>
+    `,
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Film Thickness (t)</span><span class="control-val" id="val-ft">${state.filmThickness_t} μm</span></div>
+        <input type="range" min="0.2" max="3.0" step="0.1" value="${state.filmThickness_t}" oninput="updateParam('filmThickness_t', this.value); document.getElementById('val-ft').innerText=this.value+' μm';">
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>Wavelength (λ)</span><span class="control-val" id="val-flambda">${state.lambda} nm</span></div>
+        <input type="range" min="400" max="750" step="10" value="${state.lambda}" oninput="updateParam('lambda', this.value); document.getElementById('val-flambda').innerText=this.value+' nm';">
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Thin Film Interference (Cosine Law)</div>
+      <p>Interference occurs between rays reflected from top and bottom surfaces of a thin dielectric film.</p>
+
+      <div class="def-box">
+        <b>Stokes' Principle:</b> A phase change of $\\pi$ (equivalent path difference $\\lambda/2$) occurs ONLY upon reflection from an optically denser medium boundary. Reflection from rarer medium introduces ZERO phase change.
+      </div>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Reflected System)</div>
+        $$\\text{Effective Path Diff: } \\Delta x = 2\\mu t \\cos r - \\frac{\\lambda}{2}$$
+        $$\\text{Constructive (Bright): } 2\\mu t \\cos r = \\left(m + \\frac{1}{2}\\right)\\lambda$$
+        $$\\text{Destructive (Dark): } 2\\mu t \\cos r = m\\lambda$$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> For an extremely thin film ($t \\ll \\lambda$), $2\\mu t \\cos r \\approx 0$, so $\\Delta x \\to \\lambda/2$. Hence, an ultrathin soap bubble or oil film ALWAYS appears pitch dark in reflected light!
+      </div>
+    `,
+    voiceScript: "Thin film me Stokes law JEE ka constant question hai! Jab bhi light rarer se denser surface se reflect hogi, tabhi pi ka phase jump hoga. Agar film bohot patli hai to soap bubble hamesha BLACK dikhega!"
+  },
+
+  {
+    name: "Single Slit Fraunhofer Diffraction",
+    sub: "Diffraction Envelope: a sin(theta) = m lambda Minima & Secondary Maxima",
+    telemetry: () => {
+      const centralW = ((2 * state.lambda * 1e-9 * state.screenDist_D) / (state.slitWidth_a * 1e-3) * 1e3).toFixed(2);
+      const firstMinAngle = ((state.lambda * 1e-9) / (state.slitWidth_a * 1e-3) * 1e3).toFixed(3);
+      return `
+        <div class="param-pill">Central Max Width: <b>${centralW} mm</b></div>
+        <div class="param-pill">1st Min Angle: <b>${firstMinAngle} mrad</b></div>
+        <div class="param-pill">Slit Width a: <b>${state.slitWidth_a} mm</b></div>
+      `;
+    },
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Slit Width (a)</span><span class="control-val" id="val-a">${state.slitWidth_a} mm</span></div>
+        <input type="range" min="0.04" max="0.30" step="0.01" value="${state.slitWidth_a}" oninput="updateParam('slitWidth_a', this.value); document.getElementById('val-a').innerText=this.value+' mm';">
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>Wavelength (λ)</span><span class="control-val" id="val-dlambda">${state.lambda} nm</span></div>
+        <input type="range" min="400" max="750" step="10" value="${state.lambda}" oninput="updateParam('lambda', this.value); document.getElementById('val-dlambda').innerText=this.value+' nm';">
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Fraunhofer Single Slit Diffraction</div>
+      <p>Bending of waves around the edges of an obstacle whose dimension is comparable to $\\lambda$.</p>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Minima & Maxima Conditions)</div>
+        $$\\text{Minima Condition: } a \\sin\\theta = m\\lambda \\quad (m = \\pm 1, \\pm 2, \\pm 3, \\dots)$$
+        $$\\text{Secondary Maxima: } a \\sin\\theta \\approx \\left(m + \\frac{1}{2}\\right)\\lambda \\quad (m = 1, 2, \\dots)$$
+        $$\\text{Linear Width of Central Max: } w = \\frac{2\\lambda D}{a} = 2\\beta$$
+      </div>
+
+      <div class="def-box">
+        <b>Intensity Profile:</b> $I(\\theta) = I_0 \\left(\\frac{\\sin\\beta}{\\beta}\\right)^2$, where $\\beta = \\frac{\\pi a \\sin\\theta}{\\lambda}$.<br>
+        Peak intensity ratio: $I_0 : \\frac{I_0}{22} : \\frac{I_0}{61} : \\dots$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> Central maximum ki width secondary maxima se DOUBLE hoti hai ($2\\lambda D/a$). Furthermore, missing orders in double slit occur whenever an interference maximum coincides with a diffraction minimum: $d/a = n/m$.
+      </div>
+    `,
+    voiceScript: "Single slit me dhyan do: Minima ki condition a sin theta equal to m lambda hoti hai, jabki interference me ye bright ki condition thi! Central bright spot ki width twice lambda D by a hoti hai!"
+  },
+
+  {
+    name: "Resolving Power & Rayleigh Criterion",
+    sub: "Diffraction Limit for Telescope & Microscope Resolution",
+    telemetry: () => `
+      <div class="param-pill">Limit θ_min: <b>1.22 λ / D</b></div>
+      <div class="param-pill">Telescope RP: <b>D / (1.22 λ)</b></div>
+      <div class="param-pill">Microscope RP: <b>2μ sin θ / 1.22 λ</b></div>
+    `,
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Angular Separation Factor</span><span class="control-val" id="val-rayleigh">${state.rayleighAngle}</span></div>
+        <input type="range" min="0.5" max="2.5" step="0.05" value="${state.rayleighAngle}" oninput="updateParam('rayleighAngle', this.value); document.getElementById('val-rayleigh').innerText=this.value;">
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Rayleigh Criterion & Resolving Power</div>
+      <p>Two point objects are said to be just resolved when the central diffraction maximum of one image falls exactly on the first diffraction minimum of the second image.</p>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Telescope & Microscope RP)</div>
+        $$\\text{Telescope Limit: } \\Delta\\theta = \\frac{1.22\\lambda}{D} \\implies \\text{R.P.} = \\frac{D}{1.22\\lambda}$$
+        $$\\text{Microscope Limit: } d_{\\min} = \\frac{1.22\\lambda}{2\\mu \\sin\\theta} = \\frac{\\lambda}{2\\text{N.A.}} \\implies \\text{R.P.} = \\frac{2\\mu \\sin\\theta}{1.22\\lambda}$$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> Resolving power is inversely proportional to limit of resolution! To increase telescope resolving power, increase aperture diameter $D$. To increase microscope resolving power, immerse objective in cedar oil (increasing $\\mu$).
+      </div>
+    `,
+    voiceScript: "Rayleigh criterion me telescope ka resolving power direct aperture diameter D ke proportional hai aur wavelength ke inversely! Isiliye astronomical telescopes me bade aperture ke parabolic mirrors lagate hain!"
+  },
+
+  {
+    name: "Polarization, Malus's Law & Brewster's Angle",
+    sub: "Transverse Nature of Light, Polaroid Transmission & Brewster Law",
+    telemetry: () => {
+      const rad = (state.polarizerAngle * Math.PI) / 180;
+      const transI = (Math.pow(Math.cos(rad), 2) * 100).toFixed(1);
+      return `
+        <div class="param-pill">Analyzer Angle θ: <b>${state.polarizerAngle}°</b></div>
+        <div class="param-pill">Transmitted I: <b>${transI}% I₀</b></div>
+        <div class="param-pill">Brewster Angle i_p: <b>${state.brewsterAngle}°</b></div>
+      `;
+    },
+    controls: () => `
+      <div class="control-row">
+        <div class="control-label"><span>Analyzer Rotation (θ)</span><span class="control-val" id="val-theta">${state.polarizerAngle}°</span></div>
+        <input type="range" min="0" max="180" step="1" value="${state.polarizerAngle}" oninput="updateParam('polarizerAngle', this.value); document.getElementById('val-theta').innerText=this.value+'°';">
+      </div>
+      <div class="toggle-grid">
+        <button class="toggle-btn" onclick="setBrewsterAngle()">Set Brewster Angle</button>
+        <button class="toggle-btn" onclick="updateParam('polarizerAngle', 90)">Crossed Polaroids (0%)</button>
+      </div>
+    `,
+    notes: `
+      <div class="notes-sec-heading">Polarization of Light & Malus's Law</div>
+      <p><span class="key-term">Polarization</span> conclusively proves that light waves are transverse in nature (longitudinal waves like sound cannot be polarized).</p>
+
+      <div class="imp-formula-box">
+        <div class="formula-tag">★ IMP FORMULA (Malus's Law & Brewster's Law)</div>
+        $$\\text{Unpolarized through 1st Polaroid: } I_1 = \\frac{I_0}{2}$$
+        $$\\text{Through Analyzer: } I_2 = I_1 \\cos^2\\theta = \\frac{I_0}{2} \\cos^2\\theta$$
+        $$\\text{Brewster's Law: } \\tan i_p = \\mu \\implies i_p + r = 90^\\circ$$
+      </div>
+
+      <div class="exam-tip-box">
+        <b>🚨 Prateek Sir's JEE Trap:</b> At Brewster's angle, the reflected ray is 100% plane polarized with its electric field vector perpendicular to the plane of incidence. BUT the refracted ray is only PARTIALLY polarized! Furthermore, reflected ray $\\perp$ refracted ray.
+      </div>
+    `,
+    voiceScript: "Polarization light ke transverse nature ka ultimate proof hai! Jab unpolarized light pehle polaroid se niklegi to intensity aadhi ho jayegi, fir analyzer se nikalte waqt Malus law I equal to I1 cos square theta follow karegi!"
+  }
+];
+
+function loadModule(idx) {
+  state.activeModule = idx;
+  
+  // Highlight Tab Button
+  const pills = document.querySelectorAll('.module-pill');
+  pills.forEach((p, i) => {
+    if (i === idx) p.classList.add('active');
+    else p.classList.remove('active');
+  });
+
+  // Build corresponding 3D Scene
+  switch(idx) {
+    case 0: buildModule0_Huygens(); break;
+    case 1: buildModule1_YDSE(); break;
+    case 2: buildModule2_ThinFilmShift(); break;
+    case 3: buildModule3_ThinFilm(); break;
+    case 4: buildModule4_Diffraction(); break;
+    case 5: buildModule5_Rayleigh(); break;
+    case 6: buildModule6_Polarization(); break;
+  }
+
+  // Update Controls & Notes Card & Telemetry
+  updateTelemetryBar();
+  document.getElementById('dynamic-controls').innerHTML = moduleData[idx].controls();
+  document.getElementById('notes-content-body').innerHTML = moduleData[idx].notes;
+  document.getElementById('voice-script-text').innerText = `"${moduleData[idx].voiceScript}"`;
+
+  // Render KaTeX in newly inserted elements
+  if (window.renderMathInElement) {
+    renderMathInElement(document.getElementById('notes-content-body'), {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+
+  drawCompanionGraph();
+}
+
+function updateParam(key, val) {
+  state[key] = parseFloat(val);
+  updateTelemetryBar();
+  drawCompanionGraph();
+
+  // If YDSE or Diffraction screen needs live texture regeneration:
+  if (state.activeModule === 1 || state.activeModule === 2) {
+    const sc = activeMeshGroup.getObjectByName('screen_mesh');
+    if (sc) {
+      const shift = state.activeModule === 2 ? ((state.filmIndex_mu - 1) * state.filmThickness_t * 15) : 0;
+      sc.material.map = createInterferenceTexture(state.slitDist_d, state.lambda, shift);
+      sc.material.needsUpdate = true;
+    }
+  } else if (state.activeModule === 4) {
+    const sc = activeMeshGroup.getObjectByName('diff_screen');
+    if (sc) {
+      sc.material.map = createDiffractionTexture(state.slitWidth_a, state.lambda);
+      sc.material.needsUpdate = true;
+    }
+  } else if (state.activeModule === 5) {
+    const sc = activeMeshGroup.getObjectByName('airy_screen');
+    if (sc) {
+      const sep = (state.rayleighAngle - 1.22) * 1.5;
+      sc.material.map = createAiryTexture(sep);
+      sc.material.needsUpdate = true;
+    }
+  } else if (state.activeModule === 6) {
+    const ax = activeMeshGroup.getObjectByName('analyzer_axis');
+    if (ax) {
+      ax.rotation.x = (state.polarizerAngle * Math.PI) / 180;
+    }
+    buildModule6_Polarization();
+  }
+}
+
+function updateTelemetryBar() {
+  const bar = document.getElementById('telemetry-bar');
+  if (bar && moduleData[state.activeModule]) {
+    bar.innerHTML = moduleData[state.activeModule].telemetry();
+  }
+}
+
+function setBrewsterAngle() {
+  state.polarizerAngle = Math.round(Math.atan(state.filmIndex_mu) * (180 / Math.PI));
+  updateParam('polarizerAngle', state.polarizerAngle);
+  const thetaSlider = document.querySelector('input[type="range"][min="0"][max="180"]');
+  if (thetaSlider) thetaSlider.value = state.polarizerAngle;
+  const valDisp = document.getElementById('val-theta');
+  if (valDisp) valDisp.innerText = state.polarizerAngle + '°';
+}
+
+/* ========================================================
+   CAMERA CONTROLS & ANIMATION LOOP
+   ======================================================== */
+function setCameraView(view) {
+  state.cameraView = view;
+  if (view === 'iso') {
+    camera.position.set(5, 4, 7);
+  } else if (view === 'front') {
+    camera.position.set(0, 0, 9);
+  } else if (view === 'top') {
+    camera.position.set(0, 10, 0.01);
+  }
+  controls.target.set(0, 0, 0);
+  controls.update();
+}
+
+function resetCamera() {
+  setCameraView('iso');
+}
+
+function togglePlayPause() {
+  state.isAnimating = !state.isAnimating;
+  const btn = document.getElementById('anim-toggle-btn');
+  if (btn) btn.innerText = state.isAnimating ? '⏸ Pause' : '▶ Play';
+}
+
+function toggleLabels() {
+  state.showLabels = !state.showLabels;
+  const hud = document.querySelector('.stage-hud');
+  if (hud) hud.style.display = state.showLabels ? 'flex' : 'none';
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (state.isAnimating) {
+    state.time += 0.02;
+
+    // Module 0: Expanding Wavelets
+    if (state.activeModule === 0) {
+      const wavelets = activeMeshGroup.getObjectByName('wavelets');
+      if (wavelets) {
+        wavelets.children.forEach(w => {
+          const s = 1 + ((state.time * 2 + w.userData.radiusFactor) % 3);
+          w.scale.set(s, s, 1);
+        });
+      }
+    }
+
+    // Module 1: Oscillating Waves
+    if (state.activeModule === 1) {
+      const waves = activeMeshGroup.getObjectByName('ydse_waves');
+      if (waves) {
+        waves.children.forEach((w, idx) => {
+          const s = 1 + ((state.time * 1.5 + idx * 0.2) % 1.5) * 0.1;
+          w.scale.set(s, s, 1);
+        });
+      }
+    }
+
+    // Module 6: Propagating Ribbon
+    if (state.activeModule === 6) {
+      const ribbon = activeMeshGroup.getObjectByName('em_wave_ribbon');
+      if (ribbon) {
+        const rad = (state.polarizerAngle * Math.PI) / 180;
+        const transmittedAmp = Math.cos(rad);
+        const pos = ribbon.geometry.attributes.position;
+        const count = pos.count;
+        for (let i = 0; i < count; i++) {
+          const x = pos.getX(i);
+          const phase = x * 3 - state.time * 5;
+          if (x < -2) {
+            pos.setY(i, Math.sin(phase) * 0.7);
+            pos.setZ(i, Math.cos(phase) * 0.7);
+          } else if (x >= -2 && x < 2) {
+            pos.setY(i, Math.sin(phase) * 0.8);
+            pos.setZ(i, 0);
+          } else {
+            const amp = 0.8 * transmittedAmp;
+            pos.setY(i, amp * Math.sin(phase) * Math.cos(rad));
+            pos.setZ(i, amp * Math.sin(phase) * Math.sin(rad));
+          }
+        }
+        pos.needsUpdate = true;
+      }
+    }
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+/* ========================================================
+   VOICE GUIDE ENGINE (WEB SPEECH API & MP3)
+   ======================================================== */
+let speechSynth = window.speechSynthesis;
+let speechUtterance = null;
+let isSpeaking = false;
+
+function toggleVoiceSpeech() {
+  const customPlayer = document.getElementById('custom-audio-player');
+  if (customPlayer && customPlayer.src && !customPlayer.paused) {
+    customPlayer.pause();
+    document.getElementById('voice-play-btn').innerText = '▶';
+    return;
+  }
+
+  if (isSpeaking) {
+    if (speechSynth) speechSynth.cancel();
+    isSpeaking = false;
+    document.getElementById('voice-play-btn').innerText = '▶';
+    document.getElementById('voice-progress').style.width = '0%';
+  } else {
+    const text = moduleData[state.activeModule].voiceScript;
+    if (!speechSynth) {
+      alert("Speech synthesis not supported on this browser.");
+      return;
+    }
+    speechSynth.cancel();
+    speechUtterance = new SpeechSynthesisUtterance(text);
+    speechUtterance.rate = 0.95;
+    speechUtterance.pitch = 1.0;
+
+    // Pick Hinglish / Indian English voice if available
+    const voices = speechSynth.getVoices();
+    const indVoice = voices.find(v => v.lang.includes('en-IN') || v.lang.includes('hi-IN'));
+    if (indVoice) speechUtterance.voice = indVoice;
+
+    speechUtterance.onstart = () => {
+      isSpeaking = true;
+      document.getElementById('voice-play-btn').innerText = '⏸';
+      animateVoiceProgress();
+    };
+    speechUtterance.onend = () => {
+      isSpeaking = false;
+      document.getElementById('voice-play-btn').innerText = '▶';
+      document.getElementById('voice-progress').style.width = '100%';
+      setTimeout(() => { document.getElementById('voice-progress').style.width = '0%'; }, 800);
+    };
+
+    speechSynth.speak(speechUtterance);
+  }
+}
+
+function animateVoiceProgress() {
+  let progress = 0;
+  const fill = document.getElementById('voice-progress');
+  const timer = setInterval(() => {
+    if (!isSpeaking) {
+      clearInterval(timer);
+      return;
+    }
+    progress += 2;
+    if (progress > 95) progress = 95;
+    fill.style.width = progress + '%';
+  }, 100);
+}
+
+function handleAudioUpload(input) {
+  if (input.files && input.files[0]) {
+    const file = input.files[0];
+    const player = document.getElementById('custom-audio-player');
+    player.src = URL.createObjectURL(file);
+    player.play();
+    document.getElementById('voice-play-btn').innerText = '⏸';
+    player.onended = () => { document.getElementById('voice-play-btn').innerText = '▶'; };
+  }
+}
+
+function toggleScriptVisibility() {
+  const box = document.getElementById('voice-script-text');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+function shareWithClassmates() {
+  const shareText = "Master Wave Optics in Interactive 3D with Prateek Sir (A Stem Lounge). Explore YDSE, Mica Shifts, Fraunhofer Diffraction & Malus's Law with live simulations!";
+  if (navigator.share) {
+    navigator.share({
+      title: "Wave Optics 3D Capsule · A Stem Lounge",
+      text: shareText,
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    const btn = document.querySelector('.share-btn');
+    const orig = btn.innerText;
+    btn.innerText = "✓ Capsule Link Copied!";
+    setTimeout(() => { btn.innerText = orig; }, 2000);
+  }
+}
+
+/* ========================================================
+   ALL NOTES MODAL
+   ======================================================== */
+function openAllNotesModal() {
+  const modal = document.getElementById('all-notes-modal');
+  const body = document.getElementById('modal-notes-body');
+  let fullHTML = "";
+  moduleData.forEach((m, idx) => {
+    fullHTML += `
+      <div style="margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+        <h3 style="font-family:'Patrick Hand'; font-size:22px; color:#c2185b;">#${idx+1}. ${m.name}</h3>
+        ${m.notes}
+      </div>
+    `;
+  });
+  body.innerHTML = fullHTML;
+  modal.style.display = 'flex';
+
+  if (window.renderMathInElement) {
+    renderMathInElement(body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function closeAllNotesModal() {
+  document.getElementById('all-notes-modal').style.display = 'none';
+}
+
+/* ========================================================
+   TAB 2: 8 CURATED IIT-JEE PYQ NUMERICALS LAB
+   ======================================================== */
+const pyqData = [
+  {
+    id: 1,
+    cat: 'ydse',
+    title: 'JEE Advanced 2020: Immersion & Wavelength Shift',
+    q: 'In a YDSE with light of wavelength $\\lambda = 600\\text{ nm}$, slit separation $d = 1.0\\text{ mm}$, and screen distance $D = 1.0\\text{ m}$, the entire apparatus is immersed in a liquid of refractive index $\\mu = 4/3$. Find the new fringe width $\\beta\'$ and the angular fringe width $\\theta\'$.',
+    hint: 'Use $\\lambda\' = \\lambda/\\mu$. Note that angular width is $\\theta\' = \\lambda\'/d$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Sabse pehle dekho ki medium change hone par frequency constant rehti hai par wavelength compress hoti hai: $\\lambda\' = \\frac{600}{4/3} = 450\\text{ nm}$.<br>2. In vacuum, fringe width $\\beta = \\frac{\\lambda D}{d} = \\frac{600 \\times 10^{-9} \\times 1}{10^{-3}} = 0.6\\text{ mm}$.<br>3. Immersion ke baad: $\\beta\' = \\frac{\\beta}{\\mu} = \\frac{0.6}{4/3} = 0.45\\text{ mm}$.<br>4. Angular fringe width: $\\theta\' = \\frac{\\lambda\'}{d} = \\frac{450 \\times 10^{-9}}{10^{-3}} = 0.45\\text{ mrad}$.',
+    jumpModule: 1
+  },
+  {
+    id: 2,
+    cat: 'ydse',
+    title: 'JEE Advanced 2018: Two Thin Film Shifts',
+    q: 'Two transparent mica sheets of thickness $t_1 = 1.2\\,\\mu\\text{m}$ and $t_2 = 1.8\\,\\mu\\text{m}$ having refractive indices $\\mu_1 = 1.6$ and $\\mu_2 = 1.5$ are placed in front of slit $S_1$ and $S_2$ respectively in YDSE. In which direction and by how much does the central bright fringe shift? ($D = 1\\text{ m}, d = 1\\text{ mm}$)',
+    hint: 'Calculate net path difference: $\\Delta x = (\\mu_1 - 1)t_1 - (\\mu_2 - 1)t_2$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Path contribution by sheet 1 at $S_1$: $\\Delta x_1 = (1.6 - 1)(1.2\\,\\mu\\text{m}) = 0.6 \\times 1.2 = 0.72\\,\\mu\\text{m}$.<br>2. Path contribution by sheet 2 at $S_2$: $\\Delta x_2 = (1.5 - 1)(1.8\\,\\mu\\text{m}) = 0.5 \\times 1.8 = 0.90\\,\\mu\\text{m}$.<br>3. Net path delay is greater at $S_2$ by $\\Delta x_{\\text{net}} = 0.90 - 0.72 = 0.18\\,\\mu\\text{m}$ towards $S_2$.<br>4. Therefore, the central fringe shifts DOWNWARDS (towards $S_2$):<br>$$y_0 = \\frac{D}{d}\\Delta x_{\\text{net}} = \\frac{1}{10^{-3}} \\times 0.18 \\times 10^{-6} = 0.18\\text{ mm}$$.',
+    jumpModule: 2
+  },
+  {
+    id: 3,
+    cat: 'thinfilm',
+    title: 'JEE Main 2021: Non-Reflecting Coating (Destructive Interference)',
+    q: 'A camera lens of glass ($\\mu_g = 1.5$) is coated with a thin layer of $\\text{MgF}_2$ ($\\mu = 1.38$) to minimize reflection of light of wavelength $\\lambda = 552\\text{ nm}$ at normal incidence. Find the minimum required thickness $t$ of the coating.',
+    hint: 'Light reflects at air-MgF2 boundary and MgF2-glass boundary. Both have $\\pi$ phase shifts! Hence path difference is purely $2\\mu t$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Dhyan do trap par! $\\mu_{\\text{air}} < \\mu_{\\text{film}} < \\mu_{\\text{glass}}$ ($1.0 < 1.38 < 1.5$). Dono reflections par denser surface aati hai, isiliye dono rays par $\\pi$ phase jump hoga.<br>2. Relative phase jump = $\\pi - \\pi = 0$! Is wajah se geometric optical path difference hi effective path diff hoga: $\\Delta x = 2\\mu t$.<br>3. For destructive interference (no reflection): $2\\mu t = \\frac{\\lambda}{2} \\implies t = \\frac{\\lambda}{4\\mu}$.<br>4. Value substitute karein: $t = \\frac{552\\text{ nm}}{4 \\times 1.38} = \\frac{552}{5.52} = 100\\text{ nm}$.',
+    jumpModule: 3
+  },
+  {
+    id: 4,
+    cat: 'thinfilm',
+    title: 'JEE Advanced 2019: Wedge-Shaped Air Film',
+    q: 'An air wedge is formed between two glass plates of length $L = 10\\text{ cm}$ separated by a thin wire of diameter $d = 20\\,\\mu\\text{m}$ at one edge. If monochromatic light of $\\lambda = 500\\text{ nm}$ is incident normally, find the fringe spacing $\\beta$ of the interference pattern.',
+    hint: 'Wedge angle $\\theta = d/L$. Fringe spacing $\\beta = \\lambda / (2\\theta)$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Wedge angle $\\theta \\approx \\frac{d}{L} = \\frac{20 \\times 10^{-6}\\text{ m}}{0.1\\text{ m}} = 2 \\times 10^{-4}\\text{ rad}$.<br>2. Path difference between consecutive bright fringes is $\\Delta(2t) = \\lambda \\implies 2(\\Delta x \\cdot \\theta) = \\lambda$.<br>3. Fringe spacing $\\beta = \\frac{\\lambda}{2\\theta} = \\frac{500 \\times 10^{-9}}{2 \\times 2 \\times 10^{-4}} = \\frac{5 \\times 10^{-7}}{4 \\times 10^{-4}} = 1.25\\text{ mm}$.',
+    jumpModule: 3
+  },
+  {
+    id: 5,
+    cat: 'diffraction',
+    title: 'JEE Advanced 2017: Missing Orders in Double Slit',
+    q: 'In a modified double slit experiment, slit width is $a = 0.2\\text{ mm}$ and slit separation is $d = 0.8\\text{ mm}$. How many interference fringes lie completely within the central diffraction maximum?',
+    hint: 'Central diffraction maximum extends from $\\theta = -\\lambda/a$ to $+\\lambda/a$, angular width = $2\\lambda/a$. Number of fringes = $2(d/a) - 1$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Central diffraction maximum boundaries occur at first diffraction minima: $a \\sin\\theta = \\pm \\lambda \\implies \\theta_1 = \\pm \\frac{\\lambda}{a}$.<br>2. Total angular width of central peak = $\\frac{2\\lambda}{a}$.<br>3. Angular fringe width of interference is $\\theta_{\\text{int}} = \\frac{\\lambda}{d}$.<br>4. Coinciding order ratio: $\\frac{d}{a} = \\frac{0.8}{0.2} = 4$. Iska matlab 4th interference maximum 1st diffraction minimum par padega (Missing order!).<br>5. Hence inside the central peak we get orders: $n = 0, \\pm 1, \\pm 2, \\pm 3$. Total fringes = $2(3) + 1 = 7$ fringes.',
+    jumpModule: 4
+  },
+  {
+    id: 6,
+    cat: 'diffraction',
+    title: 'JEE Main 2022: Telescope Aperture & Resolving Limit',
+    q: 'Assume human eye pupil has diameter $D = 2.44\\text{ mm}$ and uses light of $\\lambda = 500\\text{ nm}$. At what maximum distance $L$ can two car headlights separated by $s = 1.22\\text{ m}$ be resolved by the naked eye?',
+    hint: 'Use Rayleigh limit: $\\theta_{\\min} = 1.22 \\lambda / D$. Geometric angle $\\theta = s/L$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Resolving angle limit: $\\theta_{\\min} = \\frac{1.22\\lambda}{D} = \\frac{1.22 \\times 500 \\times 10^{-9}}{2.44 \\times 10^{-3}} = 2.5 \\times 10^{-4}\\text{ rad}$.<br>2. For the two headlights to be just resolved: $\\theta = \\frac{s}{L} = \\theta_{\\min}$.<br>3. Distance $L = \\frac{s}{\\theta_{\\min}} = \\frac{1.22}{2.5 \\times 10^{-4}} = 4880\\text{ m} = 4.88\\text{ km}$.',
+    jumpModule: 5
+  },
+  {
+    id: 7,
+    cat: 'polarization',
+    title: 'JEE Advanced 2021: Three Polaroid Cascade',
+    q: 'Unpolarized light of intensity $I_0$ passes through three polaroids $P_1, P_2, P_3$. The pass axis of $P_1$ and $P_3$ are crossed ($90^\\circ$). The middle polaroid $P_2$ has its pass axis at $45^\\circ$ to $P_1$. Find the final transmitted intensity.',
+    hint: 'Use Malus’s law in two steps: $I_1 = I_0/2$, $I_2 = I_1 \\cos^2(45^\\circ)$, $I_3 = I_2 \\cos^2(90^\\circ - 45^\\circ)$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Light unpolarized hai, toh pehle polaroid $P_1$ ke baad: $I_1 = \\frac{I_0}{2}$.<br>2. Polaroid $P_2$ is at $45^\\circ$ relative to $P_1$:<br>$$I_2 = I_1 \\cos^2(45^\\circ) = \\frac{I_0}{2} \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{I_0}{4}$$.<br>3. Polaroid $P_3$ is at $90^\\circ$ to $P_1$, so angle between $P_2$ and $P_3$ is also $90^\\circ - 45^\\circ = 45^\\circ$:<br>$$I_3 = I_2 \\cos^2(45^\\circ) = \\frac{I_0}{4} \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{I_0}{8}$$.<br>4. Result: Transmitted intensity is $\\frac{I_0}{8}$. (Notice: Agar $P_2$ hata de toh zero light niklegi!)',
+    jumpModule: 6
+  },
+  {
+    id: 8,
+    cat: 'polarization',
+    title: 'JEE Main 2020: Brewster Angle & Critical Angle Relation',
+    q: 'For a given transparent medium, the Brewster angle of polarization is found to be $i_p = 60^\\circ$. Find the critical angle $\\theta_c$ for total internal reflection at the medium-air interface.',
+    hint: '$\\mu = \\tan(i_p)$ and $\\sin(\\theta_c) = 1/\\mu$.',
+    sol: '<b>Hinglish Explanation:</b><br>1. Brewster law se medium ka refractive index nikalo: $\\mu = \\tan(i_p) = \\tan(60^\\circ) = \\sqrt{3}$.<br>2. Critical angle for TIR from medium to air: $\\sin\\theta_c = \\frac{1}{\\mu} = \\frac{1}{\\sqrt{3}}$.<br>3. Critical angle is $\\theta_c = \\sin^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) \\approx 35.26^\\circ$.',
+    jumpModule: 6
+  }
+];
+
+function renderPYQs(filter = 'all') {
+  const container = document.getElementById('pyq-list');
+  container.innerHTML = '';
+  
+  const filtered = filter === 'all' ? pyqData : pyqData.filter(p => p.cat === filter);
+
+  filtered.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'pyq-item-card';
+    card.innerHTML = `
+      <div class="pyq-top-row">
+        <span class="pyq-badge">PYQ #${p.id}</span>
+        <span class="pyq-topic">${p.title}</span>
+      </div>
+      <div class="pyq-question">${p.q}</div>
+      <div class="pyq-hint-box" id="hint-${p.id}">💡 <b>Formula Hint:</b> ${p.hint}</div>
+      <div class="pyq-solution-box" id="sol-${p.id}">${p.sol}</div>
+      <div class="pyq-actions">
+        <button class="pyq-btn" onclick="togglePYQBox('hint-${p.id}')">Hint</button>
+        <button class="pyq-btn" onclick="togglePYQBox('sol-${p.id}')">Solution</button>
+        <button class="pyq-btn pyq-jump-btn" onclick="jumpTo3DModule(${p.jumpModule})">Visualise in 3D ⚛</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  if (window.renderMathInElement) {
+    renderMathInElement(container, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function filterPYQ(category) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  renderPYQs(category);
+}
+
+function togglePYQBox(boxId) {
+  const el = document.getElementById(boxId);
+  if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+function jumpTo3DModule(modIdx) {
+  switchMainTab('lab');
+  loadModule(modIdx);
+}
+
+/* ========================================================
+   TAB 3: EXAM QUIZ & CHECKLIST ENGINE
+   ======================================================== */
+const quizQuestions = [
+  {
+    q: "1. In YDSE, if yellow light is replaced by violet light, the interference fringes will:",
+    options: ["Become wider", "Become narrower", "Disappear completely", "Remain of same width"],
+    correct: 1,
+    exp: "Fringe width is directly proportional to wavelength (β = λD/d). Since λ_violet < λ_yellow, fringes will become narrower."
+  },
+  {
+    q: "2. A thin mica sheet is placed in front of one slit of YDSE. The fringe width:",
+    options: ["Increases", "Decreases", "Remains unchanged", "Becomes zero"],
+    correct: 2,
+    exp: "Fringe width β = λD/d depends only on λ, D, and d. The entire pattern shifts rigidly, but the width β remains unchanged!"
+  },
+  {
+    q: "3. When an unpolarized beam is incident on a dielectric surface at Brewster's angle $i_p$:",
+    options: ["Reflected light is partially polarized", "Reflected light is 100% plane-polarized perpendicular to plane of incidence", "Refracted light is 100% plane-polarized", "Angle between reflected and refracted ray is 180°"],
+    correct: 1,
+    exp: "At Brewster's angle, reflected light is 100% polarized with E-vector perpendicular to plane of incidence. The refracted ray is only partially polarized."
+  },
+  {
+    q: "4. In Fraunhofer diffraction at a single slit of width $a$, the angular width of the central maximum is:",
+    options: ["λ / a", "2λ / a", "λ / 2a", "4λ / a"],
+    correct: 1,
+    exp: "First minima occur at sin θ = ± λ/a. The angular spread between the two minima on either side of center is 2λ/a."
+  },
+  {
+    q: "5. A soap bubble shows brilliant colors in white light due to:",
+    options: ["Dispersion", "Total internal reflection", "Thin film interference", "Diffraction"],
+    correct: 2,
+    exp: "Colors arise due to constructive and destructive interference of light waves reflecting from the outer and inner surfaces of the soap film."
+  },
+  {
+    q: "6. If the distance between the two slits in YDSE is halved and screen distance is doubled, the fringe width becomes:",
+    options: ["Halved", "Doubled", "Four times", "Unchanged"],
+    correct: 2,
+    exp: "β = λD/d. If D' = 2D and d' = d/2, then β' = λ(2D)/(d/2) = 4 β."
+  },
+  {
+    q: "7. Two polaroids are oriented with their transmission axes perpendicular to each other. The transmitted intensity of unpolarized light of intensity $I_0$ through the pair is:",
+    options: ["I0 / 2", "I0 / 4", "0", "I0"],
+    correct: 2,
+    exp: "After P1: I1 = I0/2. After P2 (at θ = 90°): I2 = I1 cos²(90°) = 0."
+  },
+  {
+    q: "8. To increase the resolving power of an astronomical telescope, one must:",
+    options: ["Increase objective lens diameter D", "Decrease objective lens diameter D", "Increase focal length only", "Use light of longer wavelength"],
+    correct: 0,
+    exp: "Resolving power of telescope is R.P. = D / (1.22 λ). Increasing diameter D directly enhances resolving power."
+  }
+];
+
+let userScore = 0;
+const answeredMap = {};
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-questions-col');
+  container.innerHTML = '';
+
+  quizQuestions.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    let optsHTML = '';
+    item.options.forEach((opt, oIdx) => {
+      optsHTML += `<div class="quiz-opt" id="opt-${qIdx}-${oIdx}" onclick="handleQuizAnswer(${qIdx}, ${oIdx})">${opt}</div>`;
+    });
+
+    card.innerHTML = `
+      <div style="font-size:14px; font-weight:600; color:#f8fafc; margin-bottom:8px;">${item.q}</div>
+      <div class="quiz-opts-list">${optsHTML}</div>
+      <div id="quiz-exp-${qIdx}" style="display:none; font-size:12px; color:#cbd5e1; background:#100b1a; border-left:3px solid var(--emerald); padding:6px 10px; margin-top:8px;">
+        💡 <b>Explanation:</b> ${item.exp}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  if (window.renderMathInElement) {
+    renderMathInElement(container, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function handleQuizAnswer(qIdx, selectedOpt) {
+  if (answeredMap[qIdx] !== undefined) return;
+  answeredMap[qIdx] = selectedOpt;
+
+  const q = quizQuestions[qIdx];
+  const correctOpt = q.correct;
+
+  const selEl = document.getElementById(`opt-${qIdx}-${selectedOpt}`);
+  const corEl = document.getElementById(`opt-${qIdx}-${correctOpt}`);
+
+  if (selectedOpt === correctOpt) {
+    selEl.classList.add('correct');
+    userScore++;
+  } else {
+    selEl.classList.add('incorrect');
+    corEl.classList.add('correct');
+  }
+
+  document.getElementById(`quiz-exp-${qIdx}`).style.display = 'block';
+
+  // Update Score display
+  document.getElementById('score-display').innerText = `${userScore} / 8`;
+  const fb = document.getElementById('score-feedback');
+  if (userScore >= 7) fb.innerText = "🔥 Outstanding! IIT-JEE Advanced Ranker Level!";
+  else if (userScore >= 5) fb.innerText = "👍 Strong grasp! Review mica shift and Brewster traps.";
+  else fb.innerText = "Keep revising! Revisit 3D simulations & Prateek Sir notes.";
+}
+
+/* ========================================================
+   TAB SWITCHING LOGIC
+   ======================================================== */
+function switchMainTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
+
+  const activeContent = document.getElementById(`tab-${tabId}`);
+  if (activeContent) activeContent.classList.add('active');
+
+  const navBtns = document.querySelectorAll('.nav-tab-btn');
+  if (tabId === 'lab') navBtns[0].classList.add('active');
+  if (tabId === 'pyq') navBtns[1].classList.add('active');
+  if (tabId === 'exam') navBtns[2].classList.add('active');
+
+  if (tabId === 'lab') {
+    setTimeout(onWindowResize, 50);
+  }
+}
+
+/* ========================================================
+   1-CLICK 1080x1350 FORMULA CHEAT SHEET EXPORT (HD CANVAS)
+   ======================================================== */
+function generateCheatSheet() {
+  const cvs = document.getElementById('export-sheet-canvas');
+  const ctx = cvs.getContext('2d');
+
+  // Background Gradient
+  const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+  bgGrad.addColorStop(0, '#090610');
+  bgGrad.addColorStop(0.5, '#140c22');
+  bgGrad.addColorStop(1, '#08050e');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  // Border Accent
+  ctx.strokeStyle = '#e2a93b';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(20, 20, 1040, 1310);
+
+  // Header Title
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 38px Inter, sans-serif';
+  ctx.fillText("A STEM LOUNGE · WAVE OPTICS", 50, 80);
+
+  ctx.fillStyle = '#e2a93b';
+  ctx.font = 'bold 24px Cormorant Garamond, serif';
+  ctx.fillText("IIT-JEE Advanced Master Formula Cheat Sheet — By Prateek Sir", 50, 115);
+
+  // Section Cards Generator
+  function drawCard(x, y, w, h, title, formulas) {
+    ctx.fillStyle = '#171124';
+    ctx.strokeStyle = '#322349';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#c2185b';
+    ctx.font = 'bold 20px Inter, sans-serif';
+    ctx.fillText(title, x + 16, y + 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '16px JetBrains Mono, monospace';
+    formulas.forEach((f, i) => {
+      ctx.fillText(f, x + 16, y + 64 + i * 26);
+    });
+  }
+
+  // 1. Huygens & Speed
+  drawCard(50, 150, 470, 220, "1. Huygens & Medium Refraction", [
+    "• Wave Speed: v = c / mu",
+    "• Wavelength: lambda' = lambda0 / mu",
+    "• Frequency: nu = constant (source)",
+    "• Snell Law: sin i / sin r = mu2 / mu1",
+    "• Rays are always perpendicular to wavefronts"
+  ]);
+
+  // 2. YDSE Core
+  drawCard(560, 150, 470, 220, "2. Standard YDSE Fringes", [
+    "• Path Diff: Delta x = d sin(theta) ~ yd/D",
+    "• Maxima: y_n = n lambda D / d",
+    "• Minima: y_n' = (n - 0.5) lambda D / d",
+    "• Fringe Width: beta = lambda D / d",
+    "• Angular Width: theta = lambda / d"
+  ]);
+
+  // 3. Mica Film Shift
+  drawCard(50, 390, 470, 220, "3. Mica Sheet Shift in YDSE", [
+    "• Optical Path Delay: Delta x = (mu - 1)t",
+    "• Fringe Shift: y0 = (D/d)(mu - 1)t",
+    "• Number of Fringes: N = (mu - 1)t / lambda",
+    "• Fringe Width beta REMAINS UNCHANGED",
+    "• Shifts towards the covered slit side"
+  ]);
+
+  // 4. Thin Film Cosine Law
+  drawCard(560, 390, 470, 220, "4. Thin Film Interference", [
+    "• Stokes Phase Jump: pi at rarer->denser",
+    "• Path Diff: Delta x = 2 mu t cos(r) +- lambda/2",
+    "• Reflected Bright: 2 mu t cos(r) = (m + 0.5)lambda",
+    "• Reflected Dark: 2 mu t cos(r) = m lambda",
+    "• Ultrathin film (t << lambda) appears BLACK"
+  ]);
+
+  // 5. Fraunhofer Diffraction
+  drawCard(50, 630, 470, 220, "5. Single Slit Diffraction", [
+    "• Minima: a sin(theta) = m lambda (m != 0)",
+    "• Sec. Maxima: a sin(theta) ~ (m + 0.5)lambda",
+    "• Central Max Width: w0 = 2 lambda D / a",
+    "• Angular Central Width: 2 lambda / a",
+    "• Missing Orders: d/a = n/m"
+  ]);
+
+  // 6. Resolving Power
+  drawCard(560, 630, 470, 220, "6. Resolving Limits & Rayleigh", [
+    "• Telescope Limit: theta_min = 1.22 lambda / D",
+    "• Telescope RP: D / (1.22 lambda)",
+    "• Microscope Limit: d_min = 1.22 lambda / (2 mu sin theta)",
+    "• Microscope RP: 2 mu sin(theta) / (1.22 lambda)",
+    "• NA = mu sin(theta) (Numerical Aperture)"
+  ]);
+
+  // 7. Polarization & Brewster
+  drawCard(50, 870, 980, 240, "7. Polarization, Malus's Law & Brewster's Angle", [
+    "• Malus's Law: I = I_max cos^2(theta)",
+    "• Unpolarized through first Polaroid: I1 = I0 / 2",
+    "• Crossed Polaroids (90 deg): Transmitted I = 0",
+    "• Brewster's Angle: tan(i_p) = mu  =>  i_p + r = 90 deg",
+    "• Reflected ray at i_p is 100% polarized perpendicular to plane of incidence",
+    "• Refracted ray at i_p is only partially polarized",
+    "• Proves transverse wave nature of light (sound waves CANNOT be polarized)"
+  ]);
+
+  // Signature Bar at Bottom
+  ctx.fillStyle = '#e2a93b';
+  ctx.font = 'italic 26px Cormorant Garamond, serif';
+  ctx.fillText('"Master concepts from the root — and rank will follow naturally." ~ Prateek Sir', 120, 1200);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '16px Inter, sans-serif';
+  ctx.fillText("Official Resource of A Stem Lounge · https://astemlounge.com · @astemlounge", 250, 1260);
+
+  // Trigger Download
+  const link = document.createElement('a');
+  link.download = "Wave_Optics_Cheat_Sheet_PrateekSir_ASL.png";
+  link.href = cvs.toDataURL('image/png');
+  link.click();
+}
+
+/* ========================================================
+   INITIALIZATION ON LOAD
+   ======================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  initThree();
+  loadModule(1); // Standard YDSE as default
+  renderPYQs('all');
+  renderQuiz();
+  animate();
+});
+</script>
+
+<script id="asl-math-guard-v2">(function(){  function fixOverflowGrids(){    if (!document.body) return;    var vw = window.innerWidth || document.documentElement.clientWidth;    var nodes = document.querySelectorAll("main, section, div");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      var cs = window.getComputedStyle(el);      if (cs.display === "grid" && cs.gridTemplateColumns && cs.gridTemplateColumns.split(" ").length === 2) {        el.style.maxWidth = "100%";        if (vw > 1024) {          var sideW = Math.min(370, Math.max(300, Math.floor(vw * 0.30)));          el.style.gridTemplateColumns = "minmax(0, 1fr) " + sideW + "px";        } else {          el.style.gridTemplateColumns = "minmax(0, 1fr)";        }      }      if (cs.display === "flex" && el.scrollWidth > el.clientWidth + 4 && el.querySelectorAll("button").length >= 4) {        el.style.flexWrap = "wrap";        el.style.maxWidth = "100%";      }    }  }  var running = false;  function sweepMath(){    if (running || !document.body) return;    if (!window.renderMathInElement) return;    running = true;    try {      window.renderMathInElement(document.body, {        delimiters: [          { left: "$", right: "$", display: true },          { left: "$", right: "$", display: false },          { left: "\\(", right: "\\)", display: false },          { left: "\\[", right: "\\]", display: true }        ],        ignoredTags: ["script","noscript","style","textarea","pre","code"],        throwOnError: false      });    } catch(e) {}    running = false;  }  function runAll(){ fixOverflowGrids(); sweepMath(); }  window.addEventListener("DOMContentLoaded", runAll);  window.addEventListener("load", function(){ setTimeout(runAll, 200); setTimeout(sweepMath, 800); });  window.addEventListener("resize", fixOverflowGrids);  var t = null;  var obs = new MutationObserver(function(){    if (running) return;    clearTimeout(t);    t = setTimeout(sweepMath, 150);  });  window.addEventListener("DOMContentLoaded", function(){    if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });  });})();</script></body>
+</html>
