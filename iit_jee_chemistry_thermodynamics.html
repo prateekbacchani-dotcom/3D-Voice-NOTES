@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermodynamics Capsule | A Stem Lounge · Find Your Root · Dalima Ma'am</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="initKaTeX()"></script>
+  
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <!-- Canvas Confetti for Quiz celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --obsidian: #09070c;
+      --panel: #130f18;
+      --panel-border: rgba(226, 169, 59, 0.18);
+      --panel-light: #1c1624;
+      --gold: #e2a93b;
+      --gold-glow: rgba(226, 169, 59, 0.35);
+      --crimson: #9b1d2c;
+      --crimson-light: #e11d48;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --hw-paper: #ffffff;
+      --hw-border: #e2e8f0;
+      --hw-accent: #c2185b;
+      --hw-text: #1e293b;
+      --hw-royal: #1d4ed8;
+      --hw-forest: #15803d;
+      --hw-amber: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Branding Bar (Pure Black #000000) */
+    #top-branding {
+      background: #000000;
+      border-bottom: 1px solid rgba(226, 169, 59, 0.25);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 100;
+      position: sticky;
+      top: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-badge {
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      color: #000;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .brand-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand-headline span {
+      color: var(--gold);
+    }
+
+    .brand-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    .brand-links a {
+      color: var(--cyan);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .brand-links a:hover {
+      color: var(--gold);
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .btn-study-check {
+      background: linear-gradient(135deg, var(--gold), #c9881e);
+      color: #09070c !important;
+      font-weight: 700 !important;
+      padding: 5px 14px;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px var(--gold-glow);
+    }
+
+    /* Sub-nav & Module Selector Bar */
+    #capsule-nav {
+      background: var(--panel);
+      border-bottom: 1px solid var(--panel-border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    .topic-breadcrumbs {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-breadcrumbs span.sep {
+      color: var(--text-muted);
+    }
+
+    .tab-pills {
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(155, 29, 44, 0.5);
+    }
+
+    /* Main Container Grid */
+    #main-layout {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 18px;
+      padding: 18px 24px;
+      max-width: 1780px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    @media (max-width: 1180px) {
+      #main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Area: 3D Lab + Live Companion Graph */
+    .lab-stage-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .viewport-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewport-header {
+      padding: 12px 18px;
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .module-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-select-wrap label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .module-dropdown {
+      background: var(--panel-light);
+      border: 1px solid var(--panel-border);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .module-dropdown:focus {
+      border-color: var(--gold);
+    }
+
+    .camera-presets {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cam-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+    }
+
+    .cam-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    #threejs-wrapper {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: radial-gradient(circle at 50% 50%, #16111f 0%, #09070c 100%);
+      overflow: hidden;
+    }
+
+    #webgl-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 3D Overlays & 2D Pill labels */
+    .viewport-overlay-tags {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .pill-tag {
+      background: rgba(19, 15, 24, 0.85);
+      border: 1px solid rgba(226, 169, 59, 0.4);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pill-tag.accent {
+      border-color: var(--crimson-light);
+      color: #fca5a5;
+    }
+
+    /* Live 2D Companion Indicator Graph */
+    .companion-graph-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .graph-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .graph-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .graph-status-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+    }
+
+    #companion-canvas {
+      width: 100%;
+      height: 180px;
+      background: #0b0811;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    /* =========================================================
+       SIDEBAR EXACT ORDER:
+       #1 Interactive 3D Lab Controls (#controls-card)
+       #2 Clean White-Paper Handwritten Notes (#hw-notes-card)
+       #3 Dalima Ma'am Voice Guide Card
+       #4 Live Subject Readouts (#readouts)
+       #5 A Stem Lounge Quote & Share Card
+       ========================================================= */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* #1 CONTROLS CARD */
+    #controls-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      font-weight: 700;
+      border-bottom: 1px solid rgba(226, 169, 59, 0.2);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label-wrap {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .control-label-wrap span.val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .slider-range {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #251c30;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .slider-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 6px var(--gold-glow);
+    }
+
+    .control-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .action-btn {
+      background: var(--panel-light);
+      border: 1px solid rgba(226, 169, 59, 0.3);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .action-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson-light);
+    }
+
+    /* #2 CLEAN WHITE-PAPER HANDWRITTEN NOTES CARD */
+    #hw-notes-card {
+      background: var(--hw-paper);
+      color: var(--hw-text);
+      border: 1px solid var(--hw-border);
+      border-left: 6px solid var(--hw-accent);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      position: relative;
+      font-family: 'Kalam', cursive;
+    }
+
+    .hw-paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px dashed #f472b6;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hw-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #9d174d; /* Magenta heading */
+    }
+
+    .hw-tagline {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      color: var(--hw-royal);
+    }
+
+    .hw-body {
+      font-size: 1.02rem;
+      line-height: 1.5;
+    }
+
+    .hw-highlight {
+      color: var(--hw-royal);
+      font-weight: 700;
+    }
+
+    .hw-def {
+      color: var(--hw-forest);
+      font-weight: 700;
+    }
+
+    .hw-tip-box {
+      margin: 12px 0;
+      padding: 10px 14px;
+      background: #fffbeb;
+      border: 1px dashed var(--hw-amber);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #78350f;
+    }
+
+    .hw-formula-box {
+      margin: 12px 0;
+      padding: 10px 14px;
+      background: #fff8f0;
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #1e1b4b;
+    }
+
+    .hw-sign {
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: #be185d;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    .hw-buttons-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hw-btn {
+      flex: 1;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .hw-btn:hover {
+      background: #09070c;
+      color: #fff;
+    }
+
+    /* #3 DALIMA MA'AM VOICE GUIDE CARD */
+    #voice-guide-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .voice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .voice-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    .voice-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .v-btn {
+      background: var(--crimson);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .v-btn.secondary {
+      background: var(--panel-light);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+    }
+
+    .v-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .voice-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #251c30;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .voice-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--crimson));
+      transition: width 0.2s linear;
+    }
+
+    .voice-script-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .upload-mp3-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: underline;
+    }
+
+    /* #4 LIVE READOUTS */
+    #readouts {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .readout-item {
+      background: #09060e;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .readout-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .readout-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .readout-value.cyan { color: var(--cyan); }
+    .readout-value.emerald { color: var(--emerald); }
+    .readout-value.crimson { color: #f87171; }
+
+    /* #5 A STEM LOUNGE QUOTE & SHARE CARD */
+    #quote-share-card {
+      background: linear-gradient(135deg, rgba(226, 169, 59, 0.08), rgba(155, 29, 44, 0.12));
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      color: #fce7f3;
+      line-height: 1.4;
+    }
+
+    .quote-author {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .share-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .share-btn {
+      flex: 1;
+      background: var(--panel-light);
+      border: 1px solid rgba(226, 169, 59, 0.3);
+      color: #ffffff;
+      padding: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .share-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* =========================================================
+       EXTRA TABS CONTENT (Hidden unless active)
+       ========================================================= */
+    .tab-content-section {
+      display: none;
+      padding: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .tab-content-section.active-tab {
+      display: block;
+    }
+
+    /* PYQ Numericals Lab Tab */
+    .pyq-filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--panel-light);
+      border: 1px solid var(--panel-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+    }
+
+    .pyq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+    }
+
+    .pyq-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    .pyq-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pyq-source {
+      background: rgba(155, 29, 44, 0.3);
+      border: 1px solid var(--crimson-light);
+      color: #fca5a5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .pyq-statement {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .pyq-box-hint {
+      display: none;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--cyan);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: #bae6fd;
+    }
+
+    .pyq-box-sol {
+      display: none;
+      background: rgba(74, 222, 128, 0.06);
+      border-left: 3px solid var(--emerald);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      color: #bbf7d0;
+      line-height: 1.5;
+    }
+
+    .pyq-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pyq-sm-btn {
+      flex: 1;
+      background: var(--panel-light);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .pyq-sm-btn:hover {
+      background: rgba(226, 169, 59, 0.2);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Exam Practice & Mastery Tab */
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quiz-header-banner {
+      background: linear-gradient(135deg, var(--panel), #201328);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quiz-score-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--emerald);
+      background: rgba(74, 222, 128, 0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--emerald);
+    }
+
+    .quiz-item-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .quiz-question {
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .quiz-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-label {
+      background: var(--panel-light);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-label:hover {
+      background: #2a2038;
+      border-color: rgba(226, 169, 59, 0.4);
+    }
+
+    .opt-label.correct {
+      background: rgba(74, 222, 128, 0.15) !important;
+      border-color: var(--emerald) !important;
+      color: #86efac !important;
+    }
+
+    .opt-label.incorrect {
+      background: rgba(239, 68, 68, 0.15) !important;
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+    }
+
+    .quiz-feedback-box {
+      display: none;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .quiz-3d-jump-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px dashed var(--cyan);
+      color: var(--cyan);
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Modal for All Handwritten Notes */
+    #all-notes-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-paper-window {
+      background: #fff;
+      color: #1e293b;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 30px 36px;
+      position: relative;
+      font-family: 'Kalam', cursive;
+      border-left: 8px solid var(--hw-accent);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      font-family: sans-serif;
+    }
+
+    /* Toast notification */
+    #toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--gold);
+      color: #09070c;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      z-index: 9999;
+      transform: translateY(120%);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-size: 0.85rem;
+    }
+
+    #toast-msg.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Pure BLACK (#000000) Branding Header -->
+  <header id="top-branding">
+    <div class="brand-title-wrap">
+      <div class="brand-logo-badge">STEM</div>
+      <div class="brand-headline">A Stem Lounge · <span>Find Your Root</span> · By Dalima Ma'am</div>
+    </div>
+    <div class="brand-links">
+      <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener noreferrer" class="btn-study-check">🚀 Take Study Check</a>
+      <a href="https://instagram.com/astemlounge" target="_blank" rel="noopener noreferrer">@astemlounge</a>
+    </div>
+  </header>
+
+  <!-- Navigation / Tab Selector Bar -->
+  <div id="capsule-nav">
+    <div class="topic-breadcrumbs">
+      <span>IIT-JEE Chemistry</span>
+      <span class="sep">/</span>
+      <span>Physical Chemistry</span>
+      <span class="sep">/</span>
+      <span style="color:#ffffff;">Thermodynamics &amp; Thermochemistry</span>
+    </div>
+    <div class="tab-pills">
+      <button class="tab-btn active" onclick="switchMainTab('tab-3d-lab')">🔬 3D Simulation Lab</button>
+      <button class="tab-btn" onclick="switchMainTab('tab-pyq-lab')">📝 PYQ Numericals Lab (8)</button>
+      <button class="tab-btn" onclick="switchMainTab('tab-exam-quiz')">🎯 Exam PYQs &amp; Mastery (8)</button>
+      <button class="tab-btn" onclick="downloadCheatSheet()">📥 1080x1350 Cheat Sheet PNG</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: MAIN 3D SIMULATION LAB -->
+  <main id="tab-3d-lab" class="tab-content-section active-tab" style="padding: 18px 24px;">
+    <div id="main-layout" style="padding: 0; max-width: 100%;">
+      
+      <!-- Left Column: 3D Viewport + Indicator Curve -->
+      <section class="lab-stage-container">
+        
+        <div class="viewport-card">
+          <div class="viewport-header">
+            <div class="module-select-wrap">
+              <label for="module-select">3D Module:</label>
+              <select id="module-select" class="module-dropdown" onchange="onModuleChange(this.value)">
+                <option value="0">1. Piston-Cylinder &amp; PV Indicator ($P_{ext}, \Delta V$)</option>
+                <option value="1">2. Reversible vs Irreversible Staged Weights ($W_{rev} > W_{irr}$)</option>
+                <option value="2">3. Polytropic &amp; Adiabatic Molecular Kinetics ($PV^\gamma$)</option>
+                <option value="3">4. Enthalpy &amp; Heat Capacity ($C_p$ vs $C_v$ Dual Apparatus)</option>
+                <option value="4">5. Entropy &amp; Free Expansion Microstates ($\Delta S = k_B \ln \Omega$)</option>
+                <option value="5">6. Gibbs Free Energy Surface ($\Delta G = \Delta H - T\Delta S$)</option>
+                <option value="6">7. Van 't Hoff Chemical Reaction Coordinate ($\Delta G^\circ = -RT\ln K$)</option>
+              </select>
+            </div>
+            
+            <div class="camera-presets">
+              <button class="cam-btn" onclick="setCameraView('iso')">ISO</button>
+              <button class="cam-btn" onclick="setCameraView('front')">FRONT</button>
+              <button class="cam-btn" onclick="setCameraView('top')">TOP</button>
+              <button class="cam-btn" onclick="resetCamera()">RESET</button>
+              <button class="cam-btn" id="toggle-labels-btn" onclick="toggleLabels()">LABELS: ON</button>
+            </div>
+          </div>
+
+          <div id="threejs-wrapper">
+            <canvas id="webgl-canvas"></canvas>
+            
+            <div class="viewport-overlay-tags" id="pill-tags-container">
+              <span class="pill-tag" id="tag-system">SYSTEM: 1.00 mol Ideal Gas</span>
+              <span class="pill-tag accent" id="tag-boundary">BOUNDARY: Diathermal / Movable</span>
+              <span class="pill-tag" id="tag-work">WORK SIGN: IUPAC (Compression > 0)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D Synced Companion Graph -->
+        <div class="companion-graph-card">
+          <div class="graph-title-bar">
+            <div class="graph-title">
+              <span>📈 Synced Indicator Diagram &amp; Thermodynamic Paths</span>
+            </div>
+            <span class="graph-status-tag" id="graph-coordinate-readout">P = 1.00 atm | V = 22.4 L | Area = Work</span>
+          </div>
+          <canvas id="companion-canvas" height="180"></canvas>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Sidebar (Exact Required Order) -->
+      <aside class="sidebar-stack">
+        
+        <!-- #1 Interactive 3D Lab Controls (#controls-card) -->
+        <div id="controls-card">
+          <div class="card-heading">
+            <span>⚙️ Lab Experiment Controls</span>
+            <span style="font-size: 0.75rem; color: var(--cyan); font-family: 'JetBrains Mono';">REAL-TIME</span>
+          </div>
+
+          <!-- Parameter 1: Pressure / External Load -->
+          <div class="control-row">
+            <div class="control-label-wrap">
+              <span>External Pressure ($P_{ext}$):</span>
+              <span class="val" id="lbl-pext">1.00 atm</span>
+            </div>
+            <input type="range" id="slider-pext" class="slider-range" min="0.2" max="5.0" step="0.05" value="1.0" oninput="updateSimulationParams()">
+          </div>
+
+          <!-- Parameter 2: System Temperature -->
+          <div class="control-row">
+            <div class="control-label-wrap">
+              <span>Temperature ($T$):</span>
+              <span class="val" id="lbl-temp">300 K</span>
+            </div>
+            <input type="range" id="slider-temp" class="slider-range" min="150" max="800" step="10" value="300" oninput="updateSimulationParams()">
+          </div>
+
+          <!-- Parameter 3: Process Type / Polytropic Index -->
+          <div class="control-row">
+            <div class="control-label-wrap">
+              <span>Polytropic Index ($n$ / $\gamma$):</span>
+              <span class="val" id="lbl-gamma">1.40 (Adiabatic Diatomic)</span>
+            </div>
+            <input type="range" id="slider-gamma" class="slider-range" min="1.0" max="1.67" step="0.05" value="1.4" oninput="updateSimulationParams()">
+          </div>
+
+          <div class="control-actions-grid">
+            <button class="action-btn" onclick="triggerPistonOscillation()">⚡ Compress / Expand</button>
+            <button class="action-btn" onclick="toggleHeatReservoir()">🔥 Add / Remove Heat</button>
+            <button class="action-btn" onclick="triggerReversibleSteps()">🧱 Multi-Step Weights</button>
+            <button class="action-btn" onclick="resetToInitialState()">🔄 Reset State ($1$ atm, $300$ K)</button>
+          </div>
+        </div>
+
+        <!-- #2 Clean White-Paper Handwritten Notes (#hw-notes-card) -->
+        <div id="hw-notes-card">
+          <div class="hw-paper-head">
+            <div class="hw-title">Dalima Ma'am's Classroom Sheet</div>
+            <div class="hw-tagline">JEE Advanced Trap Buster 📌</div>
+          </div>
+          <div class="hw-body" id="hw-dynamic-content">
+            <p>Dekho bachho! Thermodynamics me <span class="hw-highlight">Sign Convention</span> hi maximum negative marking karwata hai:</p>
+            <p>1. <span class="hw-def">Work done on the system</span> (Compression) = <span class="hw-highlight">Positive ($+W$)</span>.</p>
+            <p>2. <span class="hw-def">Work done by the system</span> (Expansion) = <span class="hw-highlight">Negative ($-W$)</span> in IUPAC!</p>
+            
+            <div class="hw-formula-box">
+              $$w_{rev} = -2.303 n R T \log_{10}\left(\frac{V_2}{V_1}\right) = -2.303 n R T \log_{10}\left(\frac{P_1}{P_2}\right)$$
+              $$w_{irr} = -P_{ext} (V_2 - V_1)$$
+            </div>
+
+            <div class="hw-tip-box">
+              ⚠️ <strong>Dalima Ma'am Golden Tip:</strong> For isothermal expansion between same $V_1 \to V_2$, magnitude of reversible work $|w_{rev}| > |w_{irr}|$. But in compression, irreversible work needed is strictly <em>greater</em> than reversible! Area under graph visualize karo!
+            </div>
+          </div>
+
+          <div class="hw-sign">~ Dalima Ma'am</div>
+
+          <div class="hw-buttons-row">
+            <button class="hw-btn" onclick="openAllNotesModal()">📖 Read Full Chapter Notes</button>
+            <button class="hw-btn" onclick="window.print()">🖨️ 1-Click Print Notes</button>
+          </div>
+        </div>
+
+        <!-- #3 Dalima Ma'am Voice Guide Card -->
+        <div id="voice-guide-card">
+          <div class="voice-header">
+            <div class="voice-badge">
+              <span class="pulse-dot"></span>
+              <span>Dalima Ma'am Voice Explanation</span>
+            </div>
+            <label class="upload-mp3-label">
+              Upload MP3
+              <input type="file" accept="audio/*" style="display:none" onchange="handleAudioUpload(event)">
+            </label>
+          </div>
+
+          <div class="voice-controls">
+            <button class="v-btn" id="play-voice-btn" onclick="toggleVoiceSpeech()">▶ Play Voice</button>
+            <button class="v-btn secondary" onclick="stopVoiceSpeech()">⏹ Stop</button>
+            <button class="v-btn secondary" onclick="toggleScriptBox()">📜 Script</button>
+          </div>
+
+          <div class="voice-progress-track">
+            <div class="voice-progress-fill" id="voice-progress"></div>
+          </div>
+
+          <div class="voice-script-box" id="voice-script">
+            "Hello my dear future IITians! Main Dalima Ma'am bol rahi hoon. Thermodynamics mein yaad rakhna, state function path pe depend nahi karta! Internal energy change $\Delta U$ ho ya $\Delta H$, ye sirf initial aur final state pe depend karte hain. Lekin work $w$ aur heat $q$ path functions hain. Jab bhi reversible process hota hai, driving force aur opposing force ke beech infinitesimal difference hota hai, isiliye maximum work derive hota hai isothermal expansion mein! Slider ko move karke piston ka displacement aur live PV work observe karo."
+          </div>
+        </div>
+
+        <!-- #4 Live Subject Readouts (#readouts) -->
+        <div id="readouts">
+          <div class="card-heading">
+            <span>⚡ Live Thermodynamic State</span>
+            <span style="font-size: 0.72rem; color: var(--gold); font-family: 'JetBrains Mono';">IDEAL GAS LAW</span>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-item">
+              <div class="readout-label">Volume ($V$)</div>
+              <div class="readout-value cyan" id="ro-vol">24.62 L</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Internal Energy ($\Delta U$)</div>
+              <div class="readout-value" id="ro-du">0.00 kJ</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Enthalpy ($\Delta H$)</div>
+              <div class="readout-value" id="ro-dh">0.00 kJ</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Work Done ($w_{IUPAC}$)</div>
+              <div class="readout-value emerald" id="ro-work">-1.24 kJ</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Heat Exchanged ($q$)</div>
+              <div class="readout-value crimson" id="ro-heat">+1.24 kJ</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Entropy ($\Delta S_{sys}$)</div>
+              <div class="readout-value cyan" id="ro-entropy">+4.13 J/K</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #5 A Stem Lounge Quote & Share Card -->
+        <div id="quote-share-card">
+          <p class="quote-text">
+            "Energy cannot be created or destroyed, but your IIT rank can be transformed from ordinary to single digit through deep concept visualization."
+          </p>
+          <div class="quote-author">— A Stem Lounge · Find Your Root</div>
+          <div class="share-row">
+            <button class="share-btn" onclick="copyShareLink()">📋 Copy Lab Link</button>
+            <button class="share-btn" onclick="shareWhatsapp()">📲 Share on WhatsApp</button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- TAB 2: PYQ NUMERICALS LAB (8 JEE ADVANCED / MAIN NUMERICALS) -->
+  <section id="tab-pyq-lab" class="tab-content-section">
+    <div style="margin-bottom: 20px;">
+      <h2 style="font-family:'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold);">📝 IIT-JEE PYQ Numericals Lab</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">Step-by-step Hinglish solutions with interactive 3D jumping points.</p>
+    </div>
+
+    <div class="pyq-filters">
+      <button class="filter-btn active" onclick="filterPYQs('all', this)">All Topics</button>
+      <button class="filter-btn" onclick="filterPYQs('work', this)">Work &amp; First Law</button>
+      <button class="filter-btn" onclick="filterPYQs('adiabatic', this)">Adiabatic &amp; Polytropic</button>
+      <button class="filter-btn" onclick="filterPYQs('entropy', this)">Entropy &amp; Second Law</button>
+      <button class="filter-btn" onclick="filterPYQs('gibbs', this)">Gibbs Free Energy &amp; K</button>
+    </div>
+
+    <div class="pyq-grid" id="pyq-cards-container">
+      <!-- 8 Numericals dynamically rendered or hardcoded below -->
+    </div>
+  </section>
+
+  <!-- TAB 3: EXAM PYQS & IMP. QS (8 MCQs / AR WITH LIVE SCORE) -->
+  <section id="tab-exam-quiz" class="tab-content-section">
+    <div class="quiz-container">
+      <div class="quiz-header-banner">
+        <div>
+          <h2 style="font-family:'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold);">🎯 JEE Rank Booster MCQ &amp; AR Challenge</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Solve these 8 high-yield questions curated by Dalima Ma'am.</p>
+        </div>
+        <div class="quiz-score-badge" id="quiz-score-display">Score: 0 / 8</div>
+      </div>
+
+      <div id="quiz-questions-list" style="display:flex; flex-direction:column; gap:18px;">
+        <!-- 8 MCQs rendered by script -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: ALL HANDWRITTEN NOTES -->
+  <div id="all-notes-modal">
+    <div class="modal-paper-window">
+      <button class="modal-close-btn" onclick="closeAllNotesModal()">&times;</button>
+      <h2 style="font-size: 2rem; color: #9d174d; border-bottom: 2px dashed #f472b6; padding-bottom: 8px;">
+        Dalima Ma'am's Complete Thermodynamics Master Class Notes
+      </h2>
+      <p style="font-size: 1.1rem; color: #1d4ed8; margin: 12px 0;">IIT-JEE Comprehensive Theoretical &amp; Formula Guide</p>
+      
+      <div style="font-size: 1.05rem; line-height: 1.6; display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <h3 style="color: #be185d;">1. Thermodynamic System &amp; Surroundings</h3>
+          <p>• <strong>Open System:</strong> Mass transfer $\neq 0$, Energy transfer $\neq 0$ (e.g., boiling water in open beaker).</p>
+          <p>• <strong>Closed System:</strong> Mass transfer $= 0$, Energy transfer $\neq 0$ (e.g., cylinder with movable frictionless piston).</p>
+          <p>• <strong>Isolated System:</strong> Mass transfer $= 0$, Energy transfer $= 0$ (e.g., rigid insulated thermos flask, universe).</p>
+        </div>
+
+        <div>
+          <h3 style="color: #be185d;">2. State vs. Path Functions &amp; Extensivity</h3>
+          <p>• <strong>State Functions:</strong> $P, V, T, U, H, S, G$. Depend strictly on initial and final states. In any cyclic process, $\oint dX = 0$.</p>
+          <p>• <strong>Path Functions:</strong> $q$ (Heat) and $w$ (Work). $\oint dq \neq 0$ and $\oint dw \neq 0$.</p>
+          <p>• <strong>Intensive:</strong> Invariant with size ($T, P, \rho,$ molar heat capacity, molar volume, refractive index).</p>
+          <p>• <strong>Extensive:</strong> Proportional to size ($V, m, U, H, S, G,$ heat capacity $C$). Ratio of two extensive quantities is intensive!</p>
+        </div>
+
+        <div>
+          <h3 style="color: #be185d;">3. First Law of Thermodynamics</h3>
+          <p>$$\Delta U = q + w \quad (\text{IUPAC})$$</p>
+          <p>For an ideal gas: $\Delta U = n C_v \Delta T$ (always valid, whether isochoric, isobaric or adiabatic!).</p>
+          <p>$\Delta H = n C_p \Delta T$. And $C_p - C_v = R$ (Mayer's relation).</p>
+        </div>
+
+        <div>
+          <h3 style="color: #be185d;">4. Reversible vs. Irreversible Expansion &amp; Compression</h3>
+          <p>• <strong>Reversible:</strong> $w_{rev} = -\int P_{gas} dV = -nRT \ln(V_2/V_1)$. Slow, quasi-static, in equilibrium at every step.</p>
+          <p>• <strong>Irreversible against constant external pressure:</strong> $w_{irr} = -P_{ext}(V_2 - V_1)$.</p>
+          <p>• <strong>Free Expansion:</strong> $P_{ext} = 0 \implies w = 0$. If isothermal ideal gas, $q = 0, \Delta T = 0, \Delta U = 0$.</p>
+        </div>
+
+        <div>
+          <h3 style="color: #be185d;">5. Adiabatic &amp; Polytropic Processes</h3>
+          <p>For reversible adiabatic: $PV^\gamma = \text{constant}$, $T V^{\gamma-1} = \text{constant}$, $T^\gamma P^{1-\gamma} = \text{constant}$.</p>
+          <p>Molar heat capacity in polytropic process ($PV^n = C$):</p>
+          <p>$$C_m = C_v + \frac{R}{1-n}$$</p>
+        </div>
+
+        <div>
+          <h3 style="color: #be185d;">6. Second &amp; Third Laws, Entropy &amp; Gibbs Free Energy</h3>
+          <p>$$\Delta S = \int \frac{dq_{rev}}{T} = n C_v \ln\left(\frac{T_2}{T_1}\right) + n R \ln\left(\frac{V_2}{V_1}\right)$$</p>
+          <p>$\Delta S_{universe} = \Delta S_{sys} + \Delta S_{surr} \ge 0$.</p>
+          <p>Gibbs Free Energy criterion: $\Delta G = \Delta H - T\Delta S \le 0$ (at constant $T, P$).</p>
+          <p>Equilibrium link: $\Delta G^\circ = -RT \ln K_{eq}$.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; text-align: right; font-size: 1.4rem; color: #be185d;">
+        ~ All concepts handwritten by Dalima Ma'am
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Element -->
+  <div id="toast-msg">Link copied to clipboard!</div>
+
+  <script>
+    /* =========================================================
+       THREE.JS 3D SCENE SETUP & MODULE SWITCHER
+       ========================================================= */
+    let scene, camera, renderer, controls;
+    let currentModuleIndex = 0;
+    let labelVisible = true;
+    let animFrameId;
+    let currentSimulationState = {
+      Pext: 1.0,
+      T: 300,
+      gamma: 1.4,
+      volume: 24.62,
+      isHeating: false,
+      particleSpeedFactor: 1.0
+    };
+
+    // Scene interactive objects
+    let cylinderMesh, pistonMesh, gasParticles = [], weightsGroup, partitionMesh, dualBombGroup, surfaceMesh;
+
+    function initThree() {
+      const container = document.getElementById('threejs-wrapper');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0a0710);
+      scene.fog = new THREE.FogExp2(0x0a0710, 0.035);
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+      camera.position.set(0, 5, 12);
+
+      renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl-canvas'), antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.maxPolarAngle = Math.PI / 2 + 0.1;
+
+      // 3-Point Studio Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+      scene.add(ambientLight);
+
+      // Key Warm Light
+      const keyLight = new THREE.DirectionalLight(0xffecd2, 1.2);
+      keyLight.position.set(8, 14, 10);
+      keyLight.castShadow = true;
+      scene.add(keyLight);
+
+      // Fill Cool Blue Light
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
+      fillLight.position.set(-10, 8, -6);
+      scene.add(fillLight);
+
+      // Crimson / Gold Rim Light
+      const rimLight = new THREE.DirectionalLight(0xe2a93b, 0.85);
+      rimLight.position.set(0, -6, -8);
+      scene.add(rimLight);
+
+      // Ground plane
+      const gridHelper = new THREE.GridHelper(24, 24, 0xe2a93b, 0x221a30);
+      gridHelper.position.y = -2;
+      scene.add(gridHelper);
+
+      // Build initial module
+      buildModule(0);
+
+      window.addEventListener('resize', onWindowResize);
+      animate();
+    }
+
+    function clearCurrentModule() {
+      // Remove any previously created custom groups
+      const toRemove = [];
+      scene.children.forEach(child => {
+        if (child.type !== 'AmbientLight' && child.type !== 'DirectionalLight' && child.type !== 'GridHelper') {
+          toRemove.push(child);
+        }
+      });
+      toRemove.forEach(c => scene.remove(c));
+      gasParticles = [];
+    }
+
+    /* -------------------------------------------------------------
+       BUILD 3D SIMULATION MODULES (7 Distinct Modules)
+       ------------------------------------------------------------- */
+    function buildModule(idx) {
+      clearCurrentModule();
+      currentModuleIndex = parseInt(idx);
+
+      // Update Labels
+      updateOverlayTags(currentModuleIndex);
+
+      if (currentModuleIndex === 0) {
+        // Module 1: Piston-Cylinder & PV Indicator
+        buildPistonCylinder(false);
+      } else if (currentModuleIndex === 1) {
+        // Module 2: Reversible vs Irreversible Staged Weights
+        buildPistonCylinder(true);
+      } else if (currentModuleIndex === 2) {
+        // Module 3: Polytropic / Adiabatic Molecular Kinetics
+        buildMolecularBox();
+      } else if (currentModuleIndex === 3) {
+        // Module 4: Enthalpy & Heat Capacity (Dual Apparatus: Cv Bomb vs Cp Piston)
+        buildDualCalorimeter();
+      } else if (currentModuleIndex === 4) {
+        // Module 5: Entropy & Free Expansion Microstates
+        buildEntropyLattice();
+      } else if (currentModuleIndex === 5) {
+        // Module 6: 3D Gibbs Free Energy Surface
+        buildGibbsSurface();
+      } else if (currentModuleIndex === 6) {
+        // Module 7: Van 't Hoff Chemical Reaction Coordinate
+        buildEquilibriumVessel();
+      }
+
+      autoFitCamera();
+      updateCompanionGraph();
+      updateReadouts();
+    }
+
+    // Module 1 & 2: Cylinder + Piston
+    function buildPistonCylinder(withStagedWeights) {
+      const group = new THREE.Group();
+
+      // Outer glass cylinder
+      const cylGeo = new THREE.CylinderGeometry(2, 2, 5, 32, 1, true);
+      const cylMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.28,
+        roughness: 0.1,
+        transmission: 0.85,
+        thickness: 0.5,
+        side: THREE.DoubleSide
+      });
+      cylinderMesh = new THREE.Mesh(cylGeo, cylMat);
+      cylinderMesh.position.y = 0.5;
+      group.add(cylinderMesh);
+
+      // Cylinder base plate (Diathermal or Adiabatic)
+      const baseGeo = new THREE.CylinderGeometry(2.1, 2.1, 0.3, 32);
+      const baseMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, metalness: 0.8, roughness: 0.3 });
+      const base = new THREE.Mesh(baseGeo, baseMat);
+      base.position.y = -2;
+      group.add(base);
+
+      // Piston (Movable disk)
+      const pistonGeo = new THREE.CylinderGeometry(1.95, 1.95, 0.4, 32);
+      const pistonMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.6, roughness: 0.2 });
+      pistonMesh = new THREE.Mesh(pistonGeo, pistonMat);
+      pistonMesh.position.y = 1.0; // dynamic height
+      pistonMesh.castShadow = true;
+      group.add(pistonMesh);
+
+      // Piston rod
+      const rodGeo = new THREE.CylinderGeometry(0.2, 0.2, 3, 16);
+      const rodMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
+      const rod = new THREE.Mesh(rodGeo, rodMat);
+      rod.position.y = 2.5;
+      pistonMesh.add(rod);
+
+      // Staged weights for Irreversible vs Reversible demo
+      weightsGroup = new THREE.Group();
+      if (withStagedWeights) {
+        for (let i = 0; i < 4; i++) {
+          const wGeo = new THREE.BoxGeometry(0.7, 0.3, 0.7);
+          const wMat = new THREE.MeshStandardMaterial({ color: 0x9b1d2c, metalness: 0.5, roughness: 0.4 });
+          const wMesh = new THREE.Mesh(wGeo, wMat);
+          wMesh.position.set((i % 2 === 0 ? 0.6 : -0.6), 0.35 + Math.floor(i / 2) * 0.35, 0);
+          weightsGroup.add(wMesh);
+        }
+      } else {
+        // Single atmospheric block
+        const atmBlockGeo = new THREE.BoxGeometry(1.2, 0.4, 1.2);
+        const atmMat = new THREE.MeshStandardMaterial({ color: 0x9b1d2c, metalness: 0.7, roughness: 0.2 });
+        const atmMesh = new THREE.Mesh(atmBlockGeo, atmMat);
+        atmMesh.position.y = 0.4;
+        weightsGroup.add(atmMesh);
+      }
+      pistonMesh.add(weightsGroup);
+
+      // Gas Particles inside cylinder
+      const pGeo = new THREE.SphereGeometry(0.08, 12, 12);
+      const pMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x15803d, emissiveIntensity: 0.5 });
+      for (let i = 0; i < 70; i++) {
+        const p = new THREE.Mesh(pGeo, pMat);
+        p.position.set(
+          (Math.random() - 0.5) * 3.2,
+          -1.7 + Math.random() * 2.5,
+          (Math.random() - 0.5) * 3.2
+        );
+        p.userData = {
+          velocity: new THREE.Vector3(
+            (Math.random() - 0.5) * 0.05,
+            (Math.random() - 0.5) * 0.05,
+            (Math.random() - 0.5) * 0.05
+          )
+        };
+        group.add(p);
+        gasParticles.push(p);
+      }
+
+      scene.add(group);
+    }
+
+    // Module 3: Polytropic / Adiabatic Box
+    function buildMolecularBox() {
+      const group = new THREE.Group();
+      const boxGeo = new THREE.BoxGeometry(4, 4, 4);
+      const boxMat = new THREE.MeshPhysicalMaterial({
+        color: 0x9b1d2c,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.4
+      });
+      const box = new THREE.Mesh(boxGeo, boxMat);
+      group.add(box);
+
+      // Insulating boundary shell
+      const shellGeo = new THREE.BoxGeometry(4.2, 4.2, 4.2);
+      const shellMat = new THREE.MeshStandardMaterial({
+        color: 0x221a30,
+        transparent: true,
+        opacity: 0.25,
+        wireframe: false,
+        roughness: 0.7
+      });
+      group.add(new THREE.Mesh(shellGeo, shellMat));
+
+      // Diatomic molecules (dumbbell shapes)
+      for (let i = 0; i < 45; i++) {
+        const molGroup = new THREE.Group();
+        const atom1 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+        const atom2 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshStandardMaterial({ color: 0xe2a93b }));
+        atom1.position.x = -0.12;
+        atom2.position.x = 0.12;
+        molGroup.add(atom1);
+        molGroup.add(atom2);
+
+        molGroup.position.set(
+          (Math.random() - 0.5) * 3.4,
+          (Math.random() - 0.5) * 3.4,
+          (Math.random() - 0.5) * 3.4
+        );
+        molGroup.userData = {
+          velocity: new THREE.Vector3((Math.random() - 0.5) * 0.06, (Math.random() - 0.5) * 0.06, (Math.random() - 0.5) * 0.06),
+          rotSpeed: new THREE.Vector3((Math.random() - 0.5) * 0.1, (Math.random() - 0.5) * 0.1, 0)
+        };
+        group.add(molGroup);
+        gasParticles.push(molGroup);
+      }
+      scene.add(group);
+    }
+
+    // Module 4: Dual Apparatus (Cv Bomb vs Cp Movable Piston)
+    function buildDualCalorimeter() {
+      dualBombGroup = new THREE.Group();
+
+      // Left container: Rigid Bomb (Isochoric, w = 0, q = dU)
+      const leftCyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.4, 1.4, 3.5, 24),
+        new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.8, roughness: 0.2, transparent: true, opacity: 0.75 })
+      );
+      leftCyl.position.set(-2.5, 0, 0);
+      dualBombGroup.add(leftCyl);
+
+      // Bolts clamping lid to show Volume is strictly constant
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.4), new THREE.MeshStandardMaterial({ color: 0xe2a93b }));
+        bolt.position.set(-2.5 + Math.cos(ang) * 1.3, 1.8, Math.sin(ang) * 1.3);
+        dualBombGroup.add(bolt);
+      }
+
+      // Right container: Movable Piston (Isobaric, w = -P dV, q = dH)
+      const rightCyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.4, 1.4, 3.5, 24, 1, true),
+        new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35, transmission: 0.9 })
+      );
+      rightCyl.position.set(2.5, 0, 0);
+      dualBombGroup.add(rightCyl);
+
+      const rightPiston = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.35, 1.35, 0.3, 24),
+        new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.7 })
+      );
+      rightPiston.position.set(2.5, 0.8, 0);
+      dualBombGroup.add(rightPiston);
+
+      scene.add(dualBombGroup);
+    }
+
+    // Module 5: Entropy & Free Expansion Lattice
+    function buildEntropyLattice() {
+      const group = new THREE.Group();
+
+      // Dividing Box with removable partition
+      const boxGeo = new THREE.BoxGeometry(6, 3, 3);
+      const boxMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, wireframe: true });
+      group.add(new THREE.Mesh(boxGeo, boxMat));
+
+      // Center partition
+      const partGeo = new THREE.BoxGeometry(0.1, 2.9, 2.9);
+      const partMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 });
+      partitionMesh = new THREE.Mesh(partGeo, partMat);
+      partitionMesh.position.set(0, 0, 0);
+      group.add(partitionMesh);
+
+      // Red particles on left side, vacuum on right side
+      const pGeo = new THREE.SphereGeometry(0.09, 8, 8);
+      const pMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, emissive: 0x9b1d2c, emissiveIntensity: 0.4 });
+      for (let i = 0; i < 90; i++) {
+        const p = new THREE.Mesh(pGeo, pMat);
+        p.position.set(
+          -2.6 + Math.random() * 2.4, // left half
+          (Math.random() - 0.5) * 2.6,
+          (Math.random() - 0.5) * 2.6
+        );
+        p.userData = {
+          velocity: new THREE.Vector3((Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05)
+        };
+        group.add(p);
+        gasParticles.push(p);
+      }
+      scene.add(group);
+    }
+
+    // Module 6: 3D Gibbs Free Energy Surface (dG = dH - T dS)
+    function buildGibbsSurface() {
+      const group = new THREE.Group();
+      const geom = new THREE.PlaneGeometry(6, 6, 30, 30);
+      const pos = geom.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        // Parametric potential well: G(x, y) = 0.2*(x^2 + y^2) - 0.5*cos(x)*sin(y)
+        const z = 0.25 * (x * x + y * y) - 0.3 * Math.sin(x * 1.5) * Math.cos(y * 1.5);
+        pos.setZ(i, z);
+      }
+      geom.computeVertexNormals();
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        wireframe: true,
+        roughness: 0.3,
+        metalness: 0.2
+      });
+      surfaceMesh = new THREE.Mesh(geom, mat);
+      surfaceMesh.rotation.x = -Math.PI / 2.5;
+      surfaceMesh.position.y = -1;
+      group.add(surfaceMesh);
+
+      // Sphere indicating system sliding down to spontaneity minimum (dG = 0)
+      const ballGeo = new THREE.SphereGeometry(0.25, 20, 20);
+      const ballMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x15803d });
+      const ball = new THREE.Mesh(ballGeo, ballMat);
+      ball.position.set(0, -0.6, 0.4);
+      group.add(ball);
+
+      scene.add(group);
+    }
+
+    // Module 7: Chemical Equilibrium Dynamic Vessel
+    function buildEquilibriumVessel() {
+      const group = new THREE.Group();
+      const sphereGeo = new THREE.SphereGeometry(2.5, 32, 32);
+      const sphereMat = new THREE.MeshPhysicalMaterial({
+        color: 0x818cf8,
+        transparent: true,
+        opacity: 0.25,
+        transmission: 0.8,
+        roughness: 0.1
+      });
+      const flask = new THREE.Mesh(sphereGeo, sphereMat);
+      group.add(flask);
+
+      // Reactants (Cyan) vs Products (Crimson)
+      for (let i = 0; i < 60; i++) {
+        const isReactant = i < 30;
+        const pGeo = new THREE.SphereGeometry(0.12, 12, 12);
+        const pMat = new THREE.MeshStandardMaterial({
+          color: isReactant ? 0x38bdf8 : 0xf43f5e,
+          roughness: 0.3
+        });
+        const p = new THREE.Mesh(pGeo, pMat);
+        const r = Math.random() * 2.0;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.random() * Math.PI;
+        p.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+        p.userData = {
+          isReactant: isReactant,
+          velocity: new THREE.Vector3((Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04)
+        };
+        group.add(p);
+        gasParticles.push(p);
+      }
+      scene.add(group);
+    }
+
+    /* -------------------------------------------------------------
+       CAMERA PRESET ACTIONS
+       ------------------------------------------------------------- */
+    function setCameraView(type) {
+      if (!controls || !camera) return;
+      if (type === 'iso') {
+        camera.position.set(7, 7, 9);
+      } else if (type === 'front') {
+        camera.position.set(0, 0, 11);
+      } else if (type === 'top') {
+        camera.position.set(0, 13, 0.1);
+      }
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+
+    function resetCamera() {
+      camera.position.set(0, 5, 12);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+
+    function autoFitCamera() {
+      // Smooth camera reset target
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+
+    function toggleLabels() {
+      labelVisible = !labelVisible;
+      const c = document.getElementById('pill-tags-container');
+      const btn = document.getElementById('toggle-labels-btn');
+      if (labelVisible) {
+        c.style.display = 'flex';
+        btn.textContent = 'LABELS: ON';
+      } else {
+        c.style.display = 'none';
+        btn.textContent = 'LABELS: OFF';
+      }
+    }
+
+    function updateOverlayTags(idx) {
+      const tagSys = document.getElementById('tag-system');
+      const tagBnd = document.getElementById('tag-boundary');
+      const tagWrk = document.getElementById('tag-work');
+
+      const titles = [
+        ["SYSTEM: 1.00 mol Ideal Gas", "BOUNDARY: Diathermal / Movable", "INDICATOR: PV Isothermal Curve"],
+        ["SYSTEM: Staged Irreversible Load", "BOUNDARY: Discrete Weights Drop", "PV WORK: Irrev. Area < Rev. Area"],
+        ["SYSTEM: Adiabatic Molecular Gas", "BOUNDARY: Thermally Insulated (q=0)", "KINETICS: PV^γ = C (T changes)"],
+        ["SYSTEM: Dual Cv (Rigid) vs Cp", "BOUNDARY: Rigid Bomb vs Movable", "HEAT CAP: q_p - q_v = Δn_g RT"],
+        ["SYSTEM: Partitioned Lattice", "BOUNDARY: Isolated Free Expansion", "ENTROPY: ΔS = k_B ln(Ω) > 0"],
+        ["SYSTEM: Thermodynamic Potential", "BOUNDARY: Isothermal & Isobaric", "GIBBS: Spontaneous at Min ΔG"],
+        ["SYSTEM: Dynamic Equilibrium", "BOUNDARY: Closed Reaction Vessel", "VAN 'T HOFF: ΔG° = -RT ln K"]
+      ];
+
+      tagSys.textContent = titles[idx][0];
+      tagBnd.textContent = titles[idx][1];
+      tagWrk.textContent = titles[idx][2];
+    }
+
+    /* -------------------------------------------------------------
+       SIMULATION LOOP & PARTICLES UPDATE
+       ------------------------------------------------------------- */
+    function animate() {
+      animFrameId = requestAnimationFrame(animate);
+
+      // Gas particles motion & collision bounding
+      if (gasParticles && gasParticles.length > 0) {
+        const speed = currentSimulationState.particleSpeedFactor * (currentSimulationState.T / 300);
+
+        gasParticles.forEach(p => {
+          p.position.addScaledVector(p.userData.velocity, speed);
+
+          // Bound checks based on module
+          if (currentModuleIndex === 0 || currentModuleIndex === 1) {
+            // inside cylinder
+            const maxH = pistonMesh ? pistonMesh.position.y : 1.5;
+            if (p.position.y < -1.8 || p.position.y > maxH - 0.2) p.userData.velocity.y *= -1;
+            const r2 = p.position.x * p.position.x + p.position.z * p.position.z;
+            if (r2 > 1.85 * 1.85) {
+              p.userData.velocity.x *= -1;
+              p.userData.velocity.z *= -1;
+            }
+          } else if (currentModuleIndex === 2) {
+            // Box boundaries
+            ['x', 'y', 'z'].forEach(ax => {
+              if (Math.abs(p.position[ax]) > 1.8) p.userData.velocity[ax] *= -1;
+            });
+            if (p.userData.rotSpeed) {
+              p.rotation.x += p.userData.rotSpeed.x;
+              p.rotation.y += p.userData.rotSpeed.y;
+            }
+          } else if (currentModuleIndex === 4) {
+            // Partition box
+            const rightLimit = (partitionMesh && partitionMesh.position.y > 2) ? 2.8 : 0.0;
+            if (p.position.x < -2.8 || p.position.x > rightLimit) p.userData.velocity.x *= -1;
+            if (Math.abs(p.position.y) > 1.3) p.userData.velocity.y *= -1;
+            if (Math.abs(p.position.z) > 1.3) p.userData.velocity.z *= -1;
+          } else if (currentModuleIndex === 6) {
+            // Flask sphere bounding
+            if (p.position.length() > 2.2) {
+              p.userData.velocity.reflect(p.position.clone().normalize());
+            }
+          }
+        });
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('threejs-wrapper');
+      if (!container || !renderer || !camera) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+      updateCompanionGraph();
+    }
+
+    /* -------------------------------------------------------------
+       LAB CONTROLS EVENT HANDLERS
+       ------------------------------------------------------------- */
+    function onModuleChange(val) {
+      buildModule(val);
+      updateHandwrittenNotes(parseInt(val));
+    }
+
+    function updateSimulationParams() {
+      const pext = parseFloat(document.getElementById('slider-pext').value);
+      const temp = parseFloat(document.getElementById('slider-temp').value);
+      const gamma = parseFloat(document.getElementById('slider-gamma').value);
+
+      currentSimulationState.Pext = pext;
+      currentSimulationState.T = temp;
+      currentSimulationState.gamma = gamma;
+
+      // Update Slider labels
+      document.getElementById('lbl-pext').textContent = pext.toFixed(2) + " atm";
+      document.getElementById('lbl-temp').textContent = Math.round(temp) + " K";
+      document.getElementById('lbl-gamma').textContent = gamma.toFixed(2) + (gamma === 1.4 ? " (Diatomic)" : (gamma > 1.6 ? " (Monoatomic)" : ""));
+
+      // Piston height inversely relates to pressure and directly to temperature (V = nRT / P)
+      // Base: at 1 atm, 300K -> V = 24.62 L. Height ~ 0.5
+      const calculatedVol = (0.0821 * temp / pext);
+      currentSimulationState.volume = calculatedVol;
+
+      if (pistonMesh) {
+        const targetY = THREE.MathUtils.clamp((calculatedVol / 24.62) * 0.9, -0.6, 2.2);
+        pistonMesh.position.y = targetY;
+      }
+
+      updateReadouts();
+      updateCompanionGraph();
+    }
+
+    function triggerPistonOscillation() {
+      const slider = document.getElementById('slider-pext');
+      slider.value = slider.value < 2.5 ? 4.0 : 0.8;
+      updateSimulationParams();
+      showToast("Piston compressed/expanded under altered external load!");
+    }
+
+    function toggleHeatReservoir() {
+      currentSimulationState.isHeating = !currentSimulationState.isHeating;
+      const tempSlider = document.getElementById('slider-temp');
+      tempSlider.value = currentSimulationState.isHeating ? 550 : 250;
+      updateSimulationParams();
+      showToast(currentSimulationState.isHeating ? "Heat reservoir connected: Temperature rose to 550 K!" : "Heat sink applied: Temperature dropped to 250 K!");
+    }
+
+    function triggerReversibleSteps() {
+      if (currentModuleIndex !== 1) {
+        document.getElementById('module-select').value = "1";
+        onModuleChange(1);
+      }
+      showToast("Simulating multi-stage infinitesimal weight removal (w_rev approach)!");
+      let step = 0;
+      const interval = setInterval(() => {
+        if (step >= 5) {
+          clearInterval(interval);
+          return;
+        }
+        const pSlider = document.getElementById('slider-pext');
+        pSlider.value = (parseFloat(pSlider.value) - 0.35).toFixed(2);
+        updateSimulationParams();
+        step++;
+      }, 350);
+    }
+
+    function resetToInitialState() {
+      document.getElementById('slider-pext').value = 1.0;
+      document.getElementById('slider-temp').value = 300;
+      document.getElementById('slider-gamma').value = 1.4;
+      updateSimulationParams();
+      resetCamera();
+      showToast("Reset to Standard Ambient State: 1.00 atm, 300 K!");
+    }
+
+    /* -------------------------------------------------------------
+       2D COMPANION GRAPH (Live PV / Gibbs Canvas)
+       ------------------------------------------------------------- */
+    function updateCompanionGraph() {
+      const canvas = document.getElementById('companion-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth - 40;
+      const h = canvas.height = 180;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid background
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 40; x < w; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h - 25);
+        ctx.stroke();
+      }
+      for (let y = 10; y < h - 25; y += 30) {
+        ctx.beginPath();
+        ctx.moveTo(40, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = "#e2a93b";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      // Y-axis (Pressure)
+      ctx.moveTo(40, 10);
+      ctx.lineTo(40, h - 25);
+      // X-axis (Volume)
+      ctx.lineTo(w - 10, h - 25);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "10px JetBrains Mono";
+      ctx.fillText("P (atm)", 8, 20);
+      ctx.fillText("V (L)", w - 35, h - 10);
+
+      // Plot Theoretical Isothermal Curve: P = nRT / V
+      ctx.beginPath();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+
+      const T = currentSimulationState.T;
+      const startV = 5;
+      const endV = 60;
+      const vScale = (w - 60) / (endV - startV);
+      const pScale = (h - 50) / 5.5;
+
+      for (let v = startV; v <= endV; v += 0.5) {
+        const p = (0.0821 * T) / v;
+        const px = 40 + (v - startV) * vScale;
+        const py = (h - 25) - p * pScale;
+        if (v === startV) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Plot Current Operating State Dot
+      const curV = currentSimulationState.volume;
+      const curP = currentSimulationState.Pext;
+      const curX = 40 + (curV - startV) * vScale;
+      const curY = (h - 25) - curP * pScale;
+
+      // Fill PV Work shaded area under operating curve
+      ctx.fillStyle = "rgba(226, 169, 59, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(40, h - 25);
+      ctx.lineTo(curX, h - 25);
+      ctx.lineTo(curX, Math.max(10, curY));
+      ctx.lineTo(40, Math.max(10, curY));
+      ctx.closePath();
+      ctx.fill();
+
+      // Current State Point
+      ctx.fillStyle = "#4ade80";
+      ctx.beginPath();
+      ctx.arc(curX, Math.max(10, curY), 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Update text status readout
+      const readSpan = document.getElementById('graph-coordinate-readout');
+      if (readSpan) {
+        readSpan.textContent = `P = ${curP.toFixed(2)} atm | V = ${curV.toFixed(1)} L | T = ${Math.round(T)} K`;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       READOUTS CALCULATOR
+       ------------------------------------------------------------- */
+    function updateReadouts() {
+      const p = currentSimulationState.Pext;
+      const t = currentSimulationState.T;
+      const v = currentSimulationState.volume;
+
+      // Delta U = n Cv dT (relative to 300 K)
+      const Cv = 1.5 * 8.314; // monoatomic/diatomic approx
+      const dU = (1.0 * Cv * (t - 300)) / 1000;
+      const Cp = Cv + 8.314;
+      const dH = (1.0 * Cp * (t - 300)) / 1000;
+
+      // Work done against Pext (expansion from 24.62 L)
+      const dV = v - 24.62;
+      const workJoules = -(p * 101325 * (dV / 1000));
+      const workKJ = (workJoules / 1000);
+      const qKJ = dU - workKJ;
+
+      const dS = 1.0 * (Cv * Math.log(t / 300) + 8.314 * Math.log(v / 24.62));
+
+      document.getElementById('ro-vol').textContent = v.toFixed(2) + " L";
+      document.getElementById('ro-du').textContent = (dU >= 0 ? "+" : "") + dU.toFixed(2) + " kJ";
+      document.getElementById('ro-dh').textContent = (dH >= 0 ? "+" : "") + dH.toFixed(2) + " kJ";
+      document.getElementById('ro-work').textContent = (workKJ >= 0 ? "+" : "") + workKJ.toFixed(2) + " kJ";
+      document.getElementById('ro-heat').textContent = (qKJ >= 0 ? "+" : "") + qKJ.toFixed(2) + " kJ";
+      document.getElementById('ro-entropy').textContent = (dS >= 0 ? "+" : "") + dS.toFixed(2) + " J/K";
+    }
+
+    /* -------------------------------------------------------------
+       DYNAMIC HANDWRITTEN CLASSROOM NOTES
+       ------------------------------------------------------------- */
+    function updateHandwrittenNotes(modIdx) {
+      const content = document.getElementById('hw-dynamic-content');
+      if (!content) return;
+
+      const notesDB = [
+        `
+        <p>1. <span class="hw-highlight">First Law Basics:</span> $\\Delta U = q + w$. Internal energy $\\Delta U$ is a state function; $q$ and $w$ are path dependent!</p>
+        <p>2. <span class="hw-def">Sign Trap:</span> IUPAC conventions strictly follow: Work on the system = $+$, Work by system = $-$. Heat absorbed = $+$, Heat released = $-$.</p>
+        <div class="hw-formula-box">
+          $$w = -\\int P_{ext} dV$$
+          $$\\Delta U = n C_v \\Delta T \\quad (\\text{always for ideal gas!})$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>Dalima Ma'am Golden Tip:</strong> Cyclic process me total $\\Delta U = 0$ and $\\Delta H = 0$, so $q_{net} = -w_{net}$. Area enclosed by clockwise PV loop = negative work (net work done by system)!
+        </div>
+        `,
+        `
+        <p>1. <span class="hw-highlight">Reversible vs Irreversible:</span> Reversible process is infinitely slow with infinite equilibrium stages!</p>
+        <p>2. <span class="hw-def">Work Comparison:</span> For expansion, $|w_{rev}| > |w_{irr}|$. But for compression, $|w_{irr}| > |w_{rev}|$! Irreversible compression wastes energy as friction/turbulence.</p>
+        <div class="hw-formula-box">
+          $$w_{rev} = -2.303 n R T \\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$
+          $$w_{irr} = -P_{ext}(V_2 - V_1)$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>JEE Exam Trap:</strong> Agar question me "suddenly expanded against constant external pressure $P_{ext}$" likha hai, toh directly $w = -P_{ext}\\Delta V$ lagao, reversible formula bilkul mat use karna!
+        </div>
+        `,
+        `
+        <p>1. <span class="hw-highlight">Adiabatic Condition ($q = 0$):</span> First Law reduces to $\\Delta U = w_{ad}$.</p>
+        <p>2. Since $\\Delta U = n C_v (T_2 - T_1)$, work in adiabatic is strictly determined by temperature drop/gain!</p>
+        <div class="hw-formula-box">
+          $$T V^{\\gamma-1} = \\text{const} \\implies w = \\frac{P_2 V_2 - P_1 V_1}{\\gamma - 1} = \\frac{n R (T_2 - T_1)}{\\gamma - 1}$$
+          $$C_m = C_v + \\frac{R}{1 - n} \\quad (\\text{Polytropic } PV^n = C)$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>JEE Trap Buster:</strong> In expansion, adiabatic curve is STEEPER than isothermal curve (Slope $= -\\gamma P/V$). Hence, for same $V_1 \\to V_2$, $T_2 < T_1$ in adiabatic expansion!
+        </div>
+        `,
+        `
+        <p>1. <span class="hw-highlight">Enthalpy ($H = U + PV$):</span> Heat exchanged at constant pressure $q_p = \\Delta H$.</p>
+        <p>2. <span class="hw-def">Internal Energy ($U$):</span> Heat exchanged at constant volume $q_v = \\Delta U$.</p>
+        <div class="hw-formula-box">
+          $$\\Delta H = \\Delta U + \\Delta n_g R T$$
+          $$C_p - C_v = R \\quad (\\text{for 1 mole ideal gas})$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>Dalima Ma'am Tip:</strong> $\\Delta n_g = \\sum n_{g(products)} - \\sum n_{g(reactants)}$. Solids and liquids ko strictly count nahi karte!
+        </div>
+        `,
+        `
+        <p>1. <span class="hw-highlight">Entropy ($S$):</span> Measure of randomness or number of accessible microstates $\\Omega$.</p>
+        <p>2. <span class="hw-def">Second Law:</span> $\\Delta S_{universe} = \\Delta S_{sys} + \\Delta S_{surr} > 0$ for all spontaneous real processes!</p>
+        <div class="hw-formula-box">
+          $$\\Delta S_{sys} = n C_v \\ln\\left(\\frac{T_2}{T_1}\\right) + n R \\ln\\left(\\frac{V_2}{V_1}\\right)$$
+          $$\\Delta S_{isolated\\text{ free expansion}} = n R \\ln\\left(\\frac{V_2}{V_1}\\right) > 0$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>Crucial Point:</strong> In isothermal free expansion ($P_{ext}=0$) of ideal gas into vacuum: $w=0, q=0, \\Delta T=0, \\Delta U=0$. But $\\Delta S_{sys} > 0$ because volume expanded!
+        </div>
+        `,
+        `
+        <p>1. <span class="hw-highlight">Gibbs Free Energy ($G = H - TS$):</span> True master criterion for spontaneity at constant $T$ and $P$.</p>
+        <p>2. $\\Delta G < 0$ (Spontaneous), $\\Delta G = 0$ (Equilibrium), $\\Delta G > 0$ (Non-spontaneous).</p>
+        <div class="hw-formula-box">
+          $$\\Delta G = \\Delta H - T\\Delta S$$
+          $$T_{eq} = \\frac{\\Delta H}{\\Delta S} \\quad (\\text{when } \\Delta G = 0)$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>Spontaneity Table:</strong> When $\\Delta H < 0$ and $\\Delta S > 0$, $\\Delta G$ is negative at ALL temperatures! Reaction is always spontaneous!
+        </div>
+        `,
+        `
+        <p>1. <span class="hw-highlight">Van 't Hoff Link:</span> Standard free energy change connects directly to equilibrium constant!</p>
+        <p>2. $\\Delta G = \\Delta G^\\circ + RT \\ln Q$. At equilibrium, $\\Delta G = 0$ and $Q = K_{eq}$.</p>
+        <div class="hw-formula-box">
+          $$\\Delta G^\\circ = -RT \\ln K_{eq} = -2.303 R T \\log_{10} K_{eq}$$
+          $$\\ln\\left(\\frac{K_2}{K_1}\\right) = \\frac{\\Delta H^\\circ}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$$
+        </div>
+        <div class="hw-tip-box">
+          ⚠️ <strong>Master Secret:</strong> If $\\Delta G^\\circ < 0$, $K_{eq} > 1$ (Products dominate at equilibrium). If $\\Delta G^\\circ > 0$, $K_{eq} < 1$.
+        </div>
+        `
+      ];
+
+      content.innerHTML = notesDB[modIdx];
+      renderKaTeX();
+    }
+
+    /* -------------------------------------------------------------
+       DALIMA MA'AM VOICE SYNTHESIS (Web Speech API)
+       ------------------------------------------------------------- */
+    let synth = window.speechSynthesis;
+    let voiceUtterance = null;
+    let isSpeaking = false;
+    let progressInterval = null;
+
+    function toggleVoiceSpeech() {
+      if (isSpeaking) {
+        synth.cancel();
+        isSpeaking = false;
+        document.getElementById('play-voice-btn').textContent = "▶ Play Voice";
+        clearInterval(progressInterval);
+        document.getElementById('voice-progress').style.width = "0%";
+        return;
+      }
+
+      const scriptText = document.getElementById('voice-script').innerText;
+      voiceUtterance = new SpeechSynthesisUtterance(scriptText);
+      voiceUtterance.rate = 0.95;
+      voiceUtterance.pitch = 1.05;
+
+      // Select natural female voice if available
+      const voices = synth.getVoices();
+      const hindiVoice = voices.find(v => v.lang.includes('hi') || v.name.includes('India') || v.name.includes('Google हिन्दी'));
+      if (hindiVoice) voiceUtterance.voice = hindiVoice;
+
+      voiceUtterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('play-voice-btn').textContent = "⏸ Pause Voice";
+        let prog = 0;
+        progressInterval = setInterval(() => {
+          prog += 1.2;
+          if (prog > 100) prog = 100;
+          document.getElementById('voice-progress').style.width = prog + "%";
+        }, 300);
+      };
+
+      voiceUtterance.onend = () => {
+        isSpeaking = false;
+        document.getElementById('play-voice-btn').textContent = "▶ Play Voice";
+        clearInterval(progressInterval);
+        document.getElementById('voice-progress').style.width = "100%";
+      };
+
+      synth.speak(voiceUtterance);
+    }
+
+    function stopVoiceSpeech() {
+      if (synth) synth.cancel();
+      isSpeaking = false;
+      document.getElementById('play-voice-btn').textContent = "▶ Play Voice";
+      clearInterval(progressInterval);
+      document.getElementById('voice-progress').style.width = "0%";
+    }
+
+    function toggleScriptBox() {
+      const s = document.getElementById('voice-script');
+      s.style.display = (s.style.display === 'none' ? 'block' : 'none');
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        showToast(`Loaded user audio track: ${file.name}`);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       TAB SWITCHER & MODALS
+       ------------------------------------------------------------- */
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content-section').forEach(sec => sec.classList.remove('active-tab'));
+
+      const activeSection = document.getElementById(tabId);
+      if (activeSection) {
+        activeSection.classList.add('active-tab');
+      }
+
+      // Highlight corresponding tab button
+      const buttons = document.querySelectorAll('.tab-btn');
+      if (tabId === 'tab-3d-lab') buttons[0].classList.add('active');
+      else if (tabId === 'tab-pyq-lab') buttons[1].classList.add('active');
+      else if (tabId === 'tab-exam-quiz') buttons[2].classList.add('active');
+
+      if (tabId === 'tab-3d-lab') {
+        setTimeout(onWindowResize, 100);
+      }
+    }
+
+    function openAllNotesModal() {
+      document.getElementById('all-notes-modal').style.display = 'flex';
+      renderKaTeX();
+    }
+
+    function closeAllNotesModal() {
+      document.getElementById('all-notes-modal').style.display = 'none';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href);
+      showToast("Capsule link copied! Share with your IIT-JEE study group!");
+    }
+
+    function shareWhatsapp() {
+      const text = encodeURIComponent("Check out this interactive 3D Thermodynamics Lab Capsule for IIT-JEE by Dalima Ma'am: " + window.location.href);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    /* -------------------------------------------------------------
+       8 JEE ADVANCED / MAIN PYQ NUMERICALS DATABASE
+       ------------------------------------------------------------- */
+    const pyqsData = [
+      {
+        id: 1,
+        topic: 'work',
+        source: 'JEE Advanced 2019',
+        q: 'An ideal monoatomic gas ($1.0\\text{ mol}$) at $300\\text{ K}$ expands reversibly and isothermally from $1.0\\text{ L}$ to $10.0\\text{ L}$. Calculate the work done by the gas in $\\text{kJ}$ ($R = 8.314\\text{ J/mol K}, \\ln 10 = 2.303$).',
+        hint: 'Formula: $w_{rev} = -2.303 n R T \\log_{10}(V_2/V_1)$. Work done by gas is positive in magnitude.',
+        solution: 'Step 1: Identify given quantities: $n = 1$, $T = 300\\text{ K}$, $V_1 = 1\\text{ L}$, $V_2 = 10\\text{ L}$.<br>Step 2: $w = -2.303 \\times 1 \\times 8.314 \\times 300 \\times \\log_{10}(10) = -5744.1\\text{ J} = -5.74\\text{ kJ}$.<br>Step 3: Work done *by the gas* = $+5.74\\text{ kJ}$.',
+        moduleRef: 0
+      },
+      {
+        id: 2,
+        topic: 'work',
+        source: 'JEE Advanced 2017',
+        q: 'One mole of an ideal gas at $300\\text{ K}$ is expanded isothermally from $1\\text{ atm}$ to $0.1\\text{ atm}$ against a constant external pressure of $0.1\\text{ atm}$. Find the percentage efficiency $\\eta = (w_{irr} / w_{rev}) \\times 100$.',
+        hint: 'Calculate $w_{irr} = -P_{ext}(V_2 - V_1)$ and $w_{rev} = -nRT \\ln(P_1/P_2)$. Express volumes via ideal gas law.',
+        solution: 'Step 1: $V_1 = RT/1$, $V_2 = RT/0.1 = 10 RT$.<br>Step 2: $w_{irr} = -0.1(10RT - RT) = -0.9 RT$.<br>Step 3: $w_{rev} = -RT \\ln(10) = -2.303 RT$.<br>Step 4: Efficiency $= (0.9 / 2.303) \\times 100 = 39.08\\%$. Dekha? Irreversible me >60% work potential waste ho gaya!',
+        moduleRef: 1
+      },
+      {
+        id: 3,
+        topic: 'adiabatic',
+        source: 'JEE Main 2021',
+        q: 'A monoatomic ideal gas $(\\gamma = 5/3)$ initially at $27^\\circ\\text{C}$ is suddenly compressed adiabatically to $1/8$th of its original volume. Find the final temperature of the gas in Kelvin.',
+        hint: 'Use the adiabatic reversible/quasi-instantaneous relation: $T_1 V_1^{\\gamma-1} = T_2 V_2^{\\gamma-1}$.',
+        solution: 'Step 1: $T_1 = 27 + 273 = 300\\text{ K}$, $V_1/V_2 = 8$.<br>Step 2: $\\gamma - 1 = 5/3 - 1 = 2/3$.<br>Step 3: $T_2 = T_1 (V_1/V_2)^{2/3} = 300 \\times (8)^{2/3} = 300 \\times 4 = 1200\\text{ K}$.<br>Conclusion: Temperature increases drastically to $1200\\text{ K}$ ($927^\\circ\\text{C}$) during compression!',
+        moduleRef: 2
+      },
+      {
+        id: 4,
+        topic: 'adiabatic',
+        source: 'JEE Advanced 2016',
+        q: 'For a polytropic process $PV^2 = \\text{constant}$, one mole of a monoatomic gas undergoes expansion. Find its molar heat capacity $C_m$ in terms of $R$.',
+        hint: 'Use the universal polytropic formula: $C_m = C_v + \\frac{R}{1 - n}$, where $n = 2$ and $C_v = 1.5 R$.',
+        solution: 'Step 1: For monoatomic gas, $C_v = \\frac{3}{2}R$.<br>Step 2: Polytropic index $n = 2$.<br>Step 3: $C_m = \\frac{3}{2}R + \\frac{R}{1 - 2} = \\frac{3}{2}R - R = +0.5 R$.<br>Dalima Ma\'am Golden Rule: Notice heat capacity is positive here despite $n > 1$!',
+        moduleRef: 2
+      },
+      {
+        id: 5,
+        topic: 'entropy',
+        source: 'JEE Advanced 2018',
+        q: 'An isolated cylinder of volume $2V$ has a partition in the middle separating $1\\text{ mol}$ of gas A from vacuum. If partition is suddenly removed, calculate $\\Delta S_{sys}$ and $\\Delta S_{surr}$.',
+        hint: 'Free expansion into vacuum has $P_{ext} = 0$, container is insulated ($q=0$).',
+        solution: 'Step 1: Free expansion in isolated container has $w = 0, q = 0 \\implies \\Delta U = 0 \\implies \\Delta T = 0$.<br>Step 2: $\\Delta S_{surr} = -q/T = 0$.<br>Step 3: $\\Delta S_{sys} = n R \\ln(V_2/V_1) = 1 \\times R \\ln(2V/V) = R \\ln 2 > 0$.<br>Step 4: Total $\\Delta S_{univ} = R\\ln 2 > 0$, confirming spontaneous process!',
+        moduleRef: 4
+      },
+      {
+        id: 6,
+        topic: 'entropy',
+        source: 'JEE Main 2022',
+        q: 'Calculate the entropy of vaporization $\\Delta S_{vap}$ of water at $373\\text{ K}$ if latent heat of vaporization is $\\Delta H_{vap} = 40.7\\text{ kJ/mol}$.',
+        hint: 'At boiling point, liquid and vapor are in equilibrium, so $\\Delta G = 0 \\implies \\Delta S_{vap} = \\Delta H_{vap} / T_b$.',
+        solution: 'Step 1: $T_b = 373\\text{ K}$, $\\Delta H_{vap} = 40700\\text{ J/mol}$.<br>Step 2: $\\Delta S_{vap} = \\frac{40700\\text{ J/mol}}{373\\text{ K}} = 109.1\\text{ J/mol K}$.<br>Note: Trouton\'s rule predicts $\\approx 88\\text{ J/mol K}$; water is higher due to hydrogen bonded liquid ordering!',
+        moduleRef: 4
+      },
+      {
+        id: 7,
+        topic: 'gibbs',
+        source: 'JEE Advanced 2020',
+        q: 'For the reaction $2\\text{NO}_2(g) \\rightleftharpoons \\text{N}_2\\text{O}_4(g)$, $\\Delta H^\\circ = -57.2\\text{ kJ}$ and $\\Delta S^\\circ = -176\\text{ J/K}$. Above what temperature in Kelvin does the reaction become non-spontaneous?',
+        hint: 'Find transition temperature where $\\Delta G^\\circ = 0 \\implies T_{eq} = \\Delta H^\\circ / \\Delta S^\\circ$.',
+        solution: 'Step 1: Both $\\Delta H^\\circ$ and $\\Delta S^\\circ$ are negative.<br>Step 2: Spontaneous at low temperatures. Equilibrium temp: $T = \\frac{-57200\\text{ J}}{-176\\text{ J/K}} = 325\\text{ K}$ ($52^\\circ\\text{C}$).<br>Step 3: For $T > 325\\text{ K}$, $-T\\Delta S^\\circ$ dominates and $\\Delta G^\\circ > 0$ (non-spontaneous forward)!',
+        moduleRef: 5
+      },
+      {
+        id: 8,
+        topic: 'gibbs',
+        source: 'JEE Advanced 2023',
+        q: 'At $298\\text{ K}$, the equilibrium constant $K_p$ for a reaction is $1.0 \\times 10^5$. Calculate the standard Gibbs free energy change $\\Delta G^\\circ$ in $\\text{kJ/mol}$ ($R = 8.314\\text{ J/mol K}$).',
+        hint: 'Formula: $\\Delta G^\\circ = -2.303 R T \\log_{10}(K_p)$.',
+        solution: 'Step 1: $\\Delta G^\\circ = -2.303 \\times 8.314 \\times 298 \\times \\log_{10}(10^5)$.<br>Step 2: $\\Delta G^\\circ = -5708.8 \\times 5 = -28544\\text{ J/mol} = -28.54\\text{ kJ/mol}$.<br>Negative $\\Delta G^\\circ$ confirms large yield of products at equilibrium!',
+        moduleRef: 6
+      }
+    ];
+
+    function renderPYQs(list) {
+      const cont = document.getElementById('pyq-cards-container');
+      if (!cont) return;
+      cont.innerHTML = list.map(item => `
+        <div class="pyq-card" data-topic="${item.topic}">
+          <div class="pyq-card-head">
+            <span class="pyq-source">${item.source}</span>
+            <span style="font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--gold);">Problem #${item.id}</span>
+          </div>
+          <div class="pyq-statement">${item.q}</div>
+          
+          <div class="pyq-box-hint" id="hint-box-${item.id}">
+            💡 <strong>Hint:</strong> ${item.hint}
+          </div>
+          <div class="pyq-box-sol" id="sol-box-${item.id}">
+            📘 <strong>Hinglish Step-by-Step Solution:</strong><br>${item.solution}
+          </div>
+
+          <div class="pyq-actions">
+            <button class="pyq-sm-btn" onclick="togglePYQBox('hint-box-${item.id}')">💡 Show Hint</button>
+            <button class="pyq-sm-btn" onclick="togglePYQBox('sol-box-${item.id}')">📝 View Solution</button>
+            <button class="pyq-sm-btn" onclick="jumpTo3DModule(${item.moduleRef})">🔭 3D Proof</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderKaTeX();
+    }
+
+    function togglePYQBox(boxId) {
+      const el = document.getElementById(boxId);
+      if (el) el.style.display = (el.style.display === 'block' ? 'none' : 'block');
+      renderKaTeX();
+    }
+
+    function filterPYQs(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (category === 'all') {
+        renderPYQs(pyqsData);
+      } else {
+        const filtered = pyqsData.filter(d => d.topic === category);
+        renderPYQs(filtered);
+      }
+    }
+
+    function jumpTo3DModule(modIndex) {
+      switchMainTab('tab-3d-lab');
+      document.getElementById('module-select').value = modIndex.toString();
+      onModuleChange(modIndex);
+      showToast(`Jumped to 3D Simulation Module #${modIndex + 1}!`);
+    }
+
+    /* -------------------------------------------------------------
+       8 EXAM PRACTICE MCQS & ASSERTION-REASON
+       ------------------------------------------------------------- */
+    const quizData = [
+      {
+        id: 1,
+        type: 'MCQ Single Correct',
+        q: 'Which of the following sets contains ONLY intensive thermodynamic properties?',
+        options: [
+          'Enthalpy, Volume, Temperature',
+          'Density, Molar heat capacity, Pressure',
+          'Internal energy, Entropy, Gibbs energy',
+          'Heat capacity, Molality, Surface tension'
+        ],
+        correct: 1,
+        explanation: 'Intensive properties do not depend on the mass/size of the sample. Density ($\\rho$), molar heat capacity ($C_m$), and pressure ($P$) are strictly intensive. Enthalpy, entropy and heat capacity are extensive!',
+        modRef: 0
+      },
+      {
+        id: 2,
+        type: 'Assertion-Reason',
+        q: '<strong>Assertion (A):</strong> The magnitude of work done in an isothermal reversible expansion is greater than that in an irreversible expansion against constant external pressure.<br><strong>Reason (R):</strong> In reversible process, opposing force is always infinitesimally smaller than driving force.',
+        options: [
+          'Both (A) and (R) are true and (R) is the correct explanation of (A).',
+          'Both (A) and (R) are true but (R) is NOT the correct explanation of (A).',
+          '(A) is true but (R) is false.',
+          '(A) is false but (R) is true.'
+        ],
+        correct: 0,
+        explanation: 'In reversible expansion, $P_{ext} = P_{in} - dP$, allowing the maximum area under the PV curve to be harvested. In irreversible expansion, pressure drops abruptly to the final $P_{ext}$!',
+        modRef: 1
+      },
+      {
+        id: 3,
+        type: 'JEE Trap Alert',
+        q: 'For an ideal gas undergoing isothermal free expansion into vacuum ($P_{ext} = 0$), which statement is FALSE?',
+        options: [
+          '$w = 0$',
+          '$\\Delta U = 0$',
+          '$\\Delta S_{sys} = 0$',
+          '$q = 0$'
+        ],
+        correct: 2,
+        explanation: 'Huge Trap! Even though $w=0, q=0, \\Delta T=0$, the system occupies a larger volume ($V_2 > V_1$), which increases molecular microstates. $\\Delta S_{sys} = n R \\ln(V_2/V_1) > 0$. It is NOT zero!',
+        modRef: 4
+      },
+      {
+        id: 4,
+        type: 'MCQ Single Correct',
+        q: 'The relation $C_p - C_v = R$ is strictly valid for:',
+        options: [
+          'Any gas at any temperature and pressure',
+          'One mole of an ideal gas',
+          'One mole of real gas at high pressure',
+          'Liquid water at room temperature'
+        ],
+        correct: 1,
+        explanation: 'Mayer\'s formula $C_p - C_v = R$ assumes ideal gas behavior where $(\\partial U / \\partial V)_T = 0$ (Joule\'s Law). For real gases, $C_p - C_v = [P + (\\partial U / \\partial V)_T](\\partial V / \\partial T)_P > R$.',
+        modRef: 3
+      },
+      {
+        id: 5,
+        type: 'MCQ Single Correct',
+        q: 'For a spontaneous endothermic reaction occurring at temperature $T$ and pressure $P$, what must be true?',
+        options: [
+          '$\\Delta S > 0$ and $T > \\Delta H / \\Delta S$',
+          '$\\Delta S < 0$ and $T < \\Delta H / \\Delta S$',
+          '$\\Delta S = 0$ and $\\Delta H < 0$',
+          '$\\Delta S > 0$ and $T < \\Delta H / \\Delta S$'
+        ],
+        correct: 0,
+        explanation: 'For endothermic reaction, $\\Delta H > 0$. For $\\Delta G = \\Delta H - T\\Delta S < 0$, $\\Delta S$ must be positive, and $T\\Delta S > \\Delta H \\implies T > \\Delta H/\\Delta S$ (high temperature spontaneity).',
+        modRef: 5
+      },
+      {
+        id: 6,
+        type: 'MCQ Single Correct',
+        q: 'The slope of an adiabatic reversible curve on a $P-V$ diagram compared to an isothermal curve at the same point is:',
+        options: [
+          'Equal',
+          '$\\gamma$ times steeper',
+          '$1/\\gamma$ times steeper',
+          'Negative reciprocal'
+        ],
+        correct: 1,
+        explanation: 'For isothermal $PV = C \\implies (dP/dV) = -P/V$. For adiabatic $PV^\\gamma = C \\implies (dP/dV) = -\\gamma (P/V)$. Slope of adiabatic is strictly $\\gamma$ times the isothermal slope!',
+        modRef: 2
+      },
+      {
+        id: 7,
+        type: 'Assertion-Reason',
+        q: '<strong>Assertion (A):</strong> The absolute entropy of a perfectly crystalline substance is taken as zero at absolute zero Kelvin ($0\\text{ K}$).<br><strong>Reason (R):</strong> At absolute zero, all molecular vibrations stop and there is only ONE microstate ($\\Omega = 1$), giving $S = k_B \\ln(1) = 0$.',
+        options: [
+          'Both (A) and (R) are true and (R) is the correct explanation of (A).',
+          'Both (A) and (R) are true but (R) is NOT the correct explanation of (A).',
+          '(A) is true but (R) is false.',
+          'Both (A) and (R) are false.'
+        ],
+        correct: 0,
+        explanation: 'This is the exact statistical mechanical formulation of the Third Law of Thermodynamics. Glassy solids or CO crystals with residual disorder are exceptions.',
+        modRef: 4
+      },
+      {
+        id: 8,
+        type: 'MCQ Single Correct',
+        q: 'If a chemical reaction has $\\Delta G^\\circ = 0$ at a temperature $T$, what is the numerical value of its equilibrium constant $K_{eq}$?',
+        options: [
+          '$0$',
+          '$1$',
+          '$\\infty$',
+          '$-1$'
+        ],
+        correct: 1,
+        explanation: '$\\Delta G^\\circ = -RT \\ln K_{eq}$. If $\\Delta G^\\circ = 0$, then $\\ln K_{eq} = 0 \\implies K_{eq} = e^0 = 1$. Reactants and products are equally favored standard-state wise.',
+        modRef: 6
+      }
+    ];
+
+    let userScore = 0;
+    const answeredMap = {};
+
+    function renderQuiz() {
+      const cont = document.getElementById('quiz-questions-list');
+      if (!cont) return;
+
+      cont.innerHTML = quizData.map((qItem, idx) => `
+        <div class="quiz-item-card" id="qcard-${idx}">
+          <div class="quiz-q-num">Question ${idx + 1} of 8 • ${qItem.type}</div>
+          <div class="quiz-question">${qItem.q}</div>
+
+          <div class="quiz-options-list">
+            ${qItem.options.map((opt, optIdx) => `
+              <div class="opt-label" id="opt-${idx}-${optIdx}" onclick="handleAnswerSelection(${idx}, ${optIdx})">
+                <span style="font-weight:700; color:var(--gold);">${String.fromCharCode(65 + optIdx)}.</span>
+                <span>${opt}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="quiz-feedback-box" id="feedback-${idx}"></div>
+          <button class="quiz-3d-jump-btn" onclick="jumpTo3DModule(${qItem.modRef})">🔭 Watch 3D Proof in Simulator</button>
+        </div>
+      `).join('');
+
+      renderKaTeX();
+    }
+
+    function handleAnswerSelection(qIdx, selectedOptIdx) {
+      if (answeredMap[qIdx] !== undefined) return; // already answered
+      answeredMap[qIdx] = selectedOptIdx;
+
+      const q = quizData[qIdx];
+      const isCorrect = (selectedOptIdx === q.correct);
+      const selectedEl = document.getElementById(`opt-${qIdx}-${selectedOptIdx}`);
+      const correctEl = document.getElementById(`opt-${qIdx}-${q.correct}`);
+      const feedback = document.getElementById(`feedback-${qIdx}`);
+
+      if (isCorrect) {
+        selectedEl.classList.add('correct');
+        userScore++;
+        feedback.innerHTML = `<span style="color:#4ade80; font-weight:700;">✅ Shabaash! Correct!</span><br>${q.explanation}`;
+      } else {
+        selectedEl.classList.add('incorrect');
+        correctEl.classList.add('correct');
+        feedback.innerHTML = `<span style="color:#f87171; font-weight:700;">❌ Trap Caught! Incorrect.</span><br>${q.explanation}`;
+      }
+
+      feedback.style.display = 'block';
+      document.getElementById('quiz-score-display').textContent = `Score: ${userScore} / 8`;
+
+      // Trigger Confetti if high score reached
+      if (userScore === 8 && window.confetti) {
+        window.confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+        showToast("🌟 OUTSTANDING! Full 8/8 in Dalima Ma'am Thermodynamics Challenge!");
+      }
+      renderKaTeX();
+    }
+
+    /* -------------------------------------------------------------
+       1-CLICK 1080x1350 FORMULA CHEAT SHEET PNG GENERATOR
+       ------------------------------------------------------------- */
+    function downloadCheatSheet() {
+      showToast("Generating High-Res 1080x1350 Dalima Ma'am Cheat Sheet PNG...");
+
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1350;
+      const ctx = c.getContext('2d');
+
+      // Background gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      bgGrad.addColorStop(0, '#09070c');
+      bgGrad.addColorStop(0.5, '#130f18');
+      bgGrad.addColorStop(1, '#1b0e1e');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Gold border
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(20, 20, 1040, 1310);
+
+      // Inner thin border
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(32, 32, 1016, 1286);
+
+      // Header branding
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'bold 36px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('A STEM LOUNGE · FIND YOUR ROOT', 540, 85);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 52px "Cormorant Garamond", serif';
+      ctx.fillText('THERMODYNAMICS FORMULA CHEAT SHEET', 540, 145);
+
+      ctx.fillStyle = '#f472b6';
+      ctx.font = 'italic 30px "Caveat", cursive';
+      ctx.fillText('Curated by Dalima Ma\'am for IIT-JEE (Main + Advanced)', 540, 190);
+
+      // Section drawing helper
+      function drawFormulaCard(title, items, x, y, w, h) {
+        ctx.fillStyle = '#1c1524';
+        ctx.strokeStyle = '#e2a93b';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 24px "Inter", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(title, x + 20, y + 36);
+
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '19px "JetBrains Mono", monospace';
+        items.forEach((line, lIdx) => {
+          ctx.fillText(line, x + 20, y + 70 + lIdx * 28);
+        });
+      }
+
+      // Box 1: First Law & Work
+      drawFormulaCard('1. FIRST LAW & WORK CALCULATIONS', [
+        '• ΔU = q + w (IUPAC: w > 0 on system, w < 0 by system)',
+        '• w_rev (Isothermal) = -2.303 nRT log10(V2 / V1)',
+        '• w_irr = -P_ext (V2 - V1)',
+        '• Free Expansion (vacuum, P_ext = 0) => w = 0',
+        '• Cyclic Process: ∮ dU = 0 => q_net = -w_net'
+      ], 50, 230, 980, 210);
+
+      // Box 2: Adiabatic & Polytropic
+      drawFormulaCard('2. ADIABATIC & POLYTROPIC PROCESSES', [
+        '• Adiabatic (q = 0): ΔU = w_ad = n Cv (T2 - T1)',
+        '• T V^(γ-1) = const | P^(1-γ) T^γ = const',
+        '• w_ad = (P2 V2 - P1 V1) / (γ - 1) = n R (T2 - T1) / (γ - 1)',
+        '• Polytropic PV^n = C: Molar Heat Cap Cm = Cv + R / (1 - n)',
+        '• Slope: (dP/dV)_ad = γ * (dP/dV)_iso'
+      ], 50, 465, 980, 210);
+
+      // Box 3: Enthalpy & Heat Capacity
+      drawFormulaCard('3. ENTHALPY & HEAT CAPACITIES', [
+        '• H = U + PV => ΔH = ΔU + Δng R T',
+        '• q_v = ΔU = n Cv ΔT (Constant Volume)',
+        '• q_p = ΔH = n Cp ΔT (Constant Pressure)',
+        '• Mayer\'s Relation: Cp - Cv = R (1 mol ideal gas)',
+        '• Monoatomic: Cv = 3/2 R, Cp = 5/2 R, γ = 1.67',
+        '• Diatomic: Cv = 5/2 R, Cp = 7/2 R, γ = 1.40'
+      ], 50, 700, 980, 235);
+
+      // Box 4: Entropy & Second Law
+      drawFormulaCard('4. ENTROPY (S) & SPONTANEITY', [
+        '• ΔS_sys = n Cv ln(T2/T1) + n R ln(V2/V1)',
+        '• Isothermal Phase Change: ΔS = ΔH_rev / T_trans',
+        '• Second Law: ΔS_univ = ΔS_sys + ΔS_surr >= 0',
+        '• Third Law: S(0 K) = 0 for perfect crystal (Ω = 1)'
+      ], 50, 960, 980, 160);
+
+      // Box 5: Gibbs Energy & Equilibrium
+      drawFormulaCard('5. GIBBS FREE ENERGY & EQUILIBRIUM', [
+        '• ΔG = ΔH - T ΔS (Criterion at const T, P: ΔG < 0)',
+        '• ΔG° = -RT ln(K_eq) = -2.303 RT log10(K_eq)',
+        '• Van \'t Hoff: ln(K2/K1) = (ΔH°/R) * (1/T1 - 1/T2)'
+      ], 50, 1145, 980, 130);
+
+      // Footer
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'bold 20px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('https://astemlounge.com/study-check · Instagram: @astemlounge', 540, 1305);
+
+      // Trigger download
+      const link = document.createElement('a');
+      link.download = 'Dalima_Maam_Thermodynamics_CheatSheet_IITJEE.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+      showToast("Downloaded 1080x1350 Master Cheat Sheet PNG!");
+    }
+
+    /* -------------------------------------------------------------
+       KATEX AUTO-RENDER HELPER
+       ------------------------------------------------------------- */
+    function renderKaTeX() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function initKaTeX() {
+      renderKaTeX();
+    }
+
+    /* -------------------------------------------------------------
+       INITIALIZATION CALLS
+       ------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThree();
+      updateSimulationParams();
+      renderPYQs(pyqsData);
+      renderQuiz();
+      renderKaTeX();
+    });
+  </script>
+</body>
+</html>
