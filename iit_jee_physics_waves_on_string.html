@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Waves on String · Standing Waves | A Stem Lounge</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for pristine math rendering -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.js"></script>
+
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070c;
+      --panel-dark: #130f18;
+      --panel-border: rgba(226, 169, 59, 0.2);
+      --panel-hover: #1a1522;
+      --gold: #e2a93b;
+      --gold-glow: rgba(226, 169, 59, 0.4);
+      --crimson: #9b1d2c;
+      --crimson-light: #e11d48;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --paper-bg: #ffffff;
+      --paper-border: #e2e8f0;
+      --paper-accent: #c2185b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP BRANDING HEADER */
+    .top-brand-bar {
+      background-color: #000000;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(226, 169, 59, 0.35);
+      z-index: 100;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo-gem {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      border-radius: 6px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .brand-title span {
+      color: var(--gold);
+    }
+    .brand-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-badge {
+      font-size: 0.75rem;
+      background: rgba(226, 169, 59, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .brand-cta-btn {
+      background: linear-gradient(135deg, var(--gold), #c48821);
+      color: #000;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-cta-btn:hover {
+      box-shadow: 0 0 12px var(--gold-glow);
+      transform: translateY(-1px);
+    }
+
+    /* NAVIGATION TABS */
+    .nav-tabs-wrapper {
+      background: var(--panel-dark);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      overflow-x: auto;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 14px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      background: rgba(226, 169, 59, 0.05);
+    }
+    .export-cheat-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .export-cheat-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    }
+
+    /* MAIN CONTAINER LAYOUT */
+    .main-content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-content {
+      display: none;
+      flex: 1;
+    }
+    .tab-content.active {
+      display: flex;
+    }
+
+    /* LAB VIEWPORT & SIDEBAR SPLIT */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      width: 100%;
+      min-height: calc(100vh - 105px);
+    }
+    @media (max-width: 1024px) {
+      .lab-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3D SCENE STYLING */
+    .viewport-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #060408;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    #webgl-canvas-container {
+      flex: 1;
+      width: 100%;
+      min-height: 480px;
+      position: relative;
+      outline: none;
+    }
+    #webgl-canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* FLOATING OVERLAYS IN 3D VIEWPORT */
+    .viewport-overlay-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .module-badge-pill {
+      pointer-events: auto;
+      background: rgba(19, 15, 24, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--panel-border);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .module-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .module-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .camera-presets-bar {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      background: rgba(19, 15, 24, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .cam-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      color: var(--gold);
+      background: rgba(226, 169, 59, 0.15);
+      border-color: var(--panel-border);
+    }
+
+    /* 2D COMPANION GRAPH */
+    .companion-graph-bar {
+      height: 180px;
+      background: #0a0810;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .graph-title {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .graph-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.7rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legend-color {
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+    }
+    #companionCanvas {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      background: #040206;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* SIDEBAR CONTAINER & CARDS */
+    .sidebar-column {
+      background: var(--bg-dark);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 105px);
+    }
+    .sidebar-column::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar-column::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.2);
+    }
+    .sidebar-column::-webkit-scrollbar-thumb {
+      background: rgba(226, 169, 59, 0.25);
+      border-radius: 3px;
+    }
+
+    /* EXACT SIDEBAR CARDS */
+    .card-base {
+      background: var(--panel-dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    /* #1 Interactive 3D Lab Controls (#controls-card) */
+    #controls-card {
+      border-top: 3px solid var(--gold);
+    }
+    .card-label-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .mode-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mode-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-chip:hover {
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .mode-chip.active {
+      background: rgba(226, 169, 59, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .ctrl-group {
+      margin-bottom: 12px;
+    }
+    .ctrl-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      margin-bottom: 4px;
+    }
+    .ctrl-name {
+      color: var(--text-muted);
+    }
+    .ctrl-val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .range-slider {
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #251d2f;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+    .btn-action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-gold:hover {
+      background: #f1b84b;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn-glass:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* #2 Clean White-Paper Handwritten Notes (#hw-notes-card) */
+    #hw-notes-card {
+      background: var(--paper-bg);
+      color: #1e293b;
+      border: 1px solid var(--paper-border);
+      border-left: 6px solid var(--paper-accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: 'Kalam', cursive;
+      position: relative;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    .hw-paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed rgba(194, 24, 91, 0.25);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .hw-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #9d174d; /* magenta headings */
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hw-tools-btn {
+      background: #fdf2f8;
+      border: 1px solid #f472b6;
+      color: #9d174d;
+      font-size: 0.68rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .hw-tools-btn:hover {
+      background: #fce7f3;
+    }
+    .hw-content p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .hw-def {
+      color: #166534; /* forest green definitions */
+      font-weight: 700;
+    }
+    .hw-highlight {
+      background: #eff6ff;
+      color: #1d4ed8; /* royal blue highlights */
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .hw-exam-trap {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b; /* amber dashed exam tip box */
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+      color: #78350f;
+    }
+    .hw-formula-box {
+      background: #fffdf5;
+      border: 1.5px solid #d97706; /* cream IMP formula box */
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 10px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #7c2d12;
+      text-align: center;
+    }
+    .hw-signature {
+      text-align: right;
+      font-size: 1.05rem;
+      color: #be185d;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* #3 PraAteek Sir Voice Guide Card */
+    #voice-guide-card {
+      background: var(--panel-dark);
+      border: 1px solid rgba(226, 169, 59, 0.25);
+    }
+    .voice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .voice-avatar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      border: 1.5px solid var(--gold);
+    }
+    .voice-title-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .voice-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .waveform-visualizer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 24px;
+      margin: 8px 0;
+    }
+    .v-bar {
+      width: 3px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: height 0.15s ease;
+    }
+    .v-bar.active {
+      animation: pulseBar 0.8s infinite ease-in-out alternate;
+    }
+    @keyframes pulseBar {
+      0% { height: 4px; opacity: 0.4; }
+      100% { height: 22px; opacity: 1; }
+    }
+    .voice-controls-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .voice-play-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--gold), #be8723);
+      border: none;
+      color: #000;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .script-toggle-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .voice-script-box {
+      display: none;
+      margin-top: 10px;
+      background: rgba(0,0,0,0.3);
+      border: 1px dashed rgba(226, 169, 59, 0.3);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    .upload-audio-btn {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    /* #4 Live Subject Readouts (#readouts) */
+    #readouts {
+      background: #09060f;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .readout-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .readout-lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .readout-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .readout-full {
+      grid-column: span 2;
+    }
+
+    /* #5 A Stem Lounge Quote & Share Card */
+    #share-card {
+      background: radial-gradient(circle at top right, rgba(226, 169, 59, 0.12), transparent 70%), var(--panel-dark);
+      border: 1px solid rgba(226, 169, 59, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stem-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: #fed7aa;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .stem-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .share-btns-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .share-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-wa {
+      background: #25d366;
+      color: #000;
+    }
+    .btn-copy {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    /* PYQ NUMERICALS TAB STYLES */
+    .pyq-tab-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pyq-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel-dark);
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .filter-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill.active {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .pyq-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .pyq-item-card {
+      background: var(--panel-dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      transition: transform 0.2s;
+    }
+    .pyq-item-card:hover {
+      border-color: rgba(226, 169, 59, 0.4);
+    }
+    .pyq-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .pyq-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(225, 29, 72, 0.15);
+      color: var(--crimson-light);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+    }
+    .pyq-diff {
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .pyq-question-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+    .pyq-actions-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .pyq-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .pyq-btn-hint {
+      background: rgba(255,255,255,0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .pyq-btn-sol {
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+    .pyq-btn-3d {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .pyq-box-dropdown {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .hint-box {
+      background: rgba(226, 169, 59, 0.08);
+      border: 1px dashed var(--gold);
+      color: #fed7aa;
+    }
+    .sol-box {
+      background: #090710;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #e2e8f0;
+    }
+
+    /* EXAM PYQS & IMP QUESTIONS TAB */
+    .exam-tab-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .score-banner-card {
+      background: linear-gradient(135deg, rgba(226, 169, 59, 0.15), rgba(155, 29, 44, 0.15));
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mcq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mcq-card {
+      background: var(--panel-dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .mcq-qnum {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .mcq-question {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .mcq-opt {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mcq-opt:hover {
+      border-color: rgba(226, 169, 59, 0.4);
+      background: rgba(226, 169, 59, 0.05);
+    }
+    .mcq-opt.correct {
+      background: rgba(74, 222, 128, 0.15) !important;
+      border-color: var(--emerald) !important;
+      color: #fff !important;
+    }
+    .mcq-opt.incorrect {
+      background: rgba(225, 29, 72, 0.15) !important;
+      border-color: var(--crimson-light) !important;
+      color: #fff !important;
+    }
+    .mcq-explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: #060408;
+      border-left: 3px solid var(--gold);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    /* MODAL WINDOW FOR ALL NOTES */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-paper {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 850px;
+      max-height: 90vh;
+      border-radius: 14px;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+      font-family: 'Kalam', cursive;
+      border-left: 8px solid #c2185b;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e1b29;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+    }
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PURE BLACK BRANDING HEADER -->
+  <header class="top-brand-bar">
+    <div class="brand-left">
+      <div class="brand-logo-gem"></div>
+      <div class="brand-title">A Stem Lounge · <span>Find Your Root</span> · By PraAteek Sir</div>
+    </div>
+    <div class="brand-right">
+      <span class="brand-badge">IIT-JEE ADVANCED SPECIAL</span>
+      <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" class="brand-cta-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        Study Check
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs-wrapper">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchMainTab('lab')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        3D Standing Waves Lab
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('pyq')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        PYQ Numericals Lab (8 Advanced)
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('exam')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        Exam PYQs & Imp. Qs
+      </button>
+    </div>
+    <div>
+      <button class="export-cheat-btn" onclick="generateCheatSheetPNG()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        1080x1350 Formula Cheat Sheet PNG
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN TAB CONTENT CONTAINER -->
+  <main class="main-content-area">
+
+    <!-- TAB 1: 3D LABORATORY & EXACT 5-CARD SIDEBAR -->
+    <section id="tab-lab" class="tab-content active">
+      <div class="lab-layout">
+        
+        <!-- 3D VIEWPORT & COMPANION GRAPH COLUMN -->
+        <div class="viewport-column">
+          
+          <div class="viewport-overlay-top">
+            <div class="module-badge-pill">
+              <div class="module-title" id="moduleDisplayTitle">
+                <span style="display:inline-block; width:8px; height:8px; background:var(--gold); border-radius:50%;"></span>
+                Normal Modes & Standing Waves on String
+              </div>
+              <div class="module-sub" id="moduleDisplaySub">Continuous reflection & interference producing stationary nodes & antinodes</div>
+            </div>
+
+            <div class="camera-presets-bar">
+              <button class="cam-btn active" onclick="setCameraView('iso')">ISO</button>
+              <button class="cam-btn" onclick="setCameraView('front')">FRONT</button>
+              <button class="cam-btn" onclick="setCameraView('top')">TOP</button>
+              <button class="cam-btn" onclick="setCameraView('reset')">RESET</button>
+            </div>
+          </div>
+
+          <!-- WebGL Three.js Container -->
+          <div id="webgl-canvas-container"></div>
+
+          <!-- 2D Companion Synced Phase & Waveform Graph -->
+          <div class="companion-graph-bar">
+            <div class="graph-header">
+              <span class="graph-title">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                LIVE COMPANION: Displacement y(x,t) & Energy Density Profile
+              </span>
+              <div class="graph-legend">
+                <div class="legend-item"><span class="legend-color" style="background:var(--cyan);"></span> String y(x,t)</div>
+                <div class="legend-item"><span class="legend-color" style="background:rgba(226,169,59,0.5);"></span> Envelope ±2A</div>
+                <div class="legend-item"><span class="legend-color" style="background:var(--crimson-light);"></span> KE Density</div>
+                <div class="legend-item"><span class="legend-color" style="background:var(--emerald);"></span> PE Density</div>
+              </div>
+            </div>
+            <canvas id="companionCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- EXACT SIDEBAR (Ordered #1 to #5) -->
+        <aside class="sidebar-column">
+
+          <!-- #1 Interactive 3D Lab Controls (#controls-card) -->
+          <div id="controls-card" class="card-base">
+            <div class="card-label-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              #1 Interactive 3D Lab Controls
+            </div>
+
+            <div class="mode-selector-grid">
+              <div class="mode-chip active" onclick="switchSimulationMode('fixed-fixed', this)">Both Fixed</div>
+              <div class="mode-chip" onclick="switchSimulationMode('fixed-free', this)">Fixed-Free</div>
+              <div class="mode-chip" onclick="switchSimulationMode('superposition', this)">Traveling Superpos.</div>
+              <div class="mode-chip" onclick="switchSimulationMode('energy-slosh', this)">Energy Sloshing</div>
+              <div class="mode-chip" onclick="switchSimulationMode('melde', this)">Melde's Drive</div>
+              <div class="mode-chip" onclick="switchSimulationMode('beats', this)">Beats / 2 Freqs</div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <span class="ctrl-name">Harmonic Mode Number (n)</span>
+                <span class="ctrl-val" id="val-harmonic">n = 3 (3rd Harmonic)</span>
+              </div>
+              <input type="range" min="1" max="6" step="1" value="3" class="range-slider" id="slider-harmonic" oninput="updateControls()">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <span class="ctrl-name">String Tension (T)</span>
+                <span class="ctrl-val" id="val-tension">100 N</span>
+              </div>
+              <input type="range" min="20" max="400" step="10" value="100" class="range-slider" id="slider-tension" oninput="updateControls()">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <span class="ctrl-name">Linear Mass Density (μ)</span>
+                <span class="ctrl-val" id="val-mu">0.010 kg/m</span>
+              </div>
+              <input type="range" min="0.002" max="0.050" step="0.002" value="0.010" class="range-slider" id="slider-mu" oninput="updateControls()">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <span class="ctrl-name">Wave Amplitude (A)</span>
+                <span class="ctrl-val" id="val-amp">0.35 m</span>
+              </div>
+              <input type="range" min="0.1" max="0.8" step="0.05" value="0.35" class="range-slider" id="slider-amp" oninput="updateControls()">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <span class="ctrl-name">Simulation Time Speed</span>
+                <span class="ctrl-val" id="val-speed">1.0x</span>
+              </div>
+              <input type="range" min="0.1" max="2.5" step="0.1" value="1.0" class="range-slider" id="slider-speed" oninput="updateControls()">
+            </div>
+
+            <div class="btn-action-row">
+              <button class="action-btn btn-gold" id="playPauseBtn" onclick="togglePlayPause()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                Pause
+              </button>
+              <button class="action-btn btn-glass" onclick="toggleNodeMarkers()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+                Toggle N/A Markers
+              </button>
+              <button class="action-btn btn-glass" onclick="resetSimParams()">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- #2 Clean White-Paper Handwritten Notes (#hw-notes-card) -->
+          <div id="hw-notes-card">
+            <div class="hw-paper-head">
+              <div class="hw-title">
+                📝 Classroom Blackboard Notes
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="hw-tools-btn" onclick="openAllNotesModal()">View All</button>
+                <button class="hw-tools-btn" onclick="printHandwrittenNotes()">Print</button>
+              </div>
+            </div>
+
+            <div class="hw-content">
+              <p>
+                <span class="hw-def">Standing Wave Concept:</span> Jab do identical waves oppositely travel karti hain (e.g. Incident + Reflected), superposition se <span class="hw-highlight">net energy propagation = 0</span> ho jati hai!
+              </p>
+
+              <div class="hw-formula-box">
+                y(x,t) = 2A · sin(kx) · cos(ωt)<br>
+                Amplitude at position x: A_net(x) = |2A sin(kx)|
+              </div>
+
+              <p>
+                • <span class="hw-highlight">Nodes (N):</span> A_net = 0 &rarr; sin(kx)=0 &rarr; x = 0, λ/2, λ, ... Distance between 2 consecutive nodes = <span class="hw-def">λ/2</span>.<br>
+                • <span class="hw-highlight">Antinodes (A):</span> A_net = max (2A) &rarr; x = λ/4, 3λ/4, 5λ/4, ...
+              </p>
+
+              <div class="hw-exam-trap">
+                ⚠️ <strong>PRAATEEK SIR'S ADVANCED TRAP:</strong> Traveling wave me kinetic aur potential energy densities always equal hoti hain! LEKIN standing wave me <em>Energy Sloshing</em> hoti hai. Jab string flat hoti hai (t = T/4), PE = 0 aur Total Energy = Pure Kinetic! Extreme position par Pure Potential!
+              </div>
+
+              <div class="hw-formula-box" style="background:#fffaf0; border-color:#b45309;">
+                Both Ends Fixed: f_n = n · (v / 2L) = (n/2L) · √(T/μ)<br>
+                One Fixed, One Free: f_n = (2n - 1) · (v / 4L)  [Only ODD Harmonics!]
+              </div>
+
+              <div class="hw-signature">
+                ~ PraAteek Sir
+              </div>
+            </div>
+          </div>
+
+          <!-- #3 PraAteek Sir Voice Guide Card -->
+          <div id="voice-guide-card" class="card-base">
+            <div class="voice-header">
+              <div class="voice-avatar">
+                <div class="avatar-circle">PS</div>
+                <div>
+                  <div class="voice-title-text">PraAteek Sir Voice Companion</div>
+                  <div class="voice-sub">Interactive Hinglish Audio Mentorship</div>
+                </div>
+              </div>
+              <span style="font-size:0.7rem; color:var(--gold); font-family:'JetBrains Mono';">AI VOICE</span>
+            </div>
+
+            <div class="waveform-visualizer" id="waveVisualizer">
+              <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+              <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+              <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+              <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+              <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+            </div>
+
+            <div class="voice-controls-row">
+              <button class="voice-play-btn" id="voicePlayBtn" onclick="toggleVoiceSpeech()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Listen to PraAteek Sir
+              </button>
+              <button class="script-toggle-btn" onclick="toggleScriptBox()">Transcript</button>
+            </div>
+
+            <div class="voice-script-box" id="voiceScriptBox">
+              "Bacho, dhyan se screen par dekho. Ye jo points bilkul rest par hain, inko hum Nodes kehte hain. Yahan strain maximum hota hai, isliye agar string break hogi to probability yahan high hoti hai! Aur jahan displacement maximum ho raha hai wo Antinode hai. IIT-JEE me sawal pucha jata hai: Does energy cross a node? Answer is strictly ZERO! Energy do consecutive nodes ke bich trap hokar oscillate karti rehti hai!"
+            </div>
+
+            <label class="upload-audio-btn">
+              <span>Custom Audio File?</span>
+              <input type="file" accept="audio/*" style="display:none;" onchange="handleCustomAudio(event)">
+              <span style="text-decoration:underline;">Upload MP3</span>
+            </label>
+          </div>
+
+          <!-- #4 Live Subject Readouts (#readouts) -->
+          <div id="readouts" class="card-base">
+            <div class="card-label-badge" style="color:var(--cyan); margin-bottom:6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              #4 Live Dynamic Readouts
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-item">
+                <span class="readout-lbl">Wave Speed v = √(T/μ)</span>
+                <span class="readout-val" id="readout-speed">100.00 m/s</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-lbl">Fundamental Freq (f₁)</span>
+                <span class="readout-val" id="readout-f1">12.50 Hz</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-lbl">Active Mode Freq (f_n)</span>
+                <span class="readout-val" id="readout-fn">37.50 Hz</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-lbl">Wavelength (λ_n)</span>
+                <span class="readout-val" id="readout-lambda">2.67 m</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-lbl">Node Count (N)</span>
+                <span class="readout-val" id="readout-nodes">4 Nodes</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-lbl">Antinode Count (A)</span>
+                <span class="readout-val" id="readout-antinodes">3 Antinodes</span>
+              </div>
+              <div class="readout-item readout-full">
+                <span class="readout-lbl">Total Trapped Harmonic Energy (E_total)</span>
+                <span class="readout-val" style="color:var(--gold);" id="readout-energy">346.85 Joules</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- #5 A Stem Lounge Quote & Share with Classmates Card -->
+          <div id="share-card" class="card-base">
+            <div class="stem-quote">
+              "Master the boundary conditions, and the wave will dance to your mathematical tune."
+            </div>
+            <div class="stem-sub">— PraAteek Sir · A Stem Lounge</div>
+
+            <div class="share-btns-row">
+              <button class="share-btn btn-wa" onclick="shareOnWhatsApp()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                Share with Friends
+              </button>
+              <button class="share-btn btn-copy" onclick="copySimLink()">
+                Copy URL
+              </button>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: PYQ NUMERICALS LAB (8 ADVANCED NUMERICALS) -->
+    <section id="tab-pyq" class="tab-content">
+      <div class="pyq-tab-container">
+        
+        <div class="pyq-filters-bar">
+          <div style="font-size:0.88rem; font-weight:700; color:var(--gold);">
+            IIT-JEE ADVANCED & MAINS STRING WAVES SOLVER (8 CURATED PYQs)
+          </div>
+          <div class="filter-pills">
+            <span class="filter-pill active" onclick="filterPYQs('all', this)">All (8)</span>
+            <span class="filter-pill" onclick="filterPYQs('advanced', this)">JEE Advanced</span>
+            <span class="filter-pill" onclick="filterPYQs('mains', this)">JEE Mains</span>
+          </div>
+        </div>
+
+        <div class="pyq-cards-grid" id="pyqGrid">
+
+          <!-- PYQ 1 -->
+          <div class="pyq-item-card" data-cat="advanced">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Advanced 2020</span>
+              <span class="pyq-diff">Difficulty: ★★★★★ | Trap: Tension Gradient</span>
+            </div>
+            <div class="pyq-question-text">
+              A heavy rope of mass \(M = 6\text{ kg}\) and length \(L = 4\text{ m}\) hangs vertically from a rigid ceiling. A block of mass \(m = 2\text{ kg}\) is suspended at its lower free end. Find the time taken by a transverse wave pulse initiated at the bottom to reach the ceiling, and identify how standing wave node spacing changes along the height.
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-1')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-1')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(1)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-1">
+              Hint: Tension at distance \(y\) from bottom is \(T(y) = [m + (M/L)y]g\). Velocity is \(v(y) = \frac{dy}{dt} = \sqrt{\frac{T(y)}{\mu}}\). Integrate \(dt = \frac{dy}{v(y)}\).
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-1">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. Neeche se \(y\) distance par mass of rope segment = \(\mu y = \frac{M}{L}y\).<br>
+              2. Total Tension: \(T(y) = (m + \mu y)g\). Therefore local wave velocity: \(v(y) = \sqrt{\frac{(m + \mu y)g}{\mu}} = \sqrt{\frac{mg}{\mu} + gy}\).<br>
+              3. Time to reach top: \(t = \int_0^L \frac{dy}{\sqrt{\frac{mg}{\mu} + gy}} = \left[ \frac{2}{g}\sqrt{\frac{mg}{\mu} + gy} \right]_0^L = \frac{2}{g} \left[\sqrt{\frac{(m+M)g}{\mu}} - \sqrt{\frac{mg}{\mu}}\right]\).<br>
+              4. Substituting \(\mu = 6/4 = 1.5\text{ kg/m}\), \(g = 10\text{ m/s}^2\), \(m=2\text{ kg}\), \(M=6\text{ kg}\):<br>
+              \(t = \frac{2}{10} \left[\sqrt{\frac{8 \times 10}{1.5}} - \sqrt{\frac{2 \times 10}{1.5}}\right] = 0.2 \times [7.30 - 3.65] = 0.73\text{ seconds}\).<br>
+              5. <em>Standing Wave Trap:</em> Jaise jaise wave upar jaati hai, \(T\) badhta hai &rarr; \(v\) badhta hai &rarr; \(\lambda = v/f\) badhta hai! Isliye top par consecutive nodes ke beech ki distance greater hoti hai compare to bottom!
+            </div>
+          </div>
+
+          <!-- PYQ 2 -->
+          <div class="pyq-item-card" data-cat="advanced">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Advanced 2017</span>
+              <span class="pyq-diff">Difficulty: ★★★★☆ | Concept: Energy Flow across Node</span>
+            </div>
+            <div class="pyq-question-text">
+              A string of length \(L = 1\text{ m}\) fixed at both ends vibrates in its 3rd harmonic described by \(y(x,t) = 0.04 \sin(3\pi x) \cos(60\pi t)\) (in SI units). What is the total rate of energy transfer (power) across the cross-section at \(x = 1/3\text{ m}\)?
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-2')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-2')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(2)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-2">
+              Hint: Power transmission at any point \(x\) is \(P(x,t) = -T \frac{\partial y}{\partial x} \frac{\partial y}{\partial t}\). Evaluate the derivatives specifically at \(x = 1/3\).
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-2">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. Given \(y(x,t) = 0.04 \sin(3\pi x) \cos(60\pi t)\).<br>
+              2. Notice at \(x = 1/3\text{ m}\): \(\sin(3\pi \times \frac{1}{3}) = \sin(\pi) = 0\). This point is exactly a <strong>NODE</strong>!<br>
+              3. Velocity of particle at \(x = 1/3\): \(v_y = \frac{\partial y}{\partial t} = -0.04 \times 60\pi \sin(3\pi x) \sin(60\pi t)\). Since \(\sin(3\pi \times 1/3) = 0\), \(v_y = 0\) for all time \(t\).<br>
+              4. Power transferred \(P = -T \left(\frac{\partial y}{\partial x}\right) v_y = -T \left(\frac{\partial y}{\partial x}\right) \times 0 = \mathbf{0\text{ Watts}}\).<br>
+              5. <em>PraAteek Sir Key Insight:</em> Nodes are permanently stationary locks. No particle moves across or at a node, hence zero mechanical work is done across it. Energy remains localized between adjacent nodes!
+            </div>
+          </div>
+
+          <!-- PYQ 3 -->
+          <div class="pyq-item-card" data-cat="advanced">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Advanced 2014</span>
+              <span class="pyq-diff">Difficulty: ★★★★☆ | Concept: Sonometer & Beats</span>
+            </div>
+            <div class="pyq-question-text">
+              A sonometer wire of length \(110\text{ cm}\) is divided into three segments by two bridges. Their fundamental frequencies are in the ratio \(1 : 2 : 3\). If the total tension is kept constant, find the respective lengths of the three wire segments.
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-3')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-3')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(3)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-3">
+              Hint: Tension \(T\) and mass density \(\mu\) are uniform throughout the wire, so \(v = \sqrt{T/\mu}\) is constant. Since \(f = \frac{v}{2L}\), frequency is inversely proportional to segment length: \(f \propto 1/L\).
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-3">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. We know \(f_1 : f_2 : f_3 = 1 : 2 : 3\).<br>
+              2. For fixed \(T\) and \(\mu\), \(L \propto 1/f\).<br>
+              3. Hence, the ratio of lengths is \(L_1 : L_2 : L_3 = \frac{1}{1} : \frac{1}{2} : \frac{1}{3} = 6 : 3 : 2\).<br>
+              4. Total parts = \(6 + 3 + 2 = 11\) parts.<br>
+              5. Total length = \(110\text{ cm}\). So 1 part = \(\frac{110}{11} = 10\text{ cm}\).<br>
+              6. Therefore, the lengths are: \(L_1 = 60\text{ cm}\), \(L_2 = 30\text{ cm}\), \(L_3 = 20\text{ cm}\).
+            </div>
+          </div>
+
+          <!-- PYQ 4 -->
+          <div class="pyq-item-card" data-cat="mains">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Mains 2022</span>
+              <span class="pyq-diff">Difficulty: ★★★☆☆ | Concept: Melde's Experiment Modes</span>
+            </div>
+            <div class="pyq-question-text">
+              In Melde's experiment, an electrically driven tuning fork of frequency \(f_0\) vibrates with a string in 4 loops when loaded with a mass \(M_1 = 36\text{ g}\). When mass is changed to \(M_2\) keeping all other parameters constant, it vibrates in 6 loops in the transverse mode. Determine \(M_2\).
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-4')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-4')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(4)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-4">
+              Hint: In Melde's transverse arrangement, the frequency of string is equal to fork frequency: \(f_{string} = f_0 = \frac{p}{2L}\sqrt{\frac{Mg}{\mu}}\). Thus, \(p\sqrt{M} = \text{constant}\).
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-4">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. In transverse drive: \(f_0 = \frac{p}{2L}\sqrt{\frac{T}{\mu}} = \frac{p}{2L}\sqrt{\frac{Mg}{\mu}}\).<br>
+              2. Fork frequency \(f_0\), length \(L\), and density \(\mu\) are fixed &rarr; \(p_1 \sqrt{M_1} = p_2 \sqrt{M_2}\).<br>
+              3. Given \(p_1 = 4\), \(M_1 = 36\text{ g}\), and \(p_2 = 6\):<br>
+              \(4 \times \sqrt{36} = 6 \times \sqrt{M_2} \implies 4 \times 6 = 6 \times \sqrt{M_2} \implies \sqrt{M_2} = 4 \implies M_2 = 16\text{ g}\).<br>
+              4. <em>Exam Trap Alert:</em> If question states "Longitudinal arrangement", string frequency is \(f_0/2\), but the ratio relation \(p\sqrt{M} = \text{const}\) remains identically valid!
+            </div>
+          </div>
+
+          <!-- PYQ 5 -->
+          <div class="pyq-item-card" data-cat="advanced">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Advanced 2011</span>
+              <span class="pyq-diff">Difficulty: ★★★★☆ | Concept: Fixed-Free Boundary Condition</span>
+            </div>
+            <div class="pyq-question-text">
+              A string of length \(L\) is fixed at \(x = 0\) and its right end at \(x = L\) is attached to a light, massless ring that slides without friction on a smooth vertical rod. Write the general boundary conditions for the standing wave and calculate the frequency of its third harmonic mode.
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-5')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-5')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(5)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-5">
+              Hint: At fixed end \(x=0\), displacement is zero (\(y=0\)). At frictionless ring end \(x=L\), transverse force is zero, meaning slope \(\frac{\partial y}{\partial x} = 0\) (Antinode).
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-5">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. Standing wave trial solution: \(y(x,t) = A_{net}(x)\cos(\omega t)\).<br>
+              2. Fixed at \(x=0 \implies y(0,t) = 0 \implies A_{net}(x) = 2A\sin(kx)\).<br>
+              3. Free at \(x=L \implies \text{Slope } \frac{\partial y}{\partial x}|_{x=L} = 0 \implies 2Ak\cos(kL) = 0\).<br>
+              4. This requires \(\cos(kL) = 0 \implies kL = (2m-1)\frac{\pi}{2}\) where \(m = 1, 2, 3, ...\)<br>
+              5. Frequencies: \(f_m = \frac{(2m-1)v}{4L}\).<br>
+              - Fundamental (\(m=1\)): \(f_1 = \frac{v}{4L}\).<br>
+              - Next mode (\(m=2\)): \(f = \frac{3v}{4L}\). This is known as the <strong>3rd Harmonic</strong> (or 1st Overtone)!<br>
+              6. Therefore, frequency of third harmonic is \(\mathbf{f = \frac{3v}{4L}}\).
+            </div>
+          </div>
+
+          <!-- PYQ 6 -->
+          <div class="pyq-item-card" data-cat="advanced">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Advanced 2021</span>
+              <span class="pyq-diff">Difficulty: ★★★★★ | Concept: Variable Mass Density Wire</span>
+            </div>
+            <div class="pyq-question-text">
+              A string clamped at both ends has length \(L\) and a linear mass density varying linearly as \(\mu(x) = \mu_0 (1 + \alpha x/L)\), where \(\alpha \ll 1\). Under constant tension \(T\), find the first order fractional correction \(\Delta f / f_0\) in the fundamental standing wave frequency due to this non-uniformity.
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-6')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-6')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(6)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-6">
+              Hint: Total transit time for a round trip is \(\tau = 2\int_0^L \frac{dx}{v(x)}\). Since \(f = 1/\tau\), evaluate \(\tau\) using binomial approximation \((1+\epsilon)^{-1/2} \approx 1 - \frac{1}{2}\epsilon\).
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-6">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. Local velocity: \(v(x) = \sqrt{\frac{T}{\mu_0 (1 + \alpha x/L)}} = v_0 \left(1 + \frac{\alpha x}{L}\right)^{-1/2} \approx v_0 \left(1 - \frac{\alpha x}{2L}\right)\).<br>
+              2. Time for one round trip \(\tau = 2\int_0^L \frac{dx}{v(x)} = \frac{2}{v_0}\int_0^L \left(1 + \frac{\alpha x}{2L}\right) dx = \frac{2}{v_0} \left[ L + \frac{\alpha L^2}{4L} \right] = \frac{2L}{v_0} \left(1 + \frac{\alpha}{4}\right)\).<br>
+              3. Fundamental frequency \(f = \frac{1}{\tau} \approx \frac{v_0}{2L}\left(1 - \frac{\alpha}{4}\right) = f_0 \left(1 - \frac{\alpha}{4}\right)\).<br>
+              4. Hence fractional change: \(\frac{\Delta f}{f_0} = \mathbf{-\frac{\alpha}{4}}\).
+            </div>
+          </div>
+
+          <!-- PYQ 7 -->
+          <div class="pyq-item-card" data-cat="mains">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Mains 2021</span>
+              <span class="pyq-diff">Difficulty: ★★★☆☆ | Concept: Pluck Position & Absent Harmonics</span>
+            </div>
+            <div class="pyq-question-text">
+              A string of length \(L\) fixed at both ends is plucked by a plectrum at a distance \(x = L/4\) from one support. Which harmonics CANNOT be excited in this standing wave configuration?
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-7')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-7')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(7)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-7">
+              Hint: A string cannot vibrate in a mode that requires a NODE at the exact point where it is displaced / plucked.
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-7">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. When a string is plucked at point \(x_p\), you physically force an initial displacement \(y(x_p, 0) \neq 0\).<br>
+              2. If a harmonic mode \(n\) naturally requires a <strong>Node</strong> at \(x_p\), then its displacement is strictly constrained to be zero: \(\sin\left(\frac{n\pi x_p}{L}\right) = 0\).<br>
+              3. For \(x_p = L/4\): \(\sin\left(\frac{n\pi}{4}\right) = 0 \implies \frac{n\pi}{4} = m\pi \implies n = 4m\) (i.e. \(n = 4, 8, 12, ...\)).<br>
+              4. Thus, all modes with \(n\) as a multiple of 4 require a node at \(L/4\). Since the plectrum forces displacement there, <strong>the 4th, 8th, 12th ... harmonics cannot be excited!</strong>
+            </div>
+          </div>
+
+          <!-- PYQ 8 -->
+          <div class="pyq-item-card" data-cat="advanced">
+            <div class="pyq-meta-row">
+              <span class="pyq-tag">JEE Advanced 2019</span>
+              <span class="pyq-diff">Difficulty: ★★★★☆ | Concept: Kinetic vs Potential Energy Integral</span>
+            </div>
+            <div class="pyq-question-text">
+              A stationary wave is set up on a string: \(y(x,t) = 2A \sin(kx) \cos(\omega t)\). Find the average total energy stored in the loop region between two successive nodes from \(x = 0\) to \(x = \lambda/2\).
+            </div>
+            <div class="pyq-actions-row">
+              <button class="pyq-btn pyq-btn-hint" onclick="toggleCardDetail('hint-8')">💡 Formula Hint</button>
+              <button class="pyq-btn pyq-btn-sol" onclick="toggleCardDetail('sol-8')">📝 Step-by-Step Hinglish Solution</button>
+              <button class="pyq-btn pyq-btn-3d" onclick="setup3DForPYQ(8)">👁️ Visualise in 3D</button>
+            </div>
+            <div class="pyq-box-dropdown hint-box" id="hint-8">
+              Hint: Calculate total kinetic energy when the string is flat (\(\cos\omega t = 0 \implies \sin\omega t = 1\)), where all stored energy is purely kinetic!
+            </div>
+            <div class="pyq-box-dropdown sol-box" id="sol-8">
+              <strong>Step-by-step Hinglish Explanation:</strong><br>
+              1. <em>PraAteek Sir Shortcut:</em> Because energy is conserved, Total Energy \(E_{total} = (K.E.)_{max}\) when string passes through equilibrium line (\(y=0\)).<br>
+              2. At that instant: \(\frac{\partial y}{\partial t} = -2A\omega \sin(kx)\).<br>
+              3. Total Energy in one loop of length \(\lambda/2\):<br>
+              \(E = \int_0^{\lambda/2} \frac{1}{2}\mu \left(\frac{\partial y}{\partial t}\right)^2 dx = \frac{1}{2}\mu (4A^2\omega^2) \int_0^{\lambda/2} \sin^2(kx) dx\).<br>
+              4. Since \(\int_0^{\lambda/2} \sin^2(kx) dx = \frac{1}{2} \left(\frac{\lambda}{2}\right) = \frac{\lambda}{4}\):<br>
+              \(E = 2\mu A^2 \omega^2 \left(\frac{\lambda}{4}\right) = \mathbf{\frac{1}{2}\mu \omega^2 A^2 \lambda}\).
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: EXAM PYQS & IMP QUESTIONS -->
+    <section id="tab-exam" class="tab-content">
+      <div class="exam-tab-container">
+        
+        <div class="score-banner-card">
+          <div>
+            <div style="font-size:1.1rem; font-weight:700; color:var(--gold);">IIT-JEE Diagnostic Assessment · Standing Waves</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Test your conceptual grasp against authentic Advanced trick questions</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.75rem; color:var(--text-muted);">Current Score</div>
+            <div style="font-size:1.6rem; font-weight:700; font-family:'JetBrains Mono'; color:var(--cyan);" id="liveScoreDisplay">0 / 8</div>
+          </div>
+        </div>
+
+        <div class="mcq-container">
+          
+          <!-- MCQ 1 -->
+          <div class="mcq-card" id="mcq-c-1">
+            <div class="mcq-qnum">QUESTION 01 (JEE Advanced Pattern)</div>
+            <div class="mcq-question">
+              In a standing wave on a string, which of the following statements is strictly INCORRECT regarding energy?
+            </div>
+            <div class="mcq-options">
+              <div class="mcq-opt" onclick="checkMCQ(1, 0, false)">A) At the instant string displacement is maximum, all energy is purely potential energy.</div>
+              <div class="mcq-opt" onclick="checkMCQ(1, 1, false)">B) Energy does not propagate past any displacement node.</div>
+              <div class="mcq-opt" onclick="checkMCQ(1, 2, true)">C) Kinetic energy density and potential energy density are equal at every point \(x\) at every instant \(t\).</div>
+              <div class="mcq-opt" onclick="checkMCQ(1, 3, false)">D) Total energy between two consecutive nodes remains constant in time.</div>
+            </div>
+            <div class="mcq-explanation" id="mcq-exp-1">
+              <strong>PraAteek Sir Explanation:</strong> In a <em>traveling wave</em>, \(u_k(x,t) = u_p(x,t)\) always. But in a <em>standing wave</em>, \(u_k \propto \sin^2(kx)\sin^2(\omega t)\) whereas \(u_p \propto \cos^2(kx)\cos^2(\omega t)\). They oscillate \(90^\circ\) out of phase! Thus statement C is blatantly incorrect.
+            </div>
+          </div>
+
+          <!-- MCQ 2 -->
+          <div class="mcq-card" id="mcq-c-2">
+            <div class="mcq-qnum">QUESTION 02 (Assertion - Reason)</div>
+            <div class="mcq-question">
+              <strong>Assertion (A):</strong> A string fixed at both ends cannot vibrate in a normal mode of wavelength \(\lambda = 4L/3\).<br>
+              <strong>Reason (R):</strong> The boundary condition \(y(0)=y(L)=0\) mandates \(\lambda = 2L/n\), where \(n \in \mathbb{N}\).
+            </div>
+            <div class="mcq-options">
+              <div class="mcq-opt" onclick="checkMCQ(2, 0, true)">A) Both (A) and (R) are true and (R) is the correct explanation of (A).</div>
+              <div class="mcq-opt" onclick="checkMCQ(2, 1, false)">B) Both (A) and (R) are true but (R) is NOT the correct explanation of (A).</div>
+              <div class="mcq-opt" onclick="checkMCQ(2, 2, false)">C) (A) is true but (R) is false.</div>
+              <div class="mcq-opt" onclick="checkMCQ(2, 3, false)">D) Both (A) and (R) are false.</div>
+            </div>
+            <div class="mcq-explanation" id="mcq-exp-2">
+              <strong>PraAteek Sir Explanation:</strong> For both ends fixed, \(L = n\frac{\lambda}{2} \implies \lambda = \frac{2L}{n}\). If \(\lambda = \frac{4L}{3} \implies \frac{2L}{n} = \frac{4L}{3} \implies n = 1.5\). Since \(n\) must be an integer, this mode is forbidden!
+            </div>
+          </div>
+
+          <!-- MCQ 3 -->
+          <div class="mcq-card" id="mcq-c-3">
+            <div class="mcq-qnum">QUESTION 03 (JEE Mains Multi-Choice)</div>
+            <div class="mcq-question">
+              If the tension in a sonometer wire is increased by \(44\%\) while its vibrating length is increased by \(20\%\), what is the percentage change in its fundamental frequency?
+            </div>
+            <div class="mcq-options">
+              <div class="mcq-opt" onclick="checkMCQ(3, 0, true)">A) Remains completely unchanged (\(0\%\))</div>
+              <div class="mcq-opt" onclick="checkMCQ(3, 1, false)">B) Increases by \(10\%\)</div>
+              <div class="mcq-opt" onclick="checkMCQ(3, 2, false)">C) Decreases by \(8\%\)</div>
+              <div class="mcq-opt" onclick="checkMCQ(3, 3, false)">D) Increases by \(24\%\)</div>
+            </div>
+            <div class="mcq-explanation" id="mcq-exp-3">
+              <strong>PraAteek Sir Explanation:</strong> \(f = \frac{1}{2L}\sqrt{\frac{T}{\mu}}\). \(T' = 1.44 T \implies \sqrt{T'} = 1.2 \sqrt{T}\). \(L' = 1.20 L\). Therefore \(f' = \frac{1}{2(1.2L)}(1.2\sqrt{T/\mu}) = f\). Net percentage change = 0%!
+            </div>
+          </div>
+
+          <!-- MCQ 4 -->
+          <div class="mcq-card" id="mcq-c-4">
+            <div class="mcq-qnum">QUESTION 04 (Advanced Matrix Concept)</div>
+            <div class="mcq-question">
+              Two traveling waves \(y_1 = A \sin(kx - \omega t)\) and \(y_2 = A \sin(kx + \omega t + \phi)\) interfere. For what phase difference \(\phi\) will a node form at the origin \(x = 0\)?
+            </div>
+            <div class="mcq-options">
+              <div class="mcq-opt" onclick="checkMCQ(4, 0, false)">A) \(\phi = 0\)</div>
+              <div class="mcq-opt" onclick="checkMCQ(4, 1, true)">B) \(\phi = 2n\pi\) where \(n \in \mathbb{Z}\)</div>
+              <div class="mcq-opt" onclick="checkMCQ(4, 2, false)">C) \(\phi = \pi\) only</div>
+              <div class="mcq-opt" onclick="checkMCQ(4, 3, false)">D) No node can ever form at \(x=0\)</div>
+            </div>
+            <div class="mcq-explanation" id="mcq-exp-4">
+              <strong>PraAteek Sir Explanation:</strong> At \(x = 0\): \(y_{net}(0,t) = A\sin(-\omega t) + A\sin(\omega t + \phi) = -A\sin(\omega t) + A\sin(\omega t + \phi)\). For this to be zero at all times \(t\), \(\sin(\omega t + \phi) = \sin(\omega t)\), requiring \(\phi = 2n\pi\).
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POPUP MODAL: COMPLETE HANDWRITTEN CLASSROOM NOTES -->
+  <div class="modal-overlay" id="allNotesModal">
+    <div class="modal-paper">
+      <button class="modal-close-btn" onclick="closeAllNotesModal()">&times;</button>
+      
+      <div id="print-area">
+        <div style="border-bottom: 3px double #c2185b; padding-bottom: 12px; margin-bottom: 16px;">
+          <h2 style="color:#9d174d; font-size:1.6rem; font-family:'Kalam';">Standing Waves on String · Master Notes</h2>
+          <div style="font-size:0.85rem; color:#64748b; font-family:'Inter';">A Stem Lounge · JEE Advanced Physics Capsule · By PraAteek Sir</div>
+        </div>
+
+        <h3 style="color:#9d174d; margin:14px 0 6px;">1. Mathematical Genesis & Superposition</h3>
+        <p style="font-size:1rem; line-height:1.6;">
+          Let an incident wave be \(y_1 = A\sin(kx - \omega t)\) moving right (+x). Upon reflection at a rigid boundary at \(x=0\), a \(180^\circ\) (\(\pi\)) phase flip occurs: \(y_2 = -A\sin(-kx - \omega t) = A\sin(kx + \omega t)\).<br>
+          Superposing both:
+          $$y_{net}(x,t) = y_1 + y_2 = 2A\sin(kx)\cos(\omega t)$$
+          Notice that the spatial term \(\sin(kx)\) and time term \(\cos(\omega t)\) are separated! This is why standing waves are called <em>separable stationary modes</em>.
+        </p>
+
+        <h3 style="color:#9d174d; margin:14px 0 6px;">2. Boundary Conditions Decoded</h3>
+        <p style="font-size:1rem; line-height:1.6;">
+          <strong>Case A: Both Ends Clamped (Fixed-Fixed) at \(x = 0\) & \(x = L\)</strong><br>
+          - Boundary condition: \(y(0,t) = 0\) (already satisfied) and \(y(L,t) = 0\).<br>
+          - \(\sin(kL) = 0 \implies kL = n\pi \implies \frac{2\pi}{\lambda}L = n\pi \implies \lambda_n = \frac{2L}{n}\).<br>
+          - Frequencies: \(f_n = n \left(\frac{v}{2L}\right) = \frac{n}{2L}\sqrt{\frac{T}{\mu}}\) (\(n = 1, 2, 3, ...\)). All harmonics are present!
+        </p>
+
+        <p style="font-size:1rem; line-height:1.6; margin-top:8px;">
+          <strong>Case B: One Clamped, One Free End (Frictionless Ring)</strong><br>
+          - Boundary condition at \(x=L\): Free ring cannot support transverse force, hence \(\left.\frac{\partial y}{\partial x}\right|_{x=L} = 0\) (Slope = 0 &rarr; Antinode).<br>
+          - \(\cos(kL) = 0 \implies kL = (2n-1)\frac{\pi}{2} \implies \lambda_n = \frac{4L}{2n-1}\).<br>
+          - Frequencies: \(f_n = (2n-1)\frac{v}{4L}\) (\(n = 1, 2, 3, ...\)). <em>Only odd harmonics exist!</em>
+        </p>
+
+        <h3 style="color:#9d174d; margin:14px 0 6px;">3. Strain & Pressure Inversion</h3>
+        <p style="font-size:1rem; line-height:1.6;">
+          - Strain in string: \(\epsilon = \frac{\partial y}{\partial x} = 2Ak\cos(kx)\cos(\omega t)\).<br>
+          - At <strong>Nodes</strong> (\(\sin kx = 0\)), \(\cos kx = \pm 1\) &rarr; <span style="color:#166534; font-weight:700;">Strain is MAXIMUM</span>! String has highest breakage risk at nodes.<br>
+          - At <strong>Antinodes</strong> (\(\cos kx = 0\)), Strain is ZERO!
+        </p>
+
+        <div style="background:#fffbeb; border:2px dashed #f59e0b; padding:12px; border-radius:8px; margin:16px 0;">
+          <strong style="color:#b45309;">PraAteek Sir's Golden Rule of Energy:</strong><br>
+          Average Energy Density \(\langle u \rangle = \mu \omega^2 A^2\). Total energy in fundamental mode = \(\frac{1}{2}\mu L \omega^2 A^2_{max}\). Energy sloshes back and forth between adjacent nodes but never crosses any node!
+        </div>
+
+        <div style="text-align:right; margin-top:20px; font-size:1.3rem; color:#be185d; font-weight:700;">
+          ~ PraAteek Sir · Founder, A Stem Lounge
+        </div>
+      </div>
+
+      <div style="margin-top:24px; display:flex; justify-content:flex-end; gap:10px;">
+        <button class="hw-tools-btn" onclick="printHandwrittenNotes()" style="padding:8px 16px; font-size:0.85rem;">🖨️ Print Master Sheet</button>
+        <button class="hw-tools-btn" onclick="closeAllNotesModal()" style="padding:8px 16px; font-size:0.85rem; background:#f1f5f9; color:#475569; border-color:#cbd5e1;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN CANVAS FOR 1080x1350 CHEAT SHEET EXPORT -->
+  <canvas id="exportCheatCanvas" width="1080" height="1350" style="display:none;"></canvas>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-msg" id="toastBox">Action completed successfully</div>
+
+  <!-- SCRIPT ARCHITECTURE -->
+  <script>
+    /* =========================================================================
+       1. GLOBAL STATE & PARAMETERS
+       ========================================================================= */
+    const STATE = {
+      mode: 'fixed-fixed', // 'fixed-fixed', 'fixed-free', 'superposition', 'energy-slosh', 'melde', 'beats'
+      harmonicN: 3,
+      tension: 100, // N
+      mu: 0.010,    // kg/m
+      amp: 0.35,    // m
+      speed: 1.0,
+      isPlaying: true,
+      showMarkers: true,
+      time: 0,
+      stringLength: 8.0, // length in 3D world units
+      score: 0,
+      answeredMCQs: new Set()
+    };
+
+    /* =========================================================================
+       2. THREE.JS 3D SCENE & ENGINE
+       ========================================================================= */
+    let scene, camera, renderer, controls;
+    let stringTubeMesh, stringLine, clampLeft, clampRight, floorGrid;
+    let nodeAntinodeMarkers = [];
+    const NUM_SEGMENTS = 140;
+
+    function initThreeScene() {
+      const container = document.getElementById('webgl-canvas-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      // Scene
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060408);
+      scene.fog = new THREE.FogExp2(0x060408, 0.035);
+
+      // Camera
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      camera.position.set(0, 3.2, 9.5);
+
+      // Renderer
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      // OrbitControls
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2 - 0.02; // don't go below floor
+      controls.minDistance = 3;
+      controls.maxDistance = 22;
+      controls.target.set(0, 0, 0);
+
+      // Studio 3-Point Lighting
+      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.2);
+      keyLight.position.set(5, 8, 6);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.5);
+      fillLight.position.set(-6, 4, 3);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xe2a93b, 0.9);
+      rimLight.position.set(0, -4, -6);
+      scene.add(rimLight);
+
+      const ambientLight = new THREE.AmbientLight(0x1a1524, 0.8);
+      scene.add(ambientLight);
+
+      // Atmospheric Floor Grid
+      floorGrid = new THREE.GridHelper(24, 24, 0xe2a93b, 0x1f192b);
+      floorGrid.position.y = -2.2;
+      scene.add(floorGrid);
+
+      // String Clamps (Supports)
+      buildClamps();
+
+      // Dynamic String Tube Mesh
+      createStringMesh();
+
+      // Window Resize Listener
+      window.addEventListener('resize', onWindowResize);
+
+      // Start companion 2D loop
+      initCompanionGraph();
+
+      // Animation Loop
+      animate();
+    }
+
+    function buildClamps() {
+      // Clean existing clamps
+      if (clampLeft) scene.remove(clampLeft);
+      if (clampRight) scene.remove(clampRight);
+
+      const clampMat = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        metalness: 0.8,
+        roughness: 0.2
+      });
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xe2a93b,
+        metalness: 0.9,
+        roughness: 0.3
+      });
+
+      // Left support post
+      clampLeft = new THREE.Group();
+      const postGeo = new THREE.CylinderGeometry(0.12, 0.16, 2.8, 16);
+      const postMeshL = new THREE.Mesh(postGeo, clampMat);
+      postMeshL.position.y = -0.8;
+      clampLeft.add(postMeshL);
+
+      const ringGeo = new THREE.TorusGeometry(0.18, 0.06, 16, 32);
+      const ringL = new THREE.Mesh(ringGeo, goldMat);
+      ringL.rotation.y = Math.PI / 2;
+      clampLeft.add(ringL);
+      clampLeft.position.x = -STATE.stringLength / 2;
+      scene.add(clampLeft);
+
+      // Right support post / ring slider
+      clampRight = new THREE.Group();
+      const postMeshR = new THREE.Mesh(postGeo, clampMat);
+      postMeshR.position.y = -0.8;
+      clampRight.add(postMeshR);
+
+      if (STATE.mode === 'fixed-free') {
+        // Light sliding ring on frictionless vertical rod
+        const rodGeo = new THREE.CylinderGeometry(0.04, 0.04, 2.6, 16);
+        const rodMesh = new THREE.Mesh(rodGeo, goldMat);
+        clampRight.add(rodMesh);
+        clampRight.ringSlider = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.05, 16, 32), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+        clampRight.ringSlider.rotation.x = Math.PI / 2;
+        clampRight.add(clampRight.ringSlider);
+      } else {
+        const ringR = new THREE.Mesh(ringGeo, goldMat);
+        ringR.rotation.y = Math.PI / 2;
+        clampRight.add(ringR);
+      }
+      clampRight.position.x = STATE.stringLength / 2;
+      scene.add(clampRight);
+    }
+
+    function createStringMesh() {
+      if (stringTubeMesh) scene.remove(stringTubeMesh);
+
+      // We use a segmented TubeGeometry generated dynamically each frame
+      const initialPoints = [];
+      const halfL = STATE.stringLength / 2;
+      for (let i = 0; i <= NUM_SEGMENTS; i++) {
+        const x = -halfL + (i / NUM_SEGMENTS) * STATE.stringLength;
+        initialPoints.push(new THREE.Vector3(x, 0, 0));
+      }
+      const curve = new THREE.CatmullRomCurve3(initialPoints);
+      const tubeGeo = new THREE.TubeGeometry(curve, NUM_SEGMENTS, 0.055, 12, false);
+      const tubeMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x075985,
+        roughness: 0.25,
+        metalness: 0.6
+      });
+
+      stringTubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      stringTubeMesh.castShadow = true;
+      scene.add(stringTubeMesh);
+    }
+
+    /* Compute y(x,t) displacement based on physics mode */
+    function evaluateWaveAt(xNorm, t) {
+      // xNorm runs 0 to 1
+      const n = STATE.harmonicN;
+      const v = Math.sqrt(STATE.tension / STATE.mu);
+      const omega = (n * Math.PI * v) / STATE.stringLength;
+      const A = STATE.amp;
+
+      switch(STATE.mode) {
+        case 'fixed-fixed': {
+          // Standing wave: y = 2A * sin(n*pi*x/L) * cos(omega*t)
+          const k = (n * Math.PI) / 1.0;
+          return 2 * A * Math.sin(k * xNorm) * Math.cos(omega * t * 0.04 * STATE.speed);
+        }
+        case 'fixed-free': {
+          // Standing wave with free end at xNorm = 1 (Slope = 0, Antinode at L)
+          // kL = (2n-1)*pi / 2
+          const k = ((2 * n - 1) * Math.PI) / 2.0;
+          const omegaFF = (k * v) / STATE.stringLength;
+          return 2 * A * Math.sin(k * xNorm) * Math.cos(omegaFF * t * 0.04 * STATE.speed);
+        }
+        case 'superposition': {
+          // Explicit superposition of incident wave + reflected wave
+          const k = (n * Math.PI);
+          const phase = omega * t * 0.04 * STATE.speed;
+          const yForward = A * Math.sin(k * xNorm - phase);
+          const yBackward = -A * Math.sin(-k * xNorm - phase);
+          return yForward + yBackward;
+        }
+        case 'energy-slosh': {
+          const k = (n * Math.PI);
+          return 2 * A * Math.sin(k * xNorm) * Math.cos(omega * t * 0.04 * STATE.speed);
+        }
+        case 'melde': {
+          // Electrically driven harmonic standing wave
+          const k = (n * Math.PI);
+          return 2 * A * Math.sin(k * xNorm) * Math.sin(omega * t * 0.04 * STATE.speed);
+        }
+        case 'beats': {
+          // Superposition of two closely spaced frequencies creating envelope beat
+          const k1 = (n * Math.PI);
+          const k2 = ((n + 0.35) * Math.PI);
+          const w1 = omega * 0.04 * STATE.speed;
+          const w2 = (omega * 1.15) * 0.04 * STATE.speed;
+          return A * Math.sin(k1 * xNorm) * Math.cos(w1 * t) + A * Math.sin(k2 * xNorm) * Math.cos(w2 * t);
+        }
+        default:
+          return 0;
+      }
+    }
+
+    function updateStringMesh() {
+      if (!stringTubeMesh) return;
+
+      const halfL = STATE.stringLength / 2;
+      const points = [];
+
+      for (let i = 0; i <= NUM_SEGMENTS; i++) {
+        const xNorm = i / NUM_SEGMENTS;
+        const x = -halfL + xNorm * STATE.stringLength;
+        const y = evaluateWaveAt(xNorm, STATE.time);
+        points.push(new THREE.Vector3(x, y, 0));
+      }
+
+      // Update right clamp slider position if in fixed-free mode
+      if (STATE.mode === 'fixed-free' && clampRight && clampRight.ringSlider) {
+        clampRight.ringSlider.position.y = evaluateWaveAt(1.0, STATE.time);
+      }
+
+      // Rebuild tube geometry
+      const newCurve = new THREE.CatmullRomCurve3(points);
+      stringTubeMesh.geometry.dispose();
+      stringTubeMesh.geometry = new THREE.TubeGeometry(newCurve, NUM_SEGMENTS, 0.055, 12, false);
+
+      // Color modulation based on Energy Slosh mode
+      if (STATE.mode === 'energy-slosh') {
+        const phase = Math.abs(Math.sin((STATE.harmonicN * Math.PI * Math.sqrt(STATE.tension / STATE.mu) * STATE.time * 0.04 * STATE.speed) / STATE.stringLength));
+        // Interpolate between Crimson (Max KE when string flat) and Gold/Emerald (Max PE at crests)
+        stringTubeMesh.material.color.setRGB(
+          0.2 + 0.7 * phase,
+          0.7 * (1 - phase),
+          0.9 * (1 - phase)
+        );
+      } else {
+        stringTubeMesh.material.color.setHex(0x38bdf8);
+      }
+
+      // Update Node / Antinode 3D visual markers
+      updateMarkers(points);
+    }
+
+    /* Node & Antinode 3D Visual Pill Markers */
+    function updateMarkers(points) {
+      // Clear old markers if mode changed or toggle is off
+      if (!STATE.showMarkers) {
+        nodeAntinodeMarkers.forEach(m => scene.remove(m));
+        nodeAntinodeMarkers = [];
+        return;
+      }
+
+      const n = STATE.harmonicN;
+      const expectedNodes = (STATE.mode === 'fixed-free') ? n : (n + 1);
+      const expectedAntinodes = n;
+
+      if (nodeAntinodeMarkers.length !== (expectedNodes + expectedAntinodes)) {
+        // Rebuild marker meshes
+        nodeAntinodeMarkers.forEach(m => scene.remove(m));
+        nodeAntinodeMarkers = [];
+
+        // Build Nodes (Crimson spheres)
+        for (let i = 0; i < expectedNodes; i++) {
+          const sphere = new THREE.Mesh(
+            new THREE.SphereGeometry(0.12, 16, 16),
+            new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9b1d2c, roughness: 0.2 })
+          );
+          sphere.userData = { type: 'node', index: i };
+          scene.add(sphere);
+          nodeAntinodeMarkers.push(sphere);
+        }
+
+        // Build Antinodes (Warm Gold diamond/cylinders)
+        for (let j = 0; j < expectedAntinodes; j++) {
+          const gem = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.14),
+            new THREE.MeshStandardMaterial({ color: 0xe2a93b, emissive: 0x78350f, roughness: 0.2 })
+          );
+          gem.userData = { type: 'antinode', index: j };
+          scene.add(gem);
+          nodeAntinodeMarkers.push(gem);
+        }
+      }
+
+      // Position nodes & antinodes along string
+      const halfL = STATE.stringLength / 2;
+      nodeAntinodeMarkers.forEach(marker => {
+        if (marker.userData.type === 'node') {
+          let xNorm;
+          if (STATE.mode === 'fixed-free') {
+            // Nodes at (2m)*lambda/4
+            xNorm = marker.userData.index / (n - 0.5);
+          } else {
+            xNorm = marker.userData.index / n;
+          }
+          const x = -halfL + xNorm * STATE.stringLength;
+          marker.position.set(x, 0, 0); // Nodes always stay at y=0!
+        } else {
+          let xNorm;
+          if (STATE.mode === 'fixed-free') {
+            xNorm = (marker.userData.index + 0.5) / (n - 0.5);
+          } else {
+            xNorm = (marker.userData.index + 0.5) / n;
+          }
+          const x = -halfL + xNorm * STATE.stringLength;
+          const y = evaluateWaveAt(xNorm, STATE.time);
+          marker.position.set(x, y, 0);
+          marker.rotation.y += 0.03;
+        }
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (STATE.isPlaying) {
+        STATE.time += 0.35;
+      }
+
+      updateStringMesh();
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Render synced 2D graph
+      drawCompanionGraph();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('webgl-canvas-container');
+      if (!container) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+
+    function setCameraView(preset) {
+      document.querySelectorAll('.cam-btn').forEach(btn => btn.classList.remove('active'));
+      const targetBtn = Array.from(document.querySelectorAll('.cam-btn')).find(b => b.textContent.toLowerCase() === preset);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      switch(preset) {
+        case 'iso':
+          camera.position.set(0, 3.2, 9.5);
+          controls.target.set(0, 0, 0);
+          break;
+        case 'front':
+          camera.position.set(0, 0, 10.5);
+          controls.target.set(0, 0, 0);
+          break;
+        case 'top':
+          camera.position.set(0, 11.5, 0.01);
+          controls.target.set(0, 0, 0);
+          break;
+        case 'reset':
+          camera.position.set(0, 3.2, 9.5);
+          controls.target.set(0, 0, 0);
+          break;
+      }
+    }
+
+    /* =========================================================================
+       3. 2D COMPANION SYNCED WAVEFORM & ENERGY CANVAS
+       ========================================================================= */
+    let companionCanvas, compCtx;
+
+    function initCompanionGraph() {
+      companionCanvas = document.getElementById('companionCanvas');
+      compCtx = companionCanvas.getContext('2d');
+      resizeCompanionCanvas();
+      window.addEventListener('resize', resizeCompanionCanvas);
+    }
+
+    function resizeCompanionCanvas() {
+      if (!companionCanvas) return;
+      companionCanvas.width = companionCanvas.clientWidth * window.devicePixelRatio;
+      companionCanvas.height = companionCanvas.clientHeight * window.devicePixelRatio;
+    }
+
+    function drawCompanionGraph() {
+      if (!compCtx) return;
+      const w = companionCanvas.width;
+      const h = companionCanvas.height;
+      compCtx.clearRect(0, 0, w, h);
+
+      // Midline axis
+      const midY = h / 2;
+      compCtx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      compCtx.lineWidth = 1;
+      compCtx.setLineDash([4, 4]);
+      compCtx.beginPath();
+      compCtx.moveTo(0, midY);
+      compCtx.lineTo(w, midY);
+      compCtx.stroke();
+      compCtx.setLineDash([]);
+
+      const n = STATE.harmonicN;
+      const scaleY = (h * 0.38) / (STATE.amp * 2);
+
+      // Draw Envelope ±2A
+      compCtx.strokeStyle = 'rgba(226, 169, 59, 0.45)';
+      compCtx.lineWidth = 1.5;
+      compCtx.setLineDash([3, 3]);
+
+      // Upper Envelope
+      compCtx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const xNorm = i / 200;
+        const x = xNorm * w;
+        let envVal;
+        if (STATE.mode === 'fixed-free') {
+          envVal = Math.abs(2 * STATE.amp * Math.sin(((2 * n - 1) * Math.PI / 2) * xNorm));
+        } else {
+          envVal = Math.abs(2 * STATE.amp * Math.sin(n * Math.PI * xNorm));
+        }
+        const y = midY - envVal * scaleY;
+        if (i === 0) compCtx.moveTo(x, y);
+        else compCtx.lineTo(x, y);
+      }
+      compCtx.stroke();
+
+      // Lower Envelope
+      compCtx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const xNorm = i / 200;
+        const x = xNorm * w;
+        let envVal;
+        if (STATE.mode === 'fixed-free') {
+          envVal = Math.abs(2 * STATE.amp * Math.sin(((2 * n - 1) * Math.PI / 2) * xNorm));
+        } else {
+          envVal = Math.abs(2 * STATE.amp * Math.sin(n * Math.PI * xNorm));
+        }
+        const y = midY + envVal * scaleY;
+        if (i === 0) compCtx.moveTo(x, y);
+        else compCtx.lineTo(x, y);
+      }
+      compCtx.stroke();
+      compCtx.setLineDash([]);
+
+      // Draw Live Dynamic Wave y(x,t)
+      compCtx.strokeStyle = '#38bdf8';
+      compCtx.lineWidth = 3;
+      compCtx.shadowColor = '#0284c7';
+      compCtx.shadowBlur = 8;
+      compCtx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const xNorm = i / 200;
+        const x = xNorm * w;
+        const waveY = evaluateWaveAt(xNorm, STATE.time);
+        const y = midY - waveY * scaleY;
+        if (i === 0) compCtx.moveTo(x, y);
+        else compCtx.lineTo(x, y);
+      }
+      compCtx.stroke();
+      compCtx.shadowBlur = 0;
+
+      // Draw Energy Distribution Bars on Bottom
+      const barH = 14;
+      const barY = h - barH - 4;
+      const v = Math.sqrt(STATE.tension / STATE.mu);
+      const omega = (n * Math.PI * v) / STATE.stringLength;
+      const phase = omega * STATE.time * 0.04 * STATE.speed;
+      const keFrac = Math.pow(Math.sin(phase), 2);
+      const peFrac = Math.pow(Math.cos(phase), 2);
+
+      compCtx.fillStyle = '#e11d48';
+      compCtx.fillRect(10, barY, (w * 0.45) * keFrac, barH);
+      compCtx.fillStyle = '#4ade80';
+      compCtx.fillRect(w * 0.52, barY, (w * 0.45) * peFrac, barH);
+
+      compCtx.fillStyle = '#ffffff';
+      compCtx.font = '10px JetBrains Mono';
+      compCtx.fillText(`KE: ${(keFrac * 100).toFixed(0)}%`, 14, barY + 10);
+      compCtx.fillText(`PE: ${(peFrac * 100).toFixed(0)}%`, w * 0.52 + 4, barY + 10);
+    }
+
+    /* =========================================================================
+       4. LAB CONTROLS & DYNAMIC READOUTS
+       ========================================================================= */
+    function updateControls() {
+      STATE.harmonicN = parseInt(document.getElementById('slider-harmonic').value, 10);
+      STATE.tension = parseFloat(document.getElementById('slider-tension').value);
+      STATE.mu = parseFloat(document.getElementById('slider-mu').value);
+      STATE.amp = parseFloat(document.getElementById('slider-amp').value);
+      STATE.speed = parseFloat(document.getElementById('slider-speed').value);
+
+      document.getElementById('val-harmonic').innerText = `n = ${STATE.harmonicN} (${getOrdinal(STATE.harmonicN)} Harmonic)`;
+      document.getElementById('val-tension').innerText = `${STATE.tension.toFixed(0)} N`;
+      document.getElementById('val-mu').innerText = `${STATE.mu.toFixed(3)} kg/m`;
+      document.getElementById('val-amp').innerText = `${STATE.amp.toFixed(2)} m`;
+      document.getElementById('val-speed').innerText = `${STATE.speed.toFixed(1)}x`;
+
+      recalculateReadouts();
+    }
+
+    function getOrdinal(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function recalculateReadouts() {
+      const v = Math.sqrt(STATE.tension / STATE.mu);
+      const L = STATE.stringLength;
+      const n = STATE.harmonicN;
+
+      let f1, fn, lambda, nodesCount, antinodesCount;
+
+      if (STATE.mode === 'fixed-free') {
+        f1 = v / (4 * L);
+        fn = (2 * n - 1) * f1;
+        lambda = (4 * L) / (2 * n - 1);
+        nodesCount = n;
+        antinodesCount = n;
+      } else {
+        f1 = v / (2 * L);
+        fn = n * f1;
+        lambda = (2 * L) / n;
+        nodesCount = n + 1;
+        antinodesCount = n;
+      }
+
+      const omega = 2 * Math.PI * fn;
+      const energy = 0.5 * STATE.mu * L * Math.pow(omega, 2) * Math.pow(STATE.amp, 2);
+
+      document.getElementById('readout-speed').innerText = `${v.toFixed(2)} m/s`;
+      document.getElementById('readout-f1').innerText = `${f1.toFixed(2)} Hz`;
+      document.getElementById('readout-fn').innerText = `${fn.toFixed(2)} Hz`;
+      document.getElementById('readout-lambda').innerText = `${lambda.toFixed(2)} m`;
+      document.getElementById('readout-nodes').innerText = `${nodesCount} Nodes`;
+      document.getElementById('readout-antinodes').innerText = `${antinodesCount} Antinodes`;
+      document.getElementById('readout-energy').innerText = `${energy.toFixed(2)} Joules`;
+    }
+
+    function switchSimulationMode(modeKey, element) {
+      STATE.mode = modeKey;
+      document.querySelectorAll('.mode-chip').forEach(el => el.classList.remove('active'));
+      if (element) element.classList.add('active');
+
+      const titleEl = document.getElementById('moduleDisplayTitle');
+      const subEl = document.getElementById('moduleDisplaySub');
+
+      switch(modeKey) {
+        case 'fixed-fixed':
+          titleEl.innerHTML = `<span style="display:inline-block; width:8px; height:8px; background:var(--gold); border-radius:50%;"></span> Both Ends Fixed String`;
+          subEl.innerText = 'Nodes at both rigid supports; all integer harmonic multiples exist.';
+          break;
+        case 'fixed-free':
+          titleEl.innerHTML = `<span style="display:inline-block; width:8px; height:8px; background:var(--cyan); border-radius:50%;"></span> Fixed-Free String (Quarter-Wave Resonance)`;
+          subEl.innerText = 'Antinode at free sliding ring; strictly ODD harmonics allowed.';
+          break;
+        case 'superposition':
+          titleEl.innerHTML = `<span style="display:inline-block; width:8px; height:8px; background:var(--emerald); border-radius:50%;"></span> Incident + Reflected Traveling Wave Superposition`;
+          subEl.innerText = 'Demonstrating how two counter-propagating waves form stationary nodes.';
+          break;
+        case 'energy-slosh':
+          titleEl.innerHTML = `<span style="display:inline-block; width:8px; height:8px; background:var(--crimson-light); border-radius:50%;"></span> Dynamic Kinetic vs Potential Energy Sloshing`;
+          subEl.innerText = 'Color shifts real-time: Flat string = 100% KE; Max deflection = 100% PE.';
+          break;
+        case 'melde':
+          titleEl.innerHTML = `<span style="display:inline-block; width:8px; height:8px; background:var(--gold); border-radius:50%;"></span> Melde\'s Electrically Driven Resonance`;
+          subEl.innerText = 'Forced string oscillations forming stable normal mode loops.';
+          break;
+        case 'beats':
+          titleEl.innerHTML = `<span style="display:inline-block; width:8px; height:8px; background:#a855f7; border-radius:50%;"></span> Multi-Mode Interference & Spatial Beats`;
+          subEl.innerText = 'Non-commensurate modes interfering to produce time-periodic beat packets.';
+          break;
+      }
+
+      buildClamps();
+      recalculateReadouts();
+    }
+
+    function togglePlayPause() {
+      STATE.isPlaying = !STATE.isPlaying;
+      const btn = document.getElementById('playPauseBtn');
+      if (STATE.isPlaying) {
+        btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause`;
+      } else {
+        btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Play`;
+      }
+    }
+
+    function toggleNodeMarkers() {
+      STATE.showMarkers = !STATE.showMarkers;
+      showToast(STATE.showMarkers ? 'Node/Antinode Markers ON' : 'Node/Antinode Markers OFF');
+    }
+
+    function resetSimParams() {
+      STATE.harmonicN = 3;
+      STATE.tension = 100;
+      STATE.mu = 0.010;
+      STATE.amp = 0.35;
+      STATE.speed = 1.0;
+      STATE.time = 0;
+      document.getElementById('slider-harmonic').value = 3;
+      document.getElementById('slider-tension').value = 100;
+      document.getElementById('slider-mu').value = 0.010;
+      document.getElementById('slider-amp').value = 0.35;
+      document.getElementById('slider-speed').value = 1.0;
+      updateControls();
+      setCameraView('reset');
+      showToast('Simulation Parameters Reset');
+    }
+
+    /* =========================================================================
+       5. PRAATEEK SIR VOICE COMPANION (WEB SPEECH API + AUDIO)
+       ========================================================================= */
+    let speechSynth = window.speechSynthesis;
+    let isSpeaking = false;
+
+    function toggleVoiceSpeech() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis not supported in your browser.');
+        return;
+      }
+
+      if (isSpeaking) {
+        speechSynth.cancel();
+        stopVoiceAnimation();
+        return;
+      }
+
+      const text = document.getElementById('voiceScriptBox').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+
+      // Pick a natural English/Indian accent voice if available
+      const voices = speechSynth.getVoices();
+      const hindiVoice = voices.find(v => v.lang.includes('hi') || v.lang.includes('IN') || v.name.includes('India'));
+      if (hindiVoice) utterance.voice = hindiVoice;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('voicePlayBtn').innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Stop Voice`;
+        startVoiceAnimation();
+      };
+
+      utterance.onend = () => {
+        stopVoiceAnimation();
+      };
+
+      utterance.onerror = () => {
+        stopVoiceAnimation();
+      };
+
+      speechSynth.speak(utterance);
+    }
+
+    function startVoiceAnimation() {
+      document.querySelectorAll('#waveVisualizer .v-bar').forEach(b => b.classList.add('active'));
+    }
+
+    function stopVoiceAnimation() {
+      isSpeaking = false;
+      document.getElementById('voicePlayBtn').innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Listen to PraAteek Sir`;
+      document.querySelectorAll('#waveVisualizer .v-bar').forEach(b => b.classList.remove('active'));
+    }
+
+    function toggleScriptBox() {
+      const box = document.getElementById('voiceScriptBox');
+      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function handleCustomAudio(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const audioUrl = URL.createObjectURL(file);
+      const audio = new Audio(audioUrl);
+      speechSynth.cancel();
+      stopVoiceAnimation();
+      audio.play();
+      startVoiceAnimation();
+      audio.onended = () => stopVoiceAnimation();
+      showToast(`Playing custom audio: ${file.name}`);
+    }
+
+    /* =========================================================================
+       6. UI NAVIGATION, MODALS & TOAST
+       ========================================================================= */
+    function switchMainTab(tabKey) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      if (tabKey === 'lab') {
+        document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+        document.getElementById('tab-lab').classList.add('active');
+        setTimeout(() => {
+          onWindowResize();
+          resizeCompanionCanvas();
+        }, 50);
+      } else if (tabKey === 'pyq') {
+        document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+        document.getElementById('tab-pyq').classList.add('active');
+      } else if (tabKey === 'exam') {
+        document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+        document.getElementById('tab-exam').classList.add('active');
+      }
+    }
+
+    function toggleCardDetail(boxId) {
+      const el = document.getElementById(boxId);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function filterPYQs(category, element) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      element.classList.add('active');
+
+      const cards = document.querySelectorAll('.pyq-item-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function setup3DForPYQ(pyqNumber) {
+      switchMainTab('lab');
+      if (pyqNumber === 1) {
+        // Vertical rope tension variation
+        switchSimulationMode('energy-slosh', document.querySelectorAll('.mode-chip')[3]);
+        STATE.harmonicN = 2;
+      } else if (pyqNumber === 2) {
+        // 3rd harmonic
+        switchSimulationMode('fixed-fixed', document.querySelectorAll('.mode-chip')[0]);
+        STATE.harmonicN = 3;
+      } else if (pyqNumber === 5) {
+        // Fixed-Free boundary condition
+        switchSimulationMode('fixed-free', document.querySelectorAll('.mode-chip')[1]);
+        STATE.harmonicN = 2;
+      } else if (pyqNumber === 4) {
+        // Melde's drive
+        switchSimulationMode('melde', document.querySelectorAll('.mode-chip')[4]);
+        STATE.harmonicN = 4;
+      } else {
+        switchSimulationMode('fixed-fixed', document.querySelectorAll('.mode-chip')[0]);
+        STATE.harmonicN = 3;
+      }
+      document.getElementById('slider-harmonic').value = STATE.harmonicN;
+      updateControls();
+      showToast(`3D Simulation aligned with PYQ #${pyqNumber}`);
+    }
+
+    function checkMCQ(qNum, optIdx, isCorrect) {
+      const card = document.getElementById(`mcq-c-${qNum}`);
+      const opts = card.querySelectorAll('.mcq-opt');
+      const exp = document.getElementById(`mcq-exp-${qNum}`);
+
+      if (STATE.answeredMCQs.has(qNum)) return; // already answered
+      STATE.answeredMCQs.add(qNum);
+
+      opts.forEach((opt, idx) => {
+        if (idx === optIdx) {
+          opt.classList.add(isCorrect ? 'correct' : 'incorrect');
+        }
+      });
+
+      if (isCorrect) {
+        STATE.score++;
+        document.getElementById('liveScoreDisplay').innerText = `${STATE.score} / 8`;
+        showToast('Correct Answer! +1 Mark');
+      } else {
+        showToast('Incorrect. Check PraAteek Sir’s explanation!');
+      }
+
+      exp.style.display = 'block';
+    }
+
+    function openAllNotesModal() {
+      document.getElementById('allNotesModal').style.display = 'flex';
+    }
+
+    function closeAllNotesModal() {
+      document.getElementById('allNotesModal').style.display = 'none';
+    }
+
+    function printHandwrittenNotes() {
+      window.print();
+    }
+
+    function shareOnWhatsApp() {
+      const text = encodeURIComponent("Hey! Check out this awesome 3D Standing Waves Interactive Capsule by PraAteek Sir from A Stem Lounge: " + window.location.href);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    function copySimLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('Link copied to clipboard!');
+      }).catch(() => {
+        showToast('Failed to copy link');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    /* =========================================================================
+       7. 1080x1350 FORMULA CHEAT SHEET PNG EXPORTER
+       ========================================================================= */
+    function generateCheatSheetPNG() {
+      const canvas = document.getElementById('exportCheatCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;  // 1080
+      const H = canvas.height; // 1350
+
+      // 1. Dark Luxury Obsidian Gradient Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#09070c');
+      bgGrad.addColorStop(0.5, '#130f18');
+      bgGrad.addColorStop(1, '#060408');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Golden Border Frame
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      ctx.strokeStyle = 'rgba(226, 169, 59, 0.3)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(32, 32, W - 64, H - 64);
+
+      // 2. Top Header Branding
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'bold 38px "Cormorant Garamond", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('A STEM LOUNGE · FIND YOUR ROOT', W / 2, 85);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px "Inter", sans-serif';
+      ctx.fillText('IIT-JEE ADVANCED FORMULA CHEAT SHEET · STANDING WAVES', W / 2, 125);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px "JetBrains Mono", monospace';
+      ctx.fillText('Faculty Signature: PraAteek Sir | astemlounge.com/study-check', W / 2, 155);
+
+      // Divider Line
+      ctx.strokeStyle = 'rgba(226, 169, 59, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(60, 175);
+      ctx.lineTo(W - 60, 175);
+      ctx.stroke();
+
+      // 3. Card Generator Helper Function
+      function drawCard(x, y, w, h, title, lines, borderColor, accentBg) {
+        ctx.fillStyle = accentBg || 'rgba(19, 15, 24, 0.9)';
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = borderColor || 'rgba(226, 169, 59, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, w, h);
+
+        // Card Title Pill
+        ctx.fillStyle = '#e2a93b';
+        ctx.font = 'bold 19px "Inter", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(title, x + 20, y + 36);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '16px "JetBrains Mono", monospace';
+        let lineY = y + 70;
+        lines.forEach(text => {
+          ctx.fillText(text, x + 20, lineY);
+          lineY += 28;
+        });
+      }
+
+      // CARD 1: Wave Equations & Separation
+      drawCard(60, 205, 460, 230, '1. SUPERPOSITION & STANDING WAVE', [
+        'y₁(x,t) = A sin(kx - ωt)',
+        'y₂(x,t) = A sin(kx + ωt)',
+        '--------------------------------',
+        'y_net = 2A · sin(kx) · cos(ωt)',
+        'Amplitude: A_net(x) = |2A sin(kx)|',
+        'Wave Speed: v = √(T / μ)'
+      ]);
+
+      // CARD 2: Nodes vs Antinodes
+      drawCard(560, 205, 460, 230, '2. NODES & ANTINODES POSITIONS', [
+        'Nodes (A_net = 0):',
+        '  x = 0, λ/2, λ, 3λ/2 ... (m·λ/2)',
+        'Antinodes (A_net = 2A):',
+        '  x = λ/4, 3λ/4, 5λ/4 ... (2m+1)λ/4',
+        '--------------------------------',
+        'Dist. between 2 Nodes = λ/2',
+        'Dist. Node to Antinode = λ/4'
+      ]);
+
+      // CARD 3: Both Ends Fixed Clamped String
+      drawCard(60, 460, 460, 250, '3. BOTH ENDS FIXED (L = n·λ/2)', [
+        'Boundary: y(0)=0 and y(L)=0',
+        'Wavelength: λ_n = 2L / n',
+        'Frequency: f_n = n · (v / 2L)',
+        'Harmonics: 1st, 2nd, 3rd, 4th...',
+        'Ratio of Freqs: 1 : 2 : 3 : 4 : ...',
+        'Number of Nodes = n + 1',
+        'Number of Antinodes = n'
+      ]);
+
+      // CARD 4: One End Fixed, One Free Ring
+      drawCard(560, 460, 460, 250, '4. FIXED-FREE STRING (QUARTER WAVE)', [
+        'Boundary: y(0)=0 and dy/dx|(L)=0',
+        'Wavelength: λ_n = 4L / (2n - 1)',
+        'Frequency: f_n = (2n - 1)·(v / 4L)',
+        'Harmonics: ONLY ODD (1, 3, 5...)',
+        'Ratio of Freqs: 1 : 3 : 5 : 7 : ...',
+        'Number of Nodes = n',
+        'Number of Antinodes = n'
+      ]);
+
+      // CARD 5: Energy Densities & Sloshing (PraAteek Sir Advanced Focus)
+      drawCard(60, 735, 960, 240, '5. ENERGY DENSITIES & SLOSHING (IIT-JEE ADVANCED SPECIAL)', [
+        'Kinetic Energy Density:   u_k = (1/2)μ (∂y/∂t)² = 2μ A² ω² sin²(kx) sin²(ωt)',
+        'Potential Energy Density: u_p = (1/2)T (∂y/∂x)² = 2μ A² ω² cos²(kx) cos²(ωt)',
+        'Key Trap: In traveling waves, u_k = u_p always. In standing waves, energy SLOSHES!',
+        '• At t = 0 (max displacement):  KE = 0, String is 100% Potential Energy',
+        '• At t = T/4 (flat string):     PE = 0, String is 100% Kinetic Energy',
+        'Total Trapped Loop Energy:      E_loop = (1/2) μ ω² A² λ = μ L ω² A² / n'
+      ], 'rgba(56, 189, 248, 0.4)');
+
+      // CARD 6: Melde\'s Experiment & Variable Tension
+      drawCard(60, 1000, 960, 220, '6. MELDE\'S EXPERIMENT & NON-UNIFORM TENSION TRAPS', [
+        'Transverse Drive:    f_string = f_fork    => p · √(M) = constant',
+        'Longitudinal Drive:  f_string = f_fork / 2 => 2p · √(M) = constant',
+        'Vertical Hanging Heavy String: T(y) = (m + μy)g  =>  v(y) = √(g(m/μ + y))',
+        'Round-Trip Travel Time: t = (2/g) [ √(g(m+M)/μ) - √(gm/μ) ]',
+        'Strain at Node is MAXIMUM!  Strain at Antinode is ZERO!'
+      ], 'rgba(225, 29, 72, 0.4)');
+
+      // Footer
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'italic 20px "Cormorant Garamond", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('"Root strong, shoot high. Master every physical boundary." ~ PraAteek Sir', W / 2, 1270);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '13px "Inter", sans-serif';
+      ctx.fillText('Official Educational Material · A Stem Lounge (astemlounge.com) · All Rights Reserved', W / 2, 1300);
+
+      // Trigger automatic PNG download
+      const imageURL = canvas.toDataURL('image/png');
+      const downloadLink = document.createElement('a');
+      downloadLink.download = 'A-Stem-Lounge_Standing-Waves_CheatSheet_PraAteekSir.png';
+      downloadLink.href = imageURL;
+      downloadLink.click();
+
+      showToast('1080x1350 PNG Cheat Sheet Downloaded!');
+    }
+
+    /* Initialize Everything on Window Load */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThreeScene();
+      updateControls();
+    });
+  </script>
+</body>
+</html>
