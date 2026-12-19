@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work, Power & Energy | A Stem Lounge 3D Chapter Capsule</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for crisp LaTeX Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09070c;
+      --bg-panel: #130f18;
+      --bg-card: #1a1424;
+      --border-panel: #2a2038;
+      --gold-primary: #e2a93b;
+      --gold-hover: #f5be54;
+      --crimson-accent: #9b1d2c;
+      --cyan-glow: #38bdf8;
+      --emerald-glow: #4ade80;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-hand: 'Kalam', cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Top Branding Header */
+    #top-branding {
+      background: #000000;
+      border-bottom: 1px solid #221a2e;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .brand-title span { color: var(--gold-primary); }
+    .brand-cta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .brand-link {
+      color: var(--gold-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .brand-link:hover { opacity: 0.8; }
+    .brand-handle { color: var(--text-muted); font-family: var(--font-mono); }
+
+    /* Main Container & Navigation Tabs */
+    .capsule-wrapper {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+    }
+    
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-panel);
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(226,169,59,0.2) 0%, rgba(155,29,44,0.2) 100%);
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      box-shadow: 0 0 15px rgba(226, 169, 59, 0.15);
+    }
+
+    /* Tab Layouts */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Tab 1 Grid Layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 20px;
+    }
+    @media (max-width: 1100px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Viewport Area */
+    .viewport-container {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 720px;
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    
+    /* Viewport Overlay Controls & Presets */
+    .viewport-overlay {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .preset-selector-bar {
+      pointer-events: auto;
+      background: rgba(19, 15, 24, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-panel);
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 75%;
+    }
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .preset-chip:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .preset-chip.active {
+      background: var(--gold-primary);
+      color: #000;
+      border-color: var(--gold-primary);
+    }
+    
+    .cam-controls-bar {
+      pointer-events: auto;
+      background: rgba(19, 15, 24, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-panel);
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+    }
+    .cam-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cam-btn:hover { background: rgba(226, 169, 59, 0.3); }
+
+    /* Overlay 2D Companion Graph Canvas */
+    .graph-card-overlay {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      width: 320px;
+      height: 180px;
+      background: rgba(15, 12, 20, 0.9);
+      border: 1px solid var(--border-panel);
+      border-radius: 10px;
+      padding: 10px;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+    }
+    .graph-header {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    #companion-graph {
+      width: 100%;
+      height: calc(100% - 20px);
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 6px;
+    }
+
+    /* CSS 3D Pill Labels Overlay */
+    .pill-label {
+      position: absolute;
+      background: rgba(9, 7, 12, 0.85);
+      border: 1px solid var(--cyan-glow);
+      color: var(--cyan-glow);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+      transition: opacity 0.3s;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+    .pill-label.emerald { border-color: var(--emerald-glow); color: var(--emerald-glow); box-shadow: 0 0 10px rgba(74, 222, 128, 0.2); }
+    .pill-label.gold { border-color: var(--gold-primary); color: var(--gold-primary); box-shadow: 0 0 10px rgba(226, 169, 59, 0.2); }
+    .pill-label.crimson { border-color: #f43f5e; color: #f43f5e; box-shadow: 0 0 10px rgba(244, 63, 94, 0.2); }
+
+    /* Sidebar Modular Cards Architecture */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Dynamic Controls Form */
+    .control-group {
+      margin-bottom: 12px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .control-label span.val {
+      font-family: var(--font-mono);
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+    .slider-input {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #2a2038;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(226, 169, 59, 0.5);
+    }
+
+    /* Clean White-Paper Handwritten Notes */
+    #hw-notes-card {
+      background: #ffffff !important;
+      color: #1a1a1a !important;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #c2185b;
+      font-family: var(--font-hand);
+      border-radius: 12px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .hw-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: #c2185b;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hw-body p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .hw-magenta { color: #c2185b; font-weight: 700; }
+    .hw-blue { color: #1d4ed8; font-weight: 700; }
+    .hw-green { color: #15803d; font-weight: 700; }
+    .hw-exam-box {
+      background: #fffbeb;
+      border: 2px dashed #d97706;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 0.98rem;
+    }
+    .hw-imp-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+    }
+    .hw-signature {
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: #9b1d2c;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .hw-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hw-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hw-btn:hover { background: #e2e8f0; }
+
+    /* Voice Guide Card */
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .play-voice-btn {
+      background: var(--gold-primary);
+      color: #000;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .play-voice-btn:hover { transform: scale(1.08); }
+    .voice-progress-container {
+      flex: 1;
+    }
+    .voice-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #2a2038;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .voice-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--gold-primary);
+      transition: width 0.1s linear;
+    }
+    .voice-script-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    /* Live Readouts */
+    .readouts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .readout-box {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border-panel);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .readout-lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; }
+    .readout-val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--emerald-glow); margin-top: 2px; }
+
+    /* Share & Quote Card */
+    .quote-box {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-left: 3px solid var(--gold-primary);
+      padding-left: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* PYQ & MCQs Tabs Styling */
+    .pyq-filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pyq-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .pyq-card:hover { border-color: rgba(226, 169, 59, 0.4); }
+    .pyq-badge {
+      display: inline-block;
+      background: rgba(226, 169, 59, 0.15);
+      color: var(--gold-primary);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(226, 169, 59, 0.3);
+    }
+    .pyq-question {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .pyq-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pyq-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-panel);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .pyq-btn:hover { border-color: var(--gold-primary); color: var(--gold-primary); }
+    .pyq-solution-box {
+      margin-top: 14px;
+      background: rgba(0,0,0,0.4);
+      border-left: 3px solid var(--emerald-glow);
+      padding: 14px;
+      border-radius: 0 8px 8px 0;
+      display: none;
+    }
+
+    /* MCQ Grid */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 600px) { .mcq-options { grid-template-columns: 1fr; } }
+    .mcq-opt {
+      background: var(--bg-card);
+      border: 1px solid var(--border-panel);
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .mcq-opt:hover { border-color: var(--cyan-glow); }
+    .mcq-opt.correct { background: rgba(74, 222, 128, 0.15); border-color: var(--emerald-glow); color: var(--emerald-glow); }
+    .mcq-opt.wrong { background: rgba(244, 63, 94, 0.15); border-color: #f43f5e; color: #f43f5e; }
+
+    /* Cheat Sheet Generator Tab */
+    .cheat-sheet-canvas-preview {
+      width: 100%;
+      max-width: 540px;
+      height: 675px; /* 1080x1350 aspect ratio */
+      background: #09070c;
+      border: 2px solid var(--gold-primary);
+      border-radius: 12px;
+      margin: 0 auto;
+      display: block;
+      box-shadow: 0 0 30px rgba(226, 169, 59, 0.2);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-content {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 14px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Print Styles for Handwritten Notes */
+    @media print {
+      body * { visibility: hidden; }
+      #hw-notes-card, #hw-notes-card * { visibility: visible; }
+      #hw-notes-card { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Pure BLACK Top Branding Header -->
+  <header idtop-branding id="top-branding">
+    <div class="brand-title">
+      A STEM LOUNGE · <span>FIND YOUR ROOT</span> · <small style="font-size:0.85rem; font-weight:400; color:#ccc;">By PraAteek Sir</small>
+    </div>
+    <div class="brand-cta">
+      <a href="https://astemlounge.com/study-check" target="_blank" class="brand-link">astemlounge.com/study-check</a>
+      <span class="brand-handle">@astemlounge</span>
+    </div>
+  </header>
+
+  <!-- Capsule Main Wrapper -->
+  <main class="capsule-wrapper">
+    
+    <!-- Top Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-3d')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+        3D Interactive Lab
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-pyq-lab')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        PYQ Numericals Lab (8)
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-exam-mcq')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        Exam PYQs & Imp Qs (8)
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-cheat-sheet')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><path d="M9 21V9"></path></svg>
+        1-Click Formula Cheat Sheet PNG
+      </button>
+    </nav>
+
+    <!-- TAB 1: 3D INTERACTIVE LAB -->
+    <div id="tab-3d" class="tab-content active">
+      <div class="lab-grid">
+        
+        <!-- Left: 3D Canvas Viewport Container -->
+        <div class="viewport-container">
+          
+          <!-- Viewport Overlay: Presets & Camera -->
+          <div class="viewport-overlay">
+            <div class="preset-selector-bar">
+              <button class="preset-chip active" onclick="loadPreset(1)">1. Work-Energy Inclined</button>
+              <button class="preset-chip" onclick="loadPreset(2)">2. PE Curve U(x) & Equilibrium</button>
+              <button class="preset-chip" onclick="loadPreset(3)">3. Spring Oscillator (PE vs KE)</button>
+              <button class="preset-chip" onclick="loadPreset(4)">4. Vertical Circular Motion</button>
+              <button class="preset-chip" onclick="loadPreset(5)">5. Variable Force Engine & Power</button>
+              <button class="preset-chip" onclick="loadPreset(6)">6. Non-Conservative Friction Loss</button>
+            </div>
+
+            <div class="cam-controls-bar">
+              <button class="cam-btn" onclick="setCameraView('iso')">3D Iso</button>
+              <button class="cam-btn" onclick="setCameraView('front')">Front</button>
+              <button class="cam-btn" onclick="setCameraView('top')">Top</button>
+              <button class="cam-btn" onclick="resetCamera()">Reset</button>
+              <button class="cam-btn" onclick="toggleLabels()" id="toggle-lbl-btn">Labels: ON</button>
+            </div>
+          </div>
+
+          <!-- WebGL Canvas -->
+          <div id="canvas3d"></div>
+
+          <!-- Dynamic 3D Pill Labels Overlay -->
+          <div id="pill-container"></div>
+
+          <!-- Overlay Live 2D Companion Graph -->
+          <div class="graph-card-overlay">
+            <div class="graph-header">
+              <span>LIVE ENERGY GRAPH</span>
+              <span id="graph-type-lbl">E vs Position (x)</span>
+            </div>
+            <canvas id="companion-graph"></canvas>
+          </div>
+
+        </div>
+
+        <!-- Right: MANDATORY SIDEBAR ARCHITECTURE -->
+        <div class="sidebar-stack">
+          
+          <!-- #1 Interactive 3D Lab Controls (#controls-card) -->
+          <div class="card-panel" id="controls-card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                Simulation Controls
+              </span>
+              <button class="cam-btn" onclick="playPauseSim()" id="sim-play-btn">Pause</button>
+            </div>
+
+            <div id="dynamic-controls-body">
+              <!-- Rendered via JS depending on active preset -->
+            </div>
+          </div>
+
+          <!-- #2 Clean White-Paper Handwritten Notes (#hw-notes-card) -->
+          <div id="hw-notes-card">
+            <div class="hw-title">📝 PraAteek Sir's Classroom Notes</div>
+            <div class="hw-body" id="hw-notes-content">
+              <p><span class="hw-magenta">Work-Energy Theorem Master Rule:</span> $W_{\text{net}} = \Delta K = K_f - K_i$. Yeh theorem HAMESHA valid hai—chahe forces conservative hon ya non-conservative!</p>
+              <div class="hw-exam-box">
+                ⚠️ <span class="hw-magenta">NEET TRAP Alert:</span> Potential Energy ($U$) is ONLY defined for <span class="hw-blue">Conservative Forces</span>! Friction ke liye $U$ define mat karna. $F = -\frac{dU}{dx}$.
+              </div>
+              <p><span class="hw-green">Equilibrium Trick:</span> Set $\frac{dU}{dx} = 0$.
+                <br>• $\frac{d^2U}{dx^2} > 0 \implies$ <span class="hw-blue">Stable</span> (Bottom of valley)
+                <br>• $\frac{d^2U}{dx^2} < 0 \implies$ <span class="hw-magenta">Unstable</span> (Peak of hill)
+                <br>• $\frac{d^2U}{dx^2} = 0 \implies$ Neutral (Flat floor)
+              </p>
+              <div class="hw-imp-box">
+                ⭐ <strong>Vertical Circle Min Speed:</strong> Bottom par $v_{\text{min}} = \sqrt{5gR}$, Top par $v_{\text{min}} = \sqrt{gR}$. Tension at bottom $T_{\text{bottom}} = 6mg$.
+              </div>
+            </div>
+            <div class="hw-signature">~ PraAteek Sir</div>
+            <div class="hw-actions">
+              <button class="hw-btn" onclick="openAllNotesModal()">📖 View All Chapter Notes</button>
+              <button class="hw-btn" onclick="window.print()">🖨️ Print Notes</button>
+            </div>
+          </div>
+
+          <!-- #3 PraAteek Sir Voice Guide Card -->
+          <div class="card-panel" id="voice-card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                PraAteek Sir Voice Concept Explainer
+              </span>
+            </div>
+
+            <div class="voice-controls">
+              <button class="play-voice-btn" onclick="toggleVoiceGuide()" id="voice-play-icon">▶</button>
+              <div class="voice-progress-container">
+                <div style="font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                  <span id="voice-preset-title">Preset Concept Audio</span>
+                  <span id="voice-timer">00:00</span>
+                </div>
+                <div class="voice-progress-bar">
+                  <div class="voice-progress-fill" id="voice-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.75rem;">
+              <button class="cam-btn" onclick="toggleScriptDisplay()">Toggle Transcript</button>
+              <label class="cam-btn" style="cursor:pointer;">
+                📁 Upload Custom Audio
+                <input type="file" accept="audio/*" onchange="handleAudioUpload(event)" style="display:none;">
+              </label>
+            </div>
+
+            <div class="voice-script-text" id="voice-script-box">
+              "Halo Baccho! PraAteek Sir here. Yeh 3D simulation dekho. Isme Work Energy Theorem apply ho raha hai. Observe karo kaise Total Mechanical Energy constant rehti hai jab sirf conservative forces act karte hain!"
+            </div>
+          </div>
+
+          <!-- #4 Live Subject Readouts (#readouts) -->
+          <div class="card-panel" id="readouts-card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Live Physics Readouts
+              </span>
+            </div>
+            <div class="readouts-grid">
+              <div class="readout-box">
+                <div class="readout-lbl">Kinetic Energy (K)</div>
+                <div class="readout-val" id="val-ke">0.00 J</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-lbl">Potential Energy (U)</div>
+                <div class="readout-val" id="val-pe" style="color:var(--gold-primary);">0.00 J</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-lbl">Total Mechanical (E)</div>
+                <div class="readout-val" id="val-e" style="color:var(--cyan-glow);">0.00 J</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-lbl">Instantaneous Power (P)</div>
+                <div class="readout-val" id="val-power" style="color:#f43f5e;">0.00 W</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- #5 A Stem Lounge Quote & Share Card -->
+          <div class="card-panel">
+            <div class="quote-box">
+              "Energy cannot be created or destroyed, it only changes form—just like your effort transforms into your NEET rank!"
+            </div>
+            <button class="pyq-btn" style="width:100%; border-color:var(--gold-primary); color:var(--gold-primary);" onclick="shareCapsule()">
+              🔗 Share Capsule with NEET Aspirants
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: PYQ NUMERICALS LAB (8) -->
+    <div id="tab-pyq-lab" class="tab-content">
+      <div style="margin-bottom:20px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.8rem; color:var(--gold-primary);">PYQ Numericals Lab (NEET Standard Deep-Dive)</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">8 Fully Solved Standard Past Year Questions with interactive step-by-step Hinglish breakdown.</p>
+      </div>
+
+      <div class="pyq-filter-bar">
+        <button class="preset-chip active">All Subtopics</button>
+        <button class="preset-chip">Work & Variable Force</button>
+        <button class="preset-chip">Potential Energy & Curves</button>
+        <button class="preset-chip">Vertical Motion & Power</button>
+      </div>
+
+      <div id="pyq-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM PYQS & IMP QS (8 MCQs / AR) -->
+    <div id="tab-exam-mcq" class="tab-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <div>
+          <h2 style="font-family:var(--font-heading); font-size:1.8rem; color:var(--gold-primary);">NEET Live Quiz & Concept Checklist</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Test your conceptual understanding with instant feedback.</p>
+        </div>
+        <div style="background:var(--bg-panel); border:1px solid var(--gold-primary); padding:10px 20px; border-radius:10px; text-align:center;">
+          <div style="font-size:0.75rem; color:var(--text-muted);">SCORE</div>
+          <div style="font-size:1.4rem; font-weight:700; color:var(--gold-primary);" id="mcq-score-display">0 / 8</div>
+        </div>
+      </div>
+
+      <div id="mcq-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- TAB 4: 1-CLICK FORMULA CHEAT SHEET PNG -->
+    <div id="tab-cheat-sheet" class="tab-content">
+      <div style="text-align:center; margin-bottom:20px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.8rem; color:var(--gold-primary);">1-Click 1080x1350 Formula Cheat Sheet Generator</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Perfect Instagram / Mobile Study Card size. Download instantly.</p>
+        <button class="tab-btn active" style="margin: 15px auto 0;" onclick="downloadCheatSheetPNG()">
+          📥 Download High-Res Cheat Sheet PNG
+        </button>
+      </div>
+
+      <canvas id="cheat-canvas" width="1080" height="1350" class="cheat-sheet-canvas-preview"></canvas>
+    </div>
+
+  </main>
+
+  <!-- ALL NOTES MODAL -->
+  <div class="modal-backdrop" id="notes-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeAllNotesModal()">×</button>
+      <h2 style="font-family:var(--font-heading); font-size:1.8rem; color:var(--gold-primary); margin-bottom:15px;">Complete Chapter Notes: Work, Power & Energy</h2>
+      <div id="modal-notes-body" style="font-family:var(--font-sans); line-height:1.7; color:#ddd;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT SIMULATION ENGINE & UI LOGIC -->
+  <script>
+    // --- 1. Global State & Variables ---
+    let currentTab = 'tab-3d';
+    let activePreset = 1;
+    let isSimRunning = true;
+    let showLabels = true;
+    let animFrameId = null;
+
+    // Three.js Core Setup
+    let scene, camera, renderer, controls;
+    let activeSimObjects = [];
+    let pillElements = [];
+
+    // Physics Param State
+    let params = {
+      mass: 2.0,       // kg
+      angle: 30,       // deg
+      mu: 0.1,         // friction coefficient
+      kSpring: 50,     // N/m
+      xSpring: 1.5,    // m
+      radius: 2.0,     // m (Vertical circle)
+      v0: 6.5,         // m/s
+      forceExt: 20,    // N
+      time: 0
+    };
+
+    // --- 2. KaTeX rendering helper ---
+    function renderMathSafely() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      init3DScene();
+      initCompanionGraph();
+      loadPreset(1);
+      renderPYQs();
+      renderMCQs();
+      drawCheatSheetCanvas();
+      renderMathSafely();
+    });
+
+    // --- 3. Tab Switching Logic ---
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+
+      if(tabId === 'tab-3d') {
+        onWindowResize();
+      }
+      renderMathSafely();
+    }
+
+    // --- 4. Three.js Engine Setup ---
+    function init3DScene() {
+      const container = document.getElementById('canvas3d');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x09070c);
+
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(8, 6, 12);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+
+      // Studio Lighting Architecture
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffe2a9, 0.8);
+      dirLight.position.set(10, 15, 10);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      scene.add(dirLight);
+
+      const pointLight = new THREE.PointLight(0x38bdf8, 0.5, 20);
+      pointLight.position.set(-5, 5, -5);
+      scene.add(pointLight);
+
+      // Grid Floor
+      const grid = new THREE.GridHelper(30, 30, 0x2a2038, 0x1a1424);
+      grid.position.y = -0.01;
+      scene.add(grid);
+
+      window.addEventListener('resize', onWindowResize);
+      animate();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('canvas3d');
+      if(!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+
+    // --- 5. Dynamic Simulation Preset Generators ---
+    function clearScene() {
+      activeSimObjects.forEach(obj => scene.remove(obj));
+      activeSimObjects = [];
+      clearPillLabels();
+    }
+
+    function clearPillLabels() {
+      const container = document.getElementById('pill-container');
+      container.innerHTML = '';
+      pillElements = [];
+    }
+
+    function addPillLabel(text, targetObj, colorClass = '') {
+      const container = document.getElementById('pill-container');
+      const el = document.createElement('div');
+      el.className = `pill-label ${colorClass}`;
+      el.innerText = text;
+      container.appendChild(el);
+      pillElements.push({ element: el, target: targetObj });
+    }
+
+    function updatePillPositions() {
+      if(!showLabels) {
+        pillElements.forEach(p => p.element.style.display = 'none');
+        return;
+      }
+      const container = document.getElementById('canvas3d');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      pillElements.forEach(p => {
+        p.element.style.display = 'block';
+        const pos = new THREE.Vector3();
+        p.target.getWorldPosition(pos);
+        pos.project(camera);
+
+        const x = (pos.x * .5 + .5) * width;
+        const y = (-(pos.y * .5) + .5) * height;
+
+        p.element.style.left = `${x}px`;
+        p.element.style.top = `${y}px`;
+      });
+    }
+
+    function toggleLabels() {
+      showLabels = !showLabels;
+      document.getElementById('toggle-lbl-btn').innerText = `Labels: ${showLabels ? 'ON' : 'OFF'}`;
+    }
+
+    function loadPreset(presetNum) {
+      activePreset = presetNum;
+      clearScene();
+      params.time = 0;
+
+      document.querySelectorAll('.preset-chip').forEach((chip, idx) => {
+        chip.classList.toggle('active', idx === presetNum - 1);
+      });
+
+      const controlsDiv = document.getElementById('dynamic-controls-body');
+      controlsDiv.innerHTML = '';
+
+      if (presetNum === 1) {
+        // Preset 1: Work-Energy on Incline
+        setupPreset1(controlsDiv);
+      } else if (presetNum === 2) {
+        // Preset 2: Potential Energy Curve U(x) & Equilibrium
+        setupPreset2(controlsDiv);
+      } else if (presetNum === 3) {
+        // Preset 3: Elastic Spring-Mass Oscillator
+        setupPreset3(controlsDiv);
+      } else if (presetNum === 4) {
+        // Preset 4: Vertical Circular Motion
+        setupPreset4(controlsDiv);
+      } else if (presetNum === 5) {
+        // Preset 5: Variable Force Engine & Power
+        setupPreset5(controlsDiv);
+      } else if (presetNum === 6) {
+        // Preset 6: Friction Heat Loss (Non-conservative)
+        setupPreset6(controlsDiv);
+      }
+
+      renderMathSafely();
+    }
+
+    // --- PRESET BUILDERS ---
+
+    // Preset 1: Work-Energy Inclined Plane
+    function setupPreset1(controlsDiv) {
+      document.getElementById('graph-type-lbl').innerText = 'W & Energy vs Distance (s)';
+      
+      // 3D Objects
+      const inclineGeo = new THREE.BoxGeometry(10, 0.4, 3);
+      const inclineMat = new THREE.MeshStandardMaterial({ color: 0x1f192b, roughness: 0.4 });
+      const inclineMesh = new THREE.Mesh(inclineGeo, inclineMat);
+      inclineMesh.name = 'incline';
+      scene.add(inclineMesh);
+      activeSimObjects.push(inclineMesh);
+
+      const blockGeo = new THREE.BoxGeometry(1.2, 1.2, 1.2);
+      const blockMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.2 });
+      const blockMesh = new THREE.Mesh(blockGeo, blockMat);
+      blockMesh.castShadow = true;
+      scene.add(blockMesh);
+      activeSimObjects.push(blockMesh);
+
+      addPillLabel('Block (m)', blockMesh, 'gold');
+
+      // Controls UI
+      controlsDiv.innerHTML = `
+        <div class="control-group">
+          <div class="control-label"><span>Incline Angle (θ)</span><span class="val" id="lbl-angle">30°</span></div>
+          <input type="range" class="slider-input" min="10" max="60" value="30" oninput="params.angle = +this.value; document.getElementById('lbl-angle').innerText = this.value + '°';">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Friction Coefficient (μ)</span><span class="val" id="lbl-mu">0.10</span></div>
+          <input type="range" class="slider-input" min="0" max="0.5" step="0.05" value="0.1" oninput="params.mu = +this.value; document.getElementById('lbl-mu').innerText = (+this.value).toFixed(2);">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Mass (m)</span><span class="val" id="lbl-mass">2.0 kg</span></div>
+          <input type="range" class="slider-input" min="1" max="10" value="2" oninput="params.mass = +this.value; document.getElementById('lbl-mass').innerText = this.value + ' kg';">
+        </div>
+      `;
+
+      // Update script text
+      document.getElementById('voice-preset-title').innerText = "Incline Work-Energy Theorem";
+      document.getElementById('voice-script-box').innerText = "Look at the block sliding down. Gravity does positive work W_g = m g h, while friction does negative work W_f = - mu m g cos(theta) s. Total Work = Change in Kinetic Energy!";
+    }
+
+    // Preset 2: Potential Energy Curve U(x) & Equilibrium
+    function setupPreset2(controlsDiv) {
+      document.getElementById('graph-type-lbl').innerText = 'U(x) Curve & Total Energy';
+
+      // PE Curve Mesh: U(x) = x^4 - 4x^2
+      const curveGeo = new THREE.BufferGeometry();
+      const points = [];
+      for(let x = -2.3; x <= 2.3; x += 0.05) {
+        let y = (Math.pow(x, 4) - 4 * Math.pow(x, 2)) * 0.4 + 2;
+        points.push(new THREE.Vector3(x * 2.5, y, 0));
+      }
+      curveGeo.setFromPoints(points);
+      const curveMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 4 });
+      const curveLine = new THREE.Line(curveGeo, curveMat);
+      scene.add(curveLine);
+      activeSimObjects.push(curveLine);
+
+      // Sphere
+      const sphereGeo = new THREE.SphereGeometry(0.5, 32, 32);
+      const sphereMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.2 });
+      const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+      scene.add(sphereMesh);
+      activeSimObjects.push(sphereMesh);
+
+      addPillLabel('Particle (Equilibrium State)', sphereMesh, 'emerald');
+
+      controlsDiv.innerHTML = `
+        <div class="control-group">
+          <div class="control-label"><span>Initial Position (x0)</span><span class="val" id="lbl-x0">1.8 m</span></div>
+          <input type="range" class="slider-input" min="-2" max="2" step="0.1" value="1.8" oninput="params.xSpring = +this.value; params.time=0; document.getElementById('lbl-x0').innerText = this.value + ' m';">
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.4; margin-top:10px; background:rgba(0,0,0,0.3); padding:8px; border-radius:6px;">
+          • x = -1.41 & +1.41: <strong>Stable Equilibrium</strong> (dU/dx = 0, d²U/dx² > 0)<br>
+          • x = 0.0: <strong>Unstable Equilibrium</strong> (dU/dx = 0, d²U/dx² < 0)
+        </div>
+      `;
+
+      document.getElementById('voice-preset-title').innerText = "PE Curve & Equilibrium Types";
+      document.getElementById('voice-script-box').innerText = "Notice how the particle oscillates around stable equilibrium points at the bottom of potential wells! At the central peak (x=0), any small push causes it to roll away—that is Unstable Equilibrium!";
+    }
+
+    // Preset 3: Elastic Spring-Mass Oscillator
+    function setupPreset3(controlsDiv) {
+      document.getElementById('graph-type-lbl').innerText = 'KE vs PE Conservation';
+
+      // Spring Line
+      const springGeo = new THREE.BufferGeometry();
+      const springMat = new THREE.LineBasicMaterial({ color: 0xe2a93b, linewidth: 3 });
+      const springLine = new THREE.Line(springGeo, springMat);
+      scene.add(springLine);
+      activeSimObjects.push(springLine);
+
+      // Mass Block
+      const boxGeo = new THREE.BoxGeometry(1.2, 1.2, 1.2);
+      const boxMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8 });
+      const boxMesh = new THREE.Mesh(boxGeo, boxMat);
+      scene.add(boxMesh);
+      activeSimObjects.push(boxMesh);
+
+      addPillLabel('Spring-Mass (K + U = E)', boxMesh, 'cyan');
+
+      controlsDiv.innerHTML = `
+        <div class="control-group">
+          <div class="control-label"><span>Spring Constant (k)</span><span class="val" id="lbl-k">50 N/m</span></div>
+          <input type="range" class="slider-input" min="10" max="150" value="50" oninput="params.kSpring = +this.value; document.getElementById('lbl-k').innerText = this.value + ' N/m';">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Mass (m)</span><span class="val" id="lbl-m">2.0 kg</span></div>
+          <input type="range" class="slider-input" min="0.5" max="5" step="0.5" value="2.0" oninput="params.mass = +this.value; document.getElementById('lbl-m').innerText = this.value + ' kg';">
+        </div>
+      `;
+
+      document.getElementById('voice-preset-title').innerText = "Spring Elastic Energy Conservation";
+      document.getElementById('voice-script-box').innerText = "Here Mechanical Energy is conserved! At maximum displacement x=A, Kinetic energy is 0 and PE is max (1/2 k A^2). At mean position x=0, PE is 0 and Kinetic Energy is max!";
+    }
+
+    // Preset 4: Vertical Circular Motion
+    function setupPreset4(controlsDiv) {
+      document.getElementById('graph-type-lbl').innerText = 'Tension (T) & Velocity (v) vs θ';
+
+      // Circle Ring Wireframe
+      const ringGeo = new THREE.TorusGeometry(3, 0.05, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x2a2038 });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      scene.add(ringMesh);
+      activeSimObjects.push(ringMesh);
+
+      // Rod
+      const rodGeo = new THREE.BufferGeometry();
+      const rodMat = new THREE.LineBasicMaterial({ color: 0xffffff });
+      const rodLine = new THREE.Line(rodGeo, rodMat);
+      scene.add(rodLine);
+      activeSimObjects.push(rodLine);
+
+      // Bob
+      const bobGeo = new THREE.SphereGeometry(0.4, 32, 32);
+      const bobMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e });
+      const bobMesh = new THREE.Mesh(bobGeo, bobMat);
+      scene.add(bobMesh);
+      activeSimObjects.push(bobMesh);
+
+      addPillLabel('Bob (Tension Vector)', bobMesh, 'crimson');
+
+      controlsDiv.innerHTML = `
+        <div class="control-group">
+          <div class="control-label"><span>Bottom Speed (v0)</span><span class="val" id="lbl-v0">6.5 m/s</span></div>
+          <input type="range" class="slider-input" min="4" max="10" step="0.5" value="6.5" oninput="params.v0 = +this.value; document.getElementById('lbl-v0').innerText = this.value + ' m/s';">
+        </div>
+        <div style="font-size:0.78rem; color:var(--gold-primary); margin-top:8px;">
+          Critical speed at bottom for full loop: v_crit = √(5 g R) = ${(Math.sqrt(5 * 9.8 * 3)).toFixed(2)} m/s
+        </div>
+      `;
+
+      document.getElementById('voice-preset-title').innerText = "Vertical Circular Motion Loop";
+      document.getElementById('voice-script-box').innerText = "For a string bob to complete a full vertical loop, minimum speed at the lowest point must be sqrt(5 g R). At the top point, tension becomes zero when v = sqrt(g R)!";
+    }
+
+    // Preset 5: Variable Force & Instantaneous Power
+    function setupPreset5(controlsDiv) {
+      document.getElementById('graph-type-lbl').innerText = 'Power = Force × Velocity';
+
+      // Cylinder Piston Engine Simulation
+      const cylinderGeo = new THREE.CylinderGeometry(1, 1, 4, 32, 1, true);
+      const cylinderMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true });
+      const cylinderMesh = new THREE.Mesh(cylinderGeo, cylinderMat);
+      cylinderMesh.rotation.z = Math.PI / 2;
+      scene.add(cylinderMesh);
+      activeSimObjects.push(cylinderMesh);
+
+      const pistonGeo = new THREE.CylinderGeometry(0.95, 0.95, 0.6, 32);
+      const pistonMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b });
+      const pistonMesh = new THREE.Mesh(pistonGeo, pistonMat);
+      pistonMesh.rotation.z = Math.PI / 2;
+      scene.add(pistonMesh);
+      activeSimObjects.push(pistonMesh);
+
+      addPillLabel('Engine Piston (P = F·v)', pistonMesh, 'gold');
+
+      controlsDiv.innerHTML = `
+        <div class="control-group">
+          <div class="control-label"><span>Engine Force (F)</span><span class="val" id="lbl-fext">20 N</span></div>
+          <input type="range" class="slider-input" min="5" max="50" value="20" oninput="params.forceExt = +this.value; document.getElementById('lbl-fext').innerText = this.value + ' N';">
+        </div>
+      `;
+
+      document.getElementById('voice-preset-title').innerText = "Instantaneous Power Output";
+      document.getElementById('voice-script-box').innerText = "Power is the rate of doing work! Instantaneous Power P = F dot v = F v cos(theta). Watch how power spikes when velocity reaches maximum!";
+    }
+
+    // Preset 6: Friction Heat Loss (Non-Conservative)
+    function setupPreset6(controlsDiv) {
+      document.getElementById('graph-type-lbl').innerText = 'Mechanical Energy Loss to Heat';
+
+      const trackGeo = new THREE.BoxGeometry(14, 0.2, 2);
+      const trackMat = new THREE.MeshStandardMaterial({ color: 0x2a2038 });
+      const trackMesh = new THREE.Mesh(trackGeo, trackMat);
+      scene.add(trackMesh);
+      activeSimObjects.push(trackMesh);
+
+      const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+      const boxMat = new THREE.MeshStandardMaterial({ color: 0x9b1d2c });
+      const boxMesh = new THREE.Mesh(boxGeo, boxMat);
+      scene.add(boxMesh);
+      activeSimObjects.push(boxMesh);
+
+      addPillLabel('Rough Surface Friction Block', boxMesh, 'crimson');
+
+      controlsDiv.innerHTML = `
+        <div class="control-group">
+          <div class="control-label"><span>Initial Speed (v0)</span><span class="val" id="lbl-v0f">8.0 m/s</span></div>
+          <input type="range" class="slider-input" min="2" max="15" value="8" oninput="params.v0 = +this.value; params.time=0; document.getElementById('lbl-v0f').innerText = this.value + ' m/s';">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Friction (μ)</span><span class="val" id="lbl-muf">0.25</span></div>
+          <input type="range" class="slider-input" min="0.05" max="0.6" step="0.05" value="0.25" oninput="params.mu = +this.value; params.time=0; document.getElementById('lbl-muf').innerText = (+this.value).toFixed(2);">
+        </div>
+      `;
+
+      document.getElementById('voice-preset-title').innerText = "Non-Conservative Thermal Dissipation";
+      document.getElementById('voice-script-box').innerText = "Friction is a non-conservative force! The work done against friction W_f = mu m g d is converted into heat energy. Total Mechanical energy (KE + PE) decreases!";
+    }
+
+    // --- 6. Physics Animation Loop & Dynamic Updates ---
+    function animate() {
+      animFrameId = requestAnimationFrame(animate);
+      if(isSimRunning) {
+        params.time += 0.02;
+        updatePhysicsAnd3D();
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      updatePillPositions();
+      drawCompanionGraph();
+    }
+
+    function updatePhysicsAnd3D() {
+      let ke = 0, pe = 0, eTotal = 0, pInst = 0;
+
+      if (activePreset === 1) {
+        // Preset 1: Incline
+        const incline = scene.getObjectByName('incline');
+        const rad = (params.angle * Math.PI) / 180;
+        if(incline) incline.rotation.z = rad;
+
+        const g = 9.8;
+        const a = g * (Math.sin(rad) - params.mu * Math.cos(rad));
+        const t = params.time % 2.5;
+        const s = Math.max(0, 0.5 * Math.max(0, a) * t * t);
+        const v = Math.max(0, a * t);
+
+        const block = activeSimObjects[1];
+        if (block) {
+          const posX = 4 - s * Math.cos(rad);
+          const posY = 4 * Math.tan(rad) - s * Math.sin(rad) + 0.6;
+          block.position.set(posX, posY, 0);
+          block.rotation.z = rad;
+        }
+
+        const h = Math.max(0, (4.0 - s) * Math.sin(rad));
+        ke = 0.5 * params.mass * v * v;
+        pe = params.mass * g * h;
+        eTotal = ke + pe;
+        pInst = params.mass * a * v;
+
+      } else if (activePreset === 2) {
+        // Preset 2: PE Curve U(x)
+        const t = params.time;
+        // Simple harmonic approximation inside well
+        const omega = 2.0;
+        const xPos = params.xSpring * Math.cos(omega * t);
+        const yPos = (Math.pow(xPos, 4) - 4 * Math.pow(xPos, 2)) * 0.4 + 2;
+
+        const particle = activeSimObjects[1];
+        if (particle) {
+          particle.position.set(xPos * 2.5, yPos + 0.5, 0);
+        }
+
+        pe = (Math.pow(xPos, 4) - 4 * Math.pow(xPos, 2)) + 4; // Normalized PE
+        const v = -params.xSpring * omega * Math.sin(omega * t);
+        ke = 0.5 * params.mass * v * v;
+        eTotal = ke + pe;
+        pInst = Math.abs(ke * v);
+
+      } else if (activePreset === 3) {
+        // Preset 3: Spring Oscillator
+        const omega = Math.sqrt(params.kSpring / params.mass);
+        const xPos = params.xSpring * Math.cos(omega * params.time);
+        const v = -params.xSpring * omega * Math.sin(omega * params.time);
+
+        const box = activeSimObjects[1];
+        if(box) box.position.set(xPos * 2, 0.6, 0);
+
+        const spring = activeSimObjects[0];
+        if(spring) {
+          const springPoints = [];
+          const numCoils = 20;
+          for(let i=0; i<=numCoils; i++) {
+            let px = -6 + (xPos * 2 + 6 - 0.6) * (i / numCoils);
+            let py = 0.6 + (i % 2 === 0 ? 0.3 : -0.3);
+            springPoints.push(new THREE.Vector3(px, py, 0));
+          }
+          spring.geometry.setFromPoints(springPoints);
+        }
+
+        pe = 0.5 * params.kSpring * xPos * xPos;
+        ke = 0.5 * params.mass * v * v;
+        eTotal = ke + pe;
+        pInst = Math.abs(params.kSpring * xPos * v);
+
+      } else if (activePreset === 4) {
+        // Preset 4: Vertical Circle
+        const R = 3.0;
+        const g = 9.8;
+        const theta = params.time * (params.v0 / R);
+        const xPos = R * Math.sin(theta);
+        const yPos = -R * Math.cos(theta);
+
+        const bob = activeSimObjects[2];
+        if(bob) bob.position.set(xPos, yPos, 0);
+
+        const rod = activeSimObjects[1];
+        if(rod) {
+          rod.geometry.setFromPoints([new THREE.Vector3(0,0,0), new THREE.Vector3(xPos, yPos, 0)]);
+        }
+
+        const vCurr = Math.sqrt(Math.max(0.1, params.v0 * params.v0 - 2 * g * R * (1 - Math.cos(theta))));
+        ke = 0.5 * params.mass * vCurr * vCurr;
+        pe = params.mass * g * (yPos + R);
+        eTotal = ke + pe;
+        pInst = params.mass * g * Math.sin(theta) * vCurr;
+
+      } else if (activePreset === 5) {
+        // Preset 5: Engine & Power
+        const stroke = 1.5;
+        const xPos = stroke * Math.sin(params.time * 4);
+        const v = stroke * 4 * Math.cos(params.time * 4);
+
+        const piston = activeSimObjects[1];
+        if(piston) piston.position.set(xPos, 0, 0);
+
+        ke = 0.5 * params.mass * v * v;
+        pe = 0;
+        eTotal = ke;
+        pInst = Math.abs(params.forceExt * v);
+
+      } else if (activePreset === 6) {
+        // Preset 6: Friction Heat Loss
+        const g = 9.8;
+        const decel = params.mu * g;
+        const t = params.time % 3;
+        const v = Math.max(0, params.v0 - decel * t);
+        const xPos = -5 + (params.v0 * t - 0.5 * decel * t * t);
+
+        const box = activeSimObjects[1];
+        if(box) box.position.set(Math.min(5, xPos), 0.6, 0);
+
+        ke = 0.5 * params.mass * v * v;
+        pe = 0;
+        eTotal = ke;
+        pInst = params.mu * params.mass * g * v;
+      }
+
+      // Update Live Readouts DOM
+      document.getElementById('val-ke').innerText = `${ke.toFixed(1)} J`;
+      document.getElementById('val-pe').innerText = `${pe.toFixed(1)} J`;
+      document.getElementById('val-e').innerText = `${eTotal.toFixed(1)} J`;
+      document.getElementById('val-power').innerText = `${pInst.toFixed(1)} W`;
+    }
+
+    // --- 7. Overlay 2D Companion Canvas Graph ---
+    function initCompanionGraph() {
+      const cvs = document.getElementById('companion-graph');
+      cvs.width = cvs.clientWidth;
+      cvs.height = cvs.clientHeight;
+    }
+
+    let graphHistory = [];
+    function drawCompanionGraph() {
+      const cvs = document.getElementById('companion-graph');
+      if(!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const w = cvs.width;
+      const h = cvs.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Extract current values
+      const ke = parseFloat(document.getElementById('val-ke').innerText);
+      const pe = parseFloat(document.getElementById('val-pe').innerText);
+      const e = parseFloat(document.getElementById('val-e').innerText);
+
+      graphHistory.push({ ke, pe, e });
+      if(graphHistory.length > w) graphHistory.shift();
+
+      // Axis lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath();
+      ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
+      ctx.stroke();
+
+      const maxVal = Math.max(50, ...graphHistory.map(d => d.e));
+
+      // Draw KE (Cyan)
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      graphHistory.forEach((pt, i) => {
+        let y = h - (pt.ke / maxVal) * (h - 20) - 10;
+        if (i === 0) ctx.moveTo(i, y);
+        else ctx.lineTo(i, y);
+      });
+      ctx.stroke();
+
+      // Draw PE (Gold)
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      graphHistory.forEach((pt, i) => {
+        let y = h - (pt.pe / maxVal) * (h - 20) - 10;
+        if (i === 0) ctx.moveTo(i, y);
+        else ctx.lineTo(i, y);
+      });
+      ctx.stroke();
+
+      // Draw Total E (Green)
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      graphHistory.forEach((pt, i) => {
+        let y = h - (pt.e / maxVal) * (h - 20) - 10;
+        if (i === 0) ctx.moveTo(i, y);
+        else ctx.lineTo(i, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // --- 8. Camera Controls Presets ---
+    function setCameraView(view) {
+      if(view === 'iso') {
+        camera.position.set(8, 6, 12);
+      } else if(view === 'front') {
+        camera.position.set(0, 2, 14);
+      } else if(view === 'top') {
+        camera.position.set(0, 14, 0.1);
+      }
+      controls.target.set(0, 0, 0);
+    }
+    function resetCamera() { setCameraView('iso'); }
+    function playPauseSim() {
+      isSimRunning = !isSimRunning;
+      document.getElementById('sim-play-btn').innerText = isSimRunning ? 'Pause' : 'Play';
+    }
+
+    // --- 9. Web Speech API Voice Guide ---
+    let synth = window.speechSynthesis;
+    let voiceUtterance = null;
+    let isSpeaking = false;
+
+    function toggleVoiceGuide() {
+      if(isSpeaking) {
+        synth.cancel();
+        isSpeaking = false;
+        document.getElementById('voice-play-icon').innerText = '▶';
+        document.getElementById('voice-progress-fill').style.width = '0%';
+      } else {
+        const text = document.getElementById('voice-script-box').innerText;
+        voiceUtterance = new SpeechSynthesisUtterance(text);
+        voiceUtterance.rate = 0.95;
+        voiceUtterance.pitch = 1.0;
+
+        voiceUtterance.onend = () => {
+          isSpeaking = false;
+          document.getElementById('voice-play-icon').innerText = '▶';
+          document.getElementById('voice-progress-fill').style.width = '100%';
+        };
+
+        synth.speak(voiceUtterance);
+        isSpeaking = true;
+        document.getElementById('voice-play-icon').innerText = '⏸';
+        document.getElementById('voice-progress-fill').style.width = '50%';
+      }
+    }
+
+    function toggleScriptDisplay() {
+      const box = document.getElementById('voice-script-box');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function handleAudioUpload(evt) {
+      const file = evt.target.files[0];
+      if(file) {
+        alert(`Loaded custom voice track: ${file.name}`);
+      }
+    }
+
+    // --- 10. PYQ Numericals Lab Data (8 Questions) ---
+    const pyqList = [
+      {
+        id: 1,
+        exam: "NEET 2021",
+        q: "A particle is acted upon by a force $F = -k x + a x^3$. Find the potential energy $U(x)$ assuming $U(0) = 0$. Also determine the positions of equilibrium.",
+        hint: "Use conservative force relation $F = -\\frac{dU}{dx} \\implies U(x) = -\\int F dx$. Equilibrium occurs where $F = 0$.",
+        sol: "<strong>Step 1: Integrate Force for PE</strong><br>$$U(x) = -\\int (-k x + a x^3) dx = \\frac{1}{2}k x^2 - \\frac{1}{4}a x^4$$<br><strong>Step 2: Find Equilibrium Points</strong><br>$$F = 0 \\implies x(-k + a x^2) = 0 \\implies x = 0 \\text{ or } x = \\pm \\sqrt{\\frac{k}{a}}$$<br>At $x=0$, $\\frac{d^2U}{dx^2} = k > 0$ (Stable). At $x = \\pm \\sqrt{k/a}$, Unstable equilibrium!",
+        preset3D: 2
+      },
+      {
+        id: 2,
+        exam: "NEET 2020",
+        q: "A body of mass $m = 1\\text{ kg}$ drops from a height of $h = 20\\text{ m}$ onto a spring of spring constant $k = 2000\\text{ N/m}$. Calculate maximum compression $x$ of spring.",
+        hint: "Apply Mechanical Energy Conservation between top drop point and lowest compressed point: $m g (h + x) = \\frac{1}{2} k x^2$.",
+        sol: "<strong>Step 1: Energy Conservation Equation</strong><br>$$1 \\times 9.8 \\times (20 + x) = \\frac{1}{2} (2000) x^2 \\implies 1000 x^2 - 9.8 x - 196 = 0$$<br><strong>Step 2: Solve Quadratic</strong><br>Solving yields $x \\approx 0.45\\text{ m} = 45\\text{ cm}$.",
+        preset3D: 3
+      },
+      {
+        id: 3,
+        exam: "NEET 2019",
+        q: "A particle of mass $m$ is moving in a vertical circle of radius $R$. Find the difference in tension in the string between the lowest point and the highest point.",
+        hint: "At bottom: $T_B - mg = \\frac{m v_B^2}{R}$. At top: $T_T + mg = \\frac{m v_T^2}{R}$. Use $v_B^2 - v_T^2 = 4 g R$.",
+        sol: "<strong>Step 1: Tension Formulas</strong><br>$$T_B = \\frac{m v_B^2}{R} + mg, \\quad T_T = \\frac{m v_T^2}{R} - mg$$<br><strong>Step 2: Tension Difference</strong><br>$$T_B - T_T = \\frac{m}{R}(v_B^2 - v_T^2) + 2mg = \\frac{m}{R}(4 g R) + 2mg = 6 mg$$<br>The difference is ALWAYS $6mg$ independent of velocity!",
+        preset3D: 4
+      },
+      {
+        id: 4,
+        exam: "NEET 2018",
+        q: "An engine pumps water continuously through a hose of cross-section area $A$. If speed of water is $v$, find the rate at which kinetic energy is imparted to water.",
+        hint: "Mass flow rate $\\frac{dm}{dt} = \\rho A v$. Power $P = \\frac{dK}{dt} = \\frac{1}{2} \\frac{dm}{dt} v^2$.",
+        sol: "<strong>Step 1: Mass per second</strong><br>$$\\frac{dm}{dt} = \\text{Density} \\times \\text{Volume/sec} = \\rho A v$$<br><strong>Step 2: Rate of KE</strong><br>$$P = \\frac{1}{2} \\left(\\frac{dm}{dt}\\right) v^2 = \\frac{1}{2} (\\rho A v) v^2 = \\frac{1}{2} \\rho A v^3$$",
+        preset3D: 5
+      },
+      {
+        id: 5,
+        exam: "NEET 2017",
+        q: "A block of mass $m=2\\text{ kg}$ slides down a rough incline of angle $30^\\circ$ from height $h=5\\text{ m}$. If speed at bottom is $6\\text{ m/s}$, find work done by friction.",
+        hint: "Apply Work-Energy Theorem: $W_g + W_f = \\Delta K = \\frac{1}{2} m v^2 - 0$.",
+        sol: "<strong>Step 1: Calculate Gravity Work & Final KE</strong><br>$$W_g = m g h = 2 \\times 9.8 \\times 5 = 98\\text{ J}$$<br>$$K_f = \\frac{1}{2} (2) (6)^2 = 36\\text{ J}$$<br><strong>Step 2: Apply W-E Theorem</strong><br>$$98 + W_f = 36 \\implies W_f = 36 - 98 = -62\\text{ J}$$",
+        preset3D: 1
+      },
+      {
+        id: 6,
+        exam: "NEET 2016",
+        q: "A force $\\vec{F} = (3 \\hat{i} + 4 \\hat{j})\\text{ N}$ acts on a $2\\text{ kg}$ block moving with velocity $\\vec{v} = (4 \\hat{i} - 2 \\hat{j})\\text{ m/s}$. Find instantaneous power.",
+        hint: "Instantaneous power is scalar dot product: $P = \\vec{F} \\cdot \\vec{v}$.",
+        sol: "$$P = F_x v_x + F_y v_y = (3)(4) + (4)(-2) = 12 - 8 = 4\\text{ Watts}$$",
+        preset3D: 5
+      },
+      {
+        id: 7,
+        exam: "NEET 2015",
+        q: "A uniform chain of mass $M$ and length $L$ lies on a smooth table with $\\frac{1}{n}$-th of its length hanging over the edge. Find work done to pull hanging part back.",
+        hint: "Work done = Change in potential energy of hanging mass center. Mass hanging = $M/n$, center of mass distance = $L/(2n)$.",
+        sol: "<strong>Step 1: Hanging Part CM</strong><br>$$m_{\\text{hang}} = \\frac{M}{n}, \\quad h_{\\text{cm}} = \\frac{L}{2n}$$<br><strong>Step 2: Potential Energy Increase</strong><br>$$W = \\Delta U = m_{\\text{hang}} g h_{\\text{cm}} = \\left(\\frac{M}{n}\\right) g \\left(\\frac{L}{2n}\\right) = \\frac{MgL}{2n^2}$$",
+        preset3D: 2
+      },
+      {
+        id: 8,
+        exam: "NEET 2013",
+        q: "The potential energy of a system is given by $U(x, y) = 3 x^2 y - y^3$. Find force vector $\\vec{F}$ at point $(1, 2)$.",
+        hint: "Gradient relation: $\\vec{F} = -\\left( \\frac{\\partial U}{\\partial x}\\hat{i} + \\frac{\\partial U}{\\partial y}\\hat{j} \\right)$.",
+        sol: "<strong>Step 1: Partial Derivatives</strong><br>$$\\frac{\\partial U}{\\partial x} = 6 x y = 6(1)(2) = 12$$<br>$$\\frac{\\partial U}{\\partial y} = 3 x^2 - 3 y^2 = 3(1)^2 - 3(2)^2 = 3 - 12 = -9$$<br><strong>Step 2: Force Vector</strong><br>$$\\vec{F} = -(12 \\hat{i} - 9 \\hat{j}) = -12 \\hat{i} + 9 \\hat{j}\\text{ N}$$",
+        preset3D: 2
+      }
+    ];
+
+    function renderPYQs() {
+      const container = document.getElementById('pyq-container');
+      container.innerHTML = pyqList.map(item => `
+        <div class="pyq-card">
+          <span class="pyq-badge">${item.exam}</span>
+          <div class="pyq-question">${item.q}</div>
+          <div class="pyq-actions">
+            <button class="pyq-btn" onclick="toggleSolution(${item.id})">💡 Show Formula Hint & Solution</button>
+            <button class="pyq-btn" style="border-color:var(--cyan-glow); color:var(--cyan-glow);" onclick="switchTab('tab-3d'); loadPreset(${item.preset3D});">🧊 Visualise in 3D Lab</button>
+          </div>
+          <div class="pyq-solution-box" id="sol-${item.id}">
+            <div style="color:var(--gold-primary); font-weight:600; margin-bottom:6px;">Formula Hint:</div>
+            <p style="font-size:0.9rem; color:#aaa; margin-bottom:10px;">${item.hint}</p>
+            <div style="color:var(--emerald-glow); font-weight:600; margin-bottom:6px;">Step-by-Step Solution:</div>
+            <div>${item.sol}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(`sol-${id}`);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      renderMathSafely();
+    }
+
+    // --- 11. MCQ Exam Checklist Data (8 Questions) ---
+    const mcqList = [
+      {
+        q: "1. Work done by a conservative force along a closed path is always:",
+        opts: ["A. Positive", "B. Negative", "C. Zero", "D. Dependent on path length"],
+        ans: 2,
+        exp: "Conservative forces are path-independent. Closed loop work is ∮ F·dr = 0."
+      },
+      {
+        q: "2. At a position of STABLE equilibrium, potential energy U(x) satisfies:",
+        opts: ["A. dU/dx = 0 & d²U/dx² > 0", "B. dU/dx = 0 & d²U/dx² < 0", "C. dU/dx > 0 & d²U/dx² = 0", "D. dU/dx < 0"],
+        ans: 0,
+        exp: "Stable equilibrium occurs at local MINIMUM of potential energy well (d²U/dx² > 0)."
+      },
+      {
+        q: "3. Minimum speed required at top of vertical circle of radius R to complete loop is:",
+        opts: ["A. √(3 g R)", "B. √(g R)", "C. √(5 g R)", "D. 2 √(g R)"],
+        ans: 1,
+        exp: "At top, mg provides required centripetal force when tension T = 0 ⇒ v = √(gR)."
+      },
+      {
+        q: "4. Area under Force-Displacement (F-x) graph represents:",
+        opts: ["A. Impulse", "B. Momentum", "C. Work Done", "D. Power"],
+        ans: 2,
+        exp: "W = ∫ F dx, which is geometrically the area under F-x curve."
+      },
+      {
+        q: "5. Two bodies of mass 1 kg and 4 kg have equal kinetic energies. Ratio of linear momenta is:",
+        opts: ["A. 1 : 2", "B. 2 : 1", "C. 1 : 4", "D. 4 : 1"],
+        ans: 0,
+        exp: "p = √(2 m K). If K is equal, p1/p2 = √(m1/m2) = √(1/4) = 1/2."
+      },
+      {
+        q: "6. If momentum of a body increases by 50%, its Kinetic Energy increases by:",
+        opts: ["A. 50%", "B. 100%", "C. 125%", "D. 225%"],
+        ans: 2,
+        exp: "K ∝ p². New p' = 1.5 p ⇒ K' = 2.25 K (125% increase)."
+      },
+      {
+        q: "7. A non-conservative force like friction always results in:",
+        opts: ["A. Increase in mechanical energy", "B. Loss of mechanical energy as heat", "C. Zero work done in straight path", "D. Constant potential energy"],
+        ans: 1,
+        exp: "Friction converts mechanical energy into thermal energy."
+      },
+      {
+        q: "8. Unit of Power in terms of fundamental SI dimensions is:",
+        opts: ["A. [M L T⁻²]", "B. [M L² T⁻²]", "C. [M L² T⁻³]", "D. [M L⁻¹ T⁻²]"],
+        ans: 2,
+        exp: "Power = Work/Time = [M L² T⁻²] / [T] = [M L² T⁻³]."
+      }
+    ];
+
+    let userScore = 0;
+    function renderMCQs() {
+      const container = document.getElementById('mcq-container');
+      container.innerHTML = mcqList.map((item, idx) => `
+        <div class="pyq-card">
+          <div class="pyq-question">${item.q}</div>
+          <div class="mcq-options">
+            ${item.opts.map((opt, oIdx) => `
+              <div class="mcq-opt" id="opt-${idx}-${oIdx}" onclick="checkAnswer(${idx}, ${oIdx})">${opt}</div>
+            `).join('')}
+          </div>
+          <div style="font-size:0.85rem; color:var(--emerald-glow); display:none;" id="mcq-exp-${idx}">
+            ✓ ${item.exp}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, optIdx) {
+      const q = mcqList[qIdx];
+      const selectedEl = document.getElementById(`opt-${qIdx}-${optIdx}`);
+      const expEl = document.getElementById(`mcq-exp-${qIdx}`);
+      
+      // Disable further clicks on this question
+      for(let i=0; i<4; i++) {
+        document.getElementById(`opt-${qIdx}-${i}`).style.pointerEvents = 'none';
+      }
+
+      if(optIdx === q.ans) {
+        selectedEl.classList.add('correct');
+        userScore++;
+        document.getElementById('mcq-score-display').innerText = `${userScore} / 8`;
+      } else {
+        selectedEl.classList.add('wrong');
+        document.getElementById(`opt-${qIdx}-${q.ans}`).classList.add('correct');
+      }
+      expEl.style.display = 'block';
+    }
+
+    // --- 12. Formula Cheat Sheet Canvas Exporter ---
+    function drawCheatSheetCanvas() {
+      const cvs = document.getElementById('cheat-canvas');
+      const ctx = cvs.getContext('2d');
+      const w = cvs.width;
+      const h = cvs.height;
+
+      // Dark Obsidian Background
+      ctx.fillStyle = '#09070c';
+      ctx.fillRect(0, 0, w, h);
+
+      // Gold Border Frame
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+
+      // Header Branding
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'bold 42px Inter';
+      ctx.fillText('A STEM LOUNGE · FIND YOUR ROOT', 60, 90);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 52px Cormorant Garamond';
+      ctx.fillText('WORK, POWER & ENERGY · CHEAT SHEET', 60, 155);
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '24px JetBrains Mono';
+      ctx.fillText('NEET Physics High-Yield Revision · By PraAteek Sir', 60, 195);
+
+      ctx.strokeStyle = '#2a2038';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(60, 220); ctx.lineTo(w - 60, 220);
+      ctx.stroke();
+
+      // Section Boxes Architecture
+      const sections = [
+        {
+          title: "1. WORK DONE FORMULAE",
+          color: "#38bdf8",
+          lines: [
+            "• Constant Force: W = F · s = F s cos(θ)",
+            "• Variable Force: W = ∫ F dx (Area under F-x curve)",
+            "• Dot Product Form: W = Fx Δx + Fy Δy + Fz Δz",
+            "• Work by Spring Force: W_s = -1/2 k (xf² - xi²)"
+          ]
+        },
+        {
+          title: "2. WORK-ENERGY THEOREM & POTENTIAL ENERGY",
+          color: "#4ade80",
+          lines: [
+            "• Work-Energy Theorem: W_net = ΔK = Kf - Ki",
+            "• Conservative Force Relation: F = - dU / dx",
+            "• Potential Energy Delta: ΔU = - W_conservative",
+            "• Gravitational PE: U = m g h | Elastic PE: U = 1/2 k x²"
+          ]
+        },
+        {
+          title: "3. EQUILIBRIUM CONDITIONS",
+          color: "#e2a93b",
+          lines: [
+            "• Condition for Equilibrium: dU/dx = 0",
+            "• Stable Equilibrium: d²U/dx² > 0 (Local Minimum)",
+            "• Unstable Equilibrium: d²U/dx² < 0 (Local Maximum)",
+            "• Neutral Equilibrium: d²U/dx² = 0 (Constant U)"
+          ]
+        },
+        {
+          title: "4. VERTICAL CIRCULAR MOTION TRAPS",
+          color: "#f43f5e",
+          lines: [
+            "• Min speed at Bottom for loop: v_bottom = √(5 g R)",
+            "• Min speed at Top for loop: v_top = √(g R)",
+            "• Tension at Bottom: T_bottom = (m v²/R) + m g",
+            "• Tension Difference: T_bottom - T_top = 6 m g"
+          ]
+        },
+        {
+          title: "5. POWER & EFFICIENCY",
+          color: "#c2185b",
+          lines: [
+            "• Instantaneous Power: P = F · v = F v cos(θ)",
+            "• Average Power: P_avg = Total Work / Total Time",
+            "• Efficiency (η): (P_output / P_input) × 100%"
+          ]
+        }
+      ];
+
+      let yPos = 270;
+      sections.forEach(sec => {
+        // Card Box
+        ctx.fillStyle = '#130f18';
+        ctx.fillRect(60, yPos, w - 120, 180);
+        ctx.strokeStyle = sec.color;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(60, yPos, w - 120, 180);
+
+        // Title
+        ctx.fillStyle = sec.color;
+        ctx.font = 'bold 28px Inter';
+        ctx.fillText(sec.title, 85, yPos + 40);
+
+        // Content
+        ctx.fillStyle = '#f3f4f6';
+        ctx.font = '22px Inter';
+        sec.lines.forEach((line, lIdx) => {
+          ctx.fillText(line, 85, yPos + 75 + lIdx * 28);
+        });
+
+        yPos += 200;
+      });
+
+      // Footer
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = 'bold 24px JetBrains Mono';
+      ctx.fillText('astemlounge.com/study-check · @astemlounge', 60, h - 50);
+    }
+
+    function downloadCheatSheetPNG() {
+      const cvs = document.getElementById('cheat-canvas');
+      const link = document.createElement('a');
+      link.download = 'WPE_Formula_Cheat_Sheet_AStemLounge.png';
+      link.href = cvs.toDataURL('image/png');
+      link.click();
+    }
+
+    // --- 13. All Notes Modal & Share Handlers ---
+    function openAllNotesModal() {
+      const modal = document.getElementById('notes-modal');
+      const body = document.getElementById('modal-notes-body');
+      body.innerHTML = document.getElementById('hw-notes-content').innerHTML + `
+        <hr style="border-color:var(--border-panel); margin:20px 0;">
+        <h3 style="color:var(--gold-primary);">Extended NEET Theory Summary:</h3>
+        <p><strong>1. Conservative Forces:</strong> Work done is path independent. Example: Gravitational force, Electrostatic force, Spring force. ∮ F·dr = 0.</p>
+        <p><strong>2. Non-Conservative Forces:</strong> Work done depends on path. Example: Friction, Viscous drag. Energy is dissipated as heat.</p>
+        <p><strong>3. Work-Energy Theorem in Non-Inertial Frame:</strong> W_pseudo + W_real = ΔK.</p>
+      `;
+      modal.style.display = 'flex';
+      renderMathSafely();
+    }
+
+    function closeAllNotesModal() {
+      document.getElementById('notes-modal').style.display = 'none';
+    }
+
+    function shareCapsule() {
+      if(navigator.clipboard) {
+        navigator.clipboard.writeText("https://astemlounge.com/study-check");
+        alert("Capsule study link copied to clipboard! Share with your NEET study group.");
+      } else {
+        alert("Visit: https://astemlounge.com/study-check");
+      }
+    }
+  </script>
+</body>
+</html>
