@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Capacitance · NEET Physics 3D Capsule | A Stem Lounge</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09070c;
+      --bg-panel: #130f18;
+      --bg-card: #1a1522;
+      --gold: #e2a93b;
+      --crimson: #9b1d2c;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --magenta: #c2185b;
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --border-dark: #261f33;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-hand: 'Patrick Hand', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sig: 'Dancing Script', cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      width: 100vw;
+      min-height: 100vh;
+    }
+
+    /* PURE-BLACK BRANDING HEADER */
+    header.asl-header {
+      background: #000000;
+      border-bottom: 1px solid #1a1a1a;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .asl-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .asl-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .asl-wordmark {
+      height: 32px;
+      width: auto;
+      display: block;
+      background: #000000;
+    }
+    .asl-brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .asl-faculty-sig {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .asl-track-tag {
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .neet-pill {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .asl-header-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-study-check {
+      background: linear-gradient(135deg, #e2a93b, #b47a16);
+      color: #000;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .btn-study-check:hover { opacity: 0.9; }
+
+    /* CHAPTER TITLE & MODULE SWITCHER */
+    .capsule-hero {
+      padding: 14px 16px 10px;
+      background: linear-gradient(180deg, #0d0a14 0%, var(--bg-obsidian) 100%);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .capsule-headline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .capsule-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .capsule-sub {
+      font-size: 13px;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    /* 6-MODULE HORIZONTAL PILLS */
+    .modules-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .modules-nav::-webkit-scrollbar { height: 4px; }
+    .modules-nav::-webkit-scrollbar-thumb { background: #332944; border-radius: 2px; }
+    .asl-mod-btn {
+      flex: 0 0 auto;
+      background: #171221;
+      border: 1px solid var(--border-dark);
+      color: #cbd5e1;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .asl-mod-btn.active {
+      background: linear-gradient(135deg, rgba(226,169,59,0.2), rgba(155,29,44,0.25));
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(226,169,59,0.25);
+    }
+    .asl-mod-btn:hover:not(.active) {
+      background: #231b30;
+      border-color: #433659;
+    }
+
+    /* APP TABS: 3D LAB, PYQ NUMERICALS, EXAM TESTS */
+    .tab-bar {
+      display: flex;
+      background: #000;
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0 16px;
+    }
+    .tab-item {
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .tab-item.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* MAIN CONTAINER GRID */
+    .app-main {
+      padding: 12px 16px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* TAB 1: 3D SIMULATION GRID */
+    .grid-3d-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* LEFT 3D COLUMN - STICKY ON DESKTOP */
+    .viewport-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 1025px) {
+      .viewport-column {
+        position: sticky;
+        top: 60px;
+        align-self: start;
+      }
+    }
+
+    /* 3D PRESET BAR */
+    .preset-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--bg-panel);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+    }
+    .preset-btn-group {
+      display: flex;
+      gap: 4px;
+    }
+    .p-btn {
+      background: #20182c;
+      border: 1px solid #36294a;
+      color: #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: 0.15s;
+    }
+    .p-btn:hover { background: #322549; color: #fff; }
+    .p-btn.active { background: var(--cyan); color: #000; border-color: var(--cyan); }
+
+    /* 3D CANVAS WRAPPER */
+    .canvas-container {
+      width: 100%;
+      height: 460px;
+      background: radial-gradient(circle at center, #181226 0%, #09070c 100%);
+      border-radius: 10px;
+      border: 1px solid var(--border-dark);
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    @media (max-width: 1024px) {
+      .canvas-container {
+        height: 50vh;
+        min-height: 330px;
+        max-height: 400px;
+      }
+    }
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .overlay-watermark {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      pointer-events: none;
+      font-size: 11px;
+      color: rgba(255,255,255,0.22);
+      font-family: var(--font-mono);
+      letter-spacing: 0.5px;
+    }
+    .overlay-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(9, 7, 12, 0.75);
+      border: 1px solid rgba(226, 169, 59, 0.35);
+      color: var(--gold);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* ULTRA-COMPACT 1-ROW LIVE PARAMETERS STRIP */
+    .compact-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      background: var(--bg-panel);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-dark);
+      height: 38px;
+      scrollbar-width: none;
+    }
+    .compact-telemetry::-webkit-scrollbar { display: none; }
+    .tel-pill {
+      flex: 1 0 auto;
+      background: #1c1626;
+      border: 1px solid #2e233d;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .tel-pill b {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* COMPACT 2D SYNCED GRAPH */
+    .compact-graph-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 8px 10px;
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+    }
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+    .graph-header span.tag {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    #synced-2d-canvas {
+      width: 100%;
+      height: 105px;
+      display: block;
+    }
+
+    /* RIGHT SIDEBAR COLUMN */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* CARD #1: INTERACTIVE 3D LAB CONTROLS */
+    .ctrl-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .ctrl-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ctrl-sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+    }
+    .slider-meta span.val {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #2b223b;
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(226,169,59,0.5);
+    }
+
+    /* CARD #2: CLEAN WHITE-PAPER NOTES */
+    .white-paper-notes {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--magenta);
+      border-radius: 8px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .paper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .paper-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .paper-head-title {
+      font-family: var(--font-hand);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--magenta);
+      line-height: 1.1;
+    }
+    .paper-tools-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .paper-tools-btn:hover { background: #e2e8f0; }
+
+    .notes-content-body {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .notes-content-body h4 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: #0f172a;
+      margin: 10px 0 4px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 2px;
+    }
+    .notes-content-body p {
+      margin-bottom: 8px;
+    }
+    .hl-blue {
+      color: #0284c7;
+      font-weight: 600;
+    }
+    .def-green {
+      color: #15803d;
+      font-weight: 600;
+    }
+    .box-formula {
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .box-exam-tip {
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin: 8px 0;
+      font-size: 13.5px;
+    }
+    .tip-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #c2410c;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .faculty-sign-block {
+      text-align: right;
+      margin-top: 12px;
+      font-family: var(--font-sig);
+      font-size: 20px;
+      color: #334155;
+    }
+
+    /* CARD #3: QUOTE & SHARE CARD */
+    .quote-share-card {
+      background: linear-gradient(135deg, #161021 0%, #0d0a14 100%);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: #f1f5f9;
+      line-height: 1.4;
+      border-left: 2px solid var(--gold);
+      padding-left: 8px;
+    }
+    .share-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-share {
+      flex: 1;
+      background: #251b34;
+      border: 1px solid #3c2a55;
+      color: #cbd5e1;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .btn-share:hover {
+      background: #36264c;
+      color: #fff;
+    }
+    .btn-share.gold {
+      background: rgba(226,169,59,0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* TAB 2: PYQ NUMERICALS LAB */
+    .pyq-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .pyq-filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+    .filter-btn {
+      background: #171221;
+      border: 1px solid var(--border-dark);
+      color: var(--text-dim);
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: #ef4444;
+    }
+    .pyq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .pyq-item-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+    .pyq-item-card:hover {
+      border-color: #3b2c52;
+    }
+    .pyq-badge-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+    .pyq-tag {
+      background: rgba(155,29,44,0.3);
+      color: #f87171;
+      border: 1px solid rgba(239,68,68,0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .pyq-topic {
+      color: var(--gold);
+      font-family: var(--font-mono);
+    }
+    .pyq-qtext {
+      font-size: 14.5px;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .pyq-accordion-btn {
+      background: #1f182d;
+      border: 1px solid #34274c;
+      color: var(--cyan);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .pyq-accordion-btn:hover { background: #2c2140; }
+    .pyq-solution-body {
+      display: none;
+      background: #0f0c16;
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .pyq-solution-body.open { display: block; }
+    .step-num {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* TAB 3: EXAM PYQS & IMP QS (QUIZ & CHECKLIST) */
+    .quiz-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .quiz-score-banner {
+      background: linear-gradient(90deg, #1c152a, #2a1b38);
+      border: 1px solid var(--border-dark);
+      padding: 10px 16px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .quiz-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .quiz-opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    @media (max-width: 600px) {
+      .quiz-opt-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      background: #1a1424;
+      border: 1px solid #2e233d;
+      color: #cbd5e1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(.locked) {
+      background: #281d38;
+      border-color: #493563;
+    }
+    .opt-btn.correct {
+      background: rgba(74, 222, 128, 0.2) !important;
+      border-color: var(--emerald) !important;
+      color: #86efac !important;
+    }
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.2) !important;
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+    }
+    .quiz-explanation {
+      display: none;
+      background: #0f0c16;
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .quiz-explanation.open { display: block; }
+
+    /* CHECKLIST TABLE */
+    .checklist-wrap {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 20px;
+    }
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .checklist-table th, .checklist-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #221a30;
+      text-align: left;
+    }
+    .checklist-table th { color: var(--gold); }
+    .jump-btn {
+      background: #251c36;
+      border: 1px solid #3c2a55;
+      color: var(--cyan);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* MODAL: ALL NOTES VIEW */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-paper {
+      max-width: 780px;
+      margin: 30px auto;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 22px;
+      font-weight: 700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    /* RESPONSIVE DESIGN TWEAKS */
+    @media (max-width: 1024px) {
+      .grid-3d-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .capsule-title { font-size: 22px; }
+      .app-main { padding: 10px; }
+    }
+  </style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><style id="asl-layout-guard-v2">*, *::before, *::after { box-sizing: border-box !important; }html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin-left: 0 !important; margin-right: 0 !important; }main, section, aside, article, header, footer, nav, div { min-width: 0; }header, main, section, aside, #sidebar, .sidebar, #hw-notes-card, .card, .side-card { max-width: 100% !important; }canvas { max-width: 100% !important; }#hw-notes-card, .hw-body, .hw-tip-box, .hw-imp-box { overflow-wrap: break-word !important; word-wrap: break-word !important; }.katex-display, .hw-imp-box, .formula-box { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; }.katex { font-size: 0.94em !important; }header img { max-height: 40px !important; width: auto !important; max-width: 60vw !important; object-fit: contain !important; }@media (max-width: 1024px) { main, .lab-grid, .main-grid, .container, .layout, .workspace, .grid-layout { grid-template-columns: minmax(0, 1fr) !important; } }</style></head>
+<body><div style="background:#000000;border-bottom:1.5px solid #e2a93b;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%;">  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;">    <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory" style="height:34px;width:auto;display:block;background:#000000;">    <span style="color:#e2a93b;font-family:Inter,sans-serif;font-size:12px;font-weight:700;">NEET · Capacitance · By Prateek Sir</span>  </div>  <div style="display:flex;align-items:center;gap:8px;">    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAABXCAYAAAAUJSsTAAAYBUlEQVR42u2ceXiV1bX/P3u/7xmSkzMkIQFkJgbCIPMkMitCKYoVvPrjIlZah6u3Vmn11lqr1nq9tnVoa7W1Tm1pa1uVKlhEEMSIyixTGMIUwpyQnJOTnJzpfdfvjxMCkVELGknW8+SB5znn3edd67vXvPZWNCGS6q1CpIxkcAdmq/4oX3fVGN5Lnc8CTx5YQ6JsE8nQLiRShh0NouwYyWiIrK89i25zWTMIZ13wofUSK1lCYt9yrIrtSKI6xaA2UdoEwwlWDJ3dHe/4lxsN7+cFCIniV6R250Kssg2QjKANJ8pwgTYQARAQQSmNFasiY+SDODpe1QzC2aDout9IdOs/oeYQaBNtuhFl1AndPp5VOw4ZF+Cf9M9Gxbf+SpqdyjUSemuq1K7+HToeRrv9KEc6oupkexwAoJTGTkZxdx7b6Pgxv2oAWHsXSOW//gtDEhhpmYhtgW2BMsBOYMcjaKcH1Kf2lyTB6cOZN67R8fSV0gQpXy6h9+7HVApMD2InQSmUUkgshLgCpPWehnL7Qayj1lZp7EQUs1UfVPqFqkmAIJVrJfTOTRLf/JJITbGcrXWDhQ9hiIVoR0rIygArhpWI4uxyJYHJbytXhzFYtcHUZ0idN1DYYpPWaWyj3FznZFdIxWqpfPMGtNKI04vZqg/p+VdgtB33uX8vsvwRiRf9DZ2WidhJlDawo2Hwt8U3eCa69Wglsd0S/Oc30cnqVDgqkoJAkogrgH/y240yEDknmqCy+intvQDtzEAjWHuWEl50L1Vz/kNim1/8zJohNcUS3zYP7fIiYqOUwqoNYnQYSeCqOUq3Hq0Aqt75HjoeAsNdB0CdQ07U4mwzpNGa2XPmE4y0HMSKgdJoRwba6UFCO4kse4rQq+MkVvT8GYMRK56LJKrAcKDsBMl4lPTBd+Ad9VT9zg4v+m+Riq3g9NT5gzoAEUQ7cOeNb3ogaF/blONEIWIjYoPpwnAHIB4isvyXhOfPEInvOS0Y8T3L0I40JBnFwkHm+Mdxdfu2Kl+2QgBqV/9MrN1L0O5AKlKqV0kNyVqM7K6onCGqyYHgyOwM9qfidZEUGNqBkZaFdXA1VW/ditRsOSkQEt0lds1BlG1jm14CVzyLyh2p3v/WXeIOZGPvny+1a2eh3YE60I/NDRS2lcRz0X826qjvnIFgZnZGtIGioXzteASseMq2u3xQs5/Q23cisd0nBiJ8EIlWYjn9BMb/EuXtqeYMu0q6XXcVGV07q+B7j2K4PIg0fFxpEzsaxNlxDEa7CapJgqAy81AOLyIWKJXKYh3pZAz7HyS9BSRqUhGkIwOq91Cz7NcnTs4iB7BEERj9GMrXXc0fNUU6XDaMnLEjVdWiu0QngqAd9eHoEQAkHgZ/B9JHPNToSzPnDoS0Tkr72oKVSIWJ2sCOHMYM5OGf8CziuQAS1YCgnF4Sez9Gancepw1Gq/5kff0FVE5/tXTGnXI5WfR68PvK2rNQkqVL0E7vMY5YpTQgVoVktMY/9hco5aXJggDgbDMA24qlnDNgaIOqwodRrvbK/42/KgJ5EK9GGU5UPERyz4fHg+lqq3ROP7X5F7+VLq++ReTZmSkrtepZDMOoT8fQBkpsrNoKdMu++CfNUsrT9StRoDynILg6jUEZaSjsVNzuSMeu2EFsw29EKS++iS8o8bZFklGUNontW3XCdfa9OU8CP/kppTOm4ulWoKJFLwnB7SinB4UCO4kdDWFpJ56B38E37kWldOZXphxzzndKeMHNYh1YiXJ4UkBYccwW7Yjm3kXtYZM2l7ak8q/TMCSCbjUI72W/a/BO4Q0bxRh3E2n+TFTRW0okSPAvE0VbYQSVcgXeNrg6jsbdbTIqrdNXrjx/zgt4nl7TEZHUjkVQDjex/cVktQlzcNkq2J+dFRh1N1ZtGOVIO+75jJt+QW14H8W3TU5FVweLxMzOw7hgCM78K/GNfoTA1W+ptH7fV40FAImVilRvTv1FS+RL1wSA2mU/leimVzDSWiBiIbEw7i6jcbX9YY9ljz+9cchTD6nQm1PE9OTiufSZ+nd67+qbpc/Cd/D3GY96/7eNeoeLhIlv/ofES97HCu1CrERq02kHyh3A8HfAmdsLR6u+qOz+6gsHAaBq4a1ilxai0rNRYpNI2mRP+1CtfuhJaTdqKC36O4ntXoe7+w0KoPTVOZI540do4MDT99F5+n80WhCsPfOl6uMnUDWHUKYDZTjrwnJA7FQSacWxxQLDjfa1w9V2CK78iShvN/WFMhb5+GGJbZ2NNp3YyTiBrz0GXKLev/teGfnyLxu8i/S/XqLb1+DuNaxRa4FVOk9CC76P1hqUI5UXkepno0gNGZhpx+x5OwWIFQftwnnhxC+2qZM+5H7lv/Tn4G2HHa2getO7qJx0TLeL8Nq19bZz3f0/l5riNVi2Ysc3RzReExQpkdCK3+Bq3RN3weVk9P463n6T8fS6GmfeOJwdL8doUQB2MhWUiJX613BjODNAEpiB9l98e1O3uVQBRDf8Toz01gC0G3MJO/75bsp/bN8mxvBb0NqNcWE38mZMbbRaoNI71L9b9ZYtUrn3EPHqWuJxRf6UsSk+1/1KomWbUQ4jZZ60AckoFgbekT/BbD9RNY5ooqKKxTd9X8a89pwqvOZWGTD/IyxsSu75Nj1+9N0G71izbavsnLOI6O79JIJhrOoakrEEdiJZX7oQW3B6M3C28IMoDKcDlMJ0mKAVOExsbWA4TLShMZwmDnca2jARp4HpdqWeOWJCFNiJJFZtlFhliNihCiL7DxLeuY/LjVzmRncT6NuTlkMHk9urE86MEIRWktizBDu8H226jpZTYlXYnpYERj6MajFQfaGO+XS04r7HJLdXAbk3/x8uNMk0N45NbyiVmYGUHhiwYdYrK3ou2020cDmJRDkKUGhAn8CmpsJhGzuVS9TXlY5WdaU+QrfrhKDrv6XQKEw0qm6NBEkiJKnFQnAQIOuCniwd2JZO115Fm4ljVGozvSOxLfOIl65KTfsZ7lSHD4USwYpVYbYZRMbw+1Huo1rUaECIbN8urgkzUYcOU2NVsHn6Nxj49CNq+Z33SZ+/LyVWfQAnaZh40A5HnSDl07L9lO1TJ2VSGsCV6sBhakjaSDxKgggJEhh4cOe24u3MJP6eXcgZ2pdWwwbg7ZaaY5XISokVzSO6oxC7ej/adKAc6aldj6CwkXgEWztIu2ga7l7/rb6UPOFMqPjpFyXnh/+H39mOuETYcMN4+q3ZT2jVu/jIRTmciGXXRR8apTVKK7CPQHEmjbpjtEI42gBSBgmJECOMxounbXsWd0yj5YhBtBzaj+zefZTyZxwPZFWxVC68Bzm8HtORdnT2SWwQC7GsVM2sZS+8A+9AZQ9QX1qydia0cMxUuWTVRpwqgAJidg0acBpebDtRt101WmtsK06cGpLEAOOYxP/Mgz2FgcaNQqGJ4OwzkM1X9aXl0H5kDRn8meRi7V8k0R0LsUI7kURtyo04vZi+DjjbDcdsd+oBh8bhmA9W+BO9rwkakVpQZv04i1IqNdwFaMOBZUWoJYwrvTVLugZoNXoI/u75ONPTEcuus0sqZVpOxJ0ADhNMhcPpxJHlx44m8N/4EGRmoQpfOm+n1E9LW371vFT5CkSyR4vlG9bwzz9CbP8ICfu6i/ScLBv/90mRvQcLzmqRcf1GOezrIZuf+r0AJEsXyRfJf6NAfv7FV8mIjTtxGQHEOtqoV9pA7Di1xNh049cY8PAPlfJ5Upv60MdSu+cjkoeLkWgl2pmBkd0Nd5tB6NbDPjNfhwvXSPoNDyNzv4e181GS4TiBMQ+icoeq8x6Ems1bRF88A5etOLZNrJSBLbUkvB4OP3sPba/8Wioaqd4u1Ut/RnzfUpSdQGsDTFcqxLQToJ3orHzS8ifg7HL9GfEnVhWUFcrejyKse2YB416eRvX7M7GTmsC4J1G5l6jzGoQNDz0hHR5/jgxHa+xE4ogKgEpi+dKofuVRsoYOOjpftPgusSs/wRVog21rrIQgkbJUT1mbKLGRZBTbiqP97Unvfi2OLtPU6SqgFX8YJb6CAZRuaMuBLV76Xhsltv4PqKwC/JNmn1M5felT2T3eKybOEcdaF+NoTdgKU/nYPXQ4BgAA7+gnlQSrqCwuFjPDxttSUb3iaeyywylHLpKab3J6UDUHCS3+EYmSueLoMPGkglTKS+TD+wive4VWF3QkLasf8bAD7fZhhXZhlcwV4xTPf6U1oeLD5eIcfxvp2lMfBSnDJGqVs2zEQEbPPRqtHJi/UHbNXkxw0zac7gPkdI6Q3dOJJ4u62dS6iQulU/NG8RrETCNj4HdwXHjtafmU2h0SfOtWVE0ZpicdK2GjlInEqzE7jMYz8onzE4Tlt98n3f40mwxHy5QpUhqwSDrAuXmuoVpk2lt/86LkPzeX0M79+EemU9q3guweXnQ6WDEbKyH1ZxEU1Jsio1VfvENmovy9zphHqfhEQkvuR0K7U2ccDBMlFuLIwD95/jmT1Zd6PmFg4Q5ceLCTdbmAqYlIOVtvn0w0VGnJqOmSce99vNfeg2vNX2DWDwn09RKPBolWVGFFE6ns1IoisTBWvAYy8/COeAjfuJfVZwEAQGX1UYFvzFHu3tMRMw07GsJO1GIFS7D3LpTzThP2vjlPfNPuwWNkI1ay/m0sU1g79VL6vrGUaDRM8Lc/pu3VR+2xRHZKYvcHJMrWkQxuh1gI5crCzC7A1XE0xgVjzgpPIiGsXYslvn8VVm0FGUPuQnnOzQGTLw2E9yffLAMWfojbbIEkkvUprdZOauyDuFu0JfLGk/gu6nHeZ7FfCoMSrMbqdY2oYBCU4+hBP6VBJ0mmmURef5LMIf2bRBnhc/mE/e+8K0uuniFLr/+OlL7x1me2lTv+PlsiwRK04W5w0lJrTY0VYu8jtzUZAD6zJuye/aZsfPwFhq8rQZPERkhisaxXN8Z9cOYJzYLh18iwtVtxGZn1/iAVmpax8vLhjHj1t02qkHZGzJa88rq0n/Ue1e8vwomJU/tTdXOdatlVxLZT9uAPKJh5y2nXixRvEWPIDMykOqazohGVBH8Gxup/KJXtb1IFzFNmzLv/9rq0++Miqm9+gDgmGUaLVC/EtlMNEQtEC36dQ9aswjP6we2z5tAhcRiHozVSV6bQ2qDaOsSOaZPo3cQAOKUmLJ70LemzuJB0MnAavrpWogIrWfd/gyN9RW04qLYOUv7U/XSa8f9OXacZfovE167C1J66Q+AaJAFZmeh1/6ivkjYlOqFjlr3lHQcvLiJgtMZh+FJWw7KIWGXEsCE9HVFWPYS22DiVm46zPjjlj5UvWSo1a5fjOAIAoExNLSFWjOlOUwTgpCCoNi12pRV0IWGFQCBilRMlwcqxQ4i9+2tKf34LUalCKaMOBQun9hFeuYQ9s08eLRX/4XUghjKO+VlLABd50yfRVOmkIereH0wh5nIRUwlWjh1EfNEzjHrtBRUY2F91vH6K8gwcSULCKG3UpVmCA5ONj/3+pD82pHAnbrz1ZQq0JmnX4CnoQ86o4aoZhE9R26uvUObHf8H66HlGvfaiCgxoGLfvmj6MuMRQdfNjYlm4tJ+hRbsoW7TkOG0o+fNrEj64BcNIq88NtGEQI8LqYR1pynTKZC0tL09lFHQ74Q7tdMN1KiO/Hwm7BvSRxrrCwGL9CbRh2x9nYyrdYDBFkhYKD52vm9gMwuelzdcNISrhet8gVhK3zmTQsq0E16yRo47+UP6wNXtx4as/a6y0QUKq8fQfQOag/qoZhM9J3e6+XXlzu2LbkaP3Cxka7Bo2PPp8/fc2/envW2PR1HTaEVVQhiZGhA3DO9PU6d/uJ6ye1J9aCaPNOm1IJklXmfRftJZIceqanW7zN+EiDbGkgSkydRadrp3QDMK/u0C/u2+7wJneEjsZr0u8QJkOkvEyNj/zF6o3Fkn1qqU4tO9oC1MbJCTMks6ZZPTooZpB+HdT7lYt9q+6rBe1EkSZqeXspIULL32X7mDVA7/CUNIgN0+ZolraTxlHM52l9mbPu2egtQcsu+HSiQQj1h/CKW7EPtYUJXA4suk4ZXwzAmcLBF/v3uqjQV2I2pUowwSxMXDA3jLkQDmKo40bZRjEpJrC/BZ4unRRzRCcxUb/RXd/GwuNkqOT/3Y0krpa51jzpTUJorRrNkVnH4TcsaPUB/ntiNshlGHUA/FpkmQCh9GCDpPGNkv/bIMAUHD7VOIkUPrEyyqdMkVLumSTnp/fbIrOBQg5Q/pgKj+STJwYBEOTJEruiAHNkj9XIHi82X20cqbmQdXxS4stGJhUbd3VLPlzBUJZ0YZPEnYl2nCc8L5qsW1ceBmx4VCz5M8VCOse+z0G9smP8ImNMlzUlG1n1cyHpFn8ZxmEtQ/8XAav3IRbHzPWeCIcrCQeowVdX5hD6atzmoE4GyDUFG+VJdfdKp2ffBmPI3C8Hijd0D8oDaJIw0mLW/6X4uf+2OSB+FxhohwOsX32m1Lyj7cYvvoAViyI25WDHYuQJILJsQ17wSKZyqDRWNRi4EhdNpuIUUOQj/p15aIf3Err8WNVkwehdsc2CReXQNLCmZuNPy9fqSwfANWbNsmBD1dROncRI9eXET20C4WBkzQsEkQJ43a2ZlHHDMbuDEOy7soZVxqqczusoiJAY1x4IVJ+mEhwB+m6FcphEo2VkwQ+6N6WLjdfR96MaU1vAu/AgsXyyaNPc1k52MEIsWAVMQ7jc7bC0aY12EKidD819j4UCQxcGLgBF65ANvNba1peejH97rwtsP7pl4KdnnqJjPQLCEW2UfKdWzGcJh0efx6FweZvfoPud1zPB/91L0OX7QDieFQWOBxE4xUkiOFt240VlxVw4dQrT3iwW8qDevvrb1r7FiwlWRXB3aYFrUcOptMN130lwVMlb7wlpfPe58LJ42g1tu6ijGAVVTt3iO+7TxP/ZAUJYoALT8duLGpt4O/VlaxuF+Lv2pms7j2UykzdPRpeu16MMd8iTaUTjYdwF/RALZ+l1j34hHR+4gU0JmsnX8bFLz2uAMre/0A2Pftnhi7eRDRShseRC0AiUUOUSkwySRs8iI/bucjskY8dS1D6r0UMXldCeiCXpX1a481rD0BF8TZMTwb97rudQK9e54cmbXvmZYn4B0ht9iVSOPV22TfvHTm1n6hCek+RZGCwxH2DxCq4QqqLigRgw8NPSdjXU+K+AbJg2JTj1qndsV0+uul7Evb1FiswTOzMUSI9r5Va38VS6esoQV8nqfb1lLCvQKT/dbLtmZNf/y97y/LPCwDWPfiElPhyZeHl10rok7WnjV6qNxWJTLxDYr5+YvkvFitvvFStXV//XPEvn0+dyM8eLbFWwyS8seiEa2564lmp9vWReOZgObTgPalcsUrW/vhnIl+/Q+L+oVLp6yQff+vu8z+aOjT/XdnnayvrH378tMxWLl8hH954p8RyRkjMN1CswFCJd7hUgivWNHh2+3OzpMrXXSTnUgn68sW+6GoJLlt1wvVX3vmAHPS1lJXf/XGDz8sLl8pHN86Uw77u8t41N53fQMTzvi4bfvLEKZmsLtokiybdIGFfX6ny5YnlGyZ29kiJ5FwsZe8tPe7Z3X99PXV3RYcJUvzrl0SumillvgL58KbviVRFjjcpfa8VO+/KE75D1br1Yg+YIh/eOPP8BOKTHz0mH910zymZK/3bmxL29ZFyXyuR9hNEhn1brOxRUu3rLkWPPn3CZ/fPW5jShPyr6z8/sHCxfHDTd2Xx9DtEdu65ooFZ+tkzUu7rIjWbNp30Xf41YrIU/+5P5x8QKx/4xSmZ2jt7rhzwtRO5/BbZ9twfRCpCVC5bIVW+niJ9p57cWe4v6xjPGSXxnFFSu337aQVXs2WLVAUGSWjF6lN+d9kPHhGpDDedhCK0eo0c9g2U9T9tCFT54kI56Gsvq+568JQCK7z2NjnoayX75rx9RrtX+k+X6BkA1qRIJtwpu1+ZfZxQyhYVykF/eyn506unDmFLD/auyh0gi8dPOyPBzp9wfTMADfzA/Hdl3zsnvogpsmWLHPb1kD2vvnFaoZUtWCKVvr5S/u6S0353+59fawbhM0VU7SfIxp88eUZCO/D2Qnl73NRmAZ9tWn7bvTJvyKQzFqyUHuwrZRX+ZsmdTX9RVmnGu00WORxqFsbnoLPSWVM5mcmt00dR9NKfm83Ml00VK1c1g/A56P8D2cgEQ735M30AAAAASUVORK5CYII=" alt="A Stem Lounge" style="height:28px;width:auto;display:block;">    <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" style="color:#e2a93b;font-family:Inter,sans-serif;font-size:12px;font-weight:600;text-decoration:none;">astemlounge.com/study-check</a>  </div></div>
+
+  <!-- PURE BLACK HEADER -->
+  <header class="asl-header">
+    <div class="asl-brand-left">
+      <div class="asl-logo-wrap">
+        <!-- Official transparent ASL wordmark on pure black #000000 -->
+        <svg class="asl-wordmark" viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="5" y="28" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="24" fill="#ffffff" letter-spacing="1.5">A STEM LOUNGE</text>
+          <circle cx="218" cy="22" r="4" fill="#e2a93b"/>
+        </svg>
+      </div>
+      <div class="asl-brand-meta">
+        <span class="asl-faculty-sig">By Prateek Sir</span>
+        <span class="asl-track-tag"><span class="neet-pill">NEET HIGH YIELD</span> Physics Capsule</span>
+      </div>
+    </div>
+    <div class="asl-header-cta">
+      <a href="https://astemlounge.com/study-check" target="_blank" class="btn-study-check">Study Check ⚡</a>
+    </div>
+  </header>
+
+  <!-- CHAPTER TITLE & 6-MODULE NAV -->
+  <section class="capsule-hero">
+    <div class="capsule-headline">
+      <h1 class="capsule-title">Capacitance & Dielectrics</h1>
+      <span class="capsule-sub">CLASS 12 · UNIT II · TARGET NEET 2025/26</span>
+    </div>
+    <nav class="modules-nav" id="moduleNav" aria-label="Simulation Modules">
+      <button class="asl-mod-btn active" data-mod-index="0">1. Isolated Spherical &amp; Plates</button>
+      <button class="asl-mod-btn" data-mod-index="1">2. Parallel Plate &amp; E-Field</button>
+      <button class="asl-mod-btn" data-mod-index="2">3. Combinations &amp; Wheatstone</button>
+      <button class="asl-mod-btn" data-mod-index="3">4. Energy &amp; Charge Sharing</button>
+      <button class="asl-mod-btn" data-mod-index="4">5. Dielectrics &amp; Slab Force</button>
+      <button class="asl-mod-btn" data-mod-index="5">6. RC Charging &amp; Discharging</button>
+    </nav>
+  </section>
+
+  <!-- MAIN NAVIGATION TABS -->
+  <div class="tab-bar">
+    <button class="tab-item active" onclick="switchMainTab('tab-sim', this)">Interactive 3D Lab</button>
+    <button class="tab-item" onclick="switchMainTab('tab-pyq', this)">NEET PYQ Numericals (8)</button>
+    <button class="tab-item" onclick="switchMainTab('tab-exam', this)">Exam PYQs &amp; Checklist</button>
+  </div>
+
+  <main class="app-main">
+    <!-- TAB 1: 3D LAB & NOTES -->
+    <div id="tab-sim" class="tab-content active">
+      <div class="grid-3d-layout">
+
+        <!-- LEFT COLUMN: PRESETS, 3D VIEWPORT, COMPACT PILLS, SYNCED GRAPH -->
+        <div class="viewport-column">
+          <!-- Preset bar OUTSIDE canvas -->
+          <div class="preset-toolbar">
+            <div class="preset-btn-group">
+              <button class="p-btn" onclick="setCameraView('iso')">3D Iso</button>
+              <button class="p-btn" onclick="setCameraView('front')">Front</button>
+              <button class="p-btn" onclick="setCameraView('top')">Top</button>
+              <button class="p-btn" onclick="resetActiveCamera()">Reset</button>
+            </div>
+            <div class="preset-btn-group">
+              <button class="p-btn active" id="btn-toggle-labels" onclick="toggleLabels()">Labels ON</button>
+              <button class="p-btn" id="btn-anim-play" onclick="togglePlayPause()">❚❚ Pause</button>
+            </div>
+          </div>
+
+          <!-- 3D Canvas Box -->
+          <div class="canvas-container" id="canvas-wrapper">
+            <div class="overlay-badge" id="module-badge-text">Mod 1: Isolated Conductor</div>
+            <canvas id="three-canvas"></canvas>
+            <div class="overlay-watermark">A Stem Lounge · Interactive Lab</div>
+          </div>
+
+          <!-- ULTRA-COMPACT 1-ROW LIVE PARAMETERS STRIP -->
+          <div class="compact-telemetry" id="compact-telemetry-strip">
+            <div class="tel-pill">C: <b id="p-cap">111.2 pF</b></div>
+            <div class="tel-pill">V: <b id="p-volt">100.0 V</b></div>
+            <div class="tel-pill">Q: <b id="p-charge">11.1 nC</b></div>
+            <div class="tel-pill">U: <b id="p-energy">0.56 μJ</b></div>
+          </div>
+
+          <!-- COMPACT 2D SYNCED GRAPH -->
+          <div class="compact-graph-box">
+            <div class="graph-header">
+              <span id="graph-title-label">Electric Field vs Distance</span>
+              <span class="tag" id="graph-tag-label">NEET Trap Radar</span>
+            </div>
+            <canvas id="synced-2d-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: CONTROLS, WHITE-PAPER NOTES, SHARE CARD -->
+        <div class="sidebar-column">
+          <!-- CARD #1: LAB CONTROLS -->
+          <div class="ctrl-card" id="controls-card">
+            <div class="ctrl-header">
+              <span>Interactive Controls</span>
+              <span style="font-size:11px;color:var(--cyan);font-family:var(--font-mono);" id="ctrl-hint">Tweak Parameters</span>
+            </div>
+            <div class="ctrl-sliders" id="dynamic-sliders">
+              <!-- Dynamically populated per module -->
+            </div>
+          </div>
+
+          <!-- CARD #2: WHITE-PAPER NOTES -->
+          <div class="white-paper-notes" id="hw-notes-card">
+            <div class="paper-head">
+              <div class="paper-head-left">
+                <!-- Root icon -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <div class="paper-head-title" id="notes-title">1. Isolated Conductor &amp; Plate</div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="paper-tools-btn" onclick="openAllNotesModal()">All Notes</button>
+                <button class="paper-tools-btn" onclick="window.print()">Print</button>
+              </div>
+            </div>
+
+            <div class="notes-content-body" id="notes-content-body">
+              <!-- Dynamic White Paper Content Loaded Here -->
+            </div>
+            <div class="faculty-sign-block">~ Prateek Sir</div>
+          </div>
+
+          <!-- CARD #3: QUOTE & SHARE CARD -->
+          <div class="quote-share-card">
+            <p class="quote-text">"Capacitance isn't just about storing charge — it's about compressing electric field energy into space. Master the boundary condition, and NEET is yours."</p>
+            <div class="share-btn-row">
+              <button class="btn-share gold" onclick="copyShareLink()">📋 Copy Lab Link</button>
+              <button class="btn-share" onclick="downloadCheatSheet()">📥 PNG Cheat Sheet</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: NEET PYQ NUMERICALS (8 REAL NEET NUMERICALS) -->
+    <div id="tab-pyq" class="tab-content">
+      <div class="pyq-container">
+        <div class="pyq-filter-bar">
+          <button class="filter-btn active" onclick="filterPYQ('all', this)">All Topics (8)</button>
+          <button class="filter-btn" onclick="filterPYQ('plates', this)">Plates &amp; Spheres</button>
+          <button class="filter-btn" onclick="filterPYQ('dielectric', this)">Dielectrics</button>
+          <button class="filter-btn" onclick="filterPYQ('circuits', this)">Circuits &amp; Sharing</button>
+          <button class="filter-btn" onclick="filterPYQ('rc', this)">RC Circuits</button>
+        </div>
+
+        <div class="pyq-grid" id="pyq-list-container">
+          <!-- Dynamically populated 8 NEET PYQs -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM TESTS & CHECKLIST -->
+    <div id="tab-exam" class="tab-content">
+      <div class="quiz-container">
+        <div class="quiz-score-banner">
+          <div>
+            <span style="color:var(--gold);font-weight:700;">NEET High-Yield Drill</span>
+            <div style="font-size:12px;color:var(--text-dim);">8 Assertion-Reasoning &amp; Trap MCQs</div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:14px;color:var(--cyan);">
+            Score: <span id="quiz-score-count">0</span> / 8
+          </div>
+        </div>
+
+        <div id="quiz-list-container">
+          <!-- 8 MCQs rendered by JS -->
+        </div>
+
+        <!-- 3D PROOF CHECKLIST -->
+        <div class="checklist-wrap">
+          <h3 style="color:var(--gold);font-family:var(--font-serif);font-size:18px;">Mastery Checklist · Jump to 3D Proof</h3>
+          <table class="checklist-table">
+            <thead>
+              <tr>
+                <th>Concept / NEET PYQ Core</th>
+                <th>Status</th>
+                <th>Visual Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Earth Capacitance is $711\,\mu\text{F}$ (Not infinite!)</td>
+                <td><span style="color:var(--emerald);">High Yield</span></td>
+                <td><button class="jump-btn" onclick="jumpToModule(0)">Launch Mod 1</button></td>
+              </tr>
+              <tr>
+                <td>Battery Connected vs Disconnected with Slab</td>
+                <td><span style="color:#f87171;">Repeated 7 Times</span></td>
+                <td><button class="jump-btn" onclick="jumpToModule(4)">Launch Mod 5</button></td>
+              </tr>
+              <tr>
+                <td>Fractional Energy Loss on Charge Sharing: $\Delta U$</td>
+                <td><span style="color:var(--gold);">PYQ 2023, 2020</span></td>
+                <td><button class="jump-btn" onclick="jumpToModule(3)">Launch Mod 4</button></td>
+              </tr>
+              <tr>
+                <td>RC Current at $t=0^+$ vs $t\to\infty$</td>
+                <td><span style="color:var(--cyan);">Standard Trap</span></td>
+                <td><button class="jump-btn" onclick="jumpToModule(5)">Launch Mod 6</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ALL NOTES MODAL -->
+  <div class="modal-overlay" id="all-notes-modal" onclick="closeAllNotesModal(event)">
+    <div class="modal-paper" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeAllNotesModal()">&times;</button>
+      <h2 style="font-family:var(--font-serif);color:var(--magenta);font-size:24px;margin-bottom:8px;">Complete Capacitance Master-Notes</h2>
+      <p style="font-size:12px;color:#64748b;margin-bottom:16px;">NEET High-Yield Comprehensive Revision · By Prateek Sir</p>
+      <div id="all-notes-body-text" style="line-height:1.65;font-size:14px;color:#1e293b;">
+        <!-- Populated via script -->
+      </div>
+    </div>
+  </div>
+
+  <canvas id="export-canvas" width="1080" height="1350" style="display:none;"></canvas>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    /* =========================================================
+       1. GLOBAL STATE & DATA
+    ========================================================= */
+    const state = {
+      activeMod: 0,
+      labelsVisible: true,
+      isPaused: false,
+      camView: 'iso',
+      // Mod 0
+      rSphere: 1.0, // meters
+      vIsolated: 100, // Volts
+      // Mod 1
+      plateArea: 1.5, // m^2
+      plateDist: 0.8, // mm
+      vPlates: 50,    // V
+      // Mod 2
+      c1: 4, // uF
+      c2: 6, // uF
+      cMode: 'parallel', // 'parallel' | 'series' | 'bridge'
+      // Mod 3
+      cShare1: 3, // uF
+      vShare1: 120, // V
+      cShare2: 5, // uF
+      vShare2: 40,  // V
+      // Mod 4
+      dielectricK: 4.0,
+      insertionX: 0.5, // 0 to 1
+      batteryConnected: true,
+      // Mod 5
+      rcR: 10, // kOhm
+      rcC: 100, // uF
+      rcTime: 0.5, // s
+      rcMode: 'charge' // 'charge' | 'discharge'
+    };
+
+    /* =========================================================
+       2. THREE.JS ENGINE SETUP (INLINE SPHERICAL CONTROLS)
+    ========================================================= */
+    let scene, camera, renderer, activeGroup;
+    let animFrameId = null;
+    let simTime = 0;
+
+    // Inline spherical camera state (Zero external OrbitControls dependency)
+    const orbit = {
+      isDragging: false,
+      prevX: 0,
+      prevY: 0,
+      theta: 0.8,
+      phi: 1.1,
+      radius: 6.5,
+      target: new THREE.Vector3(0, 0, 0),
+      minRadius: 2.0,
+      maxRadius: 25.0
+    };
+
+    const container = document.getElementById('canvas-wrapper');
+    const canvas = document.getElementById('three-canvas');
+
+    function initThreeEngine() {
+      const width = Math.max(container.clientWidth, 320);
+      const height = Math.max(container.clientHeight, 340);
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+      
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      // Studio Lighting
+      const ambient = new THREE.AmbientLight(0xffffff, 1.05);
+      scene.add(ambient);
+
+      const hemiLight = new THREE.HemisphereLight(0xffeeb1, 0x181226, 0.9);
+      scene.add(hemiLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.2);
+      dirLight1.position.set(10, 15, 10);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.6);
+      dirLight2.position.set(-10, -5, -8);
+      scene.add(dirLight2);
+
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+
+      setupPointerControls();
+      updateCameraPosition();
+
+      window.addEventListener('resize', onWindowResize);
+      startRenderLoop();
+    }
+
+    function setupPointerControls() {
+      let isTouching = false;
+      let pinchDist = 0;
+
+      container.addEventListener('pointerdown', (e) => {
+        orbit.isDragging = true;
+        orbit.prevX = e.clientX;
+        orbit.prevY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!orbit.isDragging) return;
+        const dx = e.clientX - orbit.prevX;
+        const dy = e.clientY - orbit.prevY;
+        orbit.prevX = e.clientX;
+        orbit.prevY = e.clientY;
+
+        orbit.theta -= dx * 0.007;
+        orbit.phi -= dy * 0.007;
+        // Clamp phi to avoid pole flip
+        orbit.phi = Math.max(0.08, Math.min(Math.PI - 0.08, orbit.phi));
+        updateCameraPosition();
+      });
+
+      window.addEventListener('pointerup', () => { orbit.isDragging = false; });
+      window.addEventListener('pointercancel', () => { orbit.isDragging = false; });
+
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbit.radius += e.deltaY * 0.005;
+        orbit.radius = Math.max(orbit.minRadius, Math.min(orbit.maxRadius, orbit.radius));
+        updateCameraPosition();
+      }, { passive: false });
+
+      // Pinch zoom support for touch
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          isTouching = true;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchDist = Math.hypot(dx, dy);
+        }
+      }, { passive: true });
+
+      container.addEventListener('touchmove', (e) => {
+        if (isTouching && e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const factor = (pinchDist - dist) * 0.01;
+          orbit.radius += factor;
+          orbit.radius = Math.max(orbit.minRadius, Math.min(orbit.maxRadius, orbit.radius));
+          pinchDist = dist;
+          updateCameraPosition();
+        }
+      }, { passive: true });
+
+      container.addEventListener('touchend', () => { isTouching = false; });
+    }
+
+    function updateCameraPosition() {
+      camera.position.x = orbit.target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta);
+      camera.position.y = orbit.target.y + orbit.radius * Math.cos(orbit.phi);
+      camera.position.z = orbit.target.z + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta);
+      camera.lookAt(orbit.target);
+    }
+
+    function onWindowResize() {
+      const width = Math.max(container.clientWidth, 320);
+      const height = Math.max(container.clientHeight, 340);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+      render2DGraph();
+    }
+
+    function autoFitCameraToGroup(group) {
+      const box = new THREE.Box3().setFromObject(group);
+      if (box.isEmpty()) return;
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+      orbit.target.copy(center);
+
+      const sphere = new THREE.Sphere();
+      box.getBoundingSphere(sphere);
+      const fovRad = (camera.fov * Math.PI) / 180;
+      orbit.radius = (sphere.radius / Math.sin(fovRad / 2)) * 1.35;
+      orbit.radius = Math.max(orbit.minRadius, Math.min(orbit.maxRadius, orbit.radius));
+      updateCameraPosition();
+    }
+
+    function setCameraView(view) {
+      state.camView = view;
+      if (view === 'iso') {
+        orbit.theta = 0.8;
+        orbit.phi = 1.1;
+      } else if (view === 'front') {
+        orbit.theta = 0;
+        orbit.phi = Math.PI / 2;
+      } else if (view === 'top') {
+        orbit.theta = 0;
+        orbit.phi = 0.01;
+      }
+      updateCameraPosition();
+    }
+
+    function resetActiveCamera() {
+      setCameraView('iso');
+      autoFitCameraToGroup(activeGroup);
+    }
+
+    function toggleLabels() {
+      state.labelsVisible = !state.labelsVisible;
+      const btn = document.getElementById('btn-toggle-labels');
+      btn.textContent = state.labelsVisible ? 'Labels ON' : 'Labels OFF';
+      btn.classList.toggle('active', state.labelsVisible);
+      activeGroup.traverse((child) => {
+        if (child.isSprite) child.visible = state.labelsVisible;
+      });
+    }
+
+    function togglePlayPause() {
+      state.isPaused = !state.isPaused;
+      const btn = document.getElementById('btn-anim-play');
+      btn.textContent = state.isPaused ? '▶ Play' : '❚❚ Pause';
+    }
+
+    /* Helper: 3D Text Label using Sprite */
+    function createTextSprite(text, color = '#ffffff', bg = 'rgba(15,10,25,0.75)') {
+      const cvs = document.createElement('canvas');
+      cvs.width = 256;
+      cvs.height = 64;
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.roundRect ? ctx.roundRect(4, 4, 248, 56, 12) : ctx.rect(4, 4, 248, 56);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 128, 34);
+
+      const texture = new THREE.CanvasTexture(cvs);
+      texture.minFilter = THREE.LinearFilter;
+      const mat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(1.4, 0.35, 1.0);
+      sprite.visible = state.labelsVisible;
+      return sprite;
+    }
+
+    /* =========================================================
+       3. 6 RIGOROUS SIMULATION MODULE BUILDERS
+    ========================================================= */
+
+    function clearActiveGroup() {
+      while (activeGroup.children.length > 0) {
+        const obj = activeGroup.children[0];
+        activeGroup.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+      }
+    }
+
+    /* MODULE 0: Isolated Conductor & Concentric Spheres */
+    function buildModule0() {
+      clearActiveGroup();
+      const R = state.rSphere;
+      
+      // Central Conducting Sphere
+      const sphereGeo = new THREE.SphereGeometry(R, 32, 32);
+      const sphereMat = new THREE.MeshStandardMaterial({
+        color: 0xe2a93b,
+        metalness: 0.85,
+        roughness: 0.25,
+        emissive: 0x5a3d0f,
+        emissiveIntensity: 0.2
+      });
+      const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+      activeGroup.add(sphereMesh);
+
+      // Electric field radial lines extending outward
+      const lineCount = 16;
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 });
+      for (let i = 0; i < lineCount; i++) {
+        const phi = Math.acos(-1 + (2 * i) / lineCount);
+        const theta = Math.sqrt(lineCount * Math.PI) * phi;
+        const dir = new THREE.Vector3(
+          Math.sin(phi) * Math.cos(theta),
+          Math.cos(phi),
+          Math.sin(phi) * Math.sin(theta)
+        );
+        const pts = [dir.clone().multiplyScalar(R * 1.02), dir.clone().multiplyScalar(R * 2.8)];
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const line = new THREE.Line(geo, lineMat);
+        activeGroup.add(line);
+
+        // Arrow head for field direction
+        const arrowGeo = new THREE.ConeGeometry(0.06, 0.15, 8);
+        const arrowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const arrow = new THREE.Mesh(arrowGeo, arrowMat);
+        arrow.position.copy(dir.clone().multiplyScalar(R * 2.8));
+        arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        activeGroup.add(arrow);
+      }
+
+      // Outer concentric dashed shell representation (Reference ground at infinity)
+      const shellGeo = new THREE.SphereGeometry(R * 2.4, 24, 24);
+      const shellMat = new THREE.MeshBasicMaterial({
+        color: 0x64748b,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.18
+      });
+      const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+      activeGroup.add(shellMesh);
+
+      // Sprites
+      const lblSphere = createTextSprite(`+Q Conductor (R=${R.toFixed(1)}m)`, '#e2a93b');
+      lblSphere.position.set(0, R + 0.35, 0);
+      activeGroup.add(lblSphere);
+
+      const lblField = createTextSprite('Radial E = kQ/r²', '#38bdf8');
+      lblField.position.set(R * 1.8, R * 1.4, 0);
+      activeGroup.add(lblField);
+
+      autoFitCameraToGroup(activeGroup);
+      updateTelemetryAndGraph();
+    }
+
+    /* MODULE 1: Parallel Plate Capacitor & Uniform Field */
+    function buildModule1() {
+      clearActiveGroup();
+      const A = state.plateArea;
+      const d = state.plateDist; // 0.3 to 2.0 scaled in 3D
+      const w = Math.sqrt(A) * 1.5;
+      const h = Math.sqrt(A) * 1.5;
+
+      const pGeo = new THREE.BoxGeometry(0.12, h, w);
+      const posMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.8, roughness: 0.3 });
+      const negMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.8, roughness: 0.3 });
+
+      const pLeft = new THREE.Mesh(pGeo, posMat);
+      pLeft.position.set(-d, 0, 0);
+      activeGroup.add(pLeft);
+
+      const pRight = new THREE.Mesh(pGeo, negMat);
+      pRight.position.set(d, 0, 0);
+      activeGroup.add(pRight);
+
+      // Uniform Electric Field lines between plates
+      const rows = 4;
+      const cols = 4;
+      const fMat = new THREE.LineBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.85 });
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const y = -h * 0.38 + (r / (rows - 1)) * (h * 0.76);
+          const z = -w * 0.38 + (c / (cols - 1)) * (w * 0.76);
+          const pts = [new THREE.Vector3(-d + 0.06, y, z), new THREE.Vector3(d - 0.06, y, z)];
+          const lGeo = new THREE.BufferGeometry().setFromPoints(pts);
+          activeGroup.add(new THREE.Line(lGeo, fMat));
+
+          // Cone arrow pointing right (+ to -)
+          const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 6), new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+          arrow.position.set(0.1, y, z);
+          arrow.rotation.z = -Math.PI / 2;
+          activeGroup.add(arrow);
+        }
+      }
+
+      // Fringing edge field curves
+      const curvePts = [];
+      for (let t = -1; t <= 1; t += 0.1) {
+        curvePts.push(new THREE.Vector3(t * d, h / 2 + (1 - t * t) * 0.35, 0));
+      }
+      const curveGeo = new THREE.BufferGeometry().setFromPoints(curvePts);
+      const fringingLine = new THREE.Line(curveGeo, new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 0.1, gapSize: 0.05 }));
+      fringingLine.computeLineDistances();
+      activeGroup.add(fringingLine);
+
+      // Labels
+      const lblPos = createTextSprite('+ Plate (+σ)', '#f87171');
+      lblPos.position.set(-d, h / 2 + 0.35, 0);
+      activeGroup.add(lblPos);
+
+      const lblNeg = createTextSprite('- Plate (-σ)', '#60a5fa');
+      lblNeg.position.set(d, h / 2 + 0.35, 0);
+      activeGroup.add(lblNeg);
+
+      const lblUniform = createTextSprite('E = σ / ε₀ (Uniform)', '#4ade80');
+      lblUniform.position.set(0, -h / 2 - 0.35, 0);
+      activeGroup.add(lblUniform);
+
+      autoFitCameraToGroup(activeGroup);
+      updateTelemetryAndGraph();
+    }
+
+    /* MODULE 2: Series & Parallel Combinations & Wheatstone Bridge */
+    function buildModule2() {
+      clearActiveGroup();
+      const mode = state.cMode;
+
+      if (mode === 'parallel') {
+        // Two parallel branches
+        const cPlateGeo = new THREE.BoxGeometry(0.08, 0.9, 0.9);
+        const m1 = new THREE.MeshStandardMaterial({ color: 0xe2a93b });
+        const m2 = new THREE.MeshStandardMaterial({ color: 0x38bdf8 });
+
+        // Cap 1 (Upper branch)
+        const c1A = new THREE.Mesh(cPlateGeo, m1); c1A.position.set(-0.35, 1.0, 0);
+        const c1B = new THREE.Mesh(cPlateGeo, m1); c1B.position.set(0.35, 1.0, 0);
+        activeGroup.add(c1A); activeGroup.add(c1B);
+
+        // Cap 2 (Lower branch)
+        const c2A = new THREE.Mesh(cPlateGeo, m2); c2A.position.set(-0.35, -1.0, 0);
+        const c2B = new THREE.Mesh(cPlateGeo, m2); c2B.position.set(0.35, -1.0, 0);
+        activeGroup.add(c2A); activeGroup.add(c2B);
+
+        // Connecting Wires
+        const wireMat = new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 2 });
+        const busLeft = [
+          new THREE.Vector3(-1.8, 0, 0), new THREE.Vector3(-1.0, 0, 0),
+          new THREE.Vector3(-1.0, 1.0, 0), new THREE.Vector3(-0.35, 1.0, 0),
+          new THREE.Vector3(-1.0, -1.0, 0), new THREE.Vector3(-0.35, -1.0, 0)
+        ];
+        const busRight = [
+          new THREE.Vector3(0.35, 1.0, 0), new THREE.Vector3(1.0, 1.0, 0),
+          new THREE.Vector3(1.0, 0, 0), new THREE.Vector3(1.8, 0, 0),
+          new THREE.Vector3(0.35, -1.0, 0), new THREE.Vector3(1.0, -1.0, 0)
+        ];
+        activeGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(busLeft), wireMat));
+        activeGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(busRight), wireMat));
+
+        const lbl1 = createTextSprite(`C₁ = ${state.c1} μF (Same V)`, '#e2a93b');
+        lbl1.position.set(0, 1.7, 0);
+        activeGroup.add(lbl1);
+
+        const lbl2 = createTextSprite(`C₂ = ${state.c2} μF (Same V)`, '#38bdf8');
+        lbl2.position.set(0, -1.7, 0);
+        activeGroup.add(lbl2);
+
+        const lblEq = createTextSprite(`C_eq = C₁ + C₂ = ${state.c1 + state.c2} μF`, '#4ade80');
+        lblEq.position.set(0, 0, 0);
+        activeGroup.add(lblEq);
+
+      } else if (mode === 'series') {
+        // Series end-to-end
+        const cPlateGeo = new THREE.BoxGeometry(0.08, 0.9, 0.9);
+        const m1 = new THREE.MeshStandardMaterial({ color: 0xe2a93b });
+        const m2 = new THREE.MeshStandardMaterial({ color: 0x38bdf8 });
+
+        const c1A = new THREE.Mesh(cPlateGeo, m1); c1A.position.set(-1.6, 0, 0);
+        const c1B = new THREE.Mesh(cPlateGeo, m1); c1B.position.set(-1.0, 0, 0);
+        const c2A = new THREE.Mesh(cPlateGeo, m2); c2A.position.set(1.0, 0, 0);
+        const c2B = new THREE.Mesh(cPlateGeo, m2); c2B.position.set(1.6, 0, 0);
+        activeGroup.add(c1A); activeGroup.add(c1B);
+        activeGroup.add(c2A); activeGroup.add(c2B);
+
+        const wireMat = new THREE.LineBasicMaterial({ color: 0xffffff });
+        const pts = [
+          new THREE.Vector3(-2.5, 0, 0), new THREE.Vector3(-1.6, 0, 0),
+          new THREE.Vector3(-1.0, 0, 0), new THREE.Vector3(1.0, 0, 0),
+          new THREE.Vector3(1.6, 0, 0), new THREE.Vector3(2.5, 0, 0)
+        ];
+        activeGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), wireMat));
+
+        const cEq = ((state.c1 * state.c2) / (state.c1 + state.c2)).toFixed(2);
+        const lblEq = createTextSprite(`1/C_eq = 1/C₁ + 1/C₂ → C_eq = ${cEq} μF`, '#4ade80');
+        lblEq.position.set(0, -0.9, 0);
+        activeGroup.add(lblEq);
+
+        const lblTrap = createTextSprite('Same Charge Q on Each!', '#f87171');
+        lblTrap.position.set(0, 0.9, 0);
+        activeGroup.add(lblTrap);
+
+      } else {
+        // Balanced Wheatstone Bridge Circuit
+        const diamondGeo = [
+          new THREE.Vector3(0, 1.4, 0), new THREE.Vector3(1.5, 0, 0),
+          new THREE.Vector3(1.5, 0, 0), new THREE.Vector3(0, -1.4, 0),
+          new THREE.Vector3(0, -1.4, 0), new THREE.Vector3(-1.5, 0, 0),
+          new THREE.Vector3(-1.5, 0, 0), new THREE.Vector3(0, 1.4, 0),
+          // Central Galvanometer bridge branch
+          new THREE.Vector3(0, 1.4, 0), new THREE.Vector3(0, -1.4, 0)
+        ];
+        const wMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
+        activeGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(diamondGeo), wMat));
+
+        // 5 Capacitors
+        const cP = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshStandardMaterial({ color: 0xe2a93b }));
+        const cQ = cP.clone(); const cR = cP.clone(); const cS = cP.clone();
+        const cG = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+
+        cP.position.set(-0.75, 0.7, 0);
+        cQ.position.set(0.75, 0.7, 0);
+        cR.position.set(-0.75, -0.7, 0);
+        cS.position.set(0.75, -0.7, 0);
+        cG.position.set(0, 0, 0);
+        activeGroup.add(cP); activeGroup.add(cQ); activeGroup.add(cR); activeGroup.add(cS); activeGroup.add(cG);
+
+        const lblB = createTextSprite('P/Q = R/S → V_A = V_B', '#4ade80');
+        lblB.position.set(0, 1.9, 0);
+        activeGroup.add(lblB);
+
+        const lblIgnored = createTextSprite('Central Cap: I = 0 (REMOVE!)', '#f87171');
+        lblIgnored.position.set(0, -0.25, 0);
+        activeGroup.add(lblIgnored);
+      }
+
+      autoFitCameraToGroup(activeGroup);
+      updateTelemetryAndGraph();
+    }
+
+    /* MODULE 3: Energy Density & Redistribution Heat Loss */
+    function buildModule3() {
+      clearActiveGroup();
+      const c1 = state.cShare1;
+      const v1 = state.vShare1;
+      const c2 = state.cShare2;
+      const v2 = state.vShare2;
+
+      // Common Potential
+      const vCommon = ((c1 * v1 + c2 * v2) / (c1 + c2)).toFixed(1);
+      // Heat loss delta U = 1/2 * (C1*C2)/(C1+C2) * (V1 - V2)^2
+      const deltaU = (0.5 * ((c1 * c2) / (c1 + c2)) * Math.pow(v1 - v2, 2) * 1e-3).toFixed(2); // in mJ
+
+      // Capacitor 1 representation
+      const capGeo1 = new THREE.CylinderGeometry(0.5, 0.5, 1.4, 24);
+      const capMat1 = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.3 });
+      const cap1 = new THREE.Mesh(capGeo1, capMat1);
+      cap1.position.set(-1.5, 0, 0);
+      activeGroup.add(cap1);
+
+      // Capacitor 2 representation
+      const capGeo2 = new THREE.CylinderGeometry(0.7, 0.7, 1.4, 24);
+      const capMat2 = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.7, roughness: 0.3 });
+      const cap2 = new THREE.Mesh(capGeo2, capMat2);
+      cap2.position.set(1.5, 0, 0);
+      activeGroup.add(cap2);
+
+      // Interconnecting Switch Wire with glowing sparks
+      const pts = [
+        new THREE.Vector3(-1.5, 0.7, 0), new THREE.Vector3(-0.4, 0.7, 0),
+        new THREE.Vector3(0.4, 0.7, 0), new THREE.Vector3(1.5, 0.7, 0)
+      ];
+      const wire = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffffff }));
+      activeGroup.add(wire);
+
+      // Spark sphere in center
+      const spark = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+      spark.position.set(0, 0.7, 0);
+      activeGroup.add(spark);
+
+      // Energy Field glow volume (Energy density u = 1/2 eps0 E^2)
+      const glowGeo = new THREE.BoxGeometry(0.8, 1.2, 0.8);
+      const glowMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.15 });
+      const glow1 = new THREE.Mesh(glowGeo, glowMat);
+      glow1.position.set(-1.5, 0, 0);
+      activeGroup.add(glow1);
+
+      const lbl1 = createTextSprite(`Cap 1: ${c1}μF @ ${v1}V`, '#38bdf8');
+      lbl1.position.set(-1.5, -1.1, 0);
+      activeGroup.add(lbl1);
+
+      const lbl2 = createTextSprite(`Cap 2: ${c2}μF @ ${v2}V`, '#e2a93b');
+      lbl2.position.set(1.5, -1.1, 0);
+      activeGroup.add(lbl2);
+
+      const lblSpark = createTextSprite(`ΔH = ½[C₁C₂/(C₁+C₂)](V₁-V₂)² = ${deltaU} mJ`, '#ef4444');
+      lblSpark.position.set(0, 1.4, 0);
+      activeGroup.add(lblSpark);
+
+      const lblVcom = createTextSprite(`Common V = (Q₁+Q₂)/(C₁+C₂) = ${vCommon} V`, '#4ade80');
+      lblVcom.position.set(0, -0.1, 0);
+      activeGroup.add(lblVcom);
+
+      autoFitCameraToGroup(activeGroup);
+      updateTelemetryAndGraph();
+    }
+
+    /* MODULE 4: Dielectric Polarisation & Slab Attractive Force */
+    function buildModule4() {
+      clearActiveGroup();
+      const K = state.dielectricK;
+      const x = state.insertionX; // 0 to 1
+      const isBat = state.batteryConnected;
+
+      // Two Capacitor Plates
+      const pGeo = new THREE.BoxGeometry(0.1, 1.8, 2.4);
+      const posMat = new THREE.MeshStandardMaterial({ color: 0xef4444 });
+      const negMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6 });
+
+      const pTop = new THREE.Mesh(pGeo, posMat); pTop.position.set(0, 1.0, 0); pTop.rotation.z = Math.PI / 2;
+      const pBot = new THREE.Mesh(pGeo, negMat); pBot.position.set(0, -1.0, 0); pBot.rotation.z = Math.PI / 2;
+      activeGroup.add(pTop); activeGroup.add(pBot);
+
+      // Dielectric Slab being inserted laterally
+      const slabLength = 2.4;
+      const slabGeo = new THREE.BoxGeometry(1.7, 1.8, slabLength);
+      const slabMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.65,
+        roughness: 0.1,
+        metalness: 0.1
+      });
+      const slab = new THREE.Mesh(slabGeo, slabMat);
+      // Map x (0 to 1) to z position from outside to fully inside
+      const zPos = -slabLength * (1 - x);
+      slab.position.set(0, 0, zPos);
+      activeGroup.add(slab);
+
+      // Induced Bound Charges on Dielectric Surfaces
+      const indCount = 6;
+      for (let i = 0; i < indCount; i++) {
+        const sprMinus = createTextSprite('-qi', '#60a5fa');
+        sprMinus.scale.set(0.5, 0.15, 1);
+        sprMinus.position.set(0, 0.85, zPos - 0.8 + (i * 1.6) / indCount);
+        activeGroup.add(sprMinus);
+
+        const sprPlus = createTextSprite('+qi', '#f87171');
+        sprPlus.scale.set(0.5, 0.15, 1);
+        sprPlus.position.set(0, -0.85, zPos - 0.8 + (i * 1.6) / indCount);
+        activeGroup.add(sprPlus);
+      }
+
+      // Attractive Lateral Pull Force Arrow
+      const forceArrow = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.45, 12), new THREE.MeshBasicMaterial({ color: 0xe2a93b }));
+      forceArrow.position.set(0, 0, zPos + slabLength / 2 + 0.3);
+      forceArrow.rotation.x = Math.PI / 2;
+      activeGroup.add(forceArrow);
+
+      const lblForce = createTextSprite('Sucking Force F = ½(ε₀bV²/d)(K-1)', '#e2a93b');
+      lblForce.position.set(0, 1.8, 0);
+      activeGroup.add(lblForce);
+
+      const statusBat = isBat ? 'BATTERY CONNECTED (V Constant, Q ↑ by K)' : 'BATTERY DISCONNECTED (Q Constant, V ↓ by 1/K)';
+      const lblBat = createTextSprite(statusBat, isBat ? '#4ade80' : '#f59e0b');
+      lblBat.position.set(0, -1.8, 0);
+      activeGroup.add(lblBat);
+
+      autoFitCameraToGroup(activeGroup);
+      updateTelemetryAndGraph();
+    }
+
+    /* MODULE 5: Transient RC Charging & Discharging Circuit */
+    function buildModule5() {
+      clearActiveGroup();
+      const R = state.rcR;
+      const C = state.rcC;
+      const tau = (R * C * 1e-3).toFixed(2); // in seconds
+      const mode = state.rcMode;
+
+      // Resistor (Zig-zag cylindrical model)
+      const resGeo = new THREE.CylinderGeometry(0.3, 0.3, 1.2, 16);
+      const resMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, roughness: 0.4 });
+      const resistor = new THREE.Mesh(resGeo, resMat);
+      resistor.rotation.z = Math.PI / 2;
+      resistor.position.set(-1.2, 1.0, 0);
+      activeGroup.add(resistor);
+
+      // Capacitor Plates
+      const cP1 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.8), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+      const cP2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.8), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+      cP1.position.set(1.0, 1.0, 0);
+      cP2.position.set(1.4, 1.0, 0);
+      activeGroup.add(cP1); activeGroup.add(cP2);
+
+      // Battery Source (represented on bottom wire)
+      const bat1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.5), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+      const bat2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.5), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      bat1.position.set(-0.2, -1.0, 0);
+      bat2.position.set(0.2, -1.0, 0);
+      activeGroup.add(bat1); activeGroup.add(bat2);
+
+      // Circuit Wire Loop
+      const loopPts = [
+        new THREE.Vector3(-2.2, -1.0, 0), new THREE.Vector3(-2.2, 1.0, 0),
+        new THREE.Vector3(-2.2, 1.0, 0), new THREE.Vector3(-1.8, 1.0, 0),
+        new THREE.Vector3(-0.6, 1.0, 0), new THREE.Vector3(1.0, 1.0, 0),
+        new THREE.Vector3(1.4, 1.0, 0), new THREE.Vector3(2.2, 1.0, 0),
+        new THREE.Vector3(2.2, 1.0, 0), new THREE.Vector3(2.2, -1.0, 0),
+        new THREE.Vector3(2.2, -1.0, 0), new THREE.Vector3(0.2, -1.0, 0),
+        new THREE.Vector3(-0.2, -1.0, 0), new THREE.Vector3(-2.2, -1.0, 0)
+      ];
+      activeGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(loopPts), new THREE.LineBasicMaterial({ color: 0x64748b })));
+
+      // Moving charge particle dots along wire
+      const chargePts = [];
+      const numCharges = 12;
+      for (let i = 0; i < numCharges; i++) {
+        const pGeo = new THREE.SphereGeometry(0.06, 8, 8);
+        const pMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const p = new THREE.Mesh(pGeo, pMat);
+        p.name = 'chargeDot';
+        p.userData = { offset: i / numCharges };
+        chargePts.push(p);
+        activeGroup.add(p);
+      }
+
+      const lblRes = createTextSprite(`R = ${R} kΩ`, '#e2a93b');
+      lblRes.position.set(-1.2, 1.5, 0);
+      activeGroup.add(lblRes);
+
+      const lblCap = createTextSprite(`C = ${C} μF`, '#38bdf8');
+      lblCap.position.set(1.2, 1.5, 0);
+      activeGroup.add(lblCap);
+
+      const lblTau = createTextSprite(`Time Constant τ = RC = ${tau} s (63.2% charge)`, '#4ade80');
+      lblTau.position.set(0, -1.6, 0);
+      activeGroup.add(lblTau);
+
+      const lblSwitch = createTextSprite(mode === 'charge' ? 'CHARGING: q(t) = Q₀(1 - e⁻ᵗ/ᴿᶜ)' : 'DISCHARGING: q(t) = Q₀ e⁻ᵗ/ᴿᶜ', '#f87171');
+      lblSwitch.position.set(0, 0, 0);
+      activeGroup.add(lblSwitch);
+
+      autoFitCameraToGroup(activeGroup);
+      updateTelemetryAndGraph();
+    }
+
+    /* Switch Module Handler */
+    function loadModule(idx) {
+      state.activeMod = idx;
+      
+      // Update Module button active states
+      document.querySelectorAll('.asl-mod-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+
+      const badge = document.getElementById('module-badge-text');
+      const modTitles = [
+        'Mod 1: Isolated Conductor & Concentric Spheres',
+        'Mod 2: Parallel Plate Capacitor & E-Field',
+        'Mod 3: Series/Parallel & Wheatstone Bridge',
+        'Mod 4: Energy Density & Charge Sharing',
+        'Mod 5: Dielectric Polarisation & Slab Force',
+        'Mod 6: RC Charging & Discharging Dynamics'
+      ];
+      badge.textContent = modTitles[idx];
+
+      renderSlidersForModule(idx);
+      renderNotesForModule(idx);
+
+      if (idx === 0) buildModule0();
+      else if (idx === 1) buildModule1();
+      else if (idx === 2) buildModule2();
+      else if (idx === 3) buildModule3();
+      else if (idx === 4) buildModule4();
+      else if (idx === 5) buildModule5();
+
+      resetActiveCamera();
+    }
+
+    function jumpToModule(idx) {
+      switchMainTab('tab-sim', document.querySelectorAll('.tab-item')[0]);
+      loadModule(idx);
+    }
+
+    /* =========================================================
+       4. DYNAMIC SLIDERS (CONTROLS CARD)
+    ========================================================= */
+    function renderSlidersForModule(idx) {
+      const container = document.getElementById('dynamic-sliders');
+      let html = '';
+
+      if (idx === 0) {
+        html = `
+          <div class="slider-row">
+            <div class="slider-meta"><span>Sphere Radius R:</span><span class="val" id="val-r">${state.rSphere.toFixed(2)} m</span></div>
+            <input type="range" min="0.2" max="3.0" step="0.1" value="${state.rSphere}" oninput="state.rSphere=parseFloat(this.value);document.getElementById('val-r').textContent=this.value+' m';buildModule0();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Potential V:</span><span class="val" id="val-v">${state.vIsolated} V</span></div>
+            <input type="range" min="10" max="500" step="10" value="${state.vIsolated}" oninput="state.vIsolated=parseFloat(this.value);document.getElementById('val-v').textContent=this.value+' V';updateTelemetryAndGraph();">
+          </div>
+        `;
+      } else if (idx === 1) {
+        html = `
+          <div class="slider-row">
+            <div class="slider-meta"><span>Plate Separation d:</span><span class="val" id="val-d">${state.plateDist.toFixed(2)} mm</span></div>
+            <input type="range" min="0.3" max="2.0" step="0.05" value="${state.plateDist}" oninput="state.plateDist=parseFloat(this.value);document.getElementById('val-d').textContent=this.value+' mm';buildModule1();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Plate Area A:</span><span class="val" id="val-a">${state.plateArea.toFixed(2)} m²</span></div>
+            <input type="range" min="0.5" max="3.0" step="0.1" value="${state.plateArea}" oninput="state.plateArea=parseFloat(this.value);document.getElementById('val-a').textContent=this.value+' m²';buildModule1();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Voltage V:</span><span class="val" id="val-vp">${state.vPlates} V</span></div>
+            <input type="range" min="10" max="200" step="5" value="${state.vPlates}" oninput="state.vPlates=parseFloat(this.value);document.getElementById('val-vp').textContent=this.value+' V';updateTelemetryAndGraph();">
+          </div>
+        `;
+      } else if (idx === 2) {
+        html = `
+          <div style="display:flex;gap:4px;margin-bottom:8px;">
+            <button class="p-btn ${state.cMode==='parallel'?'active':''}" onclick="state.cMode='parallel';buildModule2();">Parallel</button>
+            <button class="p-btn ${state.cMode==='series'?'active':''}" onclick="state.cMode='series';buildModule2();">Series</button>
+            <button class="p-btn ${state.cMode==='bridge'?'active':''}" onclick="state.cMode='bridge';buildModule2();">Wheatstone</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Capacitor C₁:</span><span class="val" id="val-c1">${state.c1} μF</span></div>
+            <input type="range" min="1" max="15" step="1" value="${state.c1}" oninput="state.c1=parseFloat(this.value);document.getElementById('val-c1').textContent=this.value+' μF';buildModule2();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Capacitor C₂:</span><span class="val" id="val-c2">${state.c2} μF</span></div>
+            <input type="range" min="1" max="15" step="1" value="${state.c2}" oninput="state.c2=parseFloat(this.value);document.getElementById('val-c2').textContent=this.value+' μF';buildModule2();">
+          </div>
+        `;
+      } else if (idx === 3) {
+        html = `
+          <div class="slider-row">
+            <div class="slider-meta"><span>Initial Voltage V₁:</span><span class="val" id="val-v1">${state.vShare1} V</span></div>
+            <input type="range" min="10" max="300" step="10" value="${state.vShare1}" oninput="state.vShare1=parseFloat(this.value);document.getElementById('val-v1').textContent=this.value+' V';buildModule3();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Initial Voltage V₂:</span><span class="val" id="val-v2">${state.vShare2} V</span></div>
+            <input type="range" min="0" max="200" step="10" value="${state.vShare2}" oninput="state.vShare2=parseFloat(this.value);document.getElementById('val-v2').textContent=this.value+' V';buildModule3();">
+          </div>
+        `;
+      } else if (idx === 4) {
+        html = `
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <button class="p-btn ${state.batteryConnected?'active':''}" onclick="state.batteryConnected=true;buildModule4();">Battery Connected</button>
+            <button class="p-btn ${!state.batteryConnected?'active':''}" onclick="state.batteryConnected=false;buildModule4();">Disconnected</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Dielectric Constant K:</span><span class="val" id="val-k">${state.dielectricK}</span></div>
+            <input type="range" min="1" max="10" step="0.5" value="${state.dielectricK}" oninput="state.dielectricK=parseFloat(this.value);document.getElementById('val-k').textContent=this.value;buildModule4();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Slab Insertion x:</span><span class="val" id="val-x">${(state.insertionX*100).toFixed(0)}%</span></div>
+            <input type="range" min="0" max="1" step="0.05" value="${state.insertionX}" oninput="state.insertionX=parseFloat(this.value);document.getElementById('val-x').textContent=(this.value*100).toFixed(0)+'%';buildModule4();">
+          </div>
+        `;
+      } else if (idx === 5) {
+        html = `
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <button class="p-btn ${state.rcMode==='charge'?'active':''}" onclick="state.rcMode='charge';buildModule5();">Charging</button>
+            <button class="p-btn ${state.rcMode==='discharge'?'active':''}" onclick="state.rcMode='discharge';buildModule5();">Discharging</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Resistance R:</span><span class="val" id="val-rcr">${state.rcR} kΩ</span></div>
+            <input type="range" min="2" max="50" step="2" value="${state.rcR}" oninput="state.rcR=parseFloat(this.value);document.getElementById('val-rcr').textContent=this.value+' kΩ';buildModule5();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><span>Capacitance C:</span><span class="val" id="val-rcc">${state.rcC} μF</span></div>
+            <input type="range" min="10" max="250" step="10" value="${state.rcC}" oninput="state.rcC=parseFloat(this.value);document.getElementById('val-rcc').textContent=this.value+' μF';buildModule5();">
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================================
+       5. NOTES CARD (CRISP WHITE-PAPER CONTENT)
+    ========================================================= */
+    const notesData = [
+      {
+        title: "1. Isolated Spherical & Plate Conductor",
+        content: `
+          <p>An isolated spherical conductor holds charge $Q$ on its outer surface. Its potential with respect to infinity ($V=0$) is:</p>
+          <div class="box-formula">
+            $$C = \\frac{Q}{V} = 4\\pi\\varepsilon_0 R$$
+          </div>
+          <p><b class="hl-blue">Physical Meaning:</b> Capacitance depends <i>purely on geometry</i> (size, shape, surrounding medium), and NEVER on $Q$ or $V$!</p>
+          <div class="box-exam-tip">
+            <div class="tip-title">⚡ NEET Gold Trap (Earth's Capacitance)</div>
+            For Earth ($R = 6400\\text{ km}$), $C = 4\\pi\\varepsilon_0 R = \\frac{6.4 \\times 10^6}{9 \\times 10^9} \\approx \\mathbf{711\\,\\mu\\text{F}}$.<br>
+            <i>Caution:</i> For circuit grounding, Earth's capacity is treated as infinite ($V = 0$), but its physical electrostatic capacitance is finite ($711\\,\\mu\\text{F}$)!
+          </div>
+          <p><b class="def-green">Concentric Spherical Capacitor:</b> With outer shell earthed: $C = 4\\pi\\varepsilon_0 \\frac{ab}{b-a}$. If inner shell is earthed and charge given to outer: $C = 4\\pi\\varepsilon_0 \\frac{ab}{b-a} + 4\\pi\\varepsilon_0 b$.</p>
+        `
+      },
+      {
+        title: "2. Parallel Plate Capacitor & Electric Field",
+        content: `
+          <p>Two large planar sheets of surface area $A$ separated by small distance $d$. When charged to $+Q$ and $-Q$:</p>
+          <div class="box-formula">
+            $$E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 A}, \\quad V = Ed = \\frac{Qd}{\\varepsilon_0 A} \\implies C_0 = \\frac{\\varepsilon_0 A}{d}$$
+          </div>
+          <p><b class="hl-blue">Electrostatic Attractive Force:</b> Force exerted by one plate on the other is:</p>
+          <div class="box-formula">
+            $$F = Q \\cdot E_{\\text{plate}} = Q \\left(\\frac{\\sigma}{2\\varepsilon_0}\\right) = \\frac{Q^2}{2\\varepsilon_0 A} = \\frac{1}{2} C V^2 \\cdot \\frac{1}{d}$$
+          </div>
+          <div class="box-exam-tip">
+            <div class="tip-title">⚡ NEET Trap Alert: Why 1/2 in Force?</div>
+            Notice it is $\\frac{\\sigma}{2\\varepsilon_0}$, NOT $\\frac{\\sigma}{\\varepsilon_0}$! The plate cannot exert a force on itself; it only experiences the field produced by the <i>other plate</i>!
+          </div>
+        `
+      },
+      {
+        title: "3. Combinations & Symmetric Wheatstone Networks",
+        content: `
+          <p><b class="hl-blue">Series Combination:</b> Same charge $Q$ flows across each capacitor. Potentials add: $V_{\\text{net}} = V_1 + V_2 + \\dots$</p>
+          <div class="box-formula">
+            $$\\frac{1}{C_{\\text{eq}}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\dots \\quad (C_{\\text{eq}} < \\text{smallest individual } C)$$
+          </div>
+          <p><b class="hl-blue">Parallel Combination:</b> Same potential difference $V$ across each branch. Charges add: $Q = Q_1 + Q_2 + \\dots$</p>
+          <div class="box-formula">
+            $$C_{\\text{eq}} = C_1 + C_2 + C_3 + \\dots$$
+          </div>
+          <div class="box-exam-tip">
+            <div class="tip-title">⚡ Wheatstone Bridge Condition</div>
+            If $\\frac{C_1}{C_2} = \\frac{C_3}{C_4}$, the potential at junction nodes is identical ($V_A = V_B$). Hence, <b>zero charge flows through the bridge capacitor</b> — directly eliminate it from the circuit!
+          </div>
+        `
+      },
+      {
+        title: "4. Stored Energy & Charge Sharing Heat Loss",
+        content: `
+          <p>Total electrostatic potential energy stored in the electric field between plates:</p>
+          <div class="box-formula">
+            $$U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$$
+          </div>
+          <p><b class="hl-blue">Energy Density ($u_E$):</b> Energy stored per unit volume of space:</p>
+          <div class="box-formula">
+            $$u_E = \\frac{U}{\\text{Volume}} = \\frac{1}{2} \\varepsilon_0 E^2$$
+          </div>
+          <p><b class="def-green">Sharing of Charges Between Two Conductors:</b></p>
+          <p>When two isolated capacitors $C_1, V_1$ and $C_2, V_2$ are connected via a wire, charge flows until they reach a <b class="hl-blue">Common Potential</b> $V_{\\text{common}} = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$.</p>
+          <div class="box-formula">
+            $$\\Delta U_{\\text{loss}} = U_{\\text{initial}} - U_{\\text{final}} = \\frac{1}{2} \\frac{C_1 C_2}{C_1 + C_2} (V_1 - V_2)^2$$
+          </div>
+          <div class="box-exam-tip">
+            <div class="tip-title">⚡ NEET Guarantee Rule</div>
+            Notice that $\\Delta U \\ge 0$ always! This missing electrostatic energy is <b>irreversibly dissipated as Joule heat</b> in the connecting wires and electromagnetic radiation.
+          </div>
+        `
+      },
+      {
+        title: "5. Dielectrics, Induced Charge & Slab Force",
+        content: `
+          <p>Dielectrics reduce the internal electric field via induced surface polarization charges: $E_{\\text{net}} = E_0 - E_p = \\frac{E_0}{K}$.</p>
+          <div class="box-formula">
+            $$q_p = Q \\left(1 - \\frac{1}{K}\\right), \\quad C = K C_0$$
+          </div>
+          <div class="box-exam-tip">
+            <div class="tip-title">⚡ The 5-Variable NEET Comparison Table</div>
+            <b>Case 1: Battery Disconnected (Q = const)</b><br>
+            • $Q \\to Q$<br>
+            • $C \\to K C_0$<br>
+            • $V \\to \\frac{V_0}{K}$ (Decreases)<br>
+            • $E \\to \\frac{E_0}{K}$ (Decreases)<br>
+            • $U \\to \\frac{U_0}{K}$ (Work done by attractive force on slab)<br><br>
+            <b>Case 2: Battery Kept Connected (V = const)</b><br>
+            • $V \\to V_0$<br>
+            • $C \\to K C_0$<br>
+            • $Q \\to K Q_0$ (Battery pumps extra $(K-1)Q_0$ charge!)<br>
+            • $E \\to E_0$<br>
+            • $U \\to K U_0$ (Increases!)
+          </div>
+          <p><b class="def-green">Lateral Attractive Force on Dielectric:</b> A dielectric slab is automatically pulled into the plates with force $F = \\frac{\\varepsilon_0 b V^2 (K-1)}{2d}$.</p>
+        `
+      },
+      {
+        title: "6. Transient RC Charging & Discharging",
+        content: `
+          <p><b class="hl-blue">Charging an Uncharged Capacitor:</b> Connecting in series with resistor $R$ across battery $V_0$:</p>
+          <div class="box-formula">
+            $$q(t) = Q_0 \\left(1 - e^{-t/RC}\\right), \\quad i(t) = \\frac{V_0}{R} e^{-t/RC}$$
+          </div>
+          <p>where $\\tau = RC$ is the <b>Capacitive Time Constant</b>.</p>
+          <ul style="margin-left:18px;margin-bottom:8px;">
+            <li>At $t = \\tau$: $q = 0.632\\, Q_0$ (63.2% charged).</li>
+            <li>At $t = 0^+$: Capacitor acts as a <b>Plain Short Circuit (Zero Resistance)</b> wire ($i_{\\max} = V_0/R$).</li>
+            <li>At $t \\to \\infty$: Fully charged capacitor acts as a <b>Broken Open Circuit</b> ($i = 0$).</li>
+          </ul>
+          <p><b class="hl-blue">Discharging a Charged Capacitor:</b></p>
+          <div class="box-formula">
+            $$q(t) = Q_0 e^{-t/RC}, \\quad i(t) = -\\frac{Q_0}{RC} e^{-t/RC}$$
+          </div>
+          <div class="box-exam-tip">
+            <div class="tip-title">⚡ Energy Accounting Trap</div>
+            Energy supplied by battery during full charging = $Q_0 V_0 = C V_0^2$.<br>
+            Energy stored in capacitor = $\\frac{1}{2} C V_0^2$.<br>
+            Heat dissipated in resistor $R$ = $\\mathbf{\\frac{1}{2} C V_0^2}$ (Exactly 50% lost, independent of $R$!).
+          </div>
+        `
+      }
+    ];
+
+    function renderNotesForModule(idx) {
+      const data = notesData[idx];
+      document.getElementById('notes-title').textContent = data.title;
+      document.getElementById('notes-content-body').innerHTML = data.content;
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById('notes-content-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+    }
+
+    /* =========================================================
+       6. TELEMETRY STRIP & 2D SYNCED GRAPH
+    ========================================================= */
+    function updateTelemetryAndGraph() {
+      const pCap = document.getElementById('p-cap');
+      const pVolt = document.getElementById('p-volt');
+      const pCharge = document.getElementById('p-charge');
+      const pEnergy = document.getElementById('p-energy');
+
+      const eps0 = 8.854e-12;
+
+      if (state.activeMod === 0) {
+        // C = 4 * pi * eps0 * R
+        const cVal = 4 * Math.PI * eps0 * state.rSphere; // Farads
+        const qVal = cVal * state.vIsolated;
+        const uVal = 0.5 * cVal * Math.pow(state.vIsolated, 2);
+
+        pCap.textContent = (cVal * 1e12).toFixed(1) + ' pF';
+        pVolt.textContent = state.vIsolated.toFixed(0) + ' V';
+        pCharge.textContent = (qVal * 1e9).toFixed(2) + ' nC';
+        pEnergy.textContent = (uVal * 1e6).toFixed(3) + ' μJ';
+
+      } else if (state.activeMod === 1) {
+        // C = eps0 * A / (d * 1e-3)
+        const dM = state.plateDist * 1e-3;
+        const cVal = (eps0 * state.plateArea) / dM;
+        const qVal = cVal * state.vPlates;
+        const uVal = 0.5 * cVal * Math.pow(state.vPlates, 2);
+
+        pCap.textContent = (cVal * 1e9).toFixed(2) + ' nF';
+        pVolt.textContent = state.vPlates.toFixed(0) + ' V';
+        pCharge.textContent = (qVal * 1e9).toFixed(1) + ' nC';
+        pEnergy.textContent = (uVal * 1e6).toFixed(2) + ' μJ';
+
+      } else if (state.activeMod === 2) {
+        let cEq = 0;
+        if (state.cMode === 'parallel') cEq = state.c1 + state.c2;
+        else if (state.cMode === 'series') cEq = (state.c1 * state.c2) / (state.c1 + state.c2);
+        else cEq = state.c1; // Balanced bridge equivalent
+        
+        pCap.textContent = cEq.toFixed(2) + ' μF';
+        pVolt.textContent = '100 V Ref';
+        pCharge.textContent = (cEq * 100).toFixed(0) + ' μC';
+        pEnergy.textContent = (0.5 * cEq * 100 * 100 * 1e-3).toFixed(1) + ' mJ';
+
+      } else if (state.activeMod === 3) {
+        const cEq = state.cShare1 + state.cShare2;
+        const vCom = ((state.cShare1 * state.vShare1 + state.cShare2 * state.vShare2) / cEq);
+        const qTotal = cEq * vCom;
+        const uLoss = 0.5 * ((state.cShare1 * state.cShare2) / cEq) * Math.pow(state.vShare1 - state.vShare2, 2) * 1e-3;
+
+        pCap.textContent = cEq.toFixed(1) + ' μF';
+        pVolt.textContent = vCom.toFixed(1) + ' V';
+        pCharge.textContent = qTotal.toFixed(0) + ' μC';
+        pEnergy.textContent = 'ΔH: ' + uLoss.toFixed(2) + ' mJ';
+
+      } else if (state.activeMod === 4) {
+        const c0 = 10; // 10 nF baseline
+        // Equivalent parallel: fraction (1-x) air + fraction x dielectric
+        const cEq = c0 * ((1 - state.insertionX) + state.dielectricK * state.insertionX);
+        const v = state.batteryConnected ? 50 : 50 * (c0 / cEq);
+        const q = cEq * v;
+        const u = 0.5 * cEq * v * v * 1e-3;
+
+        pCap.textContent = cEq.toFixed(1) + ' nF';
+        pVolt.textContent = v.toFixed(1) + ' V';
+        pCharge.textContent = q.toFixed(1) + ' nC';
+        pEnergy.textContent = u.toFixed(2) + ' μJ';
+
+      } else if (state.activeMod === 5) {
+        const tau = state.rcR * state.rcC * 1e-3;
+        const v0 = 10;
+        const q0 = state.rcC * v0;
+
+        pCap.textContent = state.rcC + ' μF';
+        pVolt.textContent = 'τ = ' + tau.toFixed(2) + ' s';
+        pCharge.textContent = 'Q₀: ' + q0 + ' μC';
+        pEnergy.textContent = 'I₀ = ' + (v0 / state.rcR).toFixed(2) + ' mA';
+      }
+
+      render2DGraph();
+    }
+
+    function render2DGraph() {
+      const cvs = document.getElementById('synced-2d-canvas');
+      const ctx = cvs.getContext('2d');
+      const w = cvs.clientWidth || 300;
+      const h = cvs.clientHeight || 105;
+      cvs.width = w;
+      cvs.height = h;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Dark stage grid
+      ctx.strokeStyle = '#221932';
+      ctx.lineWidth = 1;
+      for (let x = 20; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 15; y < h; y += 25) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const titleLabel = document.getElementById('graph-title-label');
+      const tagLabel = document.getElementById('graph-tag-label');
+
+      ctx.lineWidth = 2.5;
+
+      if (state.activeMod === 0) {
+        titleLabel.textContent = 'Radial Potential & Field vs Distance r';
+        tagLabel.textContent = 'V ∝ 1/r | E ∝ 1/r²';
+
+        // Draw V(r) curve (Gold)
+        ctx.strokeStyle = '#e2a93b';
+        ctx.beginPath();
+        for (let px = 10; px < w; px++) {
+          const r = (px / w) * 5 + 0.5;
+          const v = 80 / r;
+          const py = h - 10 - (v / 100) * (h - 20);
+          if (px === 10) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Draw E(r) curve (Cyan)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath();
+        for (let px = 10; px < w; px++) {
+          const r = (px / w) * 5 + 0.5;
+          const e = 90 / (r * r);
+          const py = h - 10 - (e / 100) * (h - 20);
+          if (px === 10) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+      } else if (state.activeMod === 1) {
+        titleLabel.textContent = 'Capacitance C vs Separation d';
+        tagLabel.textContent = 'Hyperbolic C ∝ 1/d';
+
+        ctx.strokeStyle = '#4ade80';
+        ctx.beginPath();
+        for (let px = 10; px < w; px++) {
+          const d = (px / w) * 3 + 0.2;
+          const c = 40 / d;
+          const py = h - 10 - (c / 80) * (h - 20);
+          if (px === 10) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Operating point dot
+        const currentPx = (state.plateDist / 2.0) * (w - 30) + 10;
+        const currentPy = h - 10 - ((40 / state.plateDist) / 80) * (h - 20);
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(currentPx, currentPy, 5, 0, Math.PI * 2); ctx.fill();
+
+      } else if (state.activeMod === 5) {
+        titleLabel.textContent = state.rcMode === 'charge' ? 'RC Charging: q(t) & i(t)' : 'RC Discharging: q(t)';
+        tagLabel.textContent = 'Time Constant τ = RC';
+
+        // q(t) curve
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath();
+        for (let px = 0; px < w; px++) {
+          const t = (px / w) * 5;
+          const q = state.rcMode === 'charge' ? (1 - Math.exp(-t)) : Math.exp(-t);
+          const py = h - 10 - q * (h - 25);
+          if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // i(t) curve (Amber)
+        ctx.strokeStyle = '#f59e0b';
+        ctx.beginPath();
+        for (let px = 0; px < w; px++) {
+          const t = (px / w) * 5;
+          const i = Math.exp(-t);
+          const py = h - 10 - i * (h - 25);
+          if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+      } else {
+        titleLabel.textContent = 'Stored Energy U vs Variable State';
+        tagLabel.textContent = 'Quadratic U ∝ V²';
+
+        ctx.strokeStyle = '#e2a93b';
+        ctx.beginPath();
+        for (let px = 0; px < w; px++) {
+          const norm = px / w;
+          const u = norm * norm;
+          const py = h - 10 - u * (h - 25);
+          if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    }
+
+    /* =========================================================
+       7. RENDER LOOP (WITH TRANSIENT PARTICLE ANIMATION)
+    ========================================================= */
+    function startRenderLoop() {
+      function animate() {
+        animFrameId = requestAnimationFrame(animate);
+        simTime += 0.02;
+
+        if (!state.isPaused) {
+          // If in RC Circuit (Module 5), animate moving charge dots along loop
+          if (state.activeMod === 5) {
+            activeGroup.traverse((child) => {
+              if (child.name === 'chargeDot') {
+                const spd = state.rcMode === 'charge' ? 0.005 : -0.005;
+                child.userData.offset = (child.userData.offset + spd) % 1;
+                if (child.userData.offset < 0) child.userData.offset += 1;
+                const pos = getCircuitLoopPoint(child.userData.offset);
+                child.position.copy(pos);
+              }
+            });
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function getCircuitLoopPoint(t) {
+      // Loop vertices: (-2, -1) -> (-2, 1) -> (2, 1) -> (2, -1) -> (-2, -1)
+      if (t < 0.25) {
+        const f = t / 0.25;
+        return new THREE.Vector3(-2.2, -1.0 + f * 2.0, 0);
+      } else if (t < 0.5) {
+        const f = (t - 0.25) / 0.25;
+        return new THREE.Vector3(-2.2 + f * 4.4, 1.0, 0);
+      } else if (t < 0.75) {
+        const f = (t - 0.5) / 0.25;
+        return new THREE.Vector3(2.2, 1.0 - f * 2.0, 0);
+      } else {
+        const f = (t - 0.75) / 0.25;
+        return new THREE.Vector3(2.2 - f * 4.4, -1.0, 0);
+      }
+    }
+
+    /* =========================================================
+       8. TAB 2: NEET PYQ NUMERICALS LAB (8 NUMERICALS)
+    ========================================================= */
+    const pyqDatabase = [
+      {
+        id: 1,
+        cat: "plates",
+        year: "NEET 2023",
+        topic: "Parallel Plate & Stored Energy",
+        q: "A parallel plate capacitor with air between plates has a capacitance of $9\\,\\text{pF}$. The separation between its plates is $d$. The space between the plates is now filled with two dielectrics. One dielectric has $K_1 = 3$ and thickness $d/3$ while the other has $K_2 = 6$ and thickness $2d/3$. Capacitance of the system is:",
+        hint: "Two slabs along thickness act as capacitors in SERIES: $\\frac{1}{C_{\\text{eq}}} = \\frac{t_1}{K_1 \\varepsilon_0 A} + \\frac{t_2}{K_2 \\varepsilon_0 A}$.",
+        sol: "<b>Step 1:</b> Initial capacitance $C_0 = \\frac{\\varepsilon_0 A}{d} = 9\\,\\text{pF}$.<br><b>Step 2:</b> Effective distance $\\frac{d_{\\text{eff}}}{\\varepsilon_0 A} = \\frac{d/3}{K_1 \\varepsilon_0 A} + \\frac{2d/3}{K_2 \\varepsilon_0 A} = \\frac{d}{\\varepsilon_0 A} \\left(\\frac{1}{9} + \\frac{2}{18}\\right) = \\frac{d}{\\varepsilon_0 A} \\left(\\frac{2}{9}\\right)$.<br><b>Step 3:</b> $C = \\frac{9}{2} C_0 = 4.5 \\times 9\\,\\text{pF} = \\mathbf{40.5\\,\\text{pF}}$."
+      },
+      {
+        id: 2,
+        cat: "circuits",
+        year: "NEET 2022",
+        topic: "Charge Sharing & Heat Loss",
+        q: "A capacitor of capacitance $C$ is charged to potential $V$ and then disconnected from battery. It is then connected to another uncharged capacitor of capacitance $2C$. The amount of heat produced in this connecting process is:",
+        hint: "Use universal formula: $\\Delta H = \\frac{1}{2} \\frac{C_1 C_2}{C_1 + C_2} (V_1 - V_2)^2$ with $V_2 = 0$.",
+        sol: "<b>Step 1:</b> Initial parameters: $C_1 = C$, $V_1 = V$, and $C_2 = 2C$, $V_2 = 0$.<br><b>Step 2:</b> $\\Delta H = \\frac{1}{2} \\frac{C \\cdot 2C}{C + 2C} (V - 0)^2 = \\frac{1}{2} \\left(\\frac{2}{3} C\\right) V^2 = \\mathbf{\\frac{1}{3} C V^2}$.<br><b>Step 3:</b> Fractional energy lost = $\\frac{\\frac{1}{3}CV^2}{\\frac{1}{2}CV^2} = \\frac{2}{3}$ (66.7% lost!)."
+      },
+      {
+        id: 3,
+        cat: "dielectric",
+        year: "NEET 2021",
+        topic: "Dielectric Insertion with Battery On",
+        q: "A parallel plate capacitor has capacitance $C_0$ and is connected to a battery of EMF $V$. While keeping the battery connected, a dielectric slab of $K = 5$ is introduced to completely fill the space between plates. The ratio of final to initial stored electrostatic energy is:",
+        hint: "When battery remains connected, potential difference $V$ remains CONSTANT! Stored energy $U = \\frac{1}{2} C V^2$.",
+        sol: "<b>Step 1:</b> Initial energy $U_0 = \\frac{1}{2} C_0 V^2$.<br><b>Step 2:</b> With battery connected, $V = \\text{const}$, but capacitance increases to $C = K C_0 = 5 C_0$.<br><b>Step 3:</b> Final energy $U = \\frac{1}{2} (5 C_0) V^2 = 5 U_0$.<br><b>Ratio:</b> $U / U_0 = \\mathbf{5:1}$."
+      },
+      {
+        id: 4,
+        cat: "dielectric",
+        year: "NEET 2020",
+        topic: "Dielectric Insertion with Battery Disconnected",
+        q: "A $20\\,\\mu\\text{F}$ capacitor is charged to $50\\,\\text{V}$ and then isolated. A dielectric slab of $K = 4$ is then introduced between the plates. Find the work done by the electrostatic attractive field in pulling the dielectric into the plates:",
+        hint: "Work done by field $W = -\\Delta U = U_i - U_f$. When isolated, charge $Q$ is constant!",
+        sol: "<b>Step 1:</b> Initial energy $U_i = \\frac{1}{2} C_0 V_0^2 = \\frac{1}{2} (20 \\times 10^{-6}) (50)^2 = 25\\,\\text{mJ}$.<br><b>Step 2:</b> Since charge $Q$ is constant, $U_f = \\frac{Q^2}{2 (K C_0)} = \\frac{U_i}{K} = \\frac{25}{4} = 6.25\\,\\text{mJ}$.<br><b>Step 3:</b> Work done by electric force = $U_i - U_f = 25 - 6.25 = \\mathbf{18.75\\,\\text{mJ}}$."
+      },
+      {
+        id: 5,
+        cat: "circuits",
+        year: "NEET 2019",
+        topic: "Symmetric Wheatstone Bridge Network",
+        q: "In the given bridge circuit, five identical capacitors of capacitance $C = 10\\,\\mu\\text{F}$ each are connected. The equivalent capacitance between terminals A and B is:",
+        hint: "Check ratio $C_1/C_2 = C_3/C_4 = 1$. The bridge is balanced!",
+        sol: "<b>Step 1:</b> Because $C_1/C_2 = C_3/C_4$, the potential across the middle branch is zero ($V_{\\text{mid}} = 0$).<br><b>Step 2:</b> Remove middle capacitor. Circuit reduces to two parallel branches of 2 capacitors in series.<br><b>Step 3:</b> Branch 1: $C/2 = 5\\,\\mu\\text{F}$. Branch 2: $C/2 = 5\\,\\mu\\text{F}$.<br><b>Step 4:</b> $C_{\\text{eq}} = 5 + 5 = \\mathbf{10\\,\\mu\\text{F}}$."
+      },
+      {
+        id: 6,
+        cat: "rc",
+        year: "NEET 2018",
+        topic: "RC Circuit Transient at $t=0^+$ and $t\\to\\infty$",
+        q: "A circuit contains an ideal $12\\,\\text{V}$ battery, a $6\\,\\Omega$ resistor, a $3\\,\\Omega$ resistor, and a $4\\,\\mu\\text{F}$ capacitor. At the instant switch is closed ($t=0^+$), the current drawn from the battery is $I_1$. At steady state ($t\\to\\infty$), current is $I_2$. Find $I_1/I_2$:",
+        hint: "At $t=0^+$, capacitor is SHORT ($R_C = 0$). At $t\\to\\infty$, capacitor is OPEN ($I_C = 0$).",
+        sol: "<b>Step 1:</b> At $t=0^+$, capacitor offers zero resistance (wire). The $3\\,\\Omega$ resistor is parallel to short or part of circuit: $I_1 = \\frac{12}{6} = 2.0\\,\\text{A}$.<br><b>Step 2:</b> At $t\\to\\infty$, capacitor is fully charged, blocking its branch completely: $I_2 = \\frac{12}{6 + 3} = \\frac{12}{9} = 1.33\\,\\text{A}$.<br><b>Step 3:</b> $I_1/I_2 = 2.0 / (4/3) = \\mathbf{1.5}$."
+      },
+      {
+        id: 7,
+        cat: "plates",
+        year: "NEET 2017",
+        topic: "Attraction Force Between Capacitor Plates",
+        q: "A parallel plate air capacitor has a plate area of $100\\,\\text{cm}^2$ and separation $1\\,\\text{mm}$. It is charged to $100\\,\\text{V}$. The electrostatic force of attraction between the two plates is:",
+        hint: "$F = \\frac{1}{2} \\frac{\\varepsilon_0 A V^2}{d^2} = \\frac{1}{2} C V^2 / d$.",
+        sol: "<b>Step 1:</b> $C = \\frac{\\varepsilon_0 A}{d} = \\frac{(8.85 \\times 10^{-12}) (100 \\times 10^{-4})}{1 \\times 10^{-3}} = 88.5\\,\\text{pF}$.<br><b>Step 2:</b> $F = \\frac{1}{2} \\frac{C V^2}{d} = \\frac{1}{2} \\frac{(88.5 \\times 10^{-12}) (100)^2}{1 \\times 10^{-3}} = \\mathbf{4.425 \\times 10^{-4}\\,\\text{N}}$."
+      },
+      {
+        id: 8,
+        cat: "rc",
+        year: "NEET 2016",
+        topic: "Time Constant & Heat Loss",
+        q: "An uncharged capacitor of capacitance $C$ is fully charged through a resistance $R$ by a battery of EMF $E$. The ratio of energy stored in the capacitor to the total energy delivered by the battery is:",
+        hint: "Energy delivered by battery = $Q E = C E^2$. Energy in capacitor = $\\frac{1}{2} C E^2$.",
+        sol: "<b>Step 1:</b> Total charge supplied by battery = $Q = C E$.<br><b>Step 2:</b> Work done by battery $W_{\\text{bat}} = Q E = C E^2$.<br><b>Step 3:</b> Stored in capacitor = $U_C = \\frac{1}{2} C E^2$.<br><b>Step 4:</b> Ratio = $\\frac{\\frac{1}{2} C E^2}{C E^2} = \\mathbf{1:2}$ (Exactly 50%!)."
+      }
+    ];
+
+    function renderPYQList(filter = 'all') {
+      const container = document.getElementById('pyq-list-container');
+      const filtered = filter === 'all' ? pyqDatabase : pyqDatabase.filter(item => item.cat === filter);
+      
+      let html = '';
+      filtered.forEach((p) => {
+        html += `
+          <div class="pyq-item-card">
+            <div class="pyq-badge-row">
+              <span class="pyq-tag">${p.year}</span>
+              <span class="pyq-topic">${p.topic}</span>
+            </div>
+            <div class="pyq-qtext">${p.q}</div>
+            <div>
+              <button class="pyq-accordion-btn" onclick="toggleSolution(${p.id})">💡 Step-by-Step Solution</button>
+              <button class="pyq-accordion-btn" style="color:var(--gold);" onclick="jumpToModule(${getModForCategory(p.cat)})">Visualise in 3D ↗</button>
+            </div>
+            <div class="pyq-solution-body" id="sol-${p.id}">
+              <div style="font-size:12px;color:var(--text-dim);margin-bottom:6px;"><b>Formula Hint:</b> ${p.hint}</div>
+              ${p.sol}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+    }
+
+    function getModForCategory(cat) {
+      if (cat === 'plates') return 1;
+      if (cat === 'circuits') return 2;
+      if (cat === 'dielectric') return 4;
+      if (cat === 'rc') return 5;
+      return 0;
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById('sol-' + id);
+      el.classList.toggle('open');
+    }
+
+    function filterPYQ(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPYQList(cat);
+    }
+
+    /* =========================================================
+       9. TAB 3: EXAM DRILL (8 MCQS & SCORE TRACKER)
+    ========================================================= */
+    const quizData = [
+      {
+        q: "Q1. A parallel plate capacitor is connected to a battery. A dielectric slab is inserted to fill the space. What happens to Potential V and Stored Energy U?",
+        opts: ["V constant, U decreases", "V constant, U increases", "V decreases, U constant", "Both V and U decrease"],
+        ans: 1,
+        exp: "Battery connected means V remains FIXED. Capacitance increases $C = K C_0$. Thus $U = \\frac{1}{2} C V^2$ increases by factor $K$!"
+      },
+      {
+        q: "Q2. Two identical capacitors are connected in series and then in parallel. The ratio of equivalent capacitances $C_{\\text{series}} : C_{\\text{parallel}}$ is:",
+        opts: ["1 : 2", "2 : 1", "1 : 4", "4 : 1"],
+        ans: 2,
+        exp: "$C_{\\text{series}} = C/2$. $C_{\\text{parallel}} = 2C$. Ratio = $(C/2) / (2C) = 1/4$."
+      },
+      {
+        q: "Q3. Assertion (A): If the distance between capacitor plates is doubled with battery disconnected, the stored energy doubles.\nReason (R): Electrostatic energy density is directly proportional to plate separation.",
+        opts: ["Both A & R true, R is correct explanation", "Both A & R true, R is NOT correct explanation", "A is true but R is false", "A is false"],
+        ans: 2,
+        exp: "With battery disconnected, $Q$ is constant: $U = \\frac{Q^2}{2C} = \\frac{Q^2 d}{2 \\varepsilon_0 A}$. When $d$ doubles, $U$ doubles! Reason is false because energy density $u = \\frac{1}{2}\\varepsilon_0 E^2$ depends only on $E$, which remains unchanged!"
+      },
+      {
+        q: "Q4. An isolated metallic sphere of radius $R = 9\\,\\text{cm}$ has capacitance:",
+        opts: ["$1\\,\\text{pF}$", "$10\\,\\text{pF}$", "$1\\,\\mu\\text{F}$", "$10\\,\\mu\\text{F}$"],
+        ans: 1,
+        exp: "$C = 4\\pi\\varepsilon_0 R = \\frac{0.09}{9 \\times 10^9} = 10^{-11}\\,\\text{F} = 10\\,\\text{pF}$."
+      },
+      {
+        q: "Q5. During charging of an RC circuit, what fraction of maximum charge is acquired at $t = \\tau = RC$?",
+        opts: ["50%", "63.2%", "70.7%", "86.5%"],
+        ans: 1,
+        exp: "$q = Q_0(1 - e^{-1}) = Q_0(1 - 0.368) = 0.632\\, Q_0$."
+      },
+      {
+        q: "Q6. Two capacitors $C_1 = 4\\,\\mu\\text{F}$ and $C_2 = 6\\,\\mu\\text{F}$ charged to $100\\,\\text{V}$ and $50\\,\\text{V}$ are connected in parallel with like plates together. Heat loss is:",
+        opts: ["$1.5\\,\\text{mJ}$", "$3.0\\,\\text{mJ}$", "$6.0\\,\\text{mJ}$", "$12.0\\,\\text{mJ}$"],
+        ans: 1,
+        exp: "$\\Delta H = \\frac{1}{2} \\frac{C_1 C_2}{C_1 + C_2} (V_1 - V_2)^2 = \\frac{1}{2} \\left(\\frac{24}{10} \\times 10^{-6}\\right) (50)^2 = 3.0 \\times 10^{-3}\\,\\text{J} = 3.0\\,\\text{mJ}$."
+      },
+      {
+        q: "Q7. A dielectric slab ($K=3$) of thickness $t = d/2$ is inserted into a capacitor of separation $d$. New capacitance is:",
+        opts: ["$1.2\\, C_0$", "$1.5\\, C_0$", "$1.8\\, C_0$", "$2.0\\, C_0$"],
+        ans: 1,
+        exp: "$C = \\frac{\\varepsilon_0 A}{d - t + t/K} = \\frac{\\varepsilon_0 A}{d - d/2 + d/6} = \\frac{\\varepsilon_0 A}{(2/3)d} = 1.5\\, C_0$."
+      },
+      {
+        q: "Q8. In a steady-state DC circuit containing a capacitor, the current through the capacitor branch is:",
+        opts: ["Maximum", "Continuously oscillating", "Zero", "Dependent on EMF only"],
+        ans: 2,
+        exp: "At steady state ($t \\to \\infty$), capacitor is fully charged ($V_C = V_{\\text{source}}$), offering infinite reactance ($X_C = \\infty$ for DC). Hence branch current is ZERO."
+      }
+    ];
+
+    let userScore = 0;
+    const answeredMap = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list-container');
+      let html = '';
+      quizData.forEach((item, qIdx) => {
+        html += `
+          <div class="quiz-card">
+            <div style="font-weight:600;font-size:14px;color:#f1f5f9;margin-bottom:8px;">${item.q}</div>
+            <div class="quiz-opt-grid">
+              ${item.opts.map((opt, oIdx) => `
+                <button class="opt-btn" id="opt-${qIdx}-${oIdx}" onclick="handleAnswer(${qIdx}, ${oIdx})">${opt}</button>
+              `).join('')}
+            </div>
+            <div class="quiz-explanation" id="exp-${qIdx}">
+              <b>NEET Key:</b> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+    }
+
+    function handleAnswer(qIdx, oIdx) {
+      if (answeredMap[qIdx] !== undefined) return;
+      answeredMap[qIdx] = oIdx;
+
+      const item = quizData[qIdx];
+      const selectedBtn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+      const correctBtn = document.getElementById(`opt-${qIdx}-${item.ans}`);
+      const expDiv = document.getElementById(`exp-${qIdx}`);
+
+      // Lock buttons
+      for (let i = 0; i < item.opts.length; i++) {
+        document.getElementById(`opt-${qIdx}-${i}`).classList.add('locked');
+      }
+
+      if (oIdx === item.ans) {
+        selectedBtn.classList.add('correct');
+        userScore++;
+        document.getElementById('quiz-score-count').textContent = userScore;
+      } else {
+        selectedBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+      }
+
+      expDiv.classList.add('open');
+      if (window.renderMathInElement) {
+        renderMathInElement(expDiv, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+    }
+
+    /* =========================================================
+       10. APP TABS & MODALS
+    ========================================================= */
+    function switchMainTab(tabId, btn) {
+      document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+
+      if (tabId === 'tab-sim') {
+        setTimeout(onWindowResize, 50);
+      }
+    }
+
+    function openAllNotesModal() {
+      const modal = document.getElementById('all-notes-modal');
+      const body = document.getElementById('all-notes-body-text');
+      let combined = '';
+      notesData.forEach(n => {
+        combined += `<h3 style="font-family:var(--font-serif);color:var(--magenta);font-size:19px;margin:16px 0 6px;">${n.title}</h3>${n.content}<hr style="border:0;border-top:1px dashed #cbd5e1;margin:14px 0;">`;
+      });
+      body.innerHTML = combined;
+      modal.style.display = 'block';
+      if (window.renderMathInElement) {
+        renderMathInElement(body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+    }
+
+    function closeAllNotesModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close')) return;
+      document.getElementById('all-notes-modal').style.display = 'none';
+    }
+
+    function copyShareLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        const btn = event.target;
+        const oldText = btn.textContent;
+        btn.textContent = '✓ Copied Link!';
+        setTimeout(() => { btn.textContent = oldText; }, 1800);
+      }
+    }
+
+    /* 1-Click 1080x1350 Formula Cheat Sheet Generator */
+    function downloadCheatSheet() {
+      const cvs = document.getElementById('export-canvas');
+      const ctx = cvs.getContext('2d');
+
+      // Background obsidian
+      ctx.fillStyle = '#09070c';
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Gold top border
+      ctx.fillStyle = '#e2a93b';
+      ctx.fillRect(0, 0, 1080, 16);
+
+      // Header
+      ctx.font = 'bold 44px "Cormorant Garamond", serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('A STEM LOUNGE · NEET PHYSICS CHEAT SHEET', 50, 80);
+
+      ctx.font = 'bold 30px "Inter", sans-serif';
+      ctx.fillStyle = '#e2a93b';
+      ctx.fillText('CAPACITANCE & DIELECTRICS — FORMULA MATRIX', 50, 130);
+
+      ctx.font = '20px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('Faculty Signature: Prateek Sir  |  astemlounge.com/study-check', 50, 170);
+
+      // Formulas blocks
+      const items = [
+        { t: "1. Isolated Spherical Conductor", f: "C = 4πε₀ R  |  For Earth (R=6400 km): C ≈ 711 μF" },
+        { t: "2. Parallel Plate Capacitor", f: "C₀ = ε₀ A / d  |  Force F = Q² / (2 ε₀ A) = 1/2 C V² / d" },
+        { t: "3. Combinations", f: "Series: 1/C_eq = Σ(1/Cᵢ) (Q same)  |  Parallel: C_eq = ΣCᵢ (V same)" },
+        { t: "4. Stored Energy & Density", f: "U = 1/2 C V² = Q² / (2C)  |  Energy density u = 1/2 ε₀ E²" },
+        { t: "5. Charge Sharing Loss", f: "V_com = (C₁V₁ + C₂V₂) / (C₁+C₂)  |  ΔH = 1/2 [C₁C₂/(C₁+C₂)](V₁ - V₂)²" },
+        { t: "6. Dielectric Slab Insertion", f: "Bat Connected: V const, Q ↑ by K, U ↑ by K  |  Isolated: Q const, V ↓ by 1/K, U ↓ by 1/K" },
+        { t: "7. Lateral Attractive Force", f: "F = 1/2 (ε₀ b V² / d) (K - 1)  (Sucks dielectric into plates)" },
+        { t: "8. RC Transient Circuit", f: "Charging: q(t) = Q₀(1 - e^-t/RC)  |  Discharging: q(t) = Q₀ e^-t/RC  |  τ = RC" }
+      ];
+
+      items.forEach((item, i) => {
+        const y = 240 + i * 130;
+        ctx.fillStyle = '#161122';
+        ctx.strokeStyle = '#2d2242';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(50, y, 980, 105, 12) : ctx.rect(50, y, 980, 105);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = 'bold 24px "Inter", sans-serif';
+        ctx.fillStyle = '#c2185b';
+        ctx.fillText(item.t, 75, y + 40);
+
+        ctx.font = '600 22px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#4ade80';
+        ctx.fillText(item.f, 75, y + 80);
+      });
+
+      // Footer
+      ctx.fillStyle = '#100c18';
+      ctx.fillRect(0, 1280, 1080, 70);
+      ctx.font = 'italic 20px "Dancing Script", cursive';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('"Master the boundary condition, and NEET is yours." ~ Prateek Sir', 280, 1325);
+
+      const link = document.createElement('a');
+      link.download = 'NEET-Capacitance-CheatSheet-PrateekSir.png';
+      link.href = cvs.toDataURL('image/png');
+      link.click();
+    }
+
+    /* =========================================================
+       11. BOOTSTRAP INITIALIZATION
+    ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThreeEngine();
+      loadModule(0);
+      renderPYQList('all');
+      renderQuiz();
+
+      // Module navigation click events
+      document.querySelectorAll('.asl-mod-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-mod-index'), 10);
+          loadModule(idx);
+        });
+      });
+    });
+  </script>
+<script id="asl-math-guard-v2">(function(){  function fixOverflowGrids(){    if (!document.body) return;    var vw = window.innerWidth || document.documentElement.clientWidth;    var nodes = document.querySelectorAll("main, section, div");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      var cs = window.getComputedStyle(el);      if (cs.display === "grid" && cs.gridTemplateColumns && cs.gridTemplateColumns.split(" ").length === 2) {        el.style.maxWidth = "100%";        if (vw > 1024) {          var sideW = Math.min(370, Math.max(300, Math.floor(vw * 0.30)));          el.style.gridTemplateColumns = "minmax(0, 1fr) " + sideW + "px";          el.style.alignItems = "start";          if (el.children && el.children[0]) { el.children[0].style.position = "sticky"; el.children[0].style.top = "10px"; }        } else {          el.style.gridTemplateColumns = "minmax(0, 1fr)";          if (el.children && el.children[0]) { el.children[0].style.position = "static"; }        }      }      if (cs.display === "flex" && el.scrollWidth > el.clientWidth + 4 && el.querySelectorAll("button").length >= 4) {        el.style.flexWrap = "wrap";        el.style.maxWidth = "100%";      }    }  }  var running = false;  function sweepMath(){    if (running || !document.body) return;    if (!window.renderMathInElement) return;    running = true;    try {      window.renderMathInElement(document.body, {        delimiters: [          { left: "$", right: "$", display: true },          { left: "$", right: "$", display: false },          { left: "\\(", right: "\\)", display: false },          { left: "\\[", right: "\\]", display: true }        ],        ignoredTags: ["script","noscript","style","textarea","pre","code"],        throwOnError: false      });    } catch(e) {}    running = false;  }  function runAll(){ fixOverflowGrids(); sweepMath(); }  window.addEventListener("DOMContentLoaded", runAll);  window.addEventListener("load", function(){ setTimeout(runAll, 200); setTimeout(sweepMath, 800); });  window.addEventListener("resize", fixOverflowGrids);  var t = null;  var obs = new MutationObserver(function(){    if (running) return;    clearTimeout(t);    t = setTimeout(sweepMath, 150);  });  window.addEventListener("DOMContentLoaded", function(){    if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });  });})();</script></body>
+</html>
