@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fluid Mechanics &amp; Elasticity · IIT-JEE Master Capsule | A Stem Lounge</title>
+  
+  <!-- CDNs: Fonts, Three.js r128, KaTeX -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070c;
+      --panel-dark: #130f18;
+      --card-border: rgba(226, 169, 59, 0.22);
+      --gold: #e2a93b;
+      --crimson: #9b1d2c;
+      --magenta: #c2185b;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-hand: 'Patrick Hand', cursive;
+      --font-sign: 'Dancing Script', cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0812; }
+    ::-webkit-scrollbar-thumb { background: #261f36; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* Official Pure-Black Header */
+    header.asl-header {
+      background: #000000;
+      border-bottom: 1px solid rgba(226, 169, 59, 0.25);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      width: 100%;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-branding {
+      display: flex;
+      flex-direction: column;
+    }
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-title span.badge-track {
+      background: linear-gradient(135deg, var(--crimson), #c2185b);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--gold);
+      font-family: var(--font-hand);
+      letter-spacing: 0.4px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-study-check {
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #000;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-study-check:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(226,169,59,0.4);
+    }
+
+    /* Main Container */
+    .capsule-container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    /* Top Navigation Tabs */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .tab-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-pill {
+      background: #191424;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-pill.active {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #0b0812;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(226, 169, 59, 0.35);
+    }
+    .export-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-mini {
+      background: #201a2e;
+      border: 1px solid rgba(226, 169, 59, 0.4);
+      color: var(--gold);
+      font-size: 11.5px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+    }
+    .btn-mini:hover { background: var(--gold); color: #000; }
+
+    /* Module Selector Pills (Horizontal Scroll) */
+    .module-selector {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: thin;
+      margin-bottom: 10px;
+    }
+    .module-chip {
+      background: #130f1d;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .module-chip:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .module-chip.active {
+      background: #231b34;
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+    .module-chip .chip-num {
+      background: rgba(255,255,255,0.1);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .module-chip.active .chip-num {
+      background: var(--cyan);
+      color: #0b0812;
+    }
+
+    /* 2-Column Responsive Layout */
+    .stage-layout {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* 3D Visualiser Column */
+    .visualizer-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* 3D Camera & Viewport Toolbar (Outside/Above Canvas) */
+    .viewport-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #151022;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .camera-btns {
+      display: flex;
+      gap: 5px;
+    }
+    .cam-btn {
+      background: #201833;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: 0.15s;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      background: var(--cyan);
+      color: #09070c;
+      border-color: var(--cyan);
+    }
+    .stage-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseDot 1.4s infinite alternate;
+    }
+    @keyframes pulseDot {
+      0% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 8px #22c55e; }
+    }
+
+    /* 3D Viewport Box */
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 480px;
+      height: 52vh;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 169, 59, 0.28);
+      background: radial-gradient(circle at center, #1c142e 0%, #0c0816 100%);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      touch-action: none;
+    }
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 3D Overlay Badges (Edge Anchored) */
+    .canvas-overlay-title {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .canvas-overlay-title h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .canvas-overlay-title p {
+      font-size: 11px;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+    .canvas-overlay-legend {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: rgba(15, 12, 24, 0.75);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: #cbd5e1;
+      pointer-events: none;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    /* MANDATORY ULTRA-COMPACT LIVE PARAMETER PILL STRIP (Total height <= 42px) */
+    .live-params-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      background: #140e21;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 4px 8px;
+      height: 40px;
+      width: 100%;
+      overflow-x: auto;
+    }
+    .param-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      white-space: nowrap;
+      padding: 2px 8px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .param-pill .lbl { color: #94a3b8; }
+    .param-pill .val { color: var(--gold); font-weight: 700; }
+    .param-pill .val.highlight { color: var(--cyan); }
+    .param-pill .val.alert { color: #f43f5e; }
+
+    /* Companion 2D Graph Canvas */
+    .companion-graph-box {
+      background: #130f1e;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 8px 10px;
+      position: relative;
+    }
+    .graph-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .graph-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    #companionGraph {
+      width: 100%;
+      height: 160px;
+      display: block;
+      background: #090710;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Sidebar Column (Controls, Notes, Voice, Share) */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* CARD #1: Interactive 3D Lab Controls */
+    .controls-card {
+      background: #140f21;
+      border: 1px solid rgba(226, 169, 59, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .controls-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 6px;
+    }
+    .controls-title span.ctrl-icon {
+      color: var(--gold);
+    }
+    .control-row {
+      margin-bottom: 10px;
+    }
+    .control-row:last-child { margin-bottom: 0; }
+    .ctrl-label-wrap {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+    .ctrl-name { color: #cbd5e1; font-weight: 500; }
+    .ctrl-val { font-family: var(--font-mono); color: var(--gold); font-weight: 600; }
+    
+    .ctrl-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #28203c;
+      outline: none;
+      cursor: pointer;
+    }
+    .ctrl-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(226,169,59,0.8);
+      border: 2px solid #000;
+    }
+    .ctrl-btn-group {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .ctrl-btn {
+      flex: 1;
+      min-height: 40px;
+      background: #201833;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .ctrl-btn:hover { background: #2f234c; color: #fff; }
+    .ctrl-btn.active {
+      background: linear-gradient(135deg, var(--gold), #ca8a04);
+      color: #0b0812;
+      border-color: var(--gold);
+    }
+
+    /* CARD #2: Clean White-Paper Notes (MANDATORY EXACT STYLE) */
+    .white-paper-notes {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--magenta);
+      border-radius: 8px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed #f1f5f9;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .notes-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notes-h1 {
+      font-family: var(--font-hand);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--magenta);
+      line-height: 1.2;
+    }
+    .notes-meta {
+      font-size: 11px;
+      color: #64748b;
+      font-family: var(--font-mono);
+    }
+    .notes-btn-row {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-note-action {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      color: #334155;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-note-action:hover { background: #f1f5f9; color: #000; }
+
+    /* Sharp Readability Notes Styling */
+    .notes-body h2 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--magenta);
+      margin: 12px 0 6px;
+      font-weight: 700;
+      border-bottom: 1px solid #fee2e2;
+      padding-bottom: 2px;
+    }
+    .notes-body p {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+    .notes-body ul {
+      margin-left: 20px;
+      margin-bottom: 10px;
+    }
+    .notes-body li {
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+    .key-term {
+      color: #0284c7;
+      font-weight: 700;
+    }
+    .definition-box {
+      background: #f0fdf4;
+      border-left: 3px solid #15803d;
+      padding: 6px 10px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      color: #14532d;
+      border-radius: 0 4px 4px 0;
+    }
+    .imp-formula-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      box-shadow: 0 2px 6px rgba(226,169,59,0.08);
+    }
+    .formula-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #b45309;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .formula-math {
+      font-size: 15px;
+      color: #0f172a;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .exam-tip-box {
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #9a3412;
+      line-height: 1.5;
+    }
+    .exam-tip-box strong {
+      color: #c2410c;
+    }
+    .hinglish-alert {
+      background: #faf5ff;
+      border-left: 3px solid #9333ea;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: #581c87;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .signature-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 6px;
+    }
+    .prateek-sign {
+      font-family: var(--font-sign);
+      font-size: 22px;
+      color: var(--crimson);
+    }
+
+    /* CARD #3: Prateek Sir Voice Guide Card */
+    .voice-guide-card {
+      background: #140f21;
+      border: 1px solid rgba(226, 169, 59, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .voice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .voice-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-voice {
+      background: linear-gradient(135deg, var(--gold), #ca8a04);
+      color: #0b0812;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s;
+    }
+    .btn-voice:hover { transform: scale(1.03); }
+    .voice-progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #2a203f;
+      border-radius: 2px;
+      margin: 8px 0 6px;
+      overflow: hidden;
+    }
+    .voice-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .voice-script-box {
+      background: #1a142c;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      font-style: italic;
+      margin-top: 6px;
+      border-left: 2px solid var(--gold);
+      display: none;
+    }
+    .voice-script-box.visible { display: block; }
+    .voice-footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+    .voice-footer-links a, .voice-footer-links span {
+      color: var(--cyan);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* CARD #4: A Stem Lounge Quote & Share Card */
+    .share-card {
+      background: linear-gradient(145deg, #181128, #110c1c);
+      border: 1px solid rgba(226, 169, 59, 0.3);
+      border-radius: 10px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-content {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: #f1f5f9;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .share-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-share {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-share.wa { background: #25D366; color: #000; }
+    .btn-share.copy { background: #221c33; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-share:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* TABS CONTENT PANELS */
+    .tab-view-content {
+      display: none;
+    }
+    .tab-view-content.active {
+      display: block;
+    }
+
+    /* PYQ NUMERICALS LAB & EXAM TAB STYLES */
+    .pyq-container {
+      background: #120e1e;
+      border: 1px solid rgba(226, 169, 59, 0.25);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .pyq-filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .pyq-filter-btn {
+      background: #1d162e;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 11.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pyq-filter-btn.active {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+    }
+    .pyq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .pyq-card {
+      background: #171126;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .pyq-card:hover {
+      border-color: var(--gold);
+    }
+    .pyq-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pyq-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(226,169,59,0.15);
+      color: var(--gold);
+      font-family: var(--font-mono);
+    }
+    .pyq-topic {
+      font-size: 11px;
+      color: var(--cyan);
+    }
+    .pyq-qtext {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .pyq-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .btn-pyq-action {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #231b38;
+      color: #f1f5f9;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-pyq-action:hover { background: #2f254c; }
+    .btn-pyq-action.jump {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: transparent;
+      color: #fff;
+    }
+    .pyq-solution-box {
+      margin-top: 10px;
+      background: #0f0b18;
+      border-left: 3px solid var(--emerald);
+      padding: 8px 10px;
+      border-radius: 0 4px 4px 0;
+      font-size: 12.5px;
+      display: none;
+      line-height: 1.5;
+    }
+    .pyq-solution-box.open { display: block; }
+
+    /* EXAM & QUIZ TAB */
+    .quiz-card {
+      background: #171126;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-options {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quiz-opt {
+      padding: 8px 12px;
+      background: #201833;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .quiz-opt:hover { background: #2c2146; }
+    .quiz-opt.correct { background: #14532d; border-color: #22c55e; color: #fff; }
+    .quiz-opt.wrong { background: #7f1d1d; border-color: #ef4444; color: #fff; }
+
+    /* MODAL FOR "ALL NOTES" */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .notes-modal-content {
+      background: #ffffff;
+      color: #1e293b;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 8px;
+      border-left: 6px solid var(--magenta);
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* TOAST ALERT */
+    .toast-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--gold);
+      color: #0b0812;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      z-index: 10001;
+      transition: transform 0.25s ease-out;
+      pointer-events: none;
+    }
+    .toast-pill.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      header, .top-nav, .module-selector, .visualizer-column, .voice-guide-card, .share-card, .btn-study-check {
+        display: none !important;
+      }
+      .stage-layout { display: block !important; }
+      .white-paper-notes {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+
+    /* MOBILE-FIRST RESPONSIVE MEDIA QUERIES (<= 900px) */
+    @media (max-width: 900px) {
+      .capsule-container { padding: 8px 8px 30px; }
+      .stage-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .canvas-wrapper {
+        min-height: 360px;
+        height: 52vh;
+      }
+      .sidebar-column {
+        order: 2;
+      }
+      .visualizer-column {
+        order: 1;
+      }
+      .pyq-grid {
+        grid-template-columns: 1fr;
+      }
+      header.asl-header {
+        padding: 8px 12px;
+      }
+      .header-title {
+        font-size: 13.5px;
+      }
+    }
+  </style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><style id="asl-layout-guard">*, *::before, *::after { box-sizing: border-box !important; }html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin-left: 0 !important; margin-right: 0 !important; }header, main, section, aside, #sidebar, .sidebar, #hw-notes-card, .card, .side-card { min-width: 0 !important; max-width: 100% !important; }#hw-notes-card, .hw-body, .hw-tip-box, .hw-imp-box { overflow-wrap: break-word !important; word-wrap: break-word !important; }header img { max-height: 40px !important; width: auto !important; max-width: 65vw !important; object-fit: contain !important; }@media (max-width: 960px) { main, .lab-grid, .main-grid, .container, .layout { grid-template-columns: minmax(0, 1fr) !important; } }</style></head>
+<body>
+
+  <!-- Official Pure-Black Header -->
+  <header class="asl-header">
+    <div class="header-left">
+      <!-- Transparent official wordmark on pure black -->
+      <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;">
+        <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory" style="height:36px;width:auto;display:block;background:#000000;" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'180\' height=\'36\' viewBox=\'0 0 180 36\'><text x=\'0\' y=\'24\' fill=\'%23e2a93b\' font-family=\'sans-serif\' font-weight=\'bold\' font-size=\'16\'>A STEM LOUNGE</text></svg>';">
+      </a>
+      <div class="header-branding">
+        <div class="header-title">
+          Fluid Mechanics &amp; Elasticity
+          <span class="badge-track">IIT-JEE ADV</span>
+        </div>
+        <div class="header-subtitle">By Prateek Sir · Master Interactive Capsule</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" class="btn-study-check">
+        <span>Study Check</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Capsule Main Wrapper -->
+  <main class="capsule-container">
+    
+    <!-- Top Nav View Tabs -->
+    <div class="top-nav">
+      <div class="tab-pills">
+        <button class="tab-pill active" onclick="switchNavTab('stage')">&#9658; 3D Interactive Lab</button>
+        <button class="tab-pill" onclick="switchNavTab('pyq')">&#9881; PYQ Numericals Lab (8)</button>
+        <button class="tab-pill" onclick="switchNavTab('exam')">&#10004; Exam Drill &amp; Checklist (8)</button>
+      </div>
+      <div class="export-btns">
+        <button class="btn-mini" onclick="downloadCheatSheetPNG()">&#128247; 1080p Cheat Sheet</button>
+        <button class="btn-mini" onclick="window.print()">&#128438; Print Notes</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: 3D INTERACTIVE LAB -->
+    <section id="tab-stage" class="tab-view-content active">
+      
+      <!-- Module Selector Pills -->
+      <div class="module-selector" id="modulePillList">
+        <div class="module-chip active" onclick="loadModule(0)">
+          <span class="chip-num">01</span> Pascal &amp; Hydrostatic Manometer
+        </div>
+        <div class="module-chip" onclick="loadModule(1)">
+          <span class="chip-num">02</span> Buoyancy &amp; Metacentric Floatation
+        </div>
+        <div class="module-chip" onclick="loadModule(2)">
+          <span class="chip-num">03</span> Surface Tension &amp; Capillary Rise
+        </div>
+        <div class="module-chip" onclick="loadModule(3)">
+          <span class="chip-num">04</span> Stokes Viscosity &amp; Terminal Velocity
+        </div>
+        <div class="module-chip" onclick="loadModule(4)">
+          <span class="chip-num">05</span> Elasticity, Stress-Strain &amp; Moduli
+        </div>
+        <div class="module-chip" onclick="loadModule(5)">
+          <span class="chip-num">06</span> Continuity &amp; Venturimeter Flow
+        </div>
+        <div class="module-chip" onclick="loadModule(6)">
+          <span class="chip-num">07</span> Torricelli Efflux &amp; Tank Dynamics
+        </div>
+      </div>
+
+      <!-- 2-Column Responsive Layout -->
+      <div class="stage-layout">
+        
+        <!-- Left: Visualizer Column -->
+        <div class="visualizer-column">
+          
+          <!-- Viewport Toolbar (Outside Canvas) -->
+          <div class="viewport-toolbar">
+            <div class="camera-btns">
+              <button class="cam-btn active" id="camIso" onclick="setCameraView('iso')">3D Iso</button>
+              <button class="cam-btn" id="camFront" onclick="setCameraView('front')">Front</button>
+              <button class="cam-btn" id="camTop" onclick="setCameraView('top')">Top</button>
+              <button class="cam-btn" onclick="resetCameraView()">Reset</button>
+              <button class="cam-btn" id="btnToggleAnim" onclick="togglePlayPause()">&#10074;&#10074; Pause</button>
+            </div>
+            <div class="stage-badge">
+              <div class="live-dot"></div>
+              <span id="activeModuleBadge">MODULE 01 · HYDROSTATICS</span>
+            </div>
+          </div>
+
+          <!-- 3D Canvas Box -->
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="three-canvas"></canvas>
+            
+            <div class="canvas-overlay-title">
+              <h2 id="overlayModTitle">Pascal's Law &amp; Hydrostatic Pressure Gradient</h2>
+              <p id="overlayModSub">Vector field: dP/dz = -&rho;g | Incline: tan &theta; = a/g</p>
+            </div>
+
+            <div class="canvas-overlay-legend" id="overlayLegend">
+              <span>&#9632; Blue: Liquid (&rho;)</span>
+              <span>&#9632; Amber: Force / Pressure</span>
+              <span>&#9632; Green: Motion / Velocity</span>
+            </div>
+          </div>
+
+          <!-- ULTRA-COMPACT LIVE PARAMETER PILL STRIP (Height <= 42px) -->
+          <div class="live-params-strip" id="liveParamsStrip">
+            <div class="param-pill">
+              <span class="lbl">Gauge &Delta;P:</span>
+              <span class="val" id="pillP1">19.6 kPa</span>
+            </div>
+            <div class="param-pill">
+              <span class="lbl">Depth / Level:</span>
+              <span class="val highlight" id="pillP2">2.00 m</span>
+            </div>
+            <div class="param-pill">
+              <span class="lbl">Net Force / Ratio:</span>
+              <span class="val" id="pillP3">F2/F1 = 4.0</span>
+            </div>
+            <div class="param-pill">
+              <span class="lbl">Acc. / Angle:</span>
+              <span class="val alert" id="pillP4">&theta; = 11.5&deg;</span>
+            </div>
+          </div>
+
+          <!-- Companion 2D Canvas Graph -->
+          <div class="companion-graph-box">
+            <div class="graph-header">
+              <span class="graph-title" id="graphTitleLabel">Live Synced Pressure vs Depth Profile (P = P0 + &rho;gh)</span>
+              <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">Real-Time Computed</span>
+            </div>
+            <canvas id="companionGraph" width="800" height="160"></canvas>
+          </div>
+
+        </div>
+
+        <!-- Right: Sidebar Column (Controls, Notes, Voice, Share) -->
+        <div class="sidebar-column">
+          
+          <!-- CARD #1: Interactive 3D Lab Controls -->
+          <div class="controls-card" id="controls-card">
+            <div class="controls-title">
+              <span>Dynamic Simulation Controls</span>
+              <span class="ctrl-icon">&#9881;</span>
+            </div>
+            <div id="dynamicSlidersContainer">
+              <!-- Sliders injected dynamically depending on module -->
+            </div>
+          </div>
+
+          <!-- CARD #2: Clean White-Paper Notes (MANDATORY STRICT FORMAT) -->
+          <div class="white-paper-notes" id="hw-notes-card">
+            <div class="notes-header">
+              <div class="notes-title-group">
+                <img src="data:image/png;base64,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" alt="A Stem Lounge Root" style="height:26px;width:auto;" onerror="this.onerror=null;this.style.display='none';">
+                <div>
+                  <div class="notes-h1" id="notesHeaderTitle">Fluid Statics &amp; Pressure Laws</div>
+                  <div class="notes-meta">IIT-JEE Physics Core Classroom Lecture Sheet</div>
+                </div>
+              </div>
+              <div class="notes-btn-row">
+                <button class="btn-note-action" onclick="openAllNotesModal()">&#128214; All Notes</button>
+                <button class="btn-note-action" onclick="window.print()">&#128438; Print</button>
+              </div>
+            </div>
+
+            <!-- Notes Content Body -->
+            <div class="notes-body" id="notesDynamicBody">
+              <!-- Populated via script for the active module -->
+            </div>
+
+            <div class="signature-row">
+              <span class="prateek-sign">~ Prateek Sir</span>
+            </div>
+          </div>
+
+          <!-- CARD #3: Prateek Sir Voice Guide Card -->
+          <div class="voice-guide-card">
+            <div class="voice-header">
+              <div class="voice-title">
+                <span>&#127897;&#65039; Prateek Sir's Classroom Audio Guide</span>
+              </div>
+              <button class="btn-voice" id="btnVoicePlay" onclick="toggleVoicePlayback()">
+                <span id="voicePlayIcon">&#9658;</span> <span id="voicePlayText">Listen (Hinglish)</span>
+              </button>
+            </div>
+            <div class="voice-progress-bar">
+              <div class="voice-progress-fill" id="voiceProgressFill"></div>
+            </div>
+            <div class="voice-footer-links">
+              <span onclick="toggleVoiceScript()">[Toggle Lecture Transcript]</span>
+              <label style="cursor:pointer;color:var(--text-muted);font-size:10px;">
+                Upload Custom Audio
+                <input type="file" id="mp3FileInput" accept="audio/*" style="display:none;" onchange="handleAudioUpload(event)">
+              </label>
+            </div>
+            <div class="voice-script-box" id="voiceScriptBox">
+              "Baccho dhyan se samjho: Fluid statics mein pressure har direction mein symmetrically act karta hai. Jab fluid accelerate hota hai, effective gravity vector g_eff = g - a ki direction mein surface perpendicular ho jaati hai! Kabhi bhi absolute pressure aur gauge pressure confuse mat karna."
+            </div>
+            <audio id="customAudioElem" style="display:none;"></audio>
+          </div>
+
+          <!-- CARD #4: A Stem Lounge Quote & Share Card -->
+          <div class="share-card">
+            <div class="quote-content">
+              &ldquo;Fluid Mechanics doesn't test how much you can memorize; it tests whether you can balance a tiny free-body fluid element in 3 dimensions before the exam clock runs out.&rdquo;
+            </div>
+            <div style="font-size:11.5px;color:var(--gold);margin-bottom:10px;font-family:var(--font-hand);">
+              &mdash; Prateek Sir (A Stem Lounge · Find Your Root)
+            </div>
+            <div class="share-btn-row">
+              <button class="btn-share wa" onclick="shareWhatsApp()">&#128172; Share to WhatsApp</button>
+              <button class="btn-share copy" onclick="copyShareLink()">&#128279; Copy Link</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB 2: PYQ NUMERICALS LAB (8 ADVANCED NUMERICALS) -->
+    <section id="tab-pyq" class="tab-view-content">
+      <div class="pyq-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="font-size:17px;font-weight:700;color:var(--gold);">
+            IIT-JEE Advanced &amp; Main PYQ Master Numericals Lab
+          </h2>
+          <span style="font-size:12px;color:var(--text-muted);">8 Rigorous Traps with 3D Jump</span>
+        </div>
+
+        <div class="pyq-filter-bar">
+          <button class="pyq-filter-btn active" onclick="filterPYQs('all', this)">All Subtopics</button>
+          <button class="pyq-filter-btn" onclick="filterPYQs('statics', this)">Statics &amp; U-Tube</button>
+          <button class="pyq-filter-btn" onclick="filterPYQs('buoyancy', this)">Buoyancy &amp; Floatation</button>
+          <button class="pyq-filter-btn" onclick="filterPYQs('surface', this)">Surface Tension &amp; Drops</button>
+          <button class="pyq-filter-btn" onclick="filterPYQs('viscosity', this)">Viscosity &amp; Stokes</button>
+          <button class="pyq-filter-btn" onclick="filterPYQs('dynamics', this)">Bernoulli &amp; Efflux</button>
+          <button class="pyq-filter-btn" onclick="filterPYQs('elasticity', this)">Elasticity &amp; Moduli</button>
+        </div>
+
+        <div class="pyq-grid" id="pyqGridWrapper">
+          <!-- 8 Injected PYQ Cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXAM DRILL & IMP. CHECKLIST -->
+    <section id="tab-exam" class="tab-view-content">
+      <div class="pyq-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:700;color:var(--gold);">
+              Exam PYQ Drill &amp; Interactive Concept Scorecard
+            </h2>
+            <p style="font-size:12px;color:var(--text-muted);">Test yourself under JEE timed conditions. Instant evaluation &amp; 3D proofs.</p>
+          </div>
+          <div style="background:#201833;border:1px solid var(--gold);padding:6px 14px;border-radius:20px;font-family:var(--font-mono);font-size:13px;color:var(--gold);">
+            Score: <span id="quizScoreDisplay">0</span> / 8
+          </div>
+        </div>
+
+        <div id="quizItemsContainer">
+          <!-- 8 Interactive MCQs -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALL NOTES MODAL DIALOG -->
+  <div class="modal-backdrop" id="allNotesModal">
+    <div class="notes-modal-content">
+      <button class="modal-close-btn" onclick="closeAllNotesModal()">&times; Close</button>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;border-bottom:2px solid var(--magenta);padding-bottom:8px;">
+        <h2 style="font-family:var(--font-serif);color:var(--magenta);font-size:24px;">Fluid Mechanics Complete Master Dossier</h2>
+      </div>
+      <div id="modalAllNotesContent" style="line-height:1.7;color:#1e293b;font-size:14.5px;">
+        <!-- Injected full combined syllabus notes -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-pill" id="aslToast">Notification</div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* =====================================================================
+       GLOBAL STATE & MODULE DEFINITIONS
+       ===================================================================== */
+    let currentModuleIndex = 0;
+    let isPlaying = true;
+    let animFrameId = null;
+
+    // Three.js State
+    let scene, camera, renderer;
+    let currentMeshGroup = null;
+    let isUserInteracting = false;
+    let pointerX = 0, pointerY = 0;
+    let targetRotationX = 0.35, targetRotationY = -0.55;
+    let currentRotationX = 0.35, currentRotationY = -0.55;
+    let cameraDistance = 14;
+
+    // Synced Simulation Parameters
+    const simParams = {
+      // Mod 0: Pascal & Manometer
+      depth: 2.0,           // m
+      density: 1000,        // kg/m^3
+      accelX: 2.0,          // m/s^2 horizontal accel
+      areaRatio: 4.0,       // A2 / A1
+      
+      // Mod 1: Buoyancy & Floatation
+      bodyDensity: 650,     // kg/m^3
+      liquidDensity: 1000,  // kg/m^3
+      blockHeight: 3.0,     // m
+      tiltAngle: 12,        // degrees
+
+      // Mod 2: Surface Tension & Capillarity
+      surfaceTension: 0.073,// N/m
+      tubeRadius: 0.8,      // mm
+      contactAngle: 25,     // degrees
+      bubbleRadius: 1.5,    // mm
+
+      // Mod 3: Viscosity & Terminal Velocity
+      sphereRadius: 2.5,    // mm
+      liquidViscosity: 0.8, // Pa.s
+      sphereDensity: 7800,  // kg/m^3
+      timeVisc: 0.0,
+
+      // Mod 4: Elasticity & Stress-Strain
+      tensileStress: 120,   // MPa
+      youngModulus: 200,    // GPa
+      poissonRatio: 0.30,   // unitless
+      shearForce: 45,       // kN
+
+      // Mod 5: Continuity & Venturi
+      inletArea: 0.08,      // m^2
+      throatArea: 0.02,     // m^2
+      inletVelocity: 1.5,   // m/s
+      manometerDensity: 13600, // kg/m^3 Hg
+
+      // Mod 6: Torricelli & Efflux
+      tankHeight: 6.0,      // m
+      orificeDepth: 2.2,    // m (from top surface)
+      timeEfflux: 0.0
+    };
+
+    /* Module Metadata */
+    const modulesData = [
+      {
+        id: 0,
+        title: "Pascal's Law, Hydrostatic Pressure & Manometers",
+        sub: "Vector: ∇P = ρ(g - a) | U-Tube & Accelerated Tanks",
+        badge: "MODULE 01 · HYDROSTATICS",
+        graphLabel: "Live Pressure vs Depth Profile (P = P₀ + ρgh)",
+        voiceScript: "Baccho dhyan se suno: Hydrostatic pressure scalar hota hai par pressure gradient ∇P ek vector hai jo effective gravity ke opposite act karta hai. Agar container right accelerate karega a se, toh liquid surface tanθ = a/g angle pe tilt hogi aur piche pressure badh jayega!",
+        notesTitle: "Fluid Statics & Pascal's Principle",
+        notesHtml: `
+          <h2>1. Fundamental Hydrostatic Equation</h2>
+          <p>For an incompressible fluid in equilibrium under gravity:</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; IMP FORMULA &middot; HYDROSTATIC GRADIENT</div>
+            <div class="formula-math">$$\\frac{dP}{dz} = -\\rho g \\implies P_2 - P_1 = \\rho g h$$</div>
+          </div>
+          <p>The pressure is independent of the shape or cross-section of the vessel (<strong>Hydrostatic Paradox</strong>).</p>
+          
+          <div class="definition-box">
+            <strong>Pascal's Principle:</strong> Any change in pressure applied to an enclosed, incompressible fluid is transmitted undiminished to every point of the fluid and to the walls of the container:
+            <br>$$\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\implies F_2 = F_1 \\left(\\frac{A_2}{A_1}\\right)$$
+          </div>
+
+          <h2>2. Fluid in Accelerated Frame (Pseudo-force)</h2>
+          <p>When a fluid container accelerates horizontally with acceleration $a_x$:</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; ACCELERATED TANK INCLINE</div>
+            <div class="formula-math">$$\\tan\\theta = \\frac{a_x}{g}, \\quad P(x,z) = P_0 + \\rho(g z - a_x x)$$</div>
+          </div>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; Prateek Sir's Trap Alert:</strong> In rotating tanks with angular velocity $\\omega$, isobaric surfaces become paraboloids: $z = \\frac{\\omega^2 r^2}{2g}$. The pressure increases radially outward as $\\frac{\\partial P}{\\partial r} = \\rho \\omega^2 r$. Never forget this in JEE Advanced!
+          </div>
+
+          <div class="hinglish-alert">
+            <em>Classroom Tip:</em> U-Tube manometer questions mein hamesha "Same liquid at the same horizontal level in connected continuous fluid has EQUAL pressure" laga ke ek single line equation banao!
+          </div>
+        `
+      },
+      {
+        id: 1,
+        title: "Archimedes' Principle & Rotational Stability",
+        sub: "Buoyancy Fb = ρf·Vin·g | Metacenter M vs Center of Gravity G",
+        badge: "MODULE 02 · BUOYANCY & STABILITY",
+        graphLabel: "Restoring Righting Couple & Metacentric Stability Curve",
+        voiceScript: "Archimedes principle me sabse badi galti hoti hai center of buoyancy lene me! Center of buoyancy immersed volume ka centroid hota hai, pure body ka nahi. Agar Metacenter M center of gravity G se upar hai (GM > 0), tabhi floating body stable equilibrium me rahegi!",
+        notesTitle: "Archimedes Principle & Floatation Stability",
+        notesHtml: `
+          <h2>1. Archimedes' Principle & Upthrust</h2>
+          <p>Any body completely or partially submerged experiences an upward buoyant force equal to the weight of fluid displaced:</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; BUOYANT FORCE &amp; FLOATATION CONDITION</div>
+            <div class="formula-math">$$F_B = \\rho_f V_{\\text{sub}} g, \\quad \\frac{V_{\\text{sub}}}{V_{\\text{total}}} = \\frac{\\rho_{\\text{body}}}{\\rho_{\\text{fluid}}}$$</div>
+          </div>
+
+          <h2>2. Rotational Stability of Floating Bodies</h2>
+          <ul>
+            <li><span class="key-term">Center of Gravity (G):</span> Point where total gravitational force of the body acts.</li>
+            <li><span class="key-term">Center of Buoyancy (B):</span> Centroid of the displaced liquid volume.</li>
+            <li><span class="key-term">Metacenter (M):</span> Point of intersection of the vertical line through new buoyancy center $B'$ with the normal axis of symmetry.</li>
+          </ul>
+
+          <div class="definition-box">
+            <strong>Metacentric Height ($GM$):</strong> 
+            $$GM = BM - BG = \\frac{I_{\\text{waterline}}}{V_{\\text{sub}}} - BG$$
+            &bull; $GM > 0$ (M above G): <strong>Stable Equilibrium</strong> (Restoring couple).<br>
+            &bull; $GM = 0$ (M coincides G): <strong>Neutral Equilibrium</strong>.<br>
+            &bull; $GM < 0$ (M below G): <strong>Unstable Equilibrium</strong> (Capsizing couple).
+          </div>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; JEE Traps:</strong> 1) If an ice cube floating in water with an air cavity melts, water level remains <em>unchanged</em>. 2) If an ice cube contains a heavy lead shot and melts, the water level <em>drops</em> because displaced volume changes from $\\frac{M_{lead}}{\\rho_w}$ to $\\frac{M_{lead}}{\\rho_{lead}}$.
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: "Surface Tension, Laplace Excess Pressure & Capillarity",
+        sub: "ΔP = 2T/R (Drop) | ΔP = 4T/R (Bubble) | Jurin's Law h = 2T cosθ/(ρgr)",
+        badge: "MODULE 03 · SURFACE PHENOMENA",
+        graphLabel: "Capillary Height vs Tube Radius (Jurin's Hyperbola)",
+        voiceScript: "Surface tension is surface energy per unit area. Soap bubble ke paas 2 free surfaces hoti hai isliye excess pressure 4T/R hota hai! Jabki liquid drop ya air bubble inside water me sirf 1 free surface hoti hai isliye delta P = 2T/R hota hai. Angle of contact decide karega meniscus concave hai ya convex.",
+        notesTitle: "Surface Tension, Excess Pressure & Capillarity",
+        notesHtml: `
+          <h2>1. Surface Tension & Surface Energy</h2>
+          <p>Surface tension $T = \\frac{F}{L} = \\frac{dW}{dA}$. Work done in blowing a bubble of radius $R$ is:</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; WORK DONE IN FORMING BUBBLE / DROP</div>
+            <div class="formula-math">$$W_{\\text{drop}} = 4\\pi R^2 T, \\quad W_{\\text{soap bubble}} = 8\\pi R^2 T \\quad (2\\text{ free surfaces})$$</div>
+          </div>
+
+          <h2>2. Laplace-Young Excess Pressure</h2>
+          <div class="definition-box">
+            &bull; Liquid drop / Air bubble in liquid: $$\\Delta P = P_{\\text{in}} - P_{\\text{out}} = \\frac{2T}{R}$$
+            &bull; Soap bubble in air (two interfaces): $$\\Delta P = \\frac{4T}{R}$$
+            &bull; Cylindrical liquid jet: $$\\Delta P = \\frac{T}{R}$$
+          </div>
+
+          <h2>3. Jurin's Law of Capillary Rise</h2>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; JURIN'S LAW (EQUILIBRIUM ASCENT)</div>
+            <div class="formula-math">$$h = \\frac{2 T \\cos\\theta}{\\rho g r} = \\frac{2 T}{\\rho g R_m}$$</div>
+          </div>
+          <p>Where $r$ is tube radius, $R_m = \\frac{r}{\\cos\\theta}$ is radius of curvature of meniscus, and $\\theta$ is contact angle.</p>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; Tube of Insufficient Length:</strong> If capillary length $L < h$, liquid does NOT overflow! Instead, the meniscus flattens to a larger radius $R'$ such that $h R = L R'$.
+          </div>
+        `
+      },
+      {
+        id: 3,
+        title: "Viscosity, Stokes' Law & Terminal Velocity",
+        sub: "Fv = 6πηrv | Terminal Speed vt = 2r²(ρ - σ)g / (9η)",
+        badge: "MODULE 04 · VISCOUS DYNAMICS",
+        graphLabel: "Velocity vs Time Trajectory towards Terminal Speed vt",
+        voiceScript: "Jab ek chhota sphere viscous fluid me girta hai, drag force speed ke sath badhti hai: 6 pi eta r v. Jab drag plus upthrust weight ko exactly balance kar deta hai, acceleration zero ho jati hai aur velocity terminal ban jati hai!",
+        notesTitle: "Viscous Drag & Terminal Velocity",
+        notesHtml: `
+          <h2>1. Newton's Law of Viscosity & Velocity Gradient</h2>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; VISCOUS SHEAR STRESS</div>
+            <div class="formula-math">$$F = -\\eta A \\frac{dv}{dz} \\implies \\tau = \\eta \\left|\\frac{dv}{dz}\\right|$$</div>
+          </div>
+
+          <h2>2. Stokes' Law & Terminal Velocity Derivation</h2>
+          <p>For a smooth spherical body of radius $r$ moving at low Reynolds number ($Re < 1$):</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; TERMINAL VELOCITY EQUATION</div>
+            <div class="formula-math">$$6\\pi\\eta r v_t + \\frac{4}{3}\\pi r^3 \\sigma g = \\frac{4}{3}\\pi r^3 \\rho g \\implies v_t = \\frac{2}{9}\\frac{r^2 (\\rho - \\sigma)g}{\\eta}$$</div>
+          </div>
+          <p>Here $\\rho$ is sphere density and $\\sigma$ is surrounding liquid density.</p>
+
+          <h2>3. Transient Motion Differential Equation</h2>
+          <div class="definition-box">
+            $$m \\frac{dv}{dt} = m g_{\\text{eff}} - 6\\pi\\eta r v \\implies v(t) = v_t \\left(1 - e^{-t/\\tau}\\right), \\quad \\tau = \\frac{m}{6\\pi\\eta r}$$
+          </div>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; Terminal Velocity Proportion:</strong> Remember $v_t \\propto r^2$. If 8 identical small droplets coalesce to form 1 large drop, the new radius is $R = 2r$, so the new terminal velocity becomes $v_t' = 4 v_t$!
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "Elasticity, Stress-Strain & Elastic Moduli",
+        sub: "Hooke's Law | Young's Y, Bulk B, Shear η | Poisson's Ratio ν",
+        badge: "MODULE 05 · ELASTICITY & MODULI",
+        graphLabel: "Stress vs Strain Tensile Curve (Elastic to Fracture Limit)",
+        voiceScript: "Elasticity me Hooke's law sirf proportional limit tak strictly valid hota hai. Energy stored per unit volume half into stress into strain hoti hai. Poisson's ratio lateral strain by longitudinal strain hota hai jiska theoretical range minus one se point five tak hota hai!",
+        notesTitle: "Elasticity, Hooke's Law & Elastic Potential Energy",
+        notesHtml: `
+          <h2>1. Stress, Strain & Moduli Definitions</h2>
+          <ul>
+            <li><span class="key-term">Young's Modulus (Y):</span> Normal stress / Longitudinal strain: $Y = \\frac{F/A}{\\Delta L / L}$.</li>
+            <li><span class="key-term">Bulk Modulus (B):</span> Volume stress / Volumetric strain: $B = -V \\frac{\\Delta P}{\\Delta V}$, Compressibility $K = 1/B$.</li>
+            <li><span class="key-term">Shear Modulus (\\(\\eta\\)):</span> Tangential stress / Shear angle: $\\eta = \\frac{F_t / A}{\\theta}$.</li>
+          </ul>
+
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; POISSON'S RATIO &amp; INTERRELATIONS</div>
+            <div class="formula-math">$$\\nu = -\\frac{\\Delta d / d}{\\Delta L / L}, \\quad Y = 3B(1 - 2\\nu) = 2\\eta(1 + \\nu), \\quad -1 \\le \\nu \\le 0.5$$</div>
+          </div>
+
+          <h2>2. Elastic Strain Energy Stored</h2>
+          <div class="definition-box">
+            <strong>Energy Density (per unit volume):</strong>
+            $$u = \\frac{U}{V} = \\frac{1}{2} \\times \\text{Stress} \\times \\text{Strain} = \\frac{1}{2} Y (\\text{Strain})^2 = \\frac{\\text{Stress}^2}{2Y}$$
+            Total Energy $U = \\frac{1}{2} F \\Delta L = \\frac{Y A (\\Delta L)^2}{2L}$.
+          </div>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; Elongation under Own Weight:</strong> A wire of mass $M$, length $L$, and area $A$ suspended vertically elongates by $\\Delta L = \\frac{M g L}{2 A Y}$ (centroid acts at $L/2$).
+          </div>
+        `
+      },
+      {
+        id: 5,
+        title: "Fluid Dynamics: Continuity & Venturimeter Flow",
+        sub: "A₁v₁ = A₂v₂ | P₁ + ½ρv₁² = P₂ + ½ρv₂² | Venturi Rate of Flow",
+        badge: "MODULE 06 · BERNOULLI FLOW",
+        graphLabel: "Streamline Velocity & Static Pressure vs Pipe Cross-Section",
+        voiceScript: "Bernoulli's theorem is nothing but conservation of mechanical energy for streamline, incompressible, non-viscous flow. Venturimeter throat pe area chhota hota hai, velocity badh jaati hai, aur static pressure gir jata hai!",
+        notesTitle: "Continuity Equation & Bernoulli's Principle",
+        notesHtml: `
+          <h2>1. Equation of Continuity</h2>
+          <p>For steady, incompressible flow through non-uniform tube:</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; CONTINUITY RELATION</div>
+            <div class="formula-math">$$A_1 v_1 = A_2 v_2 = Q \\quad (\\text{Volume flow rate } m^3/s)$$</div>
+          </div>
+
+          <h2>2. Bernoulli's Theorem</h2>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; BERNOULLI'S ENERGY EQUATION</div>
+            <div class="formula-math">$$P + \\frac{1}{2}\\rho v^2 + \\rho g z = \\text{Constant along a streamline}$$</div>
+          </div>
+
+          <h2>3. Venturimeter Flow Rate Equation</h2>
+          <div class="definition-box">
+            Connecting inlet $A_1$ and throat $A_2$ with U-tube manometer of gauge fluid $\\rho_m$:
+            $$P_1 - P_2 = \\frac{1}{2}\\rho (v_2^2 - v_1^2) = (\\rho_m - \\rho) g h$$
+            $$Q = A_1 A_2 \\sqrt{\\frac{2(\\rho_m - \\rho)g h}{\\rho (A_1^2 - A_2^2)}}$$
+          </div>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; Dynamic Lift:</strong> Magnus effect on spinning balls and aerodynamic lift on airfoils arise directly because higher flow speed over top produces lower static pressure ($P_{\\text{bottom}} > P_{\\text{top}}$).
+          </div>
+        `
+      },
+      {
+        id: 6,
+        title: "Torricelli's Law, Efflux & Trajectory Dynamics",
+        sub: "v = √(2gh) | Range R = 2√(h(H-h)) | Tank Emptying Time",
+        badge: "MODULE 07 · TORRICELLI EFFLUX",
+        graphLabel: "Horizontal Range R vs Orifice Depth h (Max at h = H/2)",
+        voiceScript: "Tank ke orifice se nikalne wale liquid ki speed under gravity v = under root 2gh hoti hai agar tank open hai. Range maximum tab hoti hai jab hole theek center h = H/2 pe ho, aur max range H ke barabar aati hai!",
+        notesTitle: "Torricelli's Law & Efflux Projectile",
+        notesHtml: `
+          <h2>1. Speed of Efflux (Torricelli's Law)</h2>
+          <p>For an orifice at depth $h$ below free liquid level in a wide open tank ($A_{\\text{tank}} \\gg a_{\\text{hole}}$):</p>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; EFFLUX VELOCITY &amp; HORIZONTAL RANGE</div>
+            <div class="formula-math">$$v = \\sqrt{2gh}, \\quad R = v \\times t = \\sqrt{2gh} \\times \\sqrt{\\frac{2(H-h)}{g}} = 2\\sqrt{h(H-h)}$$</div>
+          </div>
+
+          <h2>2. Maximum Horizontal Range Condition</h2>
+          <div class="definition-box">
+            Differentiating $R(h)$ with respect to $h$:
+            $$\\frac{dR}{dh} = 0 \\implies h = \\frac{H}{2}, \\quad R_{\\max} = H$$
+            Also, two orifices at complementary depths $h$ and $(H-h)$ produce <strong>identical ranges</strong>!
+          </div>
+
+          <h2>3. Time to Completely Empty a Tank</h2>
+          <div class="imp-formula-box">
+            <div class="formula-badge">&#9733; TANK EMPTYING TIME DURATION</div>
+            <div class="formula-math">$$-\\frac{A dH}{dt} = a \\sqrt{2gH} \\implies T_{\\text{empty}} = \\frac{A}{a}\\sqrt{\\frac{2H}{g}}$$</div>
+          </div>
+
+          <div class="exam-tip-box">
+            <strong>&#9888; Pressurized Tank Trap:</strong> If pressure above liquid is $P$ ($P > P_{\\text{atm}}$), then $v = \\sqrt{\\frac{2(P - P_{\\text{atm}})}{\\rho} + 2gh}$. Always apply full Bernoulli!
+          </div>
+        `
+      }
+    ];
+
+    /* =====================================================================
+       INITIALIZE THREE.JS R128 ENGINE
+       ===================================================================== */
+    function initThreeStage() {
+      const wrapper = document.getElementById('canvasWrapper');
+      const canvas = document.getElementById('three-canvas');
+
+      const width = wrapper.clientWidth;
+      const height = wrapper.clientHeight;
+
+      // Scene
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0c0915);
+      scene.fog = new THREE.FogExp2(0x0c0915, 0.022);
+
+      // Camera
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      updateCameraPosition();
+
+      // Renderer
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      // Studio 3-Point Lighting (Ambient >= 0.95 + Hemisphere >= 0.85 + Directionals)
+      const ambLight = new THREE.AmbientLight(0xffffff, 0.98);
+      scene.add(ambLight);
+
+      const hemiLight = new THREE.HemisphereLight(0xe0e7ff, 0x1f1930, 0.90);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.2);
+      keyLight.position.set(10, 18, 12);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+      rimLight.position.set(-12, -8, -10);
+      scene.add(rimLight);
+
+      const goldFill = new THREE.PointLight(0xe2a93b, 0.7, 30);
+      goldFill.position.set(0, -2, 6);
+      scene.add(goldFill);
+
+      // Floor Grid / Mirror Plane
+      const gridHelper = new THREE.GridHelper(30, 30, 0xe2a93b, 0x27203b);
+      gridHelper.position.y = -4.5;
+      scene.add(gridHelper);
+
+      // Setup Interaction Listeners
+      setupTouchAndMouseOrbit(canvas);
+
+      // Resize Listener
+      window.addEventListener('resize', onWindowResize);
+
+      // Build First Module
+      build3DModuleScene(0);
+
+      // Animation Loop
+      animateLoop();
+    }
+
+    function updateCameraPosition() {
+      const x = cameraDistance * Math.sin(targetRotationY) * Math.cos(targetRotationX);
+      const y = cameraDistance * Math.sin(targetRotationX);
+      const z = cameraDistance * Math.cos(targetRotationY) * Math.cos(targetRotationX);
+      camera.position.set(x, y, z);
+      camera.lookAt(0, 0, 0);
+    }
+
+    function setupTouchAndMouseOrbit(canvas) {
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+
+      // Mouse Events
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        targetRotationY += dx * 0.007;
+        targetRotationX += dy * 0.007;
+        targetRotationX = Math.max(-1.3, Math.min(1.3, targetRotationX));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      // Wheel Zoom
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cameraDistance += e.deltaY * 0.01;
+        cameraDistance = Math.max(6, Math.min(26, cameraDistance));
+        updateCameraPosition();
+      }, { passive: false });
+
+      // Touch Events
+      let initialPinchDist = 0;
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          isDragging = false;
+          initialPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - prevX;
+          const dy = e.touches[0].clientY - prevY;
+          targetRotationY += dx * 0.009;
+          targetRotationX += dy * 0.009;
+          targetRotationX = Math.max(-1.3, Math.min(1.3, targetRotationX));
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          const currentDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const diff = initialPinchDist - currentDist;
+          cameraDistance += diff * 0.02;
+          cameraDistance = Math.max(6, Math.min(26, cameraDistance));
+          initialPinchDist = currentDist;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', () => { isDragging = false; });
+    }
+
+    function onWindowResize() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper || !renderer) return;
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawCompanionGraph();
+    }
+
+    function setCameraView(type) {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      if (type === 'iso') {
+        targetRotationX = 0.35; targetRotationY = -0.55; cameraDistance = 14;
+        document.getElementById('camIso').classList.add('active');
+      } else if (type === 'front') {
+        targetRotationX = 0.0; targetRotationY = 0.0; cameraDistance = 14;
+        document.getElementById('camFront').classList.add('active');
+      } else if (type === 'top') {
+        targetRotationX = 1.55; targetRotationY = 0.0; cameraDistance = 15;
+        document.getElementById('camTop').classList.add('active');
+      }
+      updateCameraPosition();
+    }
+
+    function resetCameraView() {
+      setCameraView('iso');
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('btnToggleAnim');
+      if (isPlaying) {
+        btn.innerHTML = "&#10074;&#10074; Pause";
+        btn.classList.remove('active');
+      } else {
+        btn.innerHTML = "&#9658; Play";
+        btn.classList.add('active');
+      }
+    }
+
+    /* =====================================================================
+       3D PROCEDURAL SCENE GENERATOR FOR 7 MODULES
+       ===================================================================== */
+    function clearCurrent3DGroup() {
+      if (currentMeshGroup) {
+        scene.remove(currentMeshGroup);
+        currentMeshGroup.traverse(child => {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+            else child.material.dispose();
+          }
+        });
+        currentMeshGroup = null;
+      }
+    }
+
+    function build3DModuleScene(modIdx) {
+      clearCurrent3DGroup();
+      currentMeshGroup = new THREE.Group();
+
+      switch(modIdx) {
+        case 0:
+          buildModule0_Hydrostatics();
+          break;
+        case 1:
+          buildModule1_Buoyancy();
+          break;
+        case 2:
+          buildModule2_SurfaceTension();
+          break;
+        case 3:
+          buildModule3_Viscosity();
+          break;
+        case 4:
+          buildModule4_Elasticity();
+          break;
+        case 5:
+          buildModule5_Venturi();
+          break;
+        case 6:
+          buildModule6_Torricelli();
+          break;
+      }
+
+      scene.add(currentMeshGroup);
+      updateLiveParamPills();
+      drawCompanionGraph();
+    }
+
+    /* MODULE 0: Pascal Hydraulic Press & Accelerated U-Tube */
+    let m0_leftPiston, m0_rightPiston, m0_liquidMesh, m0_inclineLiquid;
+    function buildModule0_Hydrostatics() {
+      // Hydraulic Press Model
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x93c5fd,
+        transparent: true,
+        opacity: 0.28,
+        roughness: 0.1,
+        transmission: 0.85,
+        thickness: 0.6
+      });
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7,
+        roughness: 0.15,
+        metalness: 0.1,
+        transparent: true,
+        opacity: 0.85
+      });
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0xd97706,
+        roughness: 0.3,
+        metalness: 0.8
+      });
+
+      // Left narrow cylinder
+      const c1Geo = new THREE.CylinderGeometry(0.8, 0.8, 5, 24, 1, true);
+      const c1 = new THREE.Mesh(c1Geo, glassMat);
+      c1.position.set(-3.2, 0, 0);
+      currentMeshGroup.add(c1);
+
+      // Right wide cylinder
+      const c2Geo = new THREE.CylinderGeometry(1.6, 1.6, 5, 28, 1, true);
+      const c2 = new THREE.Mesh(c2Geo, glassMat);
+      c2.position.set(1.5, 0, 0);
+      currentMeshGroup.add(c2);
+
+      // Bottom connecting pipe
+      const pipeGeo = new THREE.CylinderGeometry(0.5, 0.5, 4.7, 20);
+      const pipe = new THREE.Mesh(pipeGeo, glassMat);
+      pipe.rotation.z = Math.PI / 2;
+      pipe.position.set(-0.85, -2.1, 0);
+      currentMeshGroup.add(pipe);
+
+      // Liquid body (Left, Right & Bottom)
+      const liqLGeo = new THREE.CylinderGeometry(0.78, 0.78, 3.2, 20);
+      m0_liquidMesh = new THREE.Mesh(liqLGeo, waterMat);
+      m0_liquidMesh.position.set(-3.2, -0.9, 0);
+      currentMeshGroup.add(m0_liquidMesh);
+
+      const liqRGeo = new THREE.CylinderGeometry(1.58, 1.58, 3.2, 24);
+      const liqR = new THREE.Mesh(liqRGeo, waterMat);
+      liqR.position.set(1.5, -0.9, 0);
+      currentMeshGroup.add(liqR);
+
+      const liqBotGeo = new THREE.CylinderGeometry(0.48, 0.48, 4.7, 20);
+      const liqBot = new THREE.Mesh(liqBotGeo, waterMat);
+      liqBot.rotation.z = Math.PI / 2;
+      liqBot.position.set(-0.85, -2.1, 0);
+      currentMeshGroup.add(liqBot);
+
+      // Pistons
+      const p1Geo = new THREE.CylinderGeometry(0.77, 0.77, 0.3, 20);
+      m0_leftPiston = new THREE.Mesh(p1Geo, metalMat);
+      m0_leftPiston.position.set(-3.2, 0.7, 0);
+      currentMeshGroup.add(m0_leftPiston);
+
+      const p2Geo = new THREE.CylinderGeometry(1.56, 1.56, 0.35, 24);
+      m0_rightPiston = new THREE.Mesh(p2Geo, metalMat);
+      m0_rightPiston.position.set(1.5, 0.7, 0);
+      currentMeshGroup.add(m0_rightPiston);
+
+      // Force Vector Arrows
+      const arrowDown = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-3.2, 2.5, 0), 1.6, 0xef4444, 0.4, 0.25);
+      const arrowUp = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1.5, 1.1, 0), 2.2, 0x22c55e, 0.5, 0.35);
+      currentMeshGroup.add(arrowDown);
+      currentMeshGroup.add(arrowUp);
+
+      // Accelerated Fluid Tank (Beside)
+      const tankGeo = new THREE.BoxGeometry(3.5, 2.2, 1.8);
+      const tank = new THREE.Mesh(tankGeo, glassMat);
+      tank.position.set(0, -3.2, 3.5);
+      currentMeshGroup.add(tank);
+
+      const incLiqGeo = new THREE.BoxGeometry(3.4, 1.3, 1.7);
+      m0_inclineLiquid = new THREE.Mesh(incLiqGeo, waterMat);
+      m0_inclineLiquid.position.set(0, -3.5, 3.5);
+      currentMeshGroup.add(m0_inclineLiquid);
+    }
+
+    /* MODULE 1: Buoyancy & Metacentric Stability */
+    let m1_floatingBlock, m1_waterBox, m1_centerB, m1_centerG;
+    function buildModule1_Buoyancy() {
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7,
+        roughness: 0.1,
+        transparent: true,
+        opacity: 0.65
+      });
+      const woodMat = new THREE.MeshStandardMaterial({
+        color: 0xd97706,
+        roughness: 0.4,
+        metalness: 0.1
+      });
+
+      // Big Transparent Water Tank
+      const tankGeo = new THREE.BoxGeometry(8, 5, 5);
+      const tankMat = new THREE.MeshPhysicalMaterial({
+        color: 0x94a3b8,
+        transparent: true,
+        opacity: 0.2,
+        roughness: 0.1,
+        transmission: 0.9
+      });
+      const tank = new THREE.Mesh(tankGeo, tankMat);
+      tank.position.set(0, -0.5, 0);
+      currentMeshGroup.add(tank);
+
+      // Water body inside
+      const waterGeo = new THREE.BoxGeometry(7.8, 3.8, 4.8);
+      m1_waterBox = new THREE.Mesh(waterGeo, waterMat);
+      m1_waterBox.position.set(0, -1.0, 0);
+      currentMeshGroup.add(m1_waterBox);
+
+      // Floating Block
+      const blockGeo = new THREE.BoxGeometry(3.2, simParams.blockHeight, 2.4);
+      m1_floatingBlock = new THREE.Mesh(blockGeo, woodMat);
+      currentMeshGroup.add(m1_floatingBlock);
+
+      // Markers for G (Center of Gravity) & B (Center of Buoyancy)
+      const markerGeo = new THREE.SphereGeometry(0.18, 16, 16);
+      m1_centerG = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({ color: 0xef4444 })); // Red
+      m1_centerB = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({ color: 0x22c55e })); // Green
+      m1_floatingBlock.add(m1_centerG);
+      m1_floatingBlock.add(m1_centerB);
+
+      // Buoyancy vector upwards
+      const bArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0), 2.8, 0x4ade80, 0.5, 0.3);
+      m1_floatingBlock.add(bArrow);
+    }
+
+    /* MODULE 2: Surface Tension & Capillary Tube */
+    let m2_meniscusMesh, m2_bubbleMesh;
+    function buildModule2_SurfaceTension() {
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35, roughness: 0.1 });
+      const liqMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.75 });
+
+      // Reservoir beaker
+      const beakerGeo = new THREE.CylinderGeometry(3.5, 3.5, 3.5, 32, 1, true);
+      const beaker = new THREE.Mesh(beakerGeo, glassMat);
+      beaker.position.set(-2, -1.5, 0);
+      currentMeshGroup.add(beaker);
+
+      const resLiqGeo = new THREE.CylinderGeometry(3.45, 3.45, 2.5, 32);
+      const resLiq = new THREE.Mesh(resLiqGeo, liqMat);
+      resLiq.position.set(-2, -2.0, 0);
+      currentMeshGroup.add(resLiq);
+
+      // Capillary Tube
+      const capGeo = new THREE.CylinderGeometry(0.5, 0.5, 7, 24, 1, true);
+      const capTube = new THREE.Mesh(capGeo, glassMat);
+      capTube.position.set(-2, 0.8, 0);
+      currentMeshGroup.add(capTube);
+
+      // Raised Liquid Column in Capillary
+      const hVal = (2 * simParams.surfaceTension * Math.cos(simParams.contactAngle * Math.PI / 180)) / (1000 * 9.8 * (simParams.tubeRadius * 1e-3)) * 40;
+      const colGeo = new THREE.CylinderGeometry(0.48, 0.48, 4.5, 24);
+      m2_meniscusMesh = new THREE.Mesh(colGeo, liqMat);
+      m2_meniscusMesh.position.set(-2, 0.2, 0);
+      currentMeshGroup.add(m2_meniscusMesh);
+
+      // Curved Meniscus Top
+      const menGeo = new THREE.SphereGeometry(0.48, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+      const menCap = new THREE.Mesh(menGeo, new THREE.MeshStandardMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
+      menCap.position.set(-2, 2.45, 0);
+      menCap.rotation.x = Math.PI;
+      currentMeshGroup.add(menCap);
+
+      // Right Side: Soap Bubble / Excess Pressure Sphere
+      const bubbleGeo = new THREE.SphereGeometry(1.8, 32, 32);
+      const bubbleMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf472b6,
+        roughness: 0.05,
+        transmission: 0.95,
+        transparent: true,
+        opacity: 0.6,
+        reflectivity: 0.9
+      });
+      m2_bubbleMesh = new THREE.Mesh(bubbleGeo, bubbleMat);
+      m2_bubbleMesh.position.set(3.2, 0, 0);
+      currentMeshGroup.add(m2_bubbleMesh);
+
+      // Radial arrows showing excess pressure inside bubble
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const dir = new THREE.Vector3(Math.cos(ang), Math.sin(ang), 0);
+        const arrow = new THREE.ArrowHelper(dir, new THREE.Vector3(3.2, 0, 0), 1.2, 0xfacc15, 0.3, 0.18);
+        currentMeshGroup.add(arrow);
+      }
+    }
+
+    /* MODULE 3: Stokes' Viscosity & Falling Sphere */
+    let m3_viscSphere, m3_cylinderLiq;
+    function buildModule3_Viscosity() {
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.3, roughness: 0.1 });
+      const viscLiqMat = new THREE.MeshStandardMaterial({ color: 0xb45309, transparent: true, opacity: 0.55 }); // Glycerine tint
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
+
+      // Tall Viscometer Cylinder
+      const cylGeo = new THREE.CylinderGeometry(2.0, 2.0, 9.5, 32, 1, true);
+      const cylinder = new THREE.Mesh(cylGeo, glassMat);
+      currentMeshGroup.add(cylinder);
+
+      const liqGeo = new THREE.CylinderGeometry(1.95, 1.95, 9.2, 32);
+      m3_cylinderLiq = new THREE.Mesh(liqGeo, viscLiqMat);
+      currentMeshGroup.add(m3_cylinderLiq);
+
+      // Falling Sphere
+      const sphereGeo = new THREE.SphereGeometry(0.55, 24, 24);
+      m3_viscSphere = new THREE.Mesh(sphereGeo, steelMat);
+      m3_viscSphere.position.set(0, 3.8, 0);
+      currentMeshGroup.add(m3_viscSphere);
+
+      // Vectors on Sphere: W (down), Buoyancy (up), Drag (up)
+      const wArrow = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 0), 1.8, 0xef4444, 0.35, 0.2);
+      const bArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.2, 0, 0), 0.8, 0x4ade80, 0.25, 0.15);
+      const dArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-0.2, 0, 0), 1.0, 0x38bdf8, 0.25, 0.15);
+      m3_viscSphere.add(wArrow);
+      m3_viscSphere.add(bArrow);
+      m3_viscSphere.add(dArrow);
+    }
+
+    /* MODULE 4: Elasticity & Stress-Strain Deformation */
+    let m4_tensileBar, m4_shearCube;
+    function buildModule4_Elasticity() {
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.5 });
+      const rubberMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, roughness: 0.6, metalness: 0.1 });
+
+      // Tensile Bar (Left)
+      const barGeo = new THREE.CylinderGeometry(0.5, 0.5, 5, 24);
+      m4_tensileBar = new THREE.Mesh(barGeo, metalMat);
+      m4_tensileBar.position.set(-2.5, 0, 0);
+      currentMeshGroup.add(m4_tensileBar);
+
+      // Fixed Clamp top and bottom
+      const clampGeo = new THREE.BoxGeometry(2, 0.5, 2);
+      const clampTop = new THREE.Mesh(clampGeo, new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      clampTop.position.set(-2.5, 2.7, 0);
+      currentMeshGroup.add(clampTop);
+
+      // Tensile Load Arrow
+      const pullArrow = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-2.5, -2.5, 0), 1.6, 0xef4444, 0.4, 0.25);
+      currentMeshGroup.add(pullArrow);
+
+      // Shear Deformation Block (Right)
+      const cubeGeo = new THREE.BoxGeometry(3.0, 3.0, 3.0);
+      m4_shearCube = new THREE.Mesh(cubeGeo, rubberMat);
+      m4_shearCube.position.set(2.5, -0.5, 0);
+      currentMeshGroup.add(m4_shearCube);
+
+      // Tangential Shear Arrow
+      const shearArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(1.0, 1.2, 0), 1.8, 0x22c55e, 0.4, 0.25);
+      currentMeshGroup.add(shearArrow);
+    }
+
+    /* MODULE 5: Continuity & Venturimeter Streamline Flow */
+    let m5_streamlines = [];
+    function buildModule5_Venturi() {
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.3, roughness: 0.1 });
+      const liqMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.75 });
+
+      // Venturi Tube Geometry (Wide inlet -> Narrow throat -> Wide outlet)
+      // Represented by 3 connected cylinders
+      const inGeo = new THREE.CylinderGeometry(1.6, 1.6, 3.5, 24, 1, true);
+      const inlet = new THREE.Mesh(inGeo, glassMat);
+      inlet.rotation.z = Math.PI / 2;
+      inlet.position.set(-3.2, 0, 0);
+      currentMeshGroup.add(inlet);
+
+      const thrGeo = new THREE.CylinderGeometry(0.8, 0.8, 2.2, 24, 1, true);
+      const throat = new THREE.Mesh(thrGeo, glassMat);
+      throat.rotation.z = Math.PI / 2;
+      throat.position.set(0, 0, 0);
+      currentMeshGroup.add(throat);
+
+      const outGeo = new THREE.CylinderGeometry(1.6, 1.6, 3.5, 24, 1, true);
+      const outlet = new THREE.Mesh(outGeo, glassMat);
+      outlet.rotation.z = Math.PI / 2;
+      outlet.position.set(3.2, 0, 0);
+      currentMeshGroup.add(outlet);
+
+      // Manometer vertical indicator columns
+      // Inlet manometer
+      const man1Geo = new THREE.CylinderGeometry(0.2, 0.2, 3.0, 16);
+      const man1 = new THREE.Mesh(man1Geo, glassMat);
+      man1.position.set(-3.2, 2.5, 0);
+      currentMeshGroup.add(man1);
+
+      const liqCol1 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 2.2, 16), liqMat);
+      liqCol1.position.set(-3.2, 2.1, 0);
+      currentMeshGroup.add(liqCol1);
+
+      // Throat manometer (Notice lower level due to Bernoulli low pressure!)
+      const man2Geo = new THREE.CylinderGeometry(0.2, 0.2, 3.0, 16);
+      const man2 = new THREE.Mesh(man2Geo, glassMat);
+      man2.position.set(0, 2.5, 0);
+      currentMeshGroup.add(man2);
+
+      const liqCol2 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.9, 16), liqMat);
+      liqCol2.position.set(0, 1.45, 0);
+      currentMeshGroup.add(liqCol2);
+
+      // Streamline Flow Particles
+      m5_streamlines = [];
+      const particleMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      for (let i = 0; i < 40; i++) {
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), particleMat);
+        p.position.set((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 1.2);
+        currentMeshGroup.add(p);
+        m5_streamlines.push(p);
+      }
+    }
+
+    /* MODULE 6: Torricelli Efflux & Trajectory Dynamics */
+    let m6_trajectoryLine, m6_tankWater;
+    function buildModule6_Torricelli() {
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35, roughness: 0.1 });
+      const liqMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.75 });
+
+      // Water Tank on elevated stand
+      const tankGeo = new THREE.CylinderGeometry(1.8, 1.8, 4.5, 28, 1, true);
+      const tank = new THREE.Mesh(tankGeo, glassMat);
+      tank.position.set(-3.5, 1.0, 0);
+      currentMeshGroup.add(tank);
+
+      const waterGeo = new THREE.CylinderGeometry(1.78, 1.78, 4.0, 28);
+      m6_tankWater = new THREE.Mesh(waterGeo, liqMat);
+      m6_tankWater.position.set(-3.5, 0.8, 0);
+      currentMeshGroup.add(m6_tankWater);
+
+      // Stand
+      const standGeo = new THREE.BoxGeometry(3.8, 2.2, 3.8);
+      const stand = new THREE.Mesh(standGeo, new THREE.MeshStandardMaterial({ color: 0x1f192f }));
+      stand.position.set(-3.5, -2.4, 0);
+      currentMeshGroup.add(stand);
+
+      // Orifice hole nozzle
+      const nozGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.6, 16);
+      const nozzle = new THREE.Mesh(nozGeo, new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+      nozzle.rotation.z = Math.PI / 2;
+      const hOrifice = 0.8 - (simParams.orificeDepth - 2.2);
+      nozzle.position.set(-1.6, hOrifice, 0);
+      currentMeshGroup.add(nozzle);
+
+      // Parabolic Jet Trajectory Curve
+      updateTorricelliTrajectory(hOrifice);
+    }
+
+    function updateTorricelliTrajectory(hOrifice) {
+      if (m6_trajectoryLine) currentMeshGroup.remove(m6_trajectoryLine);
+
+      const points = [];
+      const v0 = Math.sqrt(2 * 9.8 * simParams.orificeDepth) * 0.7; // scaled
+      const startX = -1.3;
+      const startY = hOrifice;
+      const floorY = -3.5;
+
+      for (let t = 0; t <= 1.4; t += 0.03) {
+        const x = startX + v0 * t;
+        const y = startY - 0.5 * 9.8 * (t * t);
+        if (y < floorY) break;
+        points.push(new THREE.Vector3(x, y, 0));
+      }
+
+      const curveGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const curveMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 3 });
+      m6_trajectoryLine = new THREE.Line(curveGeo, curveMat);
+      currentMeshGroup.add(m6_trajectoryLine);
+    }
+
+    /* =====================================================================
+       ANIMATION LOOP & DYNAMIC UPDATES
+       ===================================================================== */
+    function animateLoop() {
+      animFrameId = requestAnimationFrame(animateLoop);
+
+      // Smooth camera interpolation
+      currentRotationX += (targetRotationX - currentRotationX) * 0.08;
+      currentRotationY += (targetRotationY - currentRotationY) * 0.08;
+      updateCameraPosition();
+
+      if (isPlaying) {
+        // Module 0: Accelerated Incline tilt
+        if (currentModuleIndex === 0 && m0_inclineLiquid) {
+          const theta = Math.atan(simParams.accelX / 9.8);
+          m0_inclineLiquid.rotation.z = -theta;
+          // Piston slight oscillation
+          const osc = Math.sin(Date.now() * 0.003) * 0.15;
+          m0_leftPiston.position.y = 0.7 - osc;
+          m0_rightPiston.position.y = 0.7 + (osc / simParams.areaRatio);
+        }
+
+        // Module 1: Floating Block Metacentric Oscillation
+        if (currentModuleIndex === 1 && m1_floatingBlock) {
+          const subFraction = simParams.bodyDensity / simParams.liquidDensity;
+          const eqY = -1.0 + (simParams.blockHeight * (0.5 - subFraction));
+          const tiltRad = (simParams.tiltAngle * Math.PI / 180) * Math.sin(Date.now() * 0.002);
+          m1_floatingBlock.position.y = eqY;
+          m1_floatingBlock.rotation.z = tiltRad;
+
+          // Reposition G and B inside block
+          m1_centerG.position.set(0, 0, 0);
+          m1_centerB.position.set(0, -simParams.blockHeight * subFraction * 0.35, 0);
+        }
+
+        // Module 3: Stokes Falling Sphere
+        if (currentModuleIndex === 3 && m3_viscSphere) {
+          simParams.timeVisc += 0.02;
+          const vt = (2 * Math.pow(simParams.sphereRadius * 1e-3, 2) * (simParams.sphereDensity - 1200) * 9.8) / (9 * simParams.liquidViscosity);
+          const scaledSpeed = Math.min(vt * 1.5, 4.0);
+          m3_viscSphere.position.y -= scaledSpeed * 0.02;
+          if (m3_viscSphere.position.y < -4.0) {
+            m3_viscSphere.position.y = 4.0; // Loop fall
+          }
+        }
+
+        // Module 4: Elastic Oscillation
+        if (currentModuleIndex === 4 && m4_tensileBar && m4_shearCube) {
+          const strain = (simParams.tensileStress * 1e6) / (simParams.youngModulus * 1e9);
+          const stretch = 1.0 + strain * 250; // Visual amplification
+          m4_tensileBar.scale.set(1.0 / Math.sqrt(stretch), stretch, 1.0 / Math.sqrt(stretch));
+          // Shear skew
+          const shearAngle = simParams.shearForce * 0.005;
+          m4_shearCube.rotation.z = Math.sin(Date.now() * 0.003) * shearAngle;
+        }
+
+        // Module 5: Venturi Streamline Particles
+        if (currentModuleIndex === 5 && m5_streamlines.length > 0) {
+          const vThroat = simParams.inletVelocity * (simParams.inletArea / simParams.throatArea);
+          m5_streamlines.forEach(p => {
+            const inThroat = Math.abs(p.position.x) < 1.1;
+            const curSpeed = inThroat ? vThroat * 0.04 : simParams.inletVelocity * 0.04;
+            p.position.x += curSpeed;
+            if (p.position.x > 4.5) p.position.x = -4.5;
+            // Constrain stream radially
+            const maxR = inThroat ? 0.65 : 1.3;
+            if (p.position.y > maxR) p.position.y = maxR - 0.1;
+            if (p.position.y < -maxR) p.position.y = -maxR + 0.1;
+          });
+        }
+
+        // Module 6: Torricelli Nozzle Jet
+        if (currentModuleIndex === 6) {
+          const hOrifice = 0.8 - (simParams.orificeDepth - 2.2);
+          updateTorricelliTrajectory(hOrifice);
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /* =====================================================================
+       COMPANION 2D GRAPH CANVAS (ACCURATE JEE PROFILES)
+       ===================================================================== */
+    function drawCompanionGraph() {
+      const canvas = document.getElementById('companionGraph');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Background grid lines
+      ctx.strokeStyle = '#1e182e';
+      ctx.lineWidth = 1;
+      for (let x = 40; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h - 25); ctx.stroke();
+      }
+      for (let y = 15; y < h - 25; y += 25) {
+        ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(40, 10);
+      ctx.lineTo(40, h - 25);
+      ctx.lineTo(w - 10, h - 25);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px JetBrains Mono';
+
+      const mod = currentModuleIndex;
+
+      if (mod === 0) {
+        // Hydrostatic: P vs Depth z (Linear gradient)
+        ctx.fillText("P (kPa)", 5, 20);
+        ctx.fillText("Depth h (m)", w - 65, h - 8);
+
+        ctx.strokeStyle = '#e2a93b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const p0 = 101.3;
+        for (let x = 40; x < w - 20; x++) {
+          const depth = ((x - 40) / (w - 60)) * 5.0; // 0 to 5m
+          const pressure = p0 + (simParams.density * 9.8 * depth) / 1000;
+          const y = (h - 30) - ((pressure - p0) / (150 - p0)) * (h - 50);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Current operating point dot
+        const curX = 40 + (simParams.depth / 5.0) * (w - 60);
+        const curP = p0 + (simParams.density * 9.8 * simParams.depth) / 1000;
+        const curY = (h - 30) - ((curP - p0) / (150 - p0)) * (h - 50);
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(curX, curY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(`P = ${curP.toFixed(1)} kPa`, curX - 35, curY - 10);
+
+      } else if (mod === 1) {
+        // Metacentric Height / Restoring Couple vs Angle theta
+        ctx.fillText("Torque τ", 5, 20);
+        ctx.fillText("Tilt θ (°)", w - 60, h - 8);
+
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let x = 40; x < w - 20; x++) {
+          const thetaDeg = ((x - 40) / (w - 60)) * 45; // 0 to 45 deg
+          const thetaRad = thetaDeg * Math.PI / 180;
+          // Restoring torque = W * GM * sin(theta)
+          const torque = Math.sin(thetaRad) * Math.cos(thetaRad * 1.5);
+          const y = (h - 30) - Math.max(0, torque) * (h - 55);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2a93b';
+        ctx.fillText("Restoring Couple (Stable)", w / 2 - 40, 30);
+
+      } else if (mod === 2) {
+        // Jurin's Law: Capillary Height h vs Tube Radius r (Hyperbola)
+        ctx.fillText("h (cm)", 5, 20);
+        ctx.fillText("Radius r (mm)", w - 75, h - 8);
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let x = 45; x < w - 20; x++) {
+          const r = ((x - 40) / (w - 60)) * 2.0 + 0.1; // mm
+          const capH = (2 * simParams.surfaceTension * Math.cos(simParams.contactAngle * Math.PI / 180)) / (1000 * 9.8 * (r * 1e-3)) * 100;
+          const y = (h - 30) - (capH / 8.0) * (h - 50);
+          if (x === 45) ctx.moveTo(x, y);
+          else ctx.lineTo(x, Math.max(15, y));
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#f472b6';
+        ctx.fillText("Jurin's Hyperbola (h ∝ 1/r)", w / 2 - 30, 30);
+
+      } else if (mod === 3) {
+        // Stokes Velocity vs Time v(t) = vt(1 - exp(-t/tau))
+        ctx.fillText("v (m/s)", 5, 20);
+        ctx.fillText("Time t (s)", w - 60, h - 8);
+
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const vt = (2 * Math.pow(simParams.sphereRadius * 1e-3, 2) * (simParams.sphereDensity - 1200) * 9.8) / (9 * simParams.liquidViscosity);
+        for (let x = 40; x < w - 20; x++) {
+          const t = ((x - 40) / (w - 60)) * 2.0;
+          const vVal = vt * (1 - Math.exp(-t / 0.35));
+          const y = (h - 30) - (vVal / Math.max(0.1, vt * 1.15)) * (h - 50);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Terminal Asymptote Line
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.6)';
+        ctx.setLineDash([4, 4]);
+        const yVt = (h - 30) - (vt / (vt * 1.15)) * (h - 50);
+        ctx.beginPath(); ctx.moveTo(40, yVt); ctx.lineTo(w - 20, yVt); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillText(`Terminal vt = ${vt.toFixed(2)} m/s`, w / 2, yVt - 6);
+
+      } else if (mod === 4) {
+        // Stress-Strain Curve (Elastic -> Yield -> Fracture)
+        ctx.fillText("Stress σ", 5, 20);
+        ctx.fillText("Strain ε", w - 55, h - 8);
+
+        ctx.strokeStyle = '#c2185b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        // Hooke region
+        ctx.moveTo(40, h - 30);
+        ctx.lineTo(120, h - 100);
+        // Yield & Plastic
+        ctx.quadraticCurveTo(180, h - 130, 240, h - 110);
+        // Fracture
+        ctx.lineTo(260, h - 90);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0284c7';
+        ctx.fillText("Hooke's Region", 65, h - 60);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillText("Yield", 170, h - 135);
+        ctx.fillText("Fracture ×", 265, h - 90);
+
+      } else if (mod === 5) {
+        // Continuity & Static Pressure along pipe
+        ctx.fillText("P & v", 5, 20);
+        ctx.fillText("Pipe Axis x", w - 70, h - 8);
+
+        // Velocity Curve (Spikes at throat)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let x = 40; x < w - 20; x++) {
+          const normX = (x - 40) / (w - 60); // 0 to 1
+          const throatFactor = Math.exp(-Math.pow((normX - 0.5) / 0.12, 2));
+          const y = (h - 30) - (30 + throatFactor * 80);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Pressure Curve (Dips at throat - Bernoulli effect)
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let x = 40; x < w - 20; x++) {
+          const normX = (x - 40) / (w - 60);
+          const throatFactor = Math.exp(-Math.pow((normX - 0.5) / 0.12, 2));
+          const y = 30 + throatFactor * 80;
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText("Speed v (throat peak)", 50, 40);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillText("Static Pressure P (throat dip)", 50, h - 45);
+
+      } else if (mod === 6) {
+        // Torricelli Range vs Orifice Depth: R = 2 * sqrt(h*(H-h))
+        ctx.fillText("Range R", 5, 20);
+        ctx.fillText("Depth h (m)", w - 65, h - 8);
+
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const H = simParams.tankHeight;
+        for (let x = 40; x < w - 20; x++) {
+          const curH = ((x - 40) / (w - 60)) * H;
+          const R = 2 * Math.sqrt(Math.max(0, curH * (H - curH)));
+          const y = (h - 30) - (R / H) * (h - 50);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Peak marker at H/2
+        const peakX = 40 + 0.5 * (w - 60);
+        const peakY = (h - 30) - (h - 50);
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(peakX, peakY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(`R_max = H at h = ${H/2} m`, peakX - 45, peakY - 10);
+      }
+    }
+
+    /* =====================================================================
+       LIVE PARAMETER PILLS & CONTROLS GENERATION
+       ===================================================================== */
+    function updateLiveParamPills() {
+      const p1 = document.getElementById('pillP1');
+      const p2 = document.getElementById('pillP2');
+      const p3 = document.getElementById('pillP3');
+      const p4 = document.getElementById('pillP4');
+      const mod = currentModuleIndex;
+
+      if (mod === 0) {
+        const deltaP = (simParams.density * 9.8 * simParams.depth) / 1000;
+        const theta = (Math.atan(simParams.accelX / 9.8) * 180 / Math.PI).toFixed(1);
+        p1.innerHTML = `${deltaP.toFixed(1)} kPa`;
+        p2.innerHTML = `${simParams.depth.toFixed(2)} m`;
+        p3.innerHTML = `F₂/F₁ = ${simParams.areaRatio.toFixed(1)}`;
+        p4.innerHTML = `&theta; = ${theta}&deg;`;
+      } else if (mod === 1) {
+        const subFrac = (simParams.bodyDensity / simParams.liquidDensity) * 100;
+        p1.innerHTML = `Sub: ${subFrac.toFixed(0)}%`;
+        p2.innerHTML = `&rho;b = ${simParams.bodyDensity} kg/m&sup3;`;
+        p3.innerHTML = `GM > 0 (Stable)`;
+        p4.innerHTML = `Tilt: ${simParams.tiltAngle}&deg;`;
+      } else if (mod === 2) {
+        const capH = (2 * simParams.surfaceTension * Math.cos(simParams.contactAngle * Math.PI / 180)) / (1000 * 9.8 * (simParams.tubeRadius * 1e-3)) * 1000;
+        const deltaP = (4 * simParams.surfaceTension / (simParams.bubbleRadius * 1e-3)).toFixed(1);
+        p1.innerHTML = `&Delta;P: ${deltaP} Pa`;
+        p2.innerHTML = `Rise: ${capH.toFixed(1)} mm`;
+        p3.innerHTML = `T: ${(simParams.surfaceTension * 1000).toFixed(0)} mN/m`;
+        p4.innerHTML = `&theta;c: ${simParams.contactAngle}&deg;`;
+      } else if (mod === 3) {
+        const vt = (2 * Math.pow(simParams.sphereRadius * 1e-3, 2) * (simParams.sphereDensity - 1200) * 9.8) / (9 * simParams.liquidViscosity);
+        p1.innerHTML = `v_t: ${vt.toFixed(2)} m/s`;
+        p2.innerHTML = `&eta;: ${simParams.liquidViscosity.toFixed(2)} Pa&middot;s`;
+        p3.innerHTML = `Radius: ${simParams.sphereRadius.toFixed(1)} mm`;
+        p4.innerHTML = `Re &lt; 0.5 (Stokes)`;
+      } else if (mod === 4) {
+        const strain = (simParams.tensileStress / (simParams.youngModulus * 1000)).toFixed(4);
+        const energyDensity = (0.5 * simParams.tensileStress * 1e6 * strain).toFixed(0);
+        p1.innerHTML = `&sigma;: ${simParams.tensileStress} MPa`;
+        p2.innerHTML = `&epsilon;: ${strain}`;
+        p3.innerHTML = `u: ${energyDensity} J/m&sup3;`;
+        p4.innerHTML = `&nu;: ${simParams.poissonRatio.toFixed(2)}`;
+      } else if (mod === 5) {
+        const vThroat = simParams.inletVelocity * (simParams.inletArea / simParams.throatArea);
+        const deltaP = (0.5 * 1000 * (Math.pow(vThroat, 2) - Math.pow(simParams.inletVelocity, 2)) / 1000).toFixed(1);
+        p1.innerHTML = `v_throat: ${vThroat.toFixed(1)} m/s`;
+        p2.innerHTML = `&Delta;P: ${deltaP} kPa`;
+        p3.innerHTML = `Q: ${(simParams.inletArea * simParams.inletVelocity * 1000).toFixed(1)} L/s`;
+        p4.innerHTML = `A1/A2 = ${(simParams.inletArea/simParams.throatArea).toFixed(1)}`;
+      } else if (mod === 6) {
+        const vEfflux = Math.sqrt(2 * 9.8 * simParams.orificeDepth);
+        const range = 2 * Math.sqrt(simParams.orificeDepth * (simParams.tankHeight - simParams.orificeDepth));
+        p1.innerHTML = `v_efflux: ${vEfflux.toFixed(1)} m/s`;
+        p2.innerHTML = `Range: ${range.toFixed(2)} m`;
+        p3.innerHTML = `Depth h: ${simParams.orificeDepth.toFixed(2)} m`;
+        p4.innerHTML = `R_max = ${simParams.tankHeight.toFixed(1)} m`;
+      }
+    }
+
+    function renderDynamicControls(modIdx) {
+      const container = document.getElementById('dynamicSlidersContainer');
+      let html = '';
+
+      if (modIdx === 0) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Probe Depth (h)</span>
+              <span class="ctrl-val" id="val_depth">${simParams.depth} m</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.2" max="5.0" step="0.1" value="${simParams.depth}" oninput="simParams.depth=parseFloat(this.value);document.getElementById('val_depth').innerText=this.value+' m';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Horizontal Tank Accel (a_x)</span>
+              <span class="ctrl-val" id="val_accel">${simParams.accelX} m/s²</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.0" max="8.0" step="0.2" value="${simParams.accelX}" oninput="simParams.accelX=parseFloat(this.value);document.getElementById('val_accel').innerText=this.value+' m/s²';updateLiveParamPills();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Piston Area Ratio (A₂/A₁)</span>
+              <span class="ctrl-val" id="val_areaRatio">${simParams.areaRatio}x</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="1.5" max="8.0" step="0.5" value="${simParams.areaRatio}" oninput="simParams.areaRatio=parseFloat(this.value);document.getElementById('val_areaRatio').innerText=this.value+'x';updateLiveParamPills();">
+          </div>
+        `;
+      } else if (modIdx === 1) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Body Density (ρ_solid)</span>
+              <span class="ctrl-val" id="val_bden">${simParams.bodyDensity} kg/m³</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="200" max="950" step="25" value="${simParams.bodyDensity}" oninput="simParams.bodyDensity=parseFloat(this.value);document.getElementById('val_bden').innerText=this.value+' kg/m³';updateLiveParamPills();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Disturbance Tilt Angle (θ)</span>
+              <span class="ctrl-val" id="val_tilt">${simParams.tiltAngle}°</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0" max="30" step="1" value="${simParams.tiltAngle}" oninput="simParams.tiltAngle=parseFloat(this.value);document.getElementById('val_tilt').innerText=this.value+'°';updateLiveParamPills();">
+          </div>
+        `;
+      } else if (modIdx === 2) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Capillary Radius (r)</span>
+              <span class="ctrl-val" id="val_rad">${simParams.tubeRadius} mm</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.3" max="2.0" step="0.1" value="${simParams.tubeRadius}" oninput="simParams.tubeRadius=parseFloat(this.value);document.getElementById('val_rad').innerText=this.value+' mm';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Contact Angle (θ)</span>
+              <span class="ctrl-val" id="val_cang">${simParams.contactAngle}°</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0" max="75" step="5" value="${simParams.contactAngle}" oninput="simParams.contactAngle=parseFloat(this.value);document.getElementById('val_cang').innerText=this.value+'°';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Soap Bubble Radius (R)</span>
+              <span class="ctrl-val" id="val_bub">${simParams.bubbleRadius} mm</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.8" max="3.5" step="0.1" value="${simParams.bubbleRadius}" oninput="simParams.bubbleRadius=parseFloat(this.value);document.getElementById('val_bub').innerText=this.value+' mm';updateLiveParamPills();">
+          </div>
+        `;
+      } else if (modIdx === 3) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Sphere Radius (r)</span>
+              <span class="ctrl-val" id="val_srad">${simParams.sphereRadius} mm</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="1.0" max="5.0" step="0.2" value="${simParams.sphereRadius}" oninput="simParams.sphereRadius=parseFloat(this.value);document.getElementById('val_srad').innerText=this.value+' mm';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Liquid Viscosity (η)</span>
+              <span class="ctrl-val" id="val_visc">${simParams.liquidViscosity} Pa·s</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.2" max="2.5" step="0.1" value="${simParams.liquidViscosity}" oninput="simParams.liquidViscosity=parseFloat(this.value);document.getElementById('val_visc').innerText=this.value+' Pa·s';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+        `;
+      } else if (modIdx === 4) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Applied Tensile Stress (σ)</span>
+              <span class="ctrl-val" id="val_stress">${simParams.tensileStress} MPa</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="20" max="350" step="10" value="${simParams.tensileStress}" oninput="simParams.tensileStress=parseFloat(this.value);document.getElementById('val_stress').innerText=this.value+' MPa';updateLiveParamPills();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Poisson's Ratio (ν)</span>
+              <span class="ctrl-val" id="val_poiss">${simParams.poissonRatio}</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.1" max="0.48" step="0.02" value="${simParams.poissonRatio}" oninput="simParams.poissonRatio=parseFloat(this.value);document.getElementById('val_poiss').innerText=this.value;updateLiveParamPills();">
+          </div>
+        `;
+      } else if (modIdx === 5) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Inlet Flow Velocity (v₁)</span>
+              <span class="ctrl-val" id="val_vinlet">${simParams.inletVelocity} m/s</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.5" max="3.5" step="0.1" value="${simParams.inletVelocity}" oninput="simParams.inletVelocity=parseFloat(this.value);document.getElementById('val_vinlet').innerText=this.value+' m/s';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Throat Cross-Section Area (A₂)</span>
+              <span class="ctrl-val" id="val_athroat">${simParams.throatArea} m²</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.01" max="0.05" step="0.005" value="${simParams.throatArea}" oninput="simParams.throatArea=parseFloat(this.value);document.getElementById('val_athroat').innerText=this.value+' m²';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+        `;
+      } else if (modIdx === 6) {
+        html = `
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Orifice Depth from Top (h)</span>
+              <span class="ctrl-val" id="val_orif">${simParams.orificeDepth} m</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="0.5" max="5.5" step="0.1" value="${simParams.orificeDepth}" oninput="simParams.orificeDepth=parseFloat(this.value);document.getElementById('val_orif').innerText=this.value+' m';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+          <div class="control-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-name">Tank Total Height (H)</span>
+              <span class="ctrl-val" id="val_tankH">${simParams.tankHeight} m</span>
+            </div>
+            <input type="range" class="ctrl-slider" min="4.0" max="8.0" step="0.5" value="${simParams.tankHeight}" oninput="simParams.tankHeight=parseFloat(this.value);document.getElementById('val_tankH').innerText=this.value+' m';updateLiveParamPills();drawCompanionGraph();">
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =====================================================================
+       MODULE SWITCHING
+       ===================================================================== */
+    function loadModule(idx) {
+      currentModuleIndex = idx;
+      const data = modulesData[idx];
+
+      // Update chips
+      const chips = document.querySelectorAll('.module-chip');
+      chips.forEach((c, i) => {
+        if (i === idx) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+
+      // Update text headings
+      document.getElementById('activeModuleBadge').innerText = data.badge;
+      document.getElementById('overlayModTitle').innerText = data.title;
+      document.getElementById('overlayModSub').innerText = data.sub;
+      document.getElementById('graphTitleLabel').innerText = data.graphLabel;
+      document.getElementById('notesHeaderTitle').innerText = data.notesTitle;
+      document.getElementById('notesDynamicBody').innerHTML = data.notesHtml;
+      document.getElementById('voiceScriptBox').innerText = `"${data.voiceScript}"`;
+
+      // Render KaTeX in updated notes
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById('notesDynamicBody'), {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false}
+          ],
+          throwOnError: false
+        });
+      }
+
+      // Rebuild 3D Scene & Controls
+      build3DModuleScene(idx);
+      renderDynamicControls(idx);
+      resetCameraView();
+    }
+
+    /* =====================================================================
+       TOP TABS SWITCHING
+       ===================================================================== */
+    function switchNavTab(tabId) {
+      document.querySelectorAll('.tab-pill').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-view-content').forEach(view => view.classList.remove('active'));
+
+      if (tabId === 'stage') {
+        document.querySelectorAll('.tab-pill')[0].classList.add('active');
+        document.getElementById('tab-stage').classList.add('active');
+        onWindowResize();
+      } else if (tabId === 'pyq') {
+        document.querySelectorAll('.tab-pill')[1].classList.add('active');
+        document.getElementById('tab-pyq').classList.add('active');
+      } else if (tabId === 'exam') {
+        document.querySelectorAll('.tab-pill')[2].classList.add('active');
+        document.getElementById('tab-exam').classList.add('active');
+      }
+    }
+
+    /* =====================================================================
+       PYQ NUMERICALS LAB (8 ADVANCED JEE NUMERICALS)
+       ===================================================================== */
+    const pyqDatabase = [
+      {
+        id: 1,
+        topic: 'statics',
+        badge: 'JEE Adv 2021',
+        title: 'Accelerated U-Tube Liquid Column Level Difference',
+        qText: 'A U-tube of uniform cross-section contains water of density $\\rho$. The horizontal limb has length $L = 20\\text{ cm}$. If the tube is accelerated horizontally with $a = 4.9\\text{ m/s}^2$ ($g/2$), find the level difference $h$ between the two vertical limbs.',
+        hint: 'Use $\\tan\\theta = a/g = h/L$ along the bottom connecting branch.',
+        solution: 'Along the horizontal limb: $P_{\\text{back}} - P_{\\text{front}} = \\rho a L$. At the free surfaces, $P_{\\text{back}} = P_0 + \\rho g h_2$ and $P_{\\text{front}} = P_0 + \\rho g h_1$. Thus, $\\rho g(h_2 - h_1) = \\rho a L \\implies h = \\frac{a L}{g} = \\frac{4.9 \\times 0.20}{9.8} = 0.10\\text{ m} = 10\\text{ cm}$.',
+        modTarget: 0
+      },
+      {
+        id: 2,
+        topic: 'buoyancy',
+        badge: 'JEE Adv 2019',
+        title: 'Melting of Floating Ice Containing Lead Shot Trap',
+        qText: 'A piece of ice having a lead sphere embedded inside it floats in water contained in a cylindrical beaker. When the ice melts completely, does the water level rise, fall, or remain unchanged? If $M_{\\text{ice}} = 90\\text{ g}$, $m_{\\text{lead}} = 113\\text{ g}$ ($\\rho_{\\text{lead}} = 11.3\\text{ g/cm}^3$, $\\rho_w = 1.0\\text{ g/cm}^3$), calculate change in displaced volume $\\Delta V$.',
+        hint: 'Compare initial displaced water volume with final volume occupied by water + lead.',
+        solution: 'Initial displaced volume while floating: $V_1 = \\frac{M_{\\text{ice}} + m_{\\text{lead}}}{\\rho_w} = \\frac{90 + 113}{1.0} = 203\\text{ cm}^3$. After complete melting, ice becomes water of volume $\\frac{90}{1.0} = 90\\text{ cm}^3$, and lead sinks to bottom occupying its own volume $\\frac{113}{11.3} = 10\\text{ cm}^3$. Total final volume: $V_2 = 90 + 10 = 100\\text{ cm}^3$. Thus, $\\Delta V = V_2 - V_1 = 100 - 203 = -103\\text{ cm}^3$. The water level <strong>FALLS</strong> significantly!',
+        modTarget: 1
+      },
+      {
+        id: 3,
+        topic: 'surface',
+        badge: 'JEE Adv 2022',
+        title: 'Work Done in Splitting a Large Droplet into 10⁶ Droplets',
+        qText: 'A mercury droplet of radius $R = 1.0\\text{ mm}$ is sprayed into $N = 10^6$ identical small droplets under isothermal conditions. If surface tension of mercury is $T = 0.465\\text{ N/m}$, find the total work done against surface tension.',
+        hint: 'Conserve total volume: $\\frac{4}{3}\\pi R^3 = N \\times \\frac{4}{3}\\pi r^3 \\implies r = R N^{-1/3}$. Work is $W = T \\Delta A$.',
+        solution: 'From volume conservation: $r = R N^{-1/3} = 10^{-3} \\times (10^6)^{-1/3} = 10^{-5}\\text{ m}$. Initial surface area: $A_1 = 4\\pi R^2$. Final surface area: $A_2 = N(4\\pi r^2) = 4\\pi R^2 N^{1/3}$. Change in area: $\\Delta A = 4\\pi R^2 (N^{1/3} - 1) = 4\\pi (10^{-3})^2 (100 - 1) = 4\\pi \\times 10^{-6} \\times 99 \\approx 1.244 \\times 10^{-3}\\text{ m}^2$. Work done: $W = T \\Delta A = 0.465 \\times 1.244 \\times 10^{-3} = 5.78 \\times 10^{-4}\\text{ J}$.',
+        modTarget: 2
+      },
+      {
+        id: 4,
+        topic: 'surface',
+        badge: 'JEE Main 2020',
+        title: 'Two Connected Soap Bubbles & Direction of Air Flow',
+        qText: 'Two soap bubbles of radii $R_1 = 2\\text{ cm}$ and $R_2 = 4\\text{ cm}$ are formed on two ends of a narrow tube with a closed stopcock. When the valve is opened, which way does air flow, and what is the radius of curvature of the common interface?',
+        hint: 'Excess pressure $\\Delta P = 4T/R$. The smaller bubble has higher internal pressure!',
+        solution: 'Internal excess pressures are $\\Delta P_1 = 4T/R_1$ and $\\Delta P_2 = 4T/R_2$. Since $R_1 < R_2$, we have $P_1 > P_2$. Air flows from the <strong>smaller bubble into the larger bubble</strong> (smaller bubble shrinks further!). The common interface radius of curvature is $\\frac{1}{R_c} = \\frac{1}{R_1} - \\frac{1}{R_2} \\implies R_c = \\frac{R_1 R_2}{R_2 - R_1} = \\frac{2 \\times 4}{4 - 2} = 4.0\\text{ cm}$.',
+        modTarget: 2
+      },
+      {
+        id: 5,
+        topic: 'viscosity',
+        badge: 'JEE Adv 2018',
+        title: 'Terminal Velocity of Coalesced Droplets',
+        qText: 'Two identical spherical raindrops of radius $r$ each falling through still air have terminal speed $v_0 = 10\\text{ cm/s}$. If they coalesce during fall into a single spherical drop, find its new terminal velocity neglecting air density compared to water.',
+        hint: 'Use $v_t \\propto r^2$ from Stokes law and volume conservation $2 \\times \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi R^3$.',
+        solution: 'Volume conservation: $R = 2^{1/3} r$. Stokes terminal speed formula: $v_t = \\frac{2}{9}\\frac{r^2(\\rho - \\sigma)g}{\\eta} \\propto r^2$. Therefore, $v_t' = v_0 \\left(\\frac{R}{r}\\right)^2 = v_0 (2^{1/3})^2 = v_0 \\times 2^{2/3} = 10 \\times 1.587 = 15.87\\text{ cm/s}$.',
+        modTarget: 3
+      },
+      {
+        id: 6,
+        topic: 'elasticity',
+        badge: 'JEE Adv 2020',
+        title: 'Elastic Energy Stored in a Wire Stretched by Own Weight',
+        qText: 'A heavy copper wire of mass $M$, length $L$, density $\\rho$, and Young modulus $Y$ hangs vertically from a rigid ceiling. Find the total elastic potential energy stored in the wire due to its own weight.',
+        hint: 'Consider a slice $dx$ at distance $x$ from bottom carrying tension $T(x) = \\frac{M g x}{L}$. Integrate $dU = \\frac{T^2 dx}{2 A Y}$.',
+        solution: 'Tension at height $x$ from the free bottom end is $T(x) = \\frac{M g x}{L}$. The elastic strain energy of an element $dx$ is $dU = \\frac{[T(x)]^2 dx}{2 A Y} = \\frac{M^2 g^2 x^2 dx}{2 A Y L^2}$. Integrating from $x = 0$ to $x = L$: $U = \\int_0^L \\frac{M^2 g^2 x^2 dx}{2 A Y L^2} = \\frac{M^2 g^2 L}{6 A Y}$. Note the factor of 6 in denominator (NOT 2)!',
+        modTarget: 4
+      },
+      {
+        id: 7,
+        topic: 'dynamics',
+        badge: 'JEE Adv 2017',
+        title: 'Venturimeter Mercury Level Difference & Flow Rate',
+        qText: 'Horizontal water pipe has inlet diameter $D_1 = 10\\text{ cm}$ and throat diameter $D_2 = 5\\text{ cm}$. A mercury manometer connected between them registers a level difference of $h = 5.0\\text{ cm}$. Find the volume flow rate $Q$ through the pipe ($\\rho_{\\text{Hg}} = 13600\\text{ kg/m}^3, \\rho_w = 1000\\text{ kg/m}^3$).',
+        hint: 'Use continuity $A_1 v_1 = A_2 v_2$ and Bernoulli: $P_1 - P_2 = (\\rho_m - \\rho_w)gh$.',
+        solution: 'Area ratio: $\\frac{A_1}{A_2} = \\left(\\frac{10}{5}\\right)^2 = 4$. Bernoulli equation: $P_1 - P_2 = \\frac{1}{2}\\rho_w(v_2^2 - v_1^2) = \\frac{1}{2}\\rho_w v_1^2 (16 - 1) = \\frac{15}{2}\\rho_w v_1^2$. Manometer gives: $P_1 - P_2 = (\\rho_{\\text{Hg}} - \\rho_w)gh = (13.6 - 1) \\times 1000 \\times 9.8 \\times 0.05 = 6174\\text{ Pa}$. Equating: $\\frac{15}{2} \\times 1000 \\times v_1^2 = 6174 \\implies v_1 = \\sqrt{\\frac{6174}{7500}} = 0.907\\text{ m/s}$. Flow rate: $Q = A_1 v_1 = \\frac{\\pi}{4}(0.1)^2 \\times 0.907 = 7.12 \\times 10^{-3}\\text{ m}^3/s = 7.12\\text{ L/s}$.',
+        modTarget: 5
+      },
+      {
+        id: 8,
+        topic: 'dynamics',
+        badge: 'JEE Adv 2023',
+        title: 'Time to Empty a Conical Tank via Torricelli Orifice',
+        qText: 'An inverted conical tank of vertex angle $90^\\circ$ (semi-vertical angle $45^\\circ$) is filled with water up to height $H$. A small hole of area $a$ is opened at the bottom vertex. Prove that the time taken to empty the cone completely is $T = \\frac{\\pi H^{5/2}}{5 a \\sqrt{2g}}$.',
+        hint: 'At height $z$, radius is $r = z \\tan 45^\\circ = z$, so cross-section area is $A(z) = \\pi z^2$. Apply $-A(z)dz = a\\sqrt{2gz}\\,dt$.',
+        solution: 'At level $z$ above vertex: $r(z) = z \\implies A(z) = \\pi z^2$. Discharge equation: $-A(z) dz = a v(z) dt = a \\sqrt{2gz}\\, dt$. Thus: $-\\pi z^2 dz = a \\sqrt{2g}\\, z^{1/2} dt \\implies dt = -\\frac{\\pi}{a\\sqrt{2g}} z^{3/2} dz$. Integrating from $z = H$ to $0$: $T = \\frac{\\pi}{a\\sqrt{2g}} \\int_0^H z^{3/2} dz = \\frac{\\pi}{a\\sqrt{2g}} \\left[\\frac{2}{5} z^{5/2}\\right]_0^H = \\frac{2\\pi H^{5/2}}{5 a \\sqrt{2g}} = \\frac{\\pi H^{5/2}}{5 a} \\sqrt{\\frac{2}{g}}$.',
+        modTarget: 6
+      }
+    ];
+
+    function renderPYQCards(filterTopic = 'all') {
+      const grid = document.getElementById('pyqGridWrapper');
+      grid.innerHTML = '';
+
+      pyqDatabase.forEach(item => {
+        if (filterTopic !== 'all' && item.topic !== filterTopic) return;
+
+        const card = document.createElement('div');
+        card.className = 'pyq-card';
+        card.innerHTML = `
+          <div>
+            <div class="pyq-card-head">
+              <span class="pyq-badge">${item.badge}</span>
+              <span class="pyq-topic">&#128394; ${item.title}</span>
+            </div>
+            <div class="pyq-qtext">${item.qText}</div>
+          </div>
+          <div>
+            <div class="pyq-actions">
+              <button class="btn-pyq-action" onclick="togglePYQSolution('sol_${item.id}', this)">&#128065; View Solution</button>
+              <button class="btn-pyq-action jump" onclick="jumpTo3DModule(${item.modTarget})">&#9658; 3D Visualiser</button>
+            </div>
+            <div class="pyq-solution-box" id="sol_${item.id}">
+              <div style="font-size:11px;color:var(--gold);font-weight:700;margin-bottom:3px;">Formula &amp; Method Hint:</div>
+              <div style="margin-bottom:6px;color:#cbd5e1;">${item.hint}</div>
+              <div style="font-size:11px;color:var(--emerald);font-weight:700;margin-bottom:3px;">Step-by-Step JEE Solution:</div>
+              <div>${item.solution}</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (window.renderMathInElement) {
+        renderMathInElement(grid, {
+          delimiters: [{left: "$", right: "$", display: false}, {left: "$$", right: "$$", display: true}],
+          throwOnError: false
+        });
+      }
+    }
+
+    function togglePYQSolution(id, btn) {
+      const box = document.getElementById(id);
+      if (box.classList.contains('open')) {
+        box.classList.remove('open');
+        btn.innerHTML = "&#128065; View Solution";
+      } else {
+        box.classList.add('open');
+        btn.innerHTML = "&#10006; Hide Solution";
+        if (window.renderMathInElement) {
+          renderMathInElement(box, {
+            delimiters: [{left: "$", right: "$", display: false}, {left: "$$", right: "$$", display: true}],
+            throwOnError: false
+          });
+        }
+      }
+    }
+
+    function filterPYQs(topic, btn) {
+      document.querySelectorAll('.pyq-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPYQCards(topic);
+    }
+
+    function jumpTo3DModule(modIdx) {
+      switchNavTab('stage');
+      loadModule(modIdx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       EXAM & QUIZ DRILL (8 INTERACTIVE MCQS)
+       ===================================================================== */
+    const quizQuestions = [
+      {
+        q: "1. A closed cylinder containing water accelerates horizontally at $a$. The pressure is greatest at:",
+        opts: ["Top front corner", "Top rear corner", "Bottom front corner", "Bottom rear corner"],
+        ans: 3,
+        proofMod: 0
+      },
+      {
+        q: "2. If a small air bubble inside water expands from radius $R$ to $2R$, the excess pressure inside it becomes:",
+        opts: ["Halved (ΔP/2)", "Doubled (2ΔP)", "One-fourth (ΔP/4)", "Unchanged"],
+        ans: 0,
+        proofMod: 2
+      },
+      {
+        q: "3. For a floating ship to remain in stable equilibrium during rolling, the metacenter $M$ must lie:",
+        opts: ["Below the center of gravity G", "Above the center of gravity G", "Coinciding with center of buoyancy B", "At the waterline surface"],
+        ans: 1,
+        proofMod: 1
+      },
+      {
+        q: "4. A spherical lead ball reaches terminal speed $v_t$ in oil. If its radius is doubled, its new terminal speed is:",
+        opts: ["2 vt", "4 vt", "8 vt", "vt / 2"],
+        ans: 1,
+        proofMod: 3
+      },
+      {
+        q: "5. A wire is stretched such that its longitudinal strain is 0.02. If its Poisson's ratio is 0.40, its volumetric strain is:",
+        opts: ["0.004", "0.020", "0.012", "-0.008"],
+        ans: 0,
+        proofMod: 4
+      },
+      {
+        q: "6. Water flows steadily through a horizontal pipe of varying radius. At the throat, relative to the inlet:",
+        opts: ["Velocity increases, pressure increases", "Velocity decreases, pressure increases", "Velocity increases, pressure decreases", "Velocity decreases, pressure decreases"],
+        ans: 2,
+        proofMod: 5
+      },
+      {
+        q: "7. An open cylindrical tank of height $H$ is filled with liquid. The horizontal range of efflux from a side orifice is maximum when the hole is drilled at depth:",
+        opts: ["H / 4", "H / 3", "H / 2", "3H / 4"],
+        ans: 2,
+        proofMod: 6
+      },
+      {
+        q: "8. A capillary tube of radius $r$ dipped in water produces rise $h$. If the tube is pushed down so only $h/2$ remains above water, water:",
+        opts: ["Fountains out continuously", "Remains at top with flattened meniscus", "Overflows down the outer wall", "Drops completely back"],
+        ans: 1,
+        proofMod: 2
+      }
+    ];
+
+    let quizScore = 0;
+    let answeredSet = new Set();
+
+    function renderQuizQuestions() {
+      const container = document.getElementById('quizItemsContainer');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-weight:600;font-size:14px;color:#f1f5f9;">${item.q}</div>
+            <button class="btn-mini" onclick="jumpTo3DModule(${item.proofMod})">&#9658; 3D Proof</button>
+          </div>
+          <div class="quiz-options" id="qopt_wrap_${qIdx}">
+            ${item.opts.map((opt, oIdx) => `
+              <div class="quiz-opt" onclick="selectQuizOption(${qIdx}, ${oIdx})">${opt}</div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [{left: "$", right: "$", display: false}, {left: "$$", right: "$$", display: true}],
+          throwOnError: false
+        });
+      }
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (answeredSet.has(qIdx)) return;
+      answeredSet.add(qIdx);
+
+      const q = quizQuestions[qIdx];
+      const wrap = document.getElementById(`qopt_wrap_${qIdx}`);
+      const options = wrap.querySelectorAll('.quiz-opt');
+
+      if (optIdx === q.ans) {
+        options[optIdx].classList.add('correct');
+        quizScore++;
+        showToast("Correct! +1 Mark");
+      } else {
+        options[optIdx].classList.add('wrong');
+        options[q.ans].classList.add('correct');
+        showToast("Incorrect! Check 3D Proof.");
+      }
+
+      document.getElementById('quizScoreDisplay').innerText = quizScore;
+    }
+
+    /* =====================================================================
+       VOICE GUIDE ENGINE (WEB SPEECH API + AUDIO UPLOAD)
+       ===================================================================== */
+    let synth = window.speechSynthesis;
+    let speechUtterance = null;
+    let isVoiceSpeaking = false;
+
+    function toggleVoicePlayback() {
+      const customAudio = document.getElementById('customAudioElem');
+      
+      // If user uploaded custom audio file
+      if (customAudio.src && customAudio.src !== "") {
+        if (customAudio.paused) {
+          customAudio.play();
+          document.getElementById('voicePlayIcon').innerHTML = "&#10074;&#10074;";
+          document.getElementById('voicePlayText').innerText = "Pause Audio";
+        } else {
+          customAudio.pause();
+          document.getElementById('voicePlayIcon').innerHTML = "&#9658;";
+          document.getElementById('voicePlayText').innerText = "Play Audio";
+        }
+        return;
+      }
+
+      // Web Speech API
+      if (!synth) {
+        showToast("Web Speech API not supported on this browser.");
+        return;
+      }
+
+      if (synth.speaking) {
+        synth.cancel();
+        isVoiceSpeaking = false;
+        document.getElementById('voicePlayIcon').innerHTML = "&#9658;";
+        document.getElementById('voicePlayText').innerText = "Listen (Hinglish)";
+        document.getElementById('voiceProgressFill').style.width = '0%';
+        return;
+      }
+
+      const script = modulesData[currentModuleIndex].voiceScript;
+      speechUtterance = new SpeechSynthesisUtterance(script);
+      speechUtterance.rate = 0.95;
+      speechUtterance.pitch = 1.0;
+
+      // Select natural voice if available
+      const voices = synth.getVoices();
+      const hindiVoice = voices.find(v => v.lang.includes('hi') || v.lang.includes('IN'));
+      if (hindiVoice) speechUtterance.voice = hindiVoice;
+
+      speechUtterance.onstart = () => {
+        isVoiceSpeaking = true;
+        document.getElementById('voicePlayIcon').innerHTML = "&#10074;&#10074;";
+        document.getElementById('voicePlayText').innerText = "Pause";
+        document.getElementById('voiceProgressFill').style.width = '50%';
+      };
+
+      speechUtterance.onend = () => {
+        isVoiceSpeaking = false;
+        document.getElementById('voicePlayIcon').innerHTML = "&#9658;";
+        document.getElementById('voicePlayText').innerText = "Listen (Hinglish)";
+        document.getElementById('voiceProgressFill').style.width = '100%';
+        setTimeout(() => {
+          document.getElementById('voiceProgressFill').style.width = '0%';
+        }, 1200);
+      };
+
+      synth.speak(speechUtterance);
+    }
+
+    function toggleVoiceScript() {
+      const box = document.getElementById('voiceScriptBox');
+      box.classList.toggle('visible');
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const audio = document.getElementById('customAudioElem');
+        audio.src = URL.createObjectURL(file);
+        showToast(`Loaded audio: ${file.name}`);
+        document.getElementById('voicePlayText').innerText = "Play Custom Audio";
+      }
+    }
+
+    /* =====================================================================
+       ALL NOTES MODAL & CHEAT SHEET EXPORT
+       ===================================================================== */
+    function openAllNotesModal() {
+      const modal = document.getElementById('allNotesModal');
+      const content = document.getElementById('modalAllNotesContent');
+      let combined = '';
+      modulesData.forEach((m, idx) => {
+        combined += `<div style="margin-bottom:24px;border-bottom:1px dashed #cbd5e1;padding-bottom:18px;">
+          <h3 style="color:#c2185b;font-family:var(--font-serif);font-size:20px;margin-bottom:6px;">Module ${idx+1}: ${m.notesTitle}</h3>
+          ${m.notesHtml}
+        </div>`;
+      });
+      content.innerHTML = combined;
+      modal.classList.add('open');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(content, {
+          delimiters: [{left: "$", right: "$", display: false}, {left: "$$", right: "$$", display: true}],
+          throwOnError: false
+        });
+      }
+    }
+
+    function closeAllNotesModal() {
+      document.getElementById('allNotesModal').classList.remove('open');
+    }
+
+    function downloadCheatSheetPNG() {
+      showToast("Generating 1080x1350 High-Res Cheat Sheet...");
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1350;
+      const ctx = c.getContext('2d');
+
+      // Gradient Obsidian Background
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, '#09070c');
+      grad.addColorStop(0.5, '#130d22');
+      grad.addColorStop(1, '#09070c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Gold Border Frame
+      ctx.strokeStyle = '#e2a93b';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(30, 30, 1020, 1290);
+
+      // Header
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 44px Inter, sans-serif';
+      ctx.fillText("FLUID MECHANICS & ELASTICITY", 70, 110);
+
+      ctx.fillStyle = '#e2a93b';
+      ctx.font = '26px "JetBrains Mono", monospace';
+      ctx.fillText("IIT-JEE ADVANCED MASTER FORMULA DOSSIER", 70, 155);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '22px Inter, sans-serif';
+      ctx.fillText("Curated by Prateek Sir · A Stem Lounge (astemlounge.com)", 70, 195);
+
+      // Section Cards
+      const formulaList = [
+        { t: "1. HYDROSTATIC GRADIENT & TANK INCLINE", f: "dP/dz = -ρg | P2 - P1 = ρgh | tan θ = ax / g" },
+        { t: "2. BUOYANCY & METACENTRIC HEIGHT", f: "FB = ρf·Vsub·g | GM = I_waterline / Vsub - BG (GM > 0 Stable)" },
+        { t: "3. SURFACE TENSION & EXCESS PRESSURE", f: "Drop: ΔP = 2T/R | Soap Bubble: ΔP = 4T/R | Jurin: h = 2T cosθ / (ρgr)" },
+        { t: "4. STOKES' LAW & TERMINAL SPEED", f: "Fv = 6πηrv | vt = 2r²(ρ - σ)g / (9η) | vt ∝ r²" },
+        { t: "5. ELASTICITY MODULI & POISSON RATIO", f: "Y = σ/ε | u = ½ σ ε = σ²/(2Y) | ν = -Δd/d / (ΔL/L) | Y = 3B(1-2ν)" },
+        { t: "6. CONTINUITY & BERNOULLI EQUATION", f: "A1v1 = A2v2 | P + ½ρv² + ρgz = Const | Venturi: ΔP = ½ρ(v2² - v1²)" },
+        { t: "7. TORRICELLI EFFLUX & MAXIMUM RANGE", f: "v = √(2gh) | R = 2√(h(H-h)) | R_max = H at h = H/2" },
+        { t: "8. REYNOLDS NUMBER & FLOW REGIME", f: "Re = ρvD / η | Re < 2000 Streamline | Re > 4000 Turbulent" }
+      ];
+
+      let startY = 260;
+      formulaList.forEach((item) => {
+        // Box
+        ctx.fillStyle = '#171126';
+        ctx.strokeStyle = 'rgba(226, 169, 59, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.fillRect(70, startY, 940, 95);
+        ctx.strokeRect(70, startY, 940, 95);
+
+        // Title
+        ctx.fillStyle = '#e2a93b';
+        ctx.font = 'bold 20px "JetBrains Mono", monospace';
+        ctx.fillText(item.t, 90, startY + 36);
+
+        // Formula
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 23px Inter, sans-serif';
+        ctx.fillText(item.f, 90, startY + 74);
+
+        startY += 120;
+      });
+
+      // Watermark / Signature
+      ctx.fillStyle = '#c2185b';
+      ctx.font = 'italic bold 32px Georgia, serif';
+      ctx.fillText("~ Prateek Sir · Beyond The Classroom Factory", 70, 1260);
+
+      const link = document.createElement('a');
+      link.download = 'Fluid_Mechanics_CheatSheet_ASL.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent("Check out Prateek Sir's 3D Interactive Fluid Mechanics Capsule with live simulations and Advanced PYQs at A Stem Lounge: https://astemlounge.com/study-check");
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    function copyShareLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("https://astemlounge.com/study-check");
+        showToast("Link copied to clipboard!");
+      } else {
+        showToast("Sharing: https://astemlounge.com/study-check");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('aslToast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 2200);
+    }
+
+    /* =====================================================================
+       INITIALIZATION CALL
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThreeStage();
+      loadModule(0);
+      renderPYQCards('all');
+      renderQuizQuestions();
+
+      // Render KaTeX across the document
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+<script id="asl-math-guard">(function(){  var running = false;  function sweepMath(){    if (running || !window.renderMathInElement || !document.body) return;    running = true;    try {      window.renderMathInElement(document.body, {        delimiters: [          { left: "$", right: "$", display: true },          { left: "$", right: "$", display: false },          { left: "\(", right: "\)", display: false },          { left: "\[", right: "\]", display: true }        ],        ignoredTags: ["script","noscript","style","textarea","pre","code"],        throwOnError: false      });    } catch(e) {}    running = false;  }  window.addEventListener("DOMContentLoaded", sweepMath);  window.addEventListener("load", function(){ setTimeout(sweepMath, 250); });  var t = null;  var obs = new MutationObserver(function(){    if (running) return;    clearTimeout(t);    t = setTimeout(sweepMath, 120);  });  window.addEventListener("DOMContentLoaded", function(){    if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });  });})();</script></body>
+</html>
