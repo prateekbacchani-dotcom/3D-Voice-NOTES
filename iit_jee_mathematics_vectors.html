@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Vectors (3D Capsule) — IIT-JEE Mathematics | A Stem Lounge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2309070c' stroke='%23e2a93b' stroke-width='4'/%3E%3Cpath d='M30 70 L50 25 L70 70 M40 54 L60 54' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='50' cy='25' r='5' fill='%23e2a93b'/%3E%3C/svg%3E">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09070c;
+      --bg-panel: #130f18;
+      --bg-card: #1a1523;
+      --gold: #e2a93b;
+      --gold-hover: #f5be54;
+      --crimson: #9b1d2c;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --purple: #a855f7;
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --border: rgba(226, 169, 59, 0.25);
+      --border-light: rgba(255, 255, 255, 0.08);
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-hand: 'Patrick Hand', cursive;
+      --font-sign: 'Dancing Script', cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* OFFICIAL PURE-BLACK HEADER */
+    header.asl-header {
+      background: #000000;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .asl-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .asl-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #000000;
+      text-decoration: none;
+    }
+    .asl-logo-svg {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+    .asl-header-titles {
+      display: flex;
+      flex-direction: column;
+    }
+    .asl-header-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .asl-header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+    .asl-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-jee {
+      background: rgba(155, 29, 44, 0.35);
+      border: 1px solid var(--crimson);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .badge-faculty {
+      background: rgba(226, 169, 59, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* TOP NAVIGATION TABS */
+    .asl-nav-tabs {
+      background: var(--bg-panel);
+      display: flex;
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .asl-nav-tabs::-webkit-scrollbar { display: none; }
+    .asl-nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .asl-nav-tab:hover { color: var(--text-main); }
+    .asl-nav-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* MAIN CONTAINER LAYOUT */
+    main.asl-container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+      flex: 1;
+    }
+    .tab-view { display: none; }
+    .tab-view.active-view { display: block; }
+
+    /* 6-MODULE HORIZONTAL BAR */
+    .asl-module-selector {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 900px) {
+      .asl-module-selector {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 540px) {
+      .asl-module-selector {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .asl-mod-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      color: var(--text-sub);
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.35;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .asl-mod-btn:hover {
+      border-color: rgba(226, 169, 59, 0.5);
+      color: var(--text-main);
+    }
+    .asl-mod-btn.active {
+      background: rgba(226, 169, 59, 0.12);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(226, 169, 59, 0.15);
+    }
+    .asl-mod-btn span.mod-num {
+      display: block;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    /* 2-COLUMN VIEWPORT GRID */
+    .lab-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .lab-layout-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* LEFT 3D COLUMN */
+    .lab-stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 65px;
+    }
+    @media (max-width: 1024px) {
+      .lab-stage-column { position: static; }
+    }
+
+    /* SUBMODULE PILL BAR */
+    #submodule-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: rgba(19, 15, 24, 0.7);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+    .asl-submod-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(226, 169, 59, 0.3);
+      color: var(--text-sub);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .asl-submod-pill:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+    .asl-submod-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #09070c;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(226, 169, 59, 0.4);
+    }
+
+    /* 3D CANVAS WRAPPER & CONTROLS OVERLAY */
+    .stage-wrapper {
+      position: relative;
+      background: #060408;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      width: 100%;
+      height: 440px;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+    }
+    @media (max-width: 1024px) {
+      .stage-wrapper {
+        height: 50vh;
+        min-height: 330px;
+        max-height: 420px;
+      }
+    }
+    #three-viewport {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* CAMERA & UTILITY PRESET BAR */
+    .cam-preset-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .cam-btn-group {
+      display: flex;
+      gap: 5px;
+      pointer-events: auto;
+    }
+    .cam-btn {
+      background: rgba(19, 15, 24, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 169, 59, 0.35);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .cam-btn:hover {
+      background: rgba(226, 169, 59, 0.2);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    /* 3D PROJECTED LABELS LAYER */
+    .asl-3d-labels-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .asl-3d-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(9, 7, 12, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* ULTRA-COMPACT LIVE METRICS STRIP */
+    .live-params-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: var(--bg-panel);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      min-height: 38px;
+    }
+    .param-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .param-pill span.label { color: var(--text-sub); }
+    .param-pill span.val { color: #f8fafc; font-weight: 600; }
+
+    /* DYNAMIC 2D GRAPH CARD */
+    #graph-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: none; /* conditional */
+    }
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .graph-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .graph-desc {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+    #cartesian-canvas {
+      width: 100%;
+      max-width: 560px;
+      height: 240px;
+      margin: 4px auto;
+      display: block;
+      background: #0a080f;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* RIGHT SIDEBAR COLUMN */
+    .lab-sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* #1 CONTROLS CARD */
+    #controls-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .ctrl-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slider-row {
+      margin-bottom: 12px;
+    }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #cbd5e1;
+    }
+    .slider-label-row span.val-badge {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .asl-slider {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #2a2235;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    .asl-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(226, 169, 59, 0.6);
+      transition: transform 0.1s;
+    }
+    .asl-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    /* #2 CLEAN WHITE-PAPER NOTES CARD */
+    #hw-notes-card {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      border-left: 6px solid #c2185b; /* Magenta accent */
+      padding: 20px 22px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .notes-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .notes-brand-sign {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notes-h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #9b1d2c;
+      letter-spacing: -0.3px;
+    }
+    .notes-faculty-sig {
+      font-family: var(--font-sign);
+      font-size: 20px;
+      color: #c2185b;
+      font-weight: 700;
+    }
+    .notes-body-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+    .notes-def-box {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-size: 13.5px;
+      color: #166534;
+      line-height: 1.5;
+    }
+    .notes-formula-box {
+      background: #fffbeb;
+      border: 1px solid #fef08a;
+      border-left: 4px solid #e2a93b;
+      padding: 12px;
+      border-radius: 6px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .notes-formula-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b45309;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .notes-exam-tip {
+      background: #fff7ed;
+      border: 1px dashed #f97316;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #9a3412;
+      line-height: 1.5;
+    }
+    .notes-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .btn-notes-action {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .btn-notes-action:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* #3 STEM LOUNGE SHARE & QUOTE CARD */
+    .asl-quote-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      color: #e2e8f0;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .quote-author {
+      font-family: var(--font-sign);
+      font-size: 18px;
+      color: var(--gold);
+      text-align: right;
+      display: block;
+    }
+    .share-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+    .social-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-light);
+      color: var(--text-sub);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* TABS: PYQ NUMERICALS & EXAM QS */
+    .card-dark-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .filter-pills-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-light);
+      color: var(--text-sub);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--gold);
+      color: #000;
+      font-weight: 600;
+      border-color: var(--gold);
+    }
+
+    .pyq-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .pyq-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pyq-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .pyq-source {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .pyq-question {
+      font-size: 14.5px;
+      color: #f1f5f9;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .pyq-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pyq-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-light);
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pyq-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .pyq-solution-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0,0,0,0.3);
+      border-left: 3px solid var(--emerald);
+      border-radius: 4px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      display: none;
+    }
+
+    /* MODAL FOR ALL NOTES */
+    .asl-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .asl-modal.active { display: flex; }
+    .modal-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      border-radius: 12px;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      header.asl-header, .asl-nav-tabs, .asl-module-selector, .lab-stage-column, #controls-card, .asl-quote-card { display: none !important; }
+      #hw-notes-card { border: none !important; box-shadow: none !important; width: 100% !important; max-width: 100% !important; }
+    }
+  </style>
+<style id="asl-layout-guard-v2">*, *::before, *::after { box-sizing: border-box !important; }html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin-left: 0 !important; margin-right: 0 !important; }main, section, aside, article, header, footer, nav, div { min-width: 0; }header, main, section, aside, #sidebar, .sidebar, #hw-notes-card, .card, .side-card { max-width: 100% !important; }canvas { max-width: 100% !important; }#hw-notes-card, .hw-body, .hw-tip-box, .hw-imp-box { overflow-wrap: break-word !important; word-wrap: break-word !important; }.katex-display, .hw-imp-box, .formula-box { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; }.katex-mathml { display: none !important; }.katex, .katex * { font-family: KaTeX_Main, "Times New Roman", serif !important; letter-spacing: normal !important; }.katex .mathnormal, .katex .mathit { font-family: KaTeX_Math, "Times New Roman", serif !important; }.katex { font-size: 1.02em !important; }header img { max-height: 40px !important; width: auto !important; max-width: 60vw !important; object-fit: contain !important; }@media (max-width: 1024px) { main, .lab-grid, .main-grid, .container, .layout, .workspace, .grid-layout { grid-template-columns: minmax(0, 1fr) !important; } }</style></head>
+<body>
+
+  <!-- 1. OFFICIAL PURE-BLACK BRANDING HEADER -->
+  <header style="background:#000000;border-bottom:1.5px solid #e2a93b;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%;">  <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;text-decoration:none;">    <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory" style="height:34px;width:auto;display:block;background:#000000;">  </a>  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">    <span style="color:#e2a93b;font-family:Inter,sans-serif;font-size:12px;font-weight:700;">By Sachin Sir</span>    <span style="background:#9b1d2c;color:#ffffff;font-family:Inter,sans-serif;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;">IIT-JEE · Vectors</span>  </div></header>
+
+  <!-- 2. TOP NAVIGATION TABS -->
+  <nav class="asl-nav-tabs">
+    <button class="asl-nav-tab active" onclick="switchNavTab('lab')">Interactive 3D Stage</button>
+    <button class="asl-nav-tab" onclick="switchNavTab('pyq')">PYQ Numericals Lab (8)</button>
+    <button class="asl-nav-tab" onclick="switchNavTab('exam')">Exam PYQs & MCQ Checklist</button>
+    <button class="asl-nav-tab" onclick="downloadCheatSheet()">Formula Sheet (PNG)</button>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="asl-container">
+
+    <!-- TAB 1: 3D LAB INTERACTIVE -->
+    <div id="tab-lab" class="tab-view active-view">
+
+      <!-- 6 MAIN MODULE BUTTONS -->
+      <div class="asl-module-selector" id="main-module-bar">
+        <button class="asl-mod-btn active" data-mod-index="0" onclick="selectMainModule(0)">
+          <span class="mod-num">Module 1</span>
+          Basics, PV & Section Formula
+        </button>
+        <button class="asl-mod-btn" data-mod-index="1" onclick="selectMainModule(1)">
+          <span class="mod-num">Module 2</span>
+          Direction Cosines & Ratios
+        </button>
+        <button class="asl-mod-btn" data-mod-index="2" onclick="selectMainModule(2)">
+          <span class="mod-num">Module 3</span>
+          Dot Product & Projections
+        </button>
+        <button class="asl-mod-btn" data-mod-index="3" onclick="selectMainModule(3)">
+          <span class="mod-num">Module 4</span>
+          Cross Product & Vector Area
+        </button>
+        <button class="asl-mod-btn" data-mod-index="4" onclick="selectMainModule(4)">
+          <span class="mod-num">Module 5</span>
+          Scalar Triple Product [a b c]
+        </button>
+        <button class="asl-mod-btn" data-mod-index="5" onclick="selectMainModule(5)">
+          <span class="mod-num">Module 6</span>
+          VTP & Reciprocal Systems
+        </button>
+      </div>
+
+      <!-- 2-TIER SUBMODULE PILL BAR -->
+      <div id="submodule-bar"></div>
+
+      <!-- 2-COLUMN LAB GRID -->
+      <div class="lab-layout-grid">
+
+        <!-- LEFT COLUMN: 3D STAGE & LIVE METRICS & 2D GRAPH -->
+        <div class="lab-stage-column">
+          
+          <div class="stage-wrapper">
+            <!-- Camera Preset Toolbar -->
+            <div class="cam-preset-bar">
+              <div class="cam-btn-group">
+                <button class="cam-btn" onclick="setCameraView('iso')">3D Iso</button>
+                <button class="cam-btn" onclick="setCameraView('front')">Front (XY)</button>
+                <button class="cam-btn" onclick="setCameraView('top')">Top (XZ)</button>
+                <button class="cam-btn" onclick="resetCamera()">Reset</button>
+              </div>
+              <div class="cam-btn-group">
+                <button class="cam-btn" id="btn-labels-toggle" onclick="toggleLabels()">Labels ON</button>
+                <button class="cam-btn" id="btn-anim-toggle" onclick="toggleAnimation()">Auto-Spin</button>
+              </div>
+            </div>
+
+            <!-- WebGL Canvas Container -->
+            <canvas id="three-viewport"></canvas>
+
+            <!-- 2D Overlay for 3D Projected Labels -->
+            <div class="asl-3d-labels-layer" id="labels-layer"></div>
+          </div>
+
+          <!-- ULTRA-COMPACT LIVE METRICS STRIP -->
+          <div class="live-params-strip" id="live-params-strip">
+            <!-- Injected dynamically by module -->
+          </div>
+
+          <!-- DYNAMIC 2D GRAPH (Conditional) -->
+          <div id="graph-card">
+            <div class="graph-header">
+              <span class="graph-title" id="graph-title">Dot Product vs Angle θ</span>
+              <span class="graph-desc" id="graph-desc">\(\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta\)</span>
+            </div>
+            <canvas id="cartesian-canvas"></canvas>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: CONTROLS, NOTES, SHARE -->
+        <div class="lab-sidebar-column">
+
+          <!-- #1 CONTROLS CARD -->
+          <div id="controls-card">
+            <div class="ctrl-heading">
+              <span>Interactive Controls</span>
+              <span style="font-size:11px;color:var(--text-sub);font-family:var(--font-mono);">Live Updates</span>
+            </div>
+            <div id="dynamic-sliders-box">
+              <!-- Sliders injected dynamically -->
+            </div>
+          </div>
+
+          <!-- #2 CLEAN WHITE-PAPER NOTES CARD -->
+          <div id="hw-notes-card">
+            <div class="notes-top-bar">
+              <div class="notes-brand-sign">
+                <svg width="24" height="24" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="46" fill="#09070c" stroke="#e2a93b" stroke-width="6"/>
+                  <path d="M30 70 L50 25 L70 70 M40 54 L60 54" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" fill="none"/>
+                </svg>
+                <h2 class="notes-h2" id="notes-title">Position Vector & Section Formula</h2>
+              </div>
+              <span class="notes-faculty-sig">~ Sachin Sir</span>
+            </div>
+
+            <div id="notes-dynamic-content">
+              <!-- Injected by submodule -->
+            </div>
+
+            <div class="notes-actions">
+              <button class="btn-notes-action" onclick="openAllNotesModal()">
+                <span>📖 All Notes (Full Chapter)</span>
+              </button>
+              <button class="btn-notes-action" onclick="window.print()">
+                <span>🖨️ 1-Click Print</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- #3 SHARE & QUOTE CARD -->
+          <div class="asl-quote-card">
+            <div class="quote-box">
+              "Vectors coordinate the geometry of space. When you see physical dot and cross products as projections and sheared volumes, advance JEE algebra turns completely trivial."
+            </div>
+            <span class="quote-author">~ Sachin Sir</span>
+            <div class="share-bar">
+              <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" class="social-btn">Website</a>
+              <a href="https://www.youtube.com/@ASTEMLounge" target="_blank" rel="noopener noreferrer" class="social-btn">YouTube</a>
+              <a href="https://www.instagram.com/astemlounge" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
+              <a href="https://www.facebook.com/share/1MnRBTq23e" target="_blank" rel="noopener noreferrer" class="social-btn">Facebook</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: PYQ NUMERICALS LAB -->
+    <div id="tab-pyq" class="tab-view">
+      <div class="card-dark-panel">
+        <h2 style="color:var(--gold);font-size:18px;margin-bottom:8px;">IIT-JEE Higher-Yield PYQ Numericals Lab</h2>
+        <p style="color:var(--text-sub);font-size:13.5px;margin-bottom:14px;">Master 8 standard examination patterns from JEE Main & JEE Advanced with Sachin Sir's step-by-step vector breakdowns.</p>
+        
+        <div class="filter-pills-bar">
+          <button class="filter-pill active" onclick="filterPYQ('all')">All Problems (8)</button>
+          <button class="filter-pill" onclick="filterPYQ('dot-cross')">Dot & Cross Products</button>
+          <button class="filter-pill" onclick="filterPYQ('stp-vtp')">STP & VTP</button>
+          <button class="filter-pill" onclick="filterPYQ('equations')">Vector Equations</button>
+        </div>
+
+        <div id="pyq-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM PYQS & CHECKLIST -->
+    <div id="tab-exam" class="tab-view">
+      <div class="card-dark-panel">
+        <h2 style="color:var(--gold);font-size:18px;margin-bottom:6px;">Exam Mastery MCQs & Conceptual Checklist</h2>
+        <p style="color:var(--text-sub);font-size:13.5px;margin-bottom:16px;">Test your grasp with instant interactive feedback. Real JEE Advanced trap questions.</p>
+        
+        <div id="exam-mcq-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ALL NOTES MODAL -->
+  <div class="asl-modal" id="all-notes-modal">
+    <div class="modal-sheet">
+      <button class="modal-close-btn" onclick="closeAllNotesModal()">✕</button>
+      <div style="border-bottom:2px solid #e2a93b;padding-bottom:8px;margin-bottom:16px;">
+        <h2 style="font-family:var(--font-serif);font-size:24px;color:#9b1d2c;">Vectors · Comprehensive Master Compendium</h2>
+        <span style="font-family:var(--font-sign);font-size:18px;color:#c2185b;">IIT-JEE Special Lecture Series by Sachin Sir</span>
+      </div>
+      <div id="modal-compendium-body">
+        <!-- Injected by script -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC ENGINE -->
+  <script>
+    /* =========================================================================
+       GLOBAL APP STATE & THREE.JS SETUP
+       ========================================================================= */
+    let scene, camera, renderer;
+    let activeGroup = null;
+    let labelsVisible = true;
+    let autoSpin = false;
+    let currentModIndex = 0;
+    let currentSubmodIndex = 0;
+    let labelElements = []; // { pos: THREE.Vector3, dom: HTMLElement }
+
+    // Touch & Orbit Interaction state
+    let isPointerDown = false;
+    let prevPointerX = 0, prevPointerY = 0;
+    let spherical = { radius: 14, theta: 0.8, phi: 1.1 };
+    const targetLookAt = new THREE.Vector3(0, 0, 0);
+
+    const canvasViewport = document.getElementById('three-viewport');
+    const labelsLayer = document.getElementById('labels-layer');
+
+    function initThreeEngine() {
+      const w = canvasViewport.clientWidth || 600;
+      const h = canvasViewport.clientHeight || 440;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060408);
+
+      camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
+      updateCameraFromSpherical();
+
+      renderer = new THREE.WebGLRenderer({ canvas: canvasViewport, antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(w, h);
+
+      // Bright 3-Point Scientific Lighting
+      const ambLight = new THREE.AmbientLight(0xffffff, 1.1);
+      scene.add(ambLight);
+
+      const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0x1e1b4b, 0.9);
+      scene.add(hemiLight);
+
+      const dirKey = new THREE.DirectionalLight(0xffffff, 0.9);
+      dirKey.position.set(12, 18, 14);
+      scene.add(dirKey);
+
+      const dirRim = new THREE.DirectionalLight(0x38bdf8, 0.7);
+      dirRim.position.set(-12, -8, -12);
+      scene.add(dirRim);
+
+      setupPointerControls();
+      window.addEventListener('resize', handleViewportResize);
+      requestAnimationFrame(renderLoop);
+    }
+
+    function setupPointerControls() {
+      canvasViewport.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+        canvasViewport.setPointerCapture(e.pointerId);
+      });
+
+      canvasViewport.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - prevPointerX;
+        const dy = e.clientY - prevPointerY;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+
+        spherical.theta -= dx * 0.008;
+        spherical.phi -= dy * 0.008;
+        // Clamp phi to avoid inversion flip
+        spherical.phi = Math.max(0.08, Math.min(Math.PI - 0.08, spherical.phi));
+        updateCameraFromSpherical();
+      });
+
+      const endPointer = (e) => {
+        isPointerDown = false;
+        try { canvasViewport.releasePointerCapture(e.pointerId); } catch(_) {}
+      };
+      canvasViewport.addEventListener('pointerup', endPointer);
+      canvasViewport.addEventListener('pointercancel', endPointer);
+
+      canvasViewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        spherical.radius += e.deltaY * 0.015;
+        spherical.radius = Math.max(4, Math.min(35, spherical.radius));
+        updateCameraFromSpherical();
+      }, { passive: false });
+    }
+
+    function updateCameraFromSpherical() {
+      camera.position.x = spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
+      camera.position.y = spherical.radius * Math.cos(spherical.phi);
+      camera.position.z = spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
+      camera.lookAt(targetLookAt);
+    }
+
+    function handleViewportResize() {
+      if (!renderer || !canvasViewport) return;
+      const w = canvasViewport.parentElement.clientWidth;
+      const h = canvasViewport.parentElement.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      render2DGraph();
+    }
+
+    function renderLoop() {
+      requestAnimationFrame(renderLoop);
+      if (autoSpin && !isPointerDown) {
+        spherical.theta += 0.006;
+        updateCameraFromSpherical();
+      }
+      renderer.render(scene, camera);
+      updateProjectedLabels();
+    }
+
+    function addSceneLabel(text, vec3Pos) {
+      const tag = document.createElement('div');
+      tag.className = 'asl-3d-tag';
+      tag.textContent = text;
+      if (!labelsVisible) tag.style.display = 'none';
+      labelsLayer.appendChild(tag);
+      labelElements.push({ pos: vec3Pos.clone(), dom: tag });
+    }
+
+    function clearSceneLabels() {
+      labelsLayer.innerHTML = '';
+      labelElements = [];
+    }
+
+    function updateProjectedLabels() {
+      if (!labelsVisible) return;
+      const w = canvasViewport.clientWidth;
+      const h = canvasViewport.clientHeight;
+      const tempVec = new THREE.Vector3();
+
+      for (let i = 0; i < labelElements.length; i++) {
+        const item = labelElements[i];
+        tempVec.copy(item.pos);
+        tempVec.project(camera);
+
+        // Check if point is behind camera
+        if (tempVec.z > 1.0) {
+          item.dom.style.opacity = '0';
+          continue;
+        }
+        const x = (tempVec.x * 0.5 + 0.5) * w;
+        const y = (-tempVec.y * 0.5 + 0.5) * h;
+        item.dom.style.left = `${x}px`;
+        item.dom.style.top = `${y}px`;
+        item.dom.style.opacity = '1';
+      }
+    }
+
+    /* HELPER BUILDERS FOR CRISP MATHEMATICAL 3D VISUALS */
+    function createVectorArrow(origin, dir, length, colorHex, radius = 0.07) {
+      const group = new THREE.Group();
+      const normDir = dir.clone().normalize();
+      const coneLength = Math.min(0.65, length * 0.28);
+      const cylinderLength = Math.max(0.01, length - coneLength);
+
+      const cylGeom = new THREE.CylinderGeometry(radius, radius, cylinderLength, 16);
+      const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.2 });
+      const cylMesh = new THREE.Mesh(cylGeom, mat);
+      cylMesh.position.y = cylinderLength / 2;
+
+      const coneGeom = new THREE.ConeGeometry(radius * 2.3, coneLength, 16);
+      const coneMesh = new THREE.Mesh(coneGeom, mat);
+      coneMesh.position.y = cylinderLength + coneLength / 2;
+
+      const arrowBody = new THREE.Group();
+      arrowBody.add(cylMesh);
+      arrowBody.add(coneMesh);
+
+      const up = new THREE.Vector3(0, 1, 0);
+      const quat = new THREE.Quaternion().setFromUnitVectors(up, normDir);
+      arrowBody.setRotationFromQuaternion(quat);
+      arrowBody.position.copy(origin);
+
+      group.add(arrowBody);
+      return group;
+    }
+
+    function createCoordinateAxes(size = 5.5) {
+      const g = new THREE.Group();
+      // Grid
+      const grid = new THREE.GridHelper(size * 2, 12, 0x332640, 0x1f1929);
+      grid.position.y = -0.01;
+      g.add(grid);
+
+      // Axes arrows
+      g.add(createVectorArrow(new THREE.Vector3(0,0,0), new THREE.Vector3(1,0,0), size, 0xef4444, 0.04));
+      g.add(createVectorArrow(new THREE.Vector3(0,0,0), new THREE.Vector3(0,1,0), size, 0x22c55e, 0.04));
+      g.add(createVectorArrow(new THREE.Vector3(0,0,0), new THREE.Vector3(0,0,1), size, 0x38bdf8, 0.04));
+
+      addSceneLabel('X', new THREE.Vector3(size + 0.3, 0, 0));
+      addSceneLabel('Y', new THREE.Vector3(0, size + 0.3, 0));
+      addSceneLabel('Z', new THREE.Vector3(0, 0, size + 0.3));
+      addSceneLabel('O (0,0,0)', new THREE.Vector3(0, -0.3, 0));
+      return g;
+    }
+
+    function clearActiveGroup() {
+      if (activeGroup) {
+        scene.remove(activeGroup);
+        activeGroup.traverse((node) => {
+          if (node.geometry) node.geometry.dispose();
+          if (node.material) {
+            if (Array.isArray(node.material)) node.material.forEach(m => m.dispose());
+            else node.material.dispose();
+          }
+        });
+        activeGroup = null;
+      }
+      clearSceneLabels();
+    }
+
+    function fitCameraToCurrentScene() {
+      if (!activeGroup) return;
+      const box = new THREE.Box3().setFromObject(activeGroup);
+      const sphere = box.getBoundingSphere(new THREE.Sphere());
+      const radius = Math.max(sphere.radius, 3.5);
+      const fovRad = (camera.fov * Math.PI) / 180;
+      spherical.radius = (radius / Math.sin(fovRad / 2)) * 1.05;
+      spherical.theta = 0.78;
+      spherical.phi = 1.05;
+      targetLookAt.copy(sphere.center);
+      updateCameraFromSpherical();
+    }
+
+    /* =========================================================================
+       MODULES & SUBMODULES DEFINITION (IIT-JEE SYLLABUS ALIGNED)
+       ========================================================================= */
+
+    const MODULES = [
+      /* MODULE 1: PV & SECTION FORMULA */
+      {
+        id: 'mod-1',
+        title: '1. Position Vector & Section Formula',
+        submodules: [
+          {
+            id: '1a-internal',
+            label: '1A. Internal Division (m : n)',
+            hasGraph: false,
+            sliders: [
+              { id: 'ratio_m', label: 'Ratio m', min: 1, max: 5, step: 0.5, val: 2 },
+              { id: 'ratio_n', label: 'Ratio n', min: 1, max: 5, step: 0.5, val: 3 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5));
+              const A = new THREE.Vector3(1, 4, -2);
+              const B = new THREE.Vector3(5, 1, 3);
+              const m = p.ratio_m, n = p.ratio_n;
+              const R = new THREE.Vector3().addScaledVector(B, m).addScaledVector(A, n).divideScalar(m + n);
+
+              // Position vectors from Origin
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), A, A.length(), 0x38bdf8, 0.06));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), B, B.length(), 0xe2a93b, 0.06));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), R, R.length(), 0x4ade80, 0.08));
+
+              // Line connecting A and B
+              const lineGeom = new THREE.BufferGeometry().setFromPoints([A, B]);
+              const lineMat = new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.3, gapSize: 0.15 });
+              const lineMesh = new THREE.Line(lineGeom, lineMat);
+              lineMesh.computeLineDistances();
+              g.add(lineMesh);
+
+              // Markers
+              const dotGeom = new THREE.SphereGeometry(0.18, 16, 16);
+              const dotA = new THREE.Mesh(dotGeom, new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+              dotA.position.copy(A);
+              const dotB = new THREE.Mesh(dotGeom, new THREE.MeshBasicMaterial({ color: 0xe2a93b }));
+              dotB.position.copy(B);
+              const dotR = new THREE.Mesh(dotGeom, new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+              dotR.position.copy(R);
+              g.add(dotA, dotB, dotR);
+
+              addSceneLabel('A (\\vec{a})', A);
+              addSceneLabel('B (\\vec{b})', B);
+              addSceneLabel(`R (\\vec{r}) [${m}:${n}]`, R);
+
+              updateLiveStrip([
+                { label: 'Ratio m : n', val: `${m} : ${n}` },
+                { label: 'R Pos', val: `(${R.x.toFixed(2)}, ${R.y.toFixed(2)}, ${R.z.toFixed(2)})` },
+                { label: 'Type', val: 'Internal Division' }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Har point in 3D space ko Origin \\(O(0,0,0)\\) ke respect me fix karna is the heart of vector algebra. Agar \\(A\\) aur \\(B\\) ke position vectors \\(\\vec{a}\\) aur \\(\\vec{b}\\) hain:
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Section Formula (Internal)</div>
+                \\[
+                  \\vec{r} = \\frac{m\\vec{b} + n\\vec{a}}{m + n}
+                \\]
+              </div>
+              <div class="notes-def-box">
+                <b>Mid-point Shortcut:</b> For \\(m:n = 1:1\\), position vector of midpoint \\(M = \\frac{\\vec{a} + \\vec{b}}{2}\\).
+              </div>
+              <div class="notes-exam-tip">
+                <b>Sachin Sir's Exam Trap:</b> Always multiply crosswise! \\(m\\) is multiplied with far point \\(B\\) (\\(\\vec{b}\\)), and \\(n\\) is multiplied with \\(A\\) (\\(\\vec{a}\\)).
+              </div>
+            `
+          },
+          {
+            id: '1b-external',
+            label: '1B. External Division',
+            hasGraph: false,
+            sliders: [
+              { id: 'ratio_k', label: 'Ratio k = m/n', min: 1.3, max: 3.5, step: 0.2, val: 2.0 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5));
+              const A = new THREE.Vector3(1, 2, 1);
+              const B = new THREE.Vector3(3, 3, 2);
+              const k = p.ratio_k; // m/n
+              // r = (k*b - a)/(k - 1)
+              const R = new THREE.Vector3().copy(B).multiplyScalar(k).sub(A).divideScalar(k - 1);
+
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), A, A.length(), 0x38bdf8, 0.05));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), B, B.length(), 0xe2a93b, 0.05));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), R, R.length(), 0xec4899, 0.07));
+
+              const lineGeom = new THREE.BufferGeometry().setFromPoints([A, R]);
+              const lineMat = new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.25, gapSize: 0.15 });
+              const lineMesh = new THREE.Line(lineGeom, lineMat);
+              lineMesh.computeLineDistances();
+              g.add(lineMesh);
+
+              addSceneLabel('A', A);
+              addSceneLabel('B', B);
+              addSceneLabel(`External R (k=${k})`, R);
+
+              updateLiveStrip([
+                { label: 'k = m/n', val: `${k}` },
+                { label: 'R Pos', val: `(${R.x.toFixed(1)}, ${R.y.toFixed(1)}, ${R.z.toFixed(1)})` },
+                { label: 'Segment', val: 'AR / BR = k' }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                When dividing point \\(R\\) lies outside segment \\(AB\\) along the extended ray:
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Section Formula (External)</div>
+                \\[
+                  \\vec{r} = \\frac{m\\vec{b} - n\\vec{a}}{m - n} \\quad (m \\neq n)
+                \\]
+              </div>
+              <div class="notes-exam-tip">
+                <b>Harmonic Conjugate:</b> Agar internal point \\(P\\) segment \\(AB\\) ko \\(m:n\\) me baante aur external \\(Q\\) use \\(m:n\\) me baante, then \\(A, P, B, Q\\) form a harmonic progression (HP)!
+              </div>
+            `
+          },
+          {
+            id: '1c-centroid',
+            label: '1C. Centroid & Tetrahedron Center',
+            hasGraph: false,
+            sliders: [
+              { id: 'tz', label: 'Vertex D Height', min: 2, max: 6, step: 0.5, val: 4 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5));
+              const A = new THREE.Vector3(-2, 0, -1.5);
+              const B = new THREE.Vector3(3, 0, -1);
+              const C = new THREE.Vector3(0, 0, 3);
+              const D = new THREE.Vector3(0.5, p.tz, 0.5);
+
+              const G_tri = new THREE.Vector3().add(A).add(B).add(C).divideScalar(3);
+              const G_tetra = new THREE.Vector3().add(A).add(B).add(C).add(D).divideScalar(4);
+
+              // Edges of Tetrahedron
+              const edges = [
+                [A,B], [B,C], [C,A],
+                [D,A], [D,B], [D,C]
+              ];
+              edges.forEach(([p1, p2]) => {
+                const geom = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+                const mat = new THREE.LineBasicMaterial({ color: 0x64748b });
+                g.add(new THREE.Line(geom, mat));
+              });
+
+              // Origin to G_tetra vector
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), G_tetra, G_tetra.length(), 0xe2a93b, 0.08));
+
+              addSceneLabel('A', A); addSceneLabel('B', B); addSceneLabel('C', C); addSceneLabel('D', D);
+              addSceneLabel('Centroid G', G_tetra);
+
+              updateLiveStrip([
+                { label: 'Triangle G', val: `(${G_tri.x.toFixed(1)}, 0, ${G_tri.z.toFixed(1)})` },
+                { label: 'Tetrahedron G', val: `(${G_tetra.x.toFixed(2)}, ${G_tetra.y.toFixed(2)}, ${G_tetra.z.toFixed(2)})` }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Center of mass / Centroids of geometric polyhedra follow beautiful symmetric vector formulas:
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Centroid Formulas</div>
+                \\[
+                  \\text{Triangle: } \\vec{g} = \\frac{\\vec{a} + \\vec{b} + \\vec{c}}{3}
+                \\]
+                \\[
+                  \\text{Tetrahedron: } \\vec{g}_T = \\frac{\\vec{a} + \\vec{b} + \\vec{c} + \\vec{d}}{4}
+                \\]
+              </div>
+              <div class="notes-def-box">
+                <b>Key Ratio:</b> Centroid divides the line joining any vertex of tetrahedron to the centroid of opposite triangle face in ratio <b>3 : 1</b>!
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* MODULE 2: DIRECTION COSINES & RATIOS */
+      {
+        id: 'mod-2',
+        title: '2. Direction Cosines & Ratios (DC & DR)',
+        submodules: [
+          {
+            id: '2a-dc-angles',
+            label: '2A. Direction Angles (α, β, γ)',
+            hasGraph: true,
+            sliders: [
+              { id: 'alpha_deg', label: 'Angle α (with X-axis)', min: 15, max: 80, step: 1, val: 55 },
+              { id: 'beta_deg', label: 'Angle β (with Y-axis)', min: 15, max: 80, step: 1, val: 50 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5.5));
+              const aRad = (p.alpha_deg * Math.PI) / 180;
+              const bRad = (p.beta_deg * Math.PI) / 180;
+              const l = Math.cos(aRad);
+              const m = Math.cos(bRad);
+              let n2 = 1 - (l*l + m*m);
+              let n = 0;
+              let isValid = true;
+              if (n2 < 0) {
+                isValid = false;
+                n = 0;
+              } else {
+                n = Math.sqrt(n2);
+              }
+
+              const len = 4.5;
+              const vec = new THREE.Vector3(l * len, m * len, n * len);
+
+              // Main vector arrow
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), vec, len, isValid ? 0xe2a93b : 0xef4444, 0.08));
+
+              // Projection drop-lines onto axes
+              const px = new THREE.Vector3(vec.x, 0, 0);
+              const py = new THREE.Vector3(0, vec.y, 0);
+              const pz = new THREE.Vector3(0, 0, vec.z);
+
+              const dropMat = new THREE.LineDashedMaterial({ color: 0x94a3b8, dashSize: 0.2, gapSize: 0.1 });
+              [px, py, pz].forEach(pt => {
+                const dropGeom = new THREE.BufferGeometry().setFromPoints([vec, pt]);
+                const lMesh = new THREE.Line(dropGeom, dropMat);
+                lMesh.computeLineDistances();
+                g.add(lMesh);
+              });
+
+              addSceneLabel(`\\vec{r} [l=${l.toFixed(2)}, m=${m.toFixed(2)}, n=${n.toFixed(2)}]`, vec);
+
+              const gammaDeg = (Math.acos(Math.min(1, Math.max(-1, n))) * 180 / Math.PI).toFixed(1);
+              updateLiveStrip([
+                { label: 'l = cos α', val: l.toFixed(3) },
+                { label: 'm = cos β', val: m.toFixed(3) },
+                { label: 'n = cos γ', val: isValid ? n.toFixed(3) : 'Invalid' },
+                { label: 'γ (°)', val: isValid ? `${gammaDeg}°` : 'cos²α+cos²β>1' }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Direction cosines \\(l, m, n\\) are the cosines of angles made by vector \\(\\vec{r}\\) with positive axes:
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Fundamental Identity of Direction Cosines</div>
+                \\[
+                  l = \\cos\\alpha, \\quad m = \\cos\\beta, \\quad n = \\cos\\gamma
+                \\]
+                \\[
+                  l^2 + m^2 + n^2 = \\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1
+                \\]
+                \\[
+                  \\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma = 2
+                \\]
+              </div>
+              <div class="notes-exam-tip">
+                <b>Unit Vector Relation:</b> \\(\\hat{r} = l\\hat{i} + m\\hat{j} + n\\hat{k}\\). Direction ratios (DR) \\(a, b, c\\) are any numbers proportional to \\(l, m, n\\).
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* MODULE 3: DOT PRODUCT & PROJECTIONS */
+      {
+        id: 'mod-3',
+        title: '3. Dot Product & Vector Projections',
+        submodules: [
+          {
+            id: '3a-projection',
+            label: '3A. Scalar & Vector Projection',
+            hasGraph: true,
+            sliders: [
+              { id: 'angle_theta', label: 'Angle θ between a & b', min: 10, max: 170, step: 2, val: 50 },
+              { id: 'mag_a', label: 'Magnitude |a|', min: 2, max: 5.5, step: 0.25, val: 4.2 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5));
+              const thetaRad = (p.angle_theta * Math.PI) / 180;
+              const aLen = p.mag_a;
+              const bLen = 5.0;
+
+              // Vector b along X-axis
+              const vecB = new THREE.Vector3(bLen, 0, 0);
+              // Vector a in XY plane rotated by theta
+              const vecA = new THREE.Vector3(aLen * Math.cos(thetaRad), aLen * Math.sin(thetaRad), 0);
+
+              // Scalar projection length
+              const projScalar = aLen * Math.cos(thetaRad);
+              const projPoint = new THREE.Vector3(projScalar, 0, 0);
+
+              // Vectors
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), vecB, bLen, 0x38bdf8, 0.07));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), vecA, aLen, 0xe2a93b, 0.08));
+
+              // Projection vector along b (Green arrow)
+              if (Math.abs(projScalar) > 0.05) {
+                g.add(createVectorArrow(new THREE.Vector3(0,0,0), projPoint, Math.abs(projScalar), 0x4ade80, 0.095));
+              }
+
+              // Dashed Drop Line from tip of A to B
+              const dropGeom = new THREE.BufferGeometry().setFromPoints([vecA, projPoint]);
+              const dropMat = new THREE.LineDashedMaterial({ color: 0xef4444, dashSize: 0.2, gapSize: 0.1 });
+              const dropLine = new THREE.Line(dropGeom, dropMat);
+              dropLine.computeLineDistances();
+              g.add(dropLine);
+
+              addSceneLabel('\\vec{b}', vecB);
+              addSceneLabel('\\vec{a}', vecA);
+              addSceneLabel(`Proj: ${projScalar.toFixed(2)}`, projPoint);
+
+              const dotProd = aLen * bLen * Math.cos(thetaRad);
+              updateLiveStrip([
+                { label: 'θ', val: `${p.angle_theta}°` },
+                { label: 'a · b', val: dotProd.toFixed(2) },
+                { label: 'Scalar Proj', val: projScalar.toFixed(2) },
+                { label: 'Sign', val: dotProd > 0 ? 'Acute (+)' : (dotProd < 0 ? 'Obtuse (-)' : 'Perpendicular') }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Scalar product geometric sense: magnitude of \\(\\vec{a}\\) times the projected shadow of \\(\\vec{b}\\) along \\(\\vec{a}\\).
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Dot Product & Projection Formulas</div>
+                \\[
+                  \\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta
+                \\]
+                \\[
+                  \\text{Scalar Projection of } \\vec{a} \\text{ on } \\vec{b} = \\vec{a} \\cdot \\hat{b} = \\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}
+                \\]
+                \\[
+                  \\text{Vector Projection of } \\vec{a} \\text{ on } \\vec{b} = \\left(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}
+                \\]
+              </div>
+              <div class="notes-def-box">
+                <b>Orthogonality Condition:</b> Two non-zero vectors are perpendicular \\(\\iff \\vec{a} \\cdot \\vec{b} = 0\\).
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* MODULE 4: CROSS PRODUCT & VECTOR AREA */
+      {
+        id: 'mod-4',
+        title: '4. Cross Product & Vector Area',
+        submodules: [
+          {
+            id: '4a-cross-geom',
+            label: '4A. Cross Product (a × b)',
+            hasGraph: true,
+            sliders: [
+              { id: 'angle_phi', label: 'Angle φ between vectors', min: 15, max: 165, step: 3, val: 60 },
+              { id: 'mag_u', label: 'Mag |a|', min: 2, max: 4.5, step: 0.25, val: 3.5 },
+              { id: 'mag_v', label: 'Mag |b|', min: 2, max: 4.5, step: 0.25, val: 3.0 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5.5));
+              const phiRad = (p.angle_phi * Math.PI) / 180;
+              const uLen = p.mag_u;
+              const vLen = p.mag_v;
+
+              // Place a along X, b in X-Z plane
+              const a = new THREE.Vector3(uLen, 0, 0);
+              const b = new THREE.Vector3(vLen * Math.cos(phiRad), 0, vLen * Math.sin(phiRad));
+
+              // Cross product points in +Y direction by Right Hand Rule
+              const cross = new THREE.Vector3().crossVectors(a, b);
+              const crossMag = cross.length();
+
+              // Vectors
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), a, uLen, 0x38bdf8, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), b, vLen, 0xe2a93b, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), cross, crossMag, 0xec4899, 0.09));
+
+              // Parallelogram surface
+              const pCorner = new THREE.Vector3().add(a).add(b);
+              const geom = new THREE.BufferGeometry();
+              const vertices = new Float32Array([
+                0,0,0,  a.x,a.y,a.z,  pCorner.x,pCorner.y,pCorner.z,
+                0,0,0,  pCorner.x,pCorner.y,pCorner.z,  b.x,b.y,b.z
+              ]);
+              geom.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+              const mat = new THREE.MeshBasicMaterial({ color: 0xe2a93b, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
+              g.add(new THREE.Mesh(geom, mat));
+
+              addSceneLabel('\\vec{a}', a);
+              addSceneLabel('\\vec{b}', b);
+              addSceneLabel('\\vec{a} \\times \\vec{b}', cross);
+
+              updateLiveStrip([
+                { label: 'φ', val: `${p.angle_phi}°` },
+                { label: '|a × b|', val: crossMag.toFixed(2) },
+                { label: 'Area Parallelogram', val: crossMag.toFixed(2) },
+                { label: 'Triangle Area', val: (crossMag / 2).toFixed(2) }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Vector product \\(\\vec{a} \\times \\vec{b}\\) is a vector perpendicular to the plane containing \\(\\vec{a}\\) and \\(\\vec{b}\\), pointing in the direction of the Right-Hand Screw:
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Cross Product & Area Identities</div>
+                \\[
+                  \\vec{a} \\times \\vec{b} = (|\\vec{a}||\\vec{b}|\\sin\\theta)\\hat{n}
+                \\]
+                \\[
+                  \\text{Area of Parallelogram} = |\\vec{a} \\times \\vec{b}|
+                \\]
+                \\[
+                  \\text{Area of Triangle } \\triangle ABC = \\frac{1}{2}|\\vec{AB} \\times \\vec{AC}| = \\frac{1}{2}|\\vec{a}\\times\\vec{b} + \\vec{b}\\times\\vec{c} + \\vec{c}\\times\\vec{a}|
+                \\]
+              </div>
+              <div class="notes-def-box">
+                <b>Collinearity Test:</b> Two non-zero vectors are collinear/parallel \\(\\iff \\vec{a} \\times \\vec{b} = \\vec{0}\\).
+              </div>
+              <div class="notes-exam-tip">
+                <b>Lagrange's Identity:</b> \\(|\\vec{a} \\times \\vec{b}|^2 = |\\vec{a}|^2|\\vec{b}|^2 - (\\vec{a} \\cdot \\vec{b})^2\\). Extremely high-yield for JEE Advanced!
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* MODULE 5: SCALAR TRIPLE PRODUCT */
+      {
+        id: 'mod-5',
+        title: '5. Scalar Triple Product [a b c]',
+        submodules: [
+          {
+            id: '5a-parallelepiped',
+            label: '5A. Volume of Parallelepiped',
+            hasGraph: false,
+            sliders: [
+              { id: 'shear_x', label: 'Vector c X-shear', min: -2, max: 3, step: 0.5, val: 1.0 },
+              { id: 'height_c', label: 'Height of c', min: 1.5, max: 4.5, step: 0.25, val: 3.0 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5.5));
+              const a = new THREE.Vector3(4, 0, 0);
+              const b = new THREE.Vector3(1, 0, 3.5);
+              const c = new THREE.Vector3(p.shear_x, p.height_c, 1);
+
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), a, a.length(), 0x38bdf8, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), b, b.length(), 0xe2a93b, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), c, c.length(), 0x4ade80, 0.08));
+
+              // 8 vertices of parallelepiped
+              const O = new THREE.Vector3(0,0,0);
+              const A = a;
+              const B = b;
+              const C = c;
+              const AB = new THREE.Vector3().add(a).add(b);
+              const AC = new THREE.Vector3().add(a).add(c);
+              const BC = new THREE.Vector3().add(b).add(c);
+              const ABC = new THREE.Vector3().add(a).add(b).add(c);
+
+              const edges = [
+                [O,A], [O,B], [O,C],
+                [A,AB], [B,AB],
+                [A,AC], [C,AC],
+                [B,BC], [C,BC],
+                [AB,ABC], [AC,ABC], [BC,ABC]
+              ];
+              edges.forEach(([p1, p2]) => {
+                const geom = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+                g.add(new THREE.Line(geom, new THREE.LineBasicMaterial({ color: 0x94a3b8 })));
+              });
+
+              // Translucent box faces
+              const faceIndices = [
+                [O,A,AB,B], [C,AC,ABC,BC], // bottom & top
+                [O,A,AC,C], [B,AB,ABC,BC], // sides
+                [O,B,BC,C], [A,AB,ABC,AC]  // front & back
+              ];
+              faceIndices.forEach(quad => {
+                const geom = new THREE.BufferGeometry();
+                const pos = new Float32Array([
+                  quad[0].x, quad[0].y, quad[0].z,
+                  quad[1].x, quad[1].y, quad[1].z,
+                  quad[2].x, quad[2].y, quad[2].z,
+                  quad[0].x, quad[0].y, quad[0].z,
+                  quad[2].x, quad[2].y, quad[2].z,
+                  quad[3].x, quad[3].y, quad[3].z
+                ]);
+                geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                const mat = new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.18, side: THREE.DoubleSide });
+                g.add(new THREE.Mesh(geom, mat));
+              });
+
+              // Calculate scalar triple product: a · (b × c)
+              const crossBC = new THREE.Vector3().crossVectors(b, c);
+              const vol = Math.abs(a.dot(crossBC));
+
+              addSceneLabel('\\vec{a}', a);
+              addSceneLabel('\\vec{b}', b);
+              addSceneLabel('\\vec{c}', c);
+
+              updateLiveStrip([
+                { label: '[a b c]', val: vol.toFixed(2) },
+                { label: 'Vol Parallelepiped', val: vol.toFixed(2) },
+                { label: 'Vol Tetrahedron', val: (vol / 6).toFixed(2) },
+                { label: 'Coplanar?', val: vol < 0.1 ? 'YES [a b c]=0' : 'NO' }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Scalar Triple Product \\([\\vec{a}\\;\\vec{b}\\;\\vec{c}] = \\vec{a} \\cdot (\\vec{b} \\times \\vec{c})\\) represents the oriented volume of the parallelepiped formed by coterminous edges \\(\\vec{a}, \\vec{b}, \\vec{c}\\).
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Scalar Triple Product Properties</div>
+                \\[
+                  [\\vec{a}\\;\\vec{b}\\;\\vec{c}] = 
+                  \\begin{vmatrix}
+                  a_1 & a_2 & a_3 \\\\
+                  b_1 & b_2 & b_3 \\\\
+                  c_1 & c_2 & c_3
+                  \\end{vmatrix}
+                \\]
+                \\[
+                  [\\vec{a}\\;\\vec{b}\\;\\vec{c}] = [\\vec{b}\\;\\vec{c}\\;\\vec{a}] = [\\vec{c}\\;\\vec{a}\\;\\vec{b}] = -[\\vec{b}\\;\\vec{a}\\;\\vec{c}]
+                \\]
+                \\[
+                  \\text{Volume of Tetrahedron} = \\frac{1}{6}|[\\vec{a}\\;\\vec{b}\\;\\vec{c}]|
+                \\]
+              </div>
+              <div class="notes-def-box">
+                <b>Condition for Coplanarity:</b> Three vectors are coplanar if and only if \\([\\vec{a}\\;\\vec{b}\\;\\vec{c}] = 0\\).
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* MODULE 6: VTP & RECIPROCAL SYSTEM */
+      {
+        id: 'mod-6',
+        title: '6. Vector Triple Product & Reciprocal System',
+        submodules: [
+          {
+            id: '6a-vtp',
+            label: '6A. Vector Triple Product (a × (b × c))',
+            hasGraph: false,
+            sliders: [
+              { id: 'b_angle', label: 'Orientation of b', min: 20, max: 140, step: 5, val: 45 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5.5));
+              const rad = (p.b_angle * Math.PI) / 180;
+              const a = new THREE.Vector3(3.5, 0, 0);
+              const b = new THREE.Vector3(3.2 * Math.cos(rad), 0, 3.2 * Math.sin(rad));
+              const c = new THREE.Vector3(0, 3.0, 0); // c along Y
+
+              // b x c is in X-Z plane
+              const bxc = new THREE.Vector3().crossVectors(b, c);
+              // VTP = a x (b x c)
+              const vtp = new THREE.Vector3().crossVectors(a, bxc);
+
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), a, a.length(), 0x38bdf8, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), b, b.length(), 0xe2a93b, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), c, c.length(), 0x94a3b8, 0.06));
+
+              // Resultant VTP arrow
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), vtp, vtp.length(), 0xec4899, 0.09));
+
+              addSceneLabel('\\vec{a}', a);
+              addSceneLabel('\\vec{b}', b);
+              addSceneLabel('\\vec{c}', c);
+              addSceneLabel('\\vec{a} \\times (\\vec{b} \\times \\vec{c})', vtp);
+
+              updateLiveStrip([
+                { label: 'VTP Mag', val: vtp.length().toFixed(2) },
+                { label: 'Plane of VTP', val: 'Coplanar with b & c' },
+                { label: 'Normal to', val: 'Vector a (Dot=0)' }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                Vector Triple Product \\(\\vec{a} \\times (\\vec{b} \\times \\vec{c})\\) is linearly dependent on \\(\\vec{b}\\) and \\(\\vec{c}\\), and perpendicular to \\(\\vec{a}\\).
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ BAC - CAB Master Identity</div>
+                \\[
+                  \\vec{a} \\times (\\vec{b} \\times \\vec{c}) = (\\vec{a} \\cdot \\vec{c})\\vec{b} - (\\vec{a} \\cdot \\vec{b})\\vec{c}
+                \\]
+                \\[
+                  (\\vec{a} \\times \\vec{b}) \\times \\vec{c} = (\\vec{a} \\cdot \\vec{c})\\vec{b} - (\\vec{b} \\cdot \\vec{c})\\vec{a}
+                \\]
+              </div>
+              <div class="notes-exam-tip">
+                <b>Non-Associative:</b> \\(\\vec{a} \\times (\\vec{b} \\times \\vec{c}) \\neq (\\vec{a} \\times \\vec{b}) \\times \\vec{c}\\) in general. They are equal only when \\((\\vec{a} \\times \\vec{c}) \\times \\vec{b} = \\vec{0}\\).
+              </div>
+            `
+          },
+          {
+            id: '6b-reciprocal',
+            label: '6B. Reciprocal System (a\', b\', c\')',
+            hasGraph: false,
+            sliders: [
+              { id: 'scale_factor', label: 'Volume Factor', min: 1, max: 3, step: 0.5, val: 2 }
+            ],
+            buildScene: (p) => {
+              const g = new THREE.Group();
+              g.add(createCoordinateAxes(5.5));
+              const a = new THREE.Vector3(2.5, 0, 0);
+              const b = new THREE.Vector3(0, 2.5, 0);
+              const c = new THREE.Vector3(0, 0, p.scale_factor * 1.5);
+
+              const vol = a.dot(new THREE.Vector3().crossVectors(b, c));
+              // a' = (b x c) / V
+              const aPrime = new THREE.Vector3().crossVectors(b, c).divideScalar(vol);
+              const bPrime = new THREE.Vector3().crossVectors(c, a).divideScalar(vol);
+              const cPrime = new THREE.Vector3().crossVectors(a, b).divideScalar(vol);
+
+              // Original system (Thick solid)
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), a, a.length(), 0x38bdf8, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), b, b.length(), 0x38bdf8, 0.08));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), c, c.length(), 0x38bdf8, 0.08));
+
+              // Reciprocal system (Gold)
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), aPrime, aPrime.length(), 0xe2a93b, 0.05));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), bPrime, bPrime.length(), 0xe2a93b, 0.05));
+              g.add(createVectorArrow(new THREE.Vector3(0,0,0), cPrime, cPrime.length(), 0xe2a93b, 0.05));
+
+              addSceneLabel('\\vec{a}', a); addSceneLabel('\\vec{b}', b); addSceneLabel('\\vec{c}', c);
+              addSceneLabel('\\vec{a}\'', aPrime); addSceneLabel('\\vec{b}\'', bPrime); addSceneLabel('\\vec{c}\'', cPrime);
+
+              updateLiveStrip([
+                { label: '[a b c]', val: vol.toFixed(2) },
+                { label: '[a\' b\' c\']', val: (1 / vol).toFixed(3) },
+                { label: 'a · a\'', val: '1.000' },
+                { label: 'a · b\'', val: '0.000' }
+              ]);
+              return g;
+            },
+            notesHtml: `
+              <p class="notes-body-text">
+                For three non-coplanar vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\), their reciprocal system \\(\\vec{a}', \\vec{b}', \\vec{c}'\\) is defined such that:
+              </p>
+              <div class="notes-formula-box">
+                <div class="notes-formula-title">★ Reciprocal System Definitions & Identities</div>
+                \\[
+                  \\vec{a}' = \\frac{\\vec{b} \\times \\vec{c}}{[\\vec{a}\\;\\vec{b}\\;\\vec{c}]}, \\quad
+                  \\vec{b}' = \\frac{\\vec{c} \\times \\vec{a}}{[\\vec{a}\\;\\vec{b}\\;\\vec{c}]}, \\quad
+                  \\vec{c}' = \\frac{\\vec{a} \\times \\vec{b}}{[\\vec{a}\\;\\vec{b}\\;\\vec{c}]}
+                \\]
+                \\[
+                  \\vec{a} \\cdot \\vec{a}' = \\vec{b} \\cdot \\vec{b}' = \\vec{c} \\cdot \\vec{c}' = 1
+                \\]
+                \\[
+                  \\vec{a} \\cdot \\vec{b}' = \\vec{a} \\cdot \\vec{c}' = \\dots = 0
+                \\]
+                \\[
+                  [\\vec{a}'\\;\\vec{b}'\\;\\vec{c}'] = \\frac{1}{[\\vec{a}\\;\\vec{b}\\;\\vec{c}]}
+                \\]
+              </div>
+              <div class="notes-exam-tip">
+                <b>Self-Reciprocal:</b> An orthonormal triad \\(\\hat{i}, \\hat{j}, \\hat{k}\\) is its own reciprocal system!
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       DYNAMIC UI: MODULES, SUBMODULES, SLIDERS, METRICS
+       ========================================================================= */
+
+    function selectMainModule(index) {
+      currentModIndex = index;
+      currentSubmodIndex = 0;
+
+      // Update main module buttons active state
+      document.querySelectorAll('.asl-mod-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      renderSubmodulePills();
+      loadCurrentSubmodule();
+    }
+
+    function renderSubmodulePills() {
+      const subBar = document.getElementById('submodule-bar');
+      subBar.innerHTML = '';
+      const mod = MODULES[currentModIndex];
+
+      mod.submodules.forEach((sub, sIdx) => {
+        const pill = document.createElement('button');
+        pill.className = `asl-submod-pill ${sIdx === currentSubmodIndex ? 'active' : ''}`;
+        pill.textContent = sub.label;
+        pill.onclick = () => {
+          currentSubmodIndex = sIdx;
+          document.querySelectorAll('.asl-submod-pill').forEach((p, i) => p.classList.toggle('active', i === sIdx));
+          loadCurrentSubmodule();
+        };
+        subBar.appendChild(pill);
+      });
+    }
+
+    function loadCurrentSubmodule() {
+      const mod = MODULES[currentModIndex];
+      const sub = mod.submodules[currentSubmodIndex];
+
+      // Update notes
+      document.getElementById('notes-title').textContent = sub.label;
+      document.getElementById('notes-dynamic-content').innerHTML = sub.notesHtml;
+
+      // Render sliders in controls card
+      renderSliders(sub);
+
+      // 3D Scene build
+      rebuild3DScene();
+
+      // Conditional 2D Graph check
+      const graphCard = document.getElementById('graph-card');
+      if (sub.hasGraph) {
+        graphCard.style.display = 'block';
+        render2DGraph();
+      } else {
+        graphCard.style.display = 'none';
+      }
+
+      // Re-trigger KaTeX typesetting
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById('hw-notes-card'), {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderSliders(sub) {
+      const box = document.getElementById('dynamic-sliders-box');
+      box.innerHTML = '';
+
+      if (!sub.sliders || sub.sliders.length === 0) {
+        box.innerHTML = '<div style="color:var(--text-sub);font-size:12px;">No tunable parameters for this view.</div>';
+        return;
+      }
+
+      sub.sliders.forEach(sl => {
+        const row = document.createElement('div');
+        row.className = 'slider-row';
+
+        const labelRow = document.createElement('div');
+        labelRow.className = 'slider-label-row';
+        labelRow.innerHTML = `<span>${sl.label}</span><span class="val-badge" id="lbl-${sl.id}">${sl.val}</span>`;
+
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.className = 'asl-slider';
+        input.id = `input-${sl.id}`;
+        input.min = sl.min;
+        input.max = sl.max;
+        input.step = sl.step;
+        input.value = sl.val;
+
+        input.oninput = () => {
+          sl.val = parseFloat(input.value);
+          document.getElementById(`lbl-${sl.id}`).textContent = sl.val;
+          rebuild3DScene();
+          if (sub.hasGraph) render2DGraph();
+        };
+
+        row.appendChild(labelRow);
+        row.appendChild(input);
+        box.appendChild(row);
+      });
+    }
+
+    function getCurrentSliderParams() {
+      const sub = MODULES[currentModIndex].submodules[currentSubmodIndex];
+      const params = {};
+      if (sub.sliders) {
+        sub.sliders.forEach(s => { params[s.id] = s.val; });
+      }
+      return params;
+    }
+
+    function rebuild3DScene() {
+      clearActiveGroup();
+      const sub = MODULES[currentModIndex].submodules[currentSubmodIndex];
+      const params = getCurrentSliderParams();
+      activeGroup = sub.buildScene(params);
+      scene.add(activeGroup);
+      fitCameraToCurrentScene();
+    }
+
+    function updateLiveStrip(metrics) {
+      const strip = document.getElementById('live-params-strip');
+      strip.innerHTML = '';
+      metrics.forEach(m => {
+        const pill = document.createElement('div');
+        pill.className = 'param-pill';
+        pill.innerHTML = `<span class="label">${m.label}:</span> <span class="val">${m.val}</span>`;
+        strip.appendChild(pill);
+      });
+    }
+
+    /* =========================================================================
+       TEXTBOOK 2D CARTESIAN GRAPH ENGINE
+       ========================================================================= */
+
+    function render2DGraph() {
+      const canvas = document.getElementById('cartesian-canvas');
+      if (!canvas || canvas.offsetParent === null) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 46, padB = 34, padR = 20, padT = 20;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Graph data based on active submodule
+      const sub = MODULES[currentModIndex].submodules[currentSubmodIndex];
+
+      if (sub.id === '3a-projection') {
+        // Plot: Dot Product vs Angle theta (0 to 180 deg)
+        document.getElementById('graph-title').textContent = 'Scalar Dot Product vs Angle θ';
+        document.getElementById('graph-desc').textContent = '\\(\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta\\)';
+
+        const magA = sub.sliders[1].val;
+        const magB = 5.0;
+        const curTheta = sub.sliders[0].val;
+
+        // X: 0 to 180 degrees, Y: -magA*magB to +magA*magB
+        const maxVal = magA * magB;
+        const minVal = -maxVal;
+
+        // Zero line Y
+        const yZero = padT + (plotH / 2);
+
+        // Gridlines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        // 90 deg guide
+        const x90 = padL + (90 / 180) * plotW;
+        ctx.moveTo(x90, padT); ctx.lineTo(x90, padT + plotH);
+        // zero line
+        ctx.moveTo(padL, yZero); ctx.lineTo(padL + plotW, yZero);
+        ctx.stroke();
+
+        // Axes
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        // Y Axis
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+        // X Axis along bottom
+        ctx.moveTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
+        ctx.stroke();
+
+        // Axis Labels
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px JetBrains Mono';
+        ctx.fillText('0°', padL - 4, padT + plotH + 16);
+        ctx.fillText('90°', x90 - 10, padT + plotH + 16);
+        ctx.fillText('180°', padL + plotW - 16, padT + plotH + 16);
+
+        ctx.fillText(`+${maxVal.toFixed(0)}`, 10, padT + 8);
+        ctx.fillText('0', 26, yZero + 4);
+        ctx.fillText(`-${maxVal.toFixed(0)}`, 10, padT + plotH);
+
+        // Curve: y = |a||b| cos(theta)
+        ctx.strokeStyle = '#e2a93b';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let deg = 0; deg <= 180; deg += 2) {
+          const rad = (deg * Math.PI) / 180;
+          const val = magA * magB * Math.cos(rad);
+          const px = padL + (deg / 180) * plotW;
+          const py = yZero - (val / maxVal) * (plotH / 2);
+          if (deg === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Live marker dot
+        const curRad = (curTheta * Math.PI) / 180;
+        const curVal = magA * magB * Math.cos(curRad);
+        const curX = padL + (curTheta / 180) * plotW;
+        const curY = yZero - (curVal / maxVal) * (plotH / 2);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Live tooltip on graph
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 11px JetBrains Mono';
+        ctx.fillText(`θ=${curTheta}°, a·b=${curVal.toFixed(1)}`, Math.min(curX - 20, plotW - 40), Math.max(curY - 10, padT + 12));
+
+      } else if (sub.id === '4a-cross-geom') {
+        // Plot: Cross Product Mag vs Angle phi
+        document.getElementById('graph-title').textContent = 'Cross Product Magnitude |a × b| vs φ';
+        document.getElementById('graph-desc').textContent = '\\(|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\sin\\phi\\)';
+
+        const magU = sub.sliders[1].val;
+        const magV = sub.sliders[2].val;
+        const curPhi = sub.sliders[0].val;
+        const maxVal = magU * magV;
+
+        // Axes
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+        ctx.moveTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
+        ctx.stroke();
+
+        // 90 deg max line
+        const x90 = padL + (90 / 180) * plotW;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(x90, padT); ctx.lineTo(x90, padT + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px JetBrains Mono';
+        ctx.fillText('0°', padL - 4, padT + plotH + 16);
+        ctx.fillText('90° (Max)', x90 - 24, padT + plotH + 16);
+        ctx.fillText('180°', padL + plotW - 16, padT + plotH + 16);
+        ctx.fillText(`${maxVal.toFixed(0)}`, 14, padT + 10);
+        ctx.fillText('0', 26, padT + plotH);
+
+        // Sine Curve
+        ctx.strokeStyle = '#ec4899';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let deg = 0; deg <= 180; deg += 2) {
+          const rad = (deg * Math.PI) / 180;
+          const val = maxVal * Math.sin(rad);
+          const px = padL + (deg / 180) * plotW;
+          const py = (padT + plotH) - (val / maxVal) * plotH;
+          if (deg === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Current Marker
+        const curRad = (curPhi * Math.PI) / 180;
+        const curVal = maxVal * Math.sin(curRad);
+        const curX = padL + (curPhi / 180) * plotW;
+        const curY = (padT + plotH) - (curVal / maxVal) * plotH;
+
+        ctx.fillStyle = '#e2a93b';
+        ctx.beginPath();
+        ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2a93b';
+        ctx.font = 'bold 11px JetBrains Mono';
+        ctx.fillText(`Area=${curVal.toFixed(1)}`, Math.min(curX - 10, plotW - 20), Math.max(curY - 10, padT + 12));
+
+      } else if (sub.id === '2a-dc-angles') {
+        // Direction Cosine circle
+        document.getElementById('graph-title').textContent = 'Direction Cosine Constraint: l² + m² ≤ 1';
+        document.getElementById('graph-desc').textContent = '\\(n = \\sqrt{1 - (l^2 + m^2)}\\) exists only inside the unit circle';
+
+        const l = Math.cos((sub.sliders[0].val * Math.PI) / 180);
+        const m = Math.cos((sub.sliders[1].val * Math.PI) / 180);
+
+        const centerX = padL + plotW / 2;
+        const centerY = padT + plotH / 2;
+        const rPix = Math.min(plotW, plotH) * 0.42;
+
+        // Unit circle
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, rPix, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crosshairs
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.beginPath();
+        ctx.moveTo(centerX - rPix - 15, centerY); ctx.lineTo(centerX + rPix + 15, centerY);
+        ctx.moveTo(centerX, centerY - rPix - 15); ctx.lineTo(centerX, centerY + rPix + 15);
+        ctx.stroke();
+
+        // Current point (l, m)
+        const ptX = centerX + l * rPix;
+        const ptY = centerY - m * rPix;
+
+        const isReal = (l*l + m*m) <= 1;
+        ctx.fillStyle = isReal ? '#4ade80' : '#ef4444';
+        ctx.beginPath();
+        ctx.arc(ptX, ptY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.stroke();
+
+        ctx.font = '11px JetBrains Mono';
+        ctx.fillStyle = isReal ? '#4ade80' : '#ef4444';
+        ctx.fillText(`(l, m) = (${l.toFixed(2)}, ${m.toFixed(2)})`, ptX + 8, ptY - 8);
+      }
+    }
+
+    /* =========================================================================
+       CAMERA VIEWS & CONTROLS
+       ========================================================================= */
+
+    function setCameraView(view) {
+      if (view === 'iso') {
+        spherical.theta = 0.78;
+        spherical.phi = 1.05;
+      } else if (view === 'front') {
+        spherical.theta = 0;
+        spherical.phi = Math.PI / 2;
+      } else if (view === 'top') {
+        spherical.theta = 0;
+        spherical.phi = 0.05;
+      }
+      updateCameraFromSpherical();
+    }
+
+    function resetCamera() {
+      fitCameraToCurrentScene();
+    }
+
+    function toggleLabels() {
+      labelsVisible = !labelsVisible;
+      const btn = document.getElementById('btn-labels-toggle');
+      btn.textContent = labelsVisible ? 'Labels ON' : 'Labels OFF';
+      btn.style.color = labelsVisible ? '#e2e8f0' : '#94a3b8';
+      labelsLayer.style.display = labelsVisible ? 'block' : 'none';
+      if (labelsVisible) updateProjectedLabels();
+    }
+
+    function toggleAnimation() {
+      autoSpin = !autoSpin;
+      const btn = document.getElementById('btn-anim-toggle');
+      btn.textContent = autoSpin ? 'Pause Spin' : 'Auto-Spin';
+      btn.style.color = autoSpin ? '#4ade80' : '#e2e8f0';
+    }
+
+    /* =========================================================================
+       TAB SWITCHING
+       ========================================================================= */
+
+    function switchNavTab(tabKey) {
+      document.querySelectorAll('.asl-nav-tab').forEach((t, i) => {
+        t.classList.toggle('active', (tabKey === 'lab' && i === 0) || (tabKey === 'pyq' && i === 1) || (tabKey === 'exam' && i === 2));
+      });
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active-view'));
+      if (tabKey === 'lab') {
+        document.getElementById('tab-lab').classList.add('active-view');
+        handleViewportResize();
+      } else if (tabKey === 'pyq') {
+        document.getElementById('tab-pyq').classList.add('active-view');
+        renderPYQList('all');
+      } else if (tabKey === 'exam') {
+        document.getElementById('tab-exam').classList.add('active-view');
+        renderExamMCQs();
+      }
+    }
+
+    /* =========================================================================
+       DATA: PYQ NUMERICALS LAB (8 EXAM PROBLEMS)
+       ========================================================================= */
+
+    const PYQ_DATA = [
+      {
+        id: 'pyq-1',
+        category: 'dot-cross',
+        tag: 'JEE Adv 2022',
+        title: 'Component along and perpendicular to a vector',
+        question: 'Let \\(\\vec{a} = 2\\hat{i} - \\hat{j} + \\hat{k}\\) and \\(\\vec{b} = \\hat{i} + 2\\hat{j} - \\hat{k}\\). Express \\(\\vec{a}\\) as \\(\\vec{a}_1 + \\vec{a}_2\\), where \\(\\vec{a}_1\\) is parallel to \\(\\vec{b}\\) and \\(\\vec{a}_2\\) is perpendicular to \\(\\vec{b}\\). Find \\(\\vec{a}_2\\).',
+        hint: 'Use projection formula: \\(\\vec{a}_1 = \\left(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}\\), then \\(\\vec{a}_2 = \\vec{a} - \\vec{a}_1\\).',
+        sol: `
+          <b>Step 1: Compute \\(\\vec{a}\\cdot\\vec{b}\\) and \\(|\\vec{b}|^2\\):</b><br>
+          \\(\\vec{a}\\cdot\\vec{b} = (2)(1) + (-1)(2) + (1)(-1) = 2 - 2 - 1 = -1\\)<br>
+          \\(|\\vec{b}|^2 = 1^2 + 2^2 + (-1)^2 = 6\\)<br><br>
+          <b>Step 2: Find parallel component \\(\\vec{a}_1\\):</b><br>
+          \\(\\vec{a}_1 = \\frac{-1}{6}(\\hat{i} + 2\\hat{j} - \\hat{k}) = -\\frac{1}{6}\\hat{i} - \\frac{1}{3}\\hat{j} + \\frac{1}{6}\\hat{k}\\)<br><br>
+          <b>Step 3: Perpendicular component \\(\\vec{a}_2 = \\vec{a} - \\vec{a}_1\\):</b><br>
+          \\(\\vec{a}_2 = \\left(2 - \\left(-\\frac{1}{6}\\right)\\right)\\hat{i} + \\left(-1 - \\left(-\\frac{1}{3}\\right)\\right)\\hat{j} + \\left(1 - \\frac{1}{6}\\right)\\hat{k}\\)<br>
+          \\(\\vec{a}_2 = \\frac{13}{6}\\hat{i} - \\frac{2}{3}\\hat{j} + \\frac{5}{6}\\hat{k}\\).<br>
+          <b>Verification:</b> \\(\\vec{a}_2\\cdot\\vec{b} = \\frac{13}{6} - \\frac{4}{3} - \\frac{5}{6} = 0\\). Validated!
+        `
+      },
+      {
+        id: 'pyq-2',
+        category: 'stp-vtp',
+        tag: 'JEE Adv 2021',
+        title: 'Value of \\([\\vec{a}+\\vec{b}\\;\\vec{b}+\\vec{c}\\;\\vec{c}+\\vec{a}]\\)',
+        question: 'If \\(\\vec{a}, \\vec{b}, \\vec{c}\\) are non-coplanar vectors such that \\([\\vec{a}\\;\\vec{b}\\;\\vec{c}] = 4\\), evaluate the value of the scalar triple product \\([\\vec{a}+\\vec{b}\\quad \\vec{b}+\\vec{c}\\quad \\vec{c}+\\vec{a}]\\).',
+        hint: 'Expand determinant or expand \\((\\vec{a}+\\vec{b}) \\cdot [(\\vec{b}+\\vec{c}) \\times (\\vec{c}+\\vec{a})]\\).',
+        sol: `
+          <b>Expansion:</b><br>
+          \\((\\vec{b}+\\vec{c}) \\times (\\vec{c}+\\vec{a}) = \\vec{b}\\times\\vec{c} + \\vec{b}\\times\\vec{a} + \\vec{c}\\times\\vec{c} + \\vec{c}\\times\\vec{a}\\)<br>
+          Since \\(\\vec{c}\\times\\vec{c} = \\vec{0}\\), dot product with \\((\\vec{a}+\\vec{b})\\) gives:<br>
+          \\(\\vec{a}\\cdot(\\vec{b}\\times\\vec{c}) + \\vec{b}\\cdot(\\vec{c}\\times\\vec{a}) = [\\vec{a}\\;\\vec{b}\\;\\vec{c}] + [\\vec{b}\\;\\vec{c}\\;\\vec{a}] = 2[\\vec{a}\\;\\vec{b}\\;\\vec{c}]\\).<br>
+          All other terms vanish because of repeated vectors!<br>
+          Hence \\(2 \\times 4 = \\mathbf{8}\\).
+        `
+      },
+      {
+        id: 'pyq-3',
+        category: 'equations',
+        tag: 'JEE Main 2023',
+        title: 'Solving Vector Equation \\(\\vec{r} \\times \\vec{b} = \\vec{a} \\times \\vec{b}\\)',
+        question: 'Solve for \\(\\vec{r}\\) given \\(\\vec{r} \\times \\vec{b} = \\vec{a} \\times \\vec{b}\\) and \\(\\vec{r} \\cdot \\vec{c} = 0\\), where \\(\\vec{b} \\cdot \\vec{c} \\neq 0\\).',
+        hint: '\\((\\vec{r} - \\vec{a}) \\times \\vec{b} = \\vec{0} \\implies \\vec{r} - \\vec{a} = \\lambda\\vec{b}\\). Take dot product with \\(\\vec{c}\\).',
+        sol: `
+          \\((\\vec{r} - \\vec{a}) \\times \\vec{b} = 0 \\implies \\vec{r} = \\vec{a} + \\lambda\\vec{b}\\).<br>
+          Taking dot product with \\(\\vec{c}\\):<br>
+          \\(\\vec{r}\\cdot\\vec{c} = \\vec{a}\\cdot\\vec{c} + \\lambda(\\vec{b}\\cdot\\vec{c}) = 0\\)<br>
+          \\(\\implies \\lambda = -\\frac{\\vec{a}\\cdot\\vec{c}}{\\vec{b}\\cdot\\vec{c}}\\).<br>
+          Therefore, \\(\\vec{r} = \\vec{a} - \\left(\\frac{\\vec{a}\\cdot\\vec{c}}{\\vec{b}\\cdot\\vec{c}}\\right)\\vec{b}\\).
+        `
+      },
+      {
+        id: 'pyq-4',
+        category: 'dot-cross',
+        tag: 'JEE Main 2022',
+        title: 'Lagrange\'s Identity Application',
+        question: 'Let \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 4\\), and \\(|\\vec{a} \\times \\vec{b}| = 6\\sqrt{3}\\). Find \\(\\vec{a} \\cdot \\vec{b}\\).',
+        hint: 'Apply \\(|\\vec{a} \\times \\vec{b}|^2 + (\\vec{a}\\cdot\\vec{b})^2 = |\\vec{a}|^2|\\vec{b}|^2\\).',
+        sol: `
+          \\((6\\sqrt{3})^2 + (\\vec{a}\\cdot\\vec{b})^2 = (3)^2(4)^2\\)<br>
+          \\(108 + (\\vec{a}\\cdot\\vec{b})^2 = 9 \\times 16 = 144\\)<br>
+          \\((\\vec{a}\\cdot\\vec{b})^2 = 144 - 108 = 36\\)<br>
+          \\(\\vec{a}\\cdot\\vec{b} = \\pm 6\\).
+        `
+      },
+      {
+        id: 'pyq-5',
+        category: 'stp-vtp',
+        tag: 'JEE Adv 2020',
+        title: 'Simplification of \\((\\vec{a}\\times\\vec{b}) \\cdot (\\vec{c}\\times\\vec{d})\\)',
+        question: 'Express \\((\\vec{a} \\times \\vec{b}) \\cdot (\\vec{c} \\times \\vec{d})\\) in terms of pairwise dot products.',
+        hint: 'Use scalar triple product property: treat \\((\\vec{c} \\times \\vec{d})\\) as a single vector \\(\\vec{u}\\).',
+        sol: `
+          Let \\(\\vec{u} = \\vec{c} \\times \\vec{d}\\).<br>
+          Then \\((\\vec{a}\\times\\vec{b})\\cdot\\vec{u} = \\vec{a}\\cdot(\\vec{b}\\times\\vec{u}) = \\vec{a}\\cdot(\\vec{b}\\times(\\vec{c}\\times\\vec{d}))\\).<br>
+          Expand inner VTP: \\(\\vec{b}\\times(\\vec{c}\\times\\vec{d}) = (\\vec{b}\\cdot\\vec{d})\\vec{c} - (\\vec{b}\\cdot\\vec{c})\\vec{d}\\).<br>
+          Taking dot with \\(\\vec{a}\\):<br>
+          \\(= (\\vec{a}\\cdot\\vec{c})(\\vec{b}\\cdot\\vec{d}) - (\\vec{a}\\cdot\\vec{d})(\\vec{b}\\cdot\\vec{c})\\).<br>
+          This is known as <b>Lagrange\'s Determinant Form</b>:
+          \\[
+            \\begin{vmatrix} \\vec{a}\\cdot\\vec{c} & \\vec{a}\\cdot\\vec{d} \\\\ \\vec{b}\\cdot\\vec{c} & \\vec{b}\\cdot\\vec{d} \\end{vmatrix}
+          \\]
+        `
+      },
+      {
+        id: 'pyq-6',
+        category: 'stp-vtp',
+        tag: 'JEE Adv 2019',
+        title: 'Coplanarity of 4 Points',
+        question: 'Find the value of \\(\\lambda\\) for which the four points with position vectors \\(A(3, 2, 1)\\), \\(B(1, 2, 0)\\), \\(C(4, 5, \\lambda)\\), and \\(D(4, 2, -2)\\) are coplanar.',
+        hint: 'Vectors \\(\\vec{AB}, \\vec{AC}, \\vec{AD}\\) must satisfy \\([\\vec{AB}\\;\\vec{AC}\\;\\vec{AD}] = 0\\).',
+        sol: `
+          \\(\\vec{AB} = B - A = (-2, 0, -1)\\)<br>
+          \\(\\vec{AC} = C - A = (1, 3, \\lambda - 1)\\)<br>
+          \\(\\vec{AD} = D - A = (1, 0, -3)\\)<br><br>
+          Set determinant to zero:
+          \\[
+            \\begin{vmatrix}
+            -2 & 0 & -1 \\\\
+            1 & 3 & \\lambda-1 \\\\
+            1 & 0 & -3
+            \\end{vmatrix} = 0
+          \\]
+          Expand along column 2:
+          \\(3 \\times [(-2)(-3) - (-1)(1)] = 3 \\times [6 + 1] = 21 \\neq 0\\).<br>
+          Notice column 2 has zero at top and bottom! So \\(3 \\times (6 + 1) = 21\\), which is independent of \\(\\lambda\\)!<br>
+          Hence no value of \\(\\lambda\\) can make them coplanar if the other 3 points do not span the fourth. <b>Always check determinant carefully in JEE!</b>
+        `
+      },
+      {
+        id: 'pyq-7',
+        category: 'equations',
+        tag: 'JEE Adv 2018',
+        title: 'Linear combination along reciprocal triad',
+        question: 'If \\(\\vec{a}\', \\vec{b}\', \\vec{c}\'\\) is the reciprocal system of \\(\\vec{a}, \\vec{b}, \\vec{c}\\), express any general vector \\(\\vec{r}\\) in terms of \\(\\vec{a}, \\vec{b}, \\vec{c}\\).',
+        hint: 'Use the dot product identities \\(\\vec{r}\\cdot\\vec{a}\', \\vec{r}\\cdot\\vec{b}\', \\vec{r}\\cdot\\vec{c}\'\\).',
+        sol: `
+          Let \\(\\vec{r} = x\\vec{a} + y\\vec{b} + z\\vec{c}\\).<br>
+          Take dot product with \\(\\vec{a}\'\\):<br>
+          \\(\\vec{r}\\cdot\\vec{a}\' = x(\\vec{a}\\cdot\\vec{a}\') + y(\\vec{b}\\cdot\\vec{a}\') + z(\\vec{c}\\cdot\\vec{a}\') = x(1) + 0 + 0 = x\\).<br>
+          Similarly, \\(y = \\vec{r}\\cdot\\vec{b}\'\\) and \\(z = \\vec{r}\\cdot\\vec{c}\'\\).<br>
+          Therefore:<br>
+          \\[
+            \\vec{r} = (\\vec{r}\\cdot\\vec{a}\')\\vec{a} + (\\vec{r}\\cdot\\vec{b}\')\\vec{b} + (\\vec{r}\\cdot\\vec{c}\')\\vec{c}
+          \\]
+        `
+      },
+      {
+        id: 'pyq-8',
+        category: 'dot-cross',
+        tag: 'JEE Main 2024',
+        title: 'Area of Triangle with Vertices PV',
+        question: 'Find the area of triangle whose vertices are \\(A(1, 1, 2)\\), \\(B(2, 3, 5)\\), and \\(C(1, 5, 5)\\).',
+        hint: '\\(\\text{Area} = \\frac{1}{2}|\\vec{AB} \\times \\vec{AC}|\\).',
+        sol: `
+          \\(\\vec{AB} = \\hat{i} + 2\\hat{j} + 3\\hat{k}\\)<br>
+          \\(\\vec{AC} = 0\\hat{i} + 4\\hat{j} + 3\\hat{k}\\)<br><br>
+          Cross product:
+          \\[
+            \\vec{AB}\\times\\vec{AC} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 2 & 3 \\\\ 0 & 4 & 3 \\end{vmatrix}
+            = \\hat{i}(6 - 12) - \\hat{j}(3 - 0) + \\hat{k}(4 - 0) = -6\\hat{i} - 3\\hat{j} + 4\\hat{k}
+          \\]
+          \\(|\\vec{AB}\\times\\vec{AC}| = \\sqrt{(-6)^2 + (-3)^2 + 4^2} = \\sqrt{36 + 9 + 16} = \\sqrt{61}\\).<br>
+          \\(\\text{Area} = \\mathbf{\\frac{\\sqrt{61}}{2}}\\) sq units.
+        `
+      }
+    ];
+
+    function renderPYQList(filter) {
+      const container = document.getElementById('pyq-list-container');
+      container.innerHTML = '';
+
+      const items = filter === 'all' ? PYQ_DATA : PYQ_DATA.filter(p => p.category === filter);
+
+      items.forEach(p => {
+        const<footer id="asl-social-bar" style="max-width:960px;margin:20px auto 28px;padding:18px 20px;background:linear-gradient(145deg,#14101c,#0c0912);border:1px solid rgba(226,169,59,0.38);border-radius:16px;text-align:center;font-family:Inter,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,0.45);">  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">      <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">        <img src="data:image/png;base64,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" alt="A Stem Lounge" style="height:28px;width:auto;display:block;">        <span style="font-family:'Dancing Script',cursive;font-size:24px;font-weight:700;color:#e2a93b;letter-spacing:0.02em;">Follow us on</span>      </a>    </div>    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">      <a href="https://www.facebook.com/share/1MnRBTq23e" target="_blank" rel="noopener noreferrer" aria-label="Facebook — A Stem Lounge" title="Follow A Stem Lounge on Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#1877F2,#0d5bd9);box-shadow:0 6px 16px rgba(24,119,242,0.35);transition:transform 0.18s ease;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px) scale(1.06)'" onmouseout="this.style.transform='none'">        <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>      </a>      <a href="https://www.instagram.com/astemlounge" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @astemlounge" title="Follow @astemlounge on Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:13px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 6px 16px rgba(214,36,159,0.35);transition:transform 0.18s ease;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px) scale(1.06)'" onmouseout="this.style.transform='none'">        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="#ffffff" stroke="none"/></svg>      </a>      <a href="https://www.youtube.com/@ASTEMLounge" target="_blank" rel="noopener noreferrer" aria-label="YouTube — @ASTEMLounge" title="Subscribe to A Stem Lounge on YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:48px;border-radius:13px;background:linear-gradient(135deg,#FF0000,#cc0000);box-shadow:0 6px 16px rgba(255,0,0,0.35);transition:transform 0.18s ease;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px) scale(1.06)'" onmouseout="this.style.transform='none'">        <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>      </a>    </div>    <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" style="color:#e2a93b;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.03em;padding:4px 12px;border:1px solid rgba(226,169,59,0.35);border-radius:999px;background:rgba(226,169,59,0.08);">www.astemlounge.com</a>  </div></footer><script id="asl-math-guard-v2">(function(){  function fixOverflowGrids(){    if (!document.body) return;    var vw = window.innerWidth || document.documentElement.clientWidth;    var nodes = document.querySelectorAll("main, section, div");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      var cs = window.getComputedStyle(el);      if (cs.display === "grid" && cs.gridTemplateColumns && cs.gridTemplateColumns.split(" ").length === 2) {        el.style.maxWidth = "100%";        if (vw > 1024) {          var sideW = Math.min(370, Math.max(300, Math.floor(vw * 0.30)));          el.style.gridTemplateColumns = "minmax(0, 1fr) " + sideW + "px";          el.style.alignItems = "start";          if (el.children && el.children[0]) { el.children[0].style.position = "sticky"; el.children[0].style.top = "10px"; }        } else {          el.style.gridTemplateColumns = "minmax(0, 1fr)";          if (el.children && el.children[0]) { el.children[0].style.position = "static"; }        }      }      if (cs.display === "flex" && el.scrollWidth > el.clientWidth + 4 && el.querySelectorAll("button").length >= 4) {        el.style.flexWrap = "wrap";        el.style.maxWidth = "100%";      }    }  }  function killBrowserVoiceCards(){    if (!document.body) return;    var nodes = document.querySelectorAll("button, div, section, aside");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      if (!el || el.id === "asl-studio-voice-dock" || (el.closest && el.closest("#asl-studio-voice-dock"))) continue;      var txt = (el.textContent || "").trim();      if (txt.length > 0 && txt.length < 380 && (        txt.indexOf("Listen (Hinglish)") !== -1 ||        txt.indexOf("Hinglish Audio Guide") !== -1 ||        txt.indexOf("Play Classroom Guide") !== -1 ||        (txt.indexOf("Custom MP3") !== -1 && txt.indexOf("Show Script") !== -1)      )) {        var card = el.closest(".card, .side-card, .audio-card, .voice-card, section, aside") || el;        if (card && card.id !== "sidebar" && card.tagName !== "MAIN" && card.tagName !== "BODY" && card.id !== "asl-studio-voice-dock") {          card.style.display = "none";        }      }    }  }  var running = false;  var obs = null;  function sweepMath(){    if (running || !document.body) return;    if (!window.renderMathInElement) return;    running = true;    try {      if (obs) obs.disconnect();      window.renderMathInElement(document.body, {        delimiters: [          { left: "$$", right: "$$", display: true },          { left: "$", right: "$", display: false },          { left: "\\(", right: "\\)", display: false },          { left: "\\[", right: "\\]", display: true }        ],        ignoredTags: ["script","noscript","style","textarea","pre","code","annotation"],        ignoredClasses: ["katex","katex-display","katex-mathml","katex-html","no-math"],        throwOnError: false      });    } catch(e) {}    if (obs && document.body) obs.observe(document.body, { childList: true, subtree: true });    running = false;  }  function linkBrandLogos(){    var imgs = document.querySelectorAll("header img, img[alt*='Stem Lounge'], img[alt*='A Stem']");    for (var i = 0; i < imgs.length; i++) {      var img = imgs[i];      var parentA = img.closest ? img.closest("a") : null;      if (parentA) {        if (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#") {          parentA.setAttribute("href", "https://www.astemlounge.com");          parentA.setAttribute("target", "_blank");          parentA.setAttribute("rel", "noopener noreferrer");        }      } else if (img.parentNode) {        var a = document.createElement("a");        a.href = "https://www.astemlounge.com";        a.target = "_blank";        a.rel = "noopener noreferrer";        a.title = "Visit A Stem Lounge (www.astemlounge.com)";        a.style.display = "inline-flex";        a.style.alignItems = "center";        a.style.cursor = "pointer";        img.parentNode.insertBefore(a, img);        a.appendChild(img);      }    }  }  function runAll(){ fixOverflowGrids(); linkBrandLogos(); killBrowserVoiceCards(); sweepMath(); }  window.addEventListener("DOMContentLoaded", runAll);  window.addEventListener("load", function(){ setTimeout(runAll, 200); setTimeout(function(){ killBrowserVoiceCards(); sweepMath(); }, 800); });  window.addEventListener("resize", fixOverflowGrids);  var t = null;  obs = new MutationObserver(function(){    if (running) return;    clearTimeout(t);    t = setTimeout(function(){ killBrowserVoiceCards(); sweepMath(); }, 180);  });  window.addEventListener("DOMContentLoaded", function(){    if (document.body) obs.observe(document.body, { childList: true, subtree: true });  });})();</script>
