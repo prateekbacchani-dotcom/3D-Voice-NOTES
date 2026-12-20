@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Electrostatics Master Capsule | IIT-JEE Physics | A Stem Lounge</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js (r128 strictly standalone) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070c;
+      --panel-dark: #130f18;
+      --card-bg: #1a1523;
+      --border-subtle: #2b2338;
+      --gold: #e2a93b;
+      --crimson: #9b1d2c;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --hw-paper: #ffffff;
+      --hw-text: #1e293b;
+      --hw-blue: #0284c7;
+      --hw-pink: #c2185b;
+      --hw-green: #15803d;
+      --hw-amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 1. Pure Black Header */
+    header.asl-header {
+      background: #000000;
+      border-bottom: 1px solid #1f1b26;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+      background: #000000;
+    }
+    .faculty-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .faculty-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .topic-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .track-pill {
+      background: rgba(155, 29, 44, 0.25);
+      border: 1px solid var(--crimson);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .study-check-btn {
+      background: var(--gold);
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .study-check-btn:hover { background: #f59e0b; }
+
+    /* Nav Tabs */
+    .nav-tabs-bar {
+      background: var(--panel-dark);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 12px;
+    }
+    .nav-tabs-bar::-webkit-scrollbar { display: none; }
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-tab-btn.active {
+      color: var(--gold);
+    }
+    .nav-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      right: 12px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* Main Container */
+    .tab-content { display: none; padding: 12px; max-width: 1400px; margin: 0 auto; width: 100%; }
+    .tab-content.active { display: block; }
+
+    /* Module Selector Bar */
+    .module-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .module-bar::-webkit-scrollbar { display: none; }
+    .asl-mod-btn {
+      background: #181322;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .asl-mod-btn.active {
+      background: rgba(226, 169, 59, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Submodule Pill Bar */
+    .submodule-bar-wrap {
+      margin-bottom: 12px;
+      background: #14101c;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #231b2e;
+    }
+    .submodule-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .submodule-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .submodule-pills::-webkit-scrollbar { display: none; }
+    .sub-pill-btn {
+      background: #1f182c;
+      border: 1px solid #332845;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .sub-pill-btn.active {
+      background: var(--cyan);
+      color: #041017;
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Layout: 2 Columns on Desktop */
+    .capsule-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1025px) {
+      .capsule-grid {
+        grid-template-columns: minmax(0, 1fr) 380px;
+        align-items: start;
+      }
+      .stage-column {
+        position: sticky;
+        top: 60px;
+        align-self: start;
+      }
+    }
+
+    /* 3D Stage Card */
+    .stage-card {
+      background: #0d0a14;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-topbar {
+      background: #151020;
+      border-bottom: 1px solid #241c30;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stage-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stage-actions {
+      display: flex;
+      gap: 4px;
+    }
+    .stage-act-btn {
+      background: #201830;
+      border: 1px solid #36294f;
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .stage-act-btn:hover { background: #2f2347; color: #fff; }
+
+    #three-viewport {
+      width: 100%;
+      height: 400px;
+      position: relative;
+      background: #050308;
+      touch-action: none;
+      cursor: grab;
+    }
+    #three-viewport:active { cursor: grabbing; }
+
+    /* Under-Viewport Live Legend & Pills */
+    .live-params-strip {
+      background: #110d1a;
+      border-top: 1px solid #1f182c;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .live-params-strip::-webkit-scrollbar { display: none; }
+    .param-pill {
+      background: #1c152a;
+      border: 1px solid #2d2244;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .param-pill span.val { color: var(--gold); font-weight: 600; }
+
+    /* Conditional 2D Graph Card */
+    #graph-card {
+      margin-top: 12px;
+      background: #100c18;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px;
+      display: none;
+    }
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    #canvas-2d-graph {
+      width: 100%;
+      height: 180px;
+      display: block;
+      background: #08060d;
+      border-radius: 6px;
+      border: 1px solid #1a1426;
+    }
+
+    /* Right Sidebar Column */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* #1 Interactive Lab Controls Card */
+    .panel-card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #241c30;
+      padding-bottom: 6px;
+    }
+    .control-row {
+      margin-bottom: 12px;
+    }
+    .control-row:last-child { margin-bottom: 0; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    .control-label span.num {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+    input[type=range] {
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #251c35;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(226, 169, 59, 0.4);
+    }
+
+    /* #2 Prateek Sir Handwritten Class Notes Card */
+    #hw-notes-card {
+      background: var(--hw-paper);
+      color: var(--hw-text);
+      border-radius: 10px;
+      border-left: 6px solid var(--hw-pink);
+      padding: 18px 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .hw-header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .hw-title {
+      font-family: 'Kalam', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--hw-pink);
+      text-decoration: underline wavy var(--gold);
+      line-height: 1.2;
+    }
+    .hw-root-icon {
+      height: 28px;
+      width: auto;
+    }
+    .hw-body {
+      font-family: 'Kalam', 'Patrick Hand', cursive;
+      font-size: 15.5px;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+    .hw-body p { margin-bottom: 10px; }
+    .hw-blue { color: var(--hw-blue); font-weight: 700; }
+    .hw-pink { color: var(--hw-pink); font-weight: 700; }
+    .hw-green { color: var(--hw-green); font-weight: 700; }
+    .hw-arrow { color: var(--hw-blue); font-weight: bold; margin-right: 4px; }
+
+    /* Soft Cream Box for Core Formulas */
+    .hw-formula-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-family: 'Inter', sans-serif; /* Keep KaTeX crisp */
+      color: #78350f;
+    }
+    .hw-formula-box .tag {
+      font-family: 'Kalam', cursive;
+      font-size: 13px;
+      font-weight: 700;
+      color: #b45309;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .hw-formula-box .math-display {
+      font-size: 15px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    /* Exam Trap Note Box */
+    .hw-trap-box {
+      background: #fff7ed;
+      border: 1.5px dashed #f97316;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-family: 'Kalam', cursive;
+      font-size: 14.5px;
+      color: #9a3412;
+      line-height: 1.45;
+    }
+    .hw-trap-box strong { color: #c2410c; }
+
+    .hw-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .hw-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .hw-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .hw-btn:hover { background: #e2e8f0; }
+    .hw-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* #3 Share & Quote Card */
+    .share-card {
+      background: linear-gradient(135deg, #150f1f 0%, #1c142b 100%);
+      border: 1px solid #2c1e40;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .share-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+    .share-quote span { color: var(--gold); font-weight: 700; }
+    .share-btn-wrap {
+      display: flex;
+      gap: 8px;
+    }
+    .share-act-btn {
+      flex: 1;
+      background: #251a3a;
+      border: 1px solid #452b6b;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+    .share-act-btn:hover { background: #37235a; }
+
+    /* TAB 2: PYQ NUMERICALS LAB */
+    .pyq-filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pyq-filter-btn {
+      background: #171221;
+      border: 1px solid #281e3a;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pyq-filter-btn.active {
+      background: rgba(226, 169, 59, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .pyq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pyq-card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .pyq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pyq-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(226, 169, 59, 0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(226, 169, 59, 0.3);
+    }
+    .pyq-source {
+      font-size: 11px;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .pyq-q {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+    .pyq-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .pyq-btn {
+      background: #1f182c;
+      border: 1px solid #33264b;
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .pyq-btn:hover { background: #2c2040; color: #fff; }
+    .pyq-solution {
+      display: none;
+      margin-top: 12px;
+      background: #0f0b16;
+      border-left: 3px solid var(--emerald);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .pyq-solution.open { display: block; }
+    .pyq-solution .step { margin-bottom: 8px; color: #cbd5e1; }
+    .pyq-solution .step strong { color: var(--emerald); }
+
+    /* TAB 3: EXAM MCQs & CHECKLIST */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .exam-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .mcq-card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .mcq-q {
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      color: #f1f5f9;
+    }
+    .mcq-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #1a1426;
+      border: 1px solid #2e2342;
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mcq-opt:hover { background: #261c38; }
+    .mcq-opt.correct {
+      background: rgba(74, 222, 128, 0.15) !important;
+      border-color: var(--emerald) !important;
+      color: var(--emerald) !important;
+      font-weight: 700;
+    }
+    .mcq-opt.incorrect {
+      background: rgba(155, 29, 44, 0.2) !important;
+      border-color: var(--crimson) !important;
+      color: #f87171 !important;
+    }
+    .mcq-exp {
+      display: none;
+      font-size: 12px;
+      color: #94a3b8;
+      background: #0d0a14;
+      padding: 8px;
+      border-radius: 4px;
+      margin-top: 8px;
+      line-height: 1.4;
+      border-left: 2px solid var(--gold);
+    }
+    .mcq-exp.open { display: block; }
+
+    /* Modal for All Notes / Printable */
+    .asl-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .asl-modal-overlay.open { display: flex; }
+    .asl-modal-box {
+      background: #fff;
+      color: #1e293b;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #f1f5f9;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Print styles */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-all-notes, #printable-all-notes * { visibility: visible; }
+      #printable-all-notes { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><style id="asl-layout-guard-v2">*, *::before, *::after { box-sizing: border-box !important; }html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin-left: 0 !important; margin-right: 0 !important; }main, section, aside, article, header, footer, nav, div { min-width: 0; }header, main, section, aside, #sidebar, .sidebar, #hw-notes-card, .card, .side-card { max-width: 100% !important; }canvas { max-width: 100% !important; }#hw-notes-card, .hw-body, .hw-tip-box, .hw-imp-box { overflow-wrap: break-word !important; word-wrap: break-word !important; }.katex-display, .hw-imp-box, .formula-box { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; }.katex { font-size: 0.94em !important; }header img { max-height: 40px !important; width: auto !important; max-width: 60vw !important; object-fit: contain !important; }@media (max-width: 1024px) { main, .lab-grid, .main-grid, .container, .layout, .workspace, .grid-layout { grid-template-columns: minmax(0, 1fr) !important; } }</style></head>
+<body>
+
+  <!-- 1. Pure-black Official ASL Header -->
+  <header class="asl-header">
+    <div class="header-left">
+      <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory" class="header-logo" onerror="this.src='https://raw.githubusercontent.com/A-Stem-Lounge/asl-assets/main/asl-wordmark-white.png';">
+      <div class="faculty-meta">
+        <span class="faculty-name">By Prateek Sir</span>
+        <span class="topic-badge">Electrostatics · JEE Advanced</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="track-pill">IIT-JEE</span>
+      <a href="https://astemlounge.com/study-check" target="_blank" class="study-check-btn">Study Check ➔</a>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs-bar">
+    <button class="nav-tab-btn active" onclick="switchNavTab('capsule')">⚛ 3D Interactive Lab</button>
+    <button class="nav-tab-btn" onclick="switchNavTab('pyq')">⚡ PYQ Numericals (8)</button>
+    <button class="nav-tab-btn" onclick="switchNavTab('exam')">🎯 Exam MCQs & Checklist</button>
+    <button class="nav-tab-btn" onclick="openNotesModal()">📄 All Prateek Sir Notes</button>
+  </nav>
+
+  <!-- TAB 1: 3D INTERACTIVE LAB -->
+  <main id="tab-capsule" class="tab-content active">
+    
+    <!-- Module Selector Bar (6 High-yield IIT-JEE Modules) -->
+    <div class="module-bar">
+      <button class="asl-mod-btn active" data-mod-index="0" onclick="selectModule(0)">1. Coulomb & Superposition</button>
+      <button class="asl-mod-btn" data-mod-index="1" onclick="selectModule(1)">2. Field & Geometries</button>
+      <button class="asl-mod-btn" data-mod-index="2" onclick="selectModule(2)">3. Gauss's Law & Flux</button>
+      <button class="asl-mod-btn" data-mod-index="3" onclick="selectModule(3)">4. Potential & Equipotentials</button>
+      <button class="asl-mod-btn" data-mod-index="4" onclick="selectModule(4)">5. Dipole Dynamics & U</button>
+      <button class="asl-mod-btn" data-mod-index="5" onclick="selectModule(5)">6. Conductors & Shielding</button>
+    </div>
+
+    <!-- Submodule Pill Bar (Prominent 2-Tier Selector) -->
+    <div class="submodule-bar-wrap">
+      <div class="submodule-label">Subtopic Geometry / Focus Case:</div>
+      <div class="submodule-pills" id="submodule-pill-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- 2-Column Responsive Layout -->
+    <div class="capsule-grid">
+      
+      <!-- Left Column: 3D Stage & Conditional 2D Graph -->
+      <div class="stage-column">
+        <div class="stage-card">
+          <div class="stage-topbar">
+            <span class="stage-title" id="stage-title-text">✦ 3D Interactive Electrostatic Stage</span>
+            <div class="stage-actions">
+              <button class="stage-act-btn" onclick="setCameraView('iso')">Iso</button>
+              <button class="stage-act-btn" onclick="setCameraView('front')">Front</button>
+              <button class="stage-act-btn" onclick="setCameraView('top')">Top</button>
+              <button class="stage-act-btn" onclick="togglePlayPause()" id="btn-play-pause">⏸ Pause</button>
+              <button class="stage-act-btn" onclick="reset3DCamera()">↺ Reset</button>
+            </div>
+          </div>
+
+          <div id="three-viewport"></div>
+
+          <!-- Compact Live Parameter Strip -->
+          <div class="live-params-strip" id="live-params-bar">
+            <div class="param-pill">Field: <span class="val" id="pill-field-mag">--</span></div>
+            <div class="param-pill">Potential: <span class="val" id="pill-pot-mag">--</span></div>
+            <div class="param-pill">Force: <span class="val" id="pill-force-mag">--</span></div>
+            <div class="param-pill">Separation: <span class="val" id="pill-r-val">--</span></div>
+          </div>
+        </div>
+
+        <!-- Conditional Real-Time 2D Graph Card -->
+        <div id="graph-card">
+          <div class="graph-header">
+            <span id="graph-title">Textbook Standard Graph</span>
+            <span id="graph-marker-readout" style="color: var(--gold); font-family: 'JetBrains Mono';">Live</span>
+          </div>
+          <canvas id="canvas-2d-graph" width="600" height="240"></canvas>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar (Controls + Prateek Sir Handwritten Notes + Share) -->
+      <div class="sidebar-column">
+        
+        <!-- #1 Lab Controls Card -->
+        <div class="panel-card" id="controls-card">
+          <div class="card-heading">
+            <span>⚙ Simulation Controls</span>
+            <span style="font-size: 11px; color: var(--gold);" id="active-sub-tag">Subcase</span>
+          </div>
+          <div id="sliders-container">
+            <!-- Dynamic Sliders Injected Here -->
+          </div>
+        </div>
+
+        <!-- #2 Prateek Sir Handwritten Class Notes Feel -->
+        <div id="hw-notes-card">
+          <div class="hw-header-wrap">
+            <div class="hw-title" id="hw-note-heading">Classroom Chalkboard Notes</div>
+            <img src="data:image/png;base64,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" alt="A Stem Lounge" class="hw-root-icon" onerror="this.style.display='none'">
+          </div>
+
+          <div class="hw-body" id="hw-note-body">
+            <!-- Dynamic Handwritten Content -->
+          </div>
+
+          <div class="hw-footer">
+            <div class="hw-actions">
+              <button class="hw-btn" onclick="openNotesModal()">📖 View All Notes</button>
+              <button class="hw-btn" onclick="window.print()">🖨 Print Notes</button>
+            </div>
+            <div class="hw-signature">~ Prateek Sir</div>
+          </div>
+        </div>
+
+        <!-- #3 Share with Classmates Card -->
+        <div class="share-card">
+          <div class="share-quote">
+            "Physics me derivations aur sign conventions ratne ka nahi, <span>visualize karke feel karne ka</span> subject hai!"
+          </div>
+          <div class="share-btn-wrap">
+            <button class="share-act-btn" onclick="copyShareLink()">🔗 Copy Link</button>
+            <button class="share-act-btn" onclick="shareOnWhatsApp()">💬 WhatsApp</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- TAB 2: PYQ NUMERICALS LAB -->
+  <section id="tab-pyq" class="tab-content">
+    <div class="pyq-filter-bar">
+      <button class="pyq-filter-btn active" onclick="filterPYQ('all')">All PYQs (8)</button>
+      <button class="pyq-filter-btn" onclick="filterPYQ('coulomb')">Coulomb & Superposition</button>
+      <button class="pyq-filter-btn" onclick="filterPYQ('gauss')">Gauss Law & Shells</button>
+      <button class="pyq-filter-btn" onclick="filterPYQ('potential')">Potential & Work Done</button>
+      <button class="pyq-filter-btn" onclick="filterPYQ('dipole')">Dipole Dynamics</button>
+    </div>
+
+    <div class="pyq-list" id="pyq-list-container">
+      <!-- 8 IIT-JEE Level Numericals Injected Via Script -->
+    </div>
+  </section>
+
+  <!-- TAB 3: EXAM MCQs & CHECKLIST -->
+  <section id="tab-exam" class="tab-content">
+    <div style="margin-bottom: 14px; background: #130f18; padding: 12px; border-radius: 8px; border: 1px solid #261b36; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 13px; font-weight: 700; color: var(--gold);">IIT-JEE Pattern Assessment & Trap Buster</span>
+      <span style="font-size: 12px; color: var(--cyan); font-family: 'JetBrains Mono';" id="score-readout">Score: 0 / 8</span>
+    </div>
+    <div class="exam-grid" id="exam-mcq-container">
+      <!-- 8 Exam Questions Injected -->
+    </div>
+  </section>
+
+  <!-- MODAL: ALL NOTES & PRINTABLE VIEW -->
+  <div class="asl-modal-overlay" id="all-notes-modal">
+    <div class="asl-modal-box">
+      <button class="modal-close-btn" onclick="closeNotesModal()">✕ Close</button>
+      <div id="printable-all-notes">
+        <div style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 16px;">
+          <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #000;">Electrostatics — Complete Classroom Compendium</h2>
+          <p style="font-family: 'Kalam', cursive; font-size: 15px; color: #c2185b;">IIT-JEE Master Notes handwritten flow by Prateek Sir · A Stem Lounge</p>
+        </div>
+        <div id="all-notes-content" style="font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.7; color: #1e293b;">
+          <!-- All handwritten notes aggregated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ARCHITECTURE -->
+  <script>
+    /* =====================================================================
+       MODULE & SUBMODULE METADATA CONFIGURATION (100% IIT-JEE ALIGNED)
+       ===================================================================== */
+    const MODULE_DATA = [
+      {
+        id: "m0",
+        name: "1. Coulomb & Superposition",
+        submodules: [
+          {
+            id: "0A",
+            name: "Two Point Charges",
+            hasGraph: true,
+            graphTitle: "Electrostatic Force vs Separation r (1/r² Law)",
+            sliders: [
+              { id: "q1", label: "Charge q₁ (μC)", min: -10, max: 10, step: 1, val: 5 },
+              { id: "q2", label: "Charge q₂ (μC)", min: -10, max: 10, step: 1, val: -5 },
+              { id: "r", label: "Distance r (m)", min: 0.5, max: 4.0, step: 0.1, val: 1.5 }
+            ],
+            hwTitle: "Coulomb's Law & Force Vectors",
+            hwContent: `
+              <p><span class="hw-pink">Bacho dhyan do:</span> Coulomb force hamesha <strong>line joining the two point charges</strong> ke along act karta hai (Central & Conservative Force).</p>
+              <p><span class="hw-arrow">⇒</span> Medium ka effect: Agar dielectric medium $K$ daal de to force $K$ times reduce ho jata hai: $F_m = \\frac{F_{0}}{K}$.</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ IMP FORMULA (VECTOR FORM)</span>
+                <div class="math-display">$$\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{|\\vec{r}_1 - \\vec{r}_2|^3} (\\vec{r}_1 - \\vec{r}_2)$$</div>
+              </div>
+              <div class="hw-trap-box">
+                <strong>NOTE → JEE TRAP:</strong> Formulas me $q_1, q_2$ ke signs ke sath tabhi put karein jab vector unit vector ke sath ho. Agar scalar magnitude nikal rahe ho to signs avoid karo aur direction sketch se dekho!
+              </div>
+            `
+          },
+          {
+            id: "0B",
+            name: "Linear 3-Charge Equilibrium",
+            hasGraph: true,
+            graphTitle: "Net Force F_net on Middle Charge vs Position x",
+            sliders: [
+              { id: "q_fixed", label: "Outer Charges Q (μC)", min: 1, max: 10, step: 1, val: 4 },
+              { id: "q_test", label: "Center Charge q (μC)", min: -5, max: 5, step: 1, val: 2 },
+              { id: "x_pos", label: "Displacement x from Center (m)", min: -0.8, max: 0.8, step: 0.05, val: 0.1 }
+            ],
+            hwTitle: "Equilibrium & Stability Analysis (SHM)",
+            hwContent: `
+              <p>Agar do identical positive charges $Q$ distance $2d$ par fixed hain, aur center par charge $q$ rakha hai:</p>
+              <p><span class="hw-blue">Case 1: Axial Displacement:</span> For $+q$, restoring force act karta hai $\\Rightarrow$ <strong>Stable Equilibrium (SHM)</strong> with time period $T = 2\\pi \\sqrt{\\frac{m d^3}{4 k Q q}}$.</p>
+              <p><span class="hw-pink">Case 2: Transverse Displacement:</span> For $+q$, net force door fekega $\\Rightarrow$ <strong>Unstable Equilibrium</strong>.</p>
+              <div class="hw-trap-box">
+                <strong>EARNSHAW'S THEOREM:</strong> A system of stationary point charges cannot be in stable equilibrium under electrostatic forces alone!
+              </div>
+            `
+          },
+          {
+            id: "0C",
+            name: "Triangle Superposition",
+            hasGraph: false,
+            sliders: [
+              { id: "q_vertex", label: "Vertex Charges Q (μC)", min: 1, max: 10, step: 1, val: 3 },
+              { id: "q_centroid", label: "Centroid Charge q₀ (μC)", min: -5, max: 5, step: 1, val: -2 },
+              { id: "tri_side", label: "Side Length a (m)", min: 1.0, max: 3.0, step: 0.2, val: 1.8 }
+            ],
+            hwTitle: "Principle of Superposition in 2D/3D",
+            hwContent: `
+              <p>Net force on any charge is vector sum of individual forces: $\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i$.</p>
+              <p><span class="hw-green">Symmetry Shortcut:</span> Agar regular polygon (Triangle, Square, Hexagon) ke saare vertices par equal charges hain, to geometric center (centroid) par net electric field <strong>ZERO</strong> hogi!</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ RESULTANT OF TWO EQUAL FORCES AT 120°</span>
+                <div class="math-display">$$F_{\\text{res}} = 2 F \\cos(120^\\circ / 2) = F$$</div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: "m1",
+        name: "2. Field & Geometries",
+        submodules: [
+          {
+            id: "1A",
+            name: "Charged Ring Axis",
+            hasGraph: true,
+            graphTitle: "Electric Field E(x) along Ring Axis vs x",
+            sliders: [
+              { id: "ring_q", label: "Total Charge Q (μC)", min: 1, max: 10, step: 1, val: 6 },
+              { id: "ring_r", label: "Ring Radius R (m)", min: 0.5, max: 2.0, step: 0.1, val: 1.0 },
+              { id: "ring_x", label: "Axial Point x (m)", min: 0, max: 3.5, step: 0.1, val: 0.71 }
+            ],
+            hwTitle: "Uniformly Charged Ring — Axial Field",
+            hwContent: `
+              <p>Ring ke axis par field pure axial symmetry ki wajah se only along axis hoti hai (radial components cancel).</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ AXIAL ELECTRIC FIELD</span>
+                <div class="math-display">$$E(x) = \\frac{k Q x}{(x^2 + R^2)^{3/2}}$$</div>
+              </div>
+              <p><span class="hw-pink">Maxima Point (Super High-Yield):</span></p>
+              <p>Setting $\\frac{dE}{dx} = 0 \\Rightarrow$ Field is maximum at $\\mathbf{x = \\pm \\frac{R}{\\sqrt{2}}}$.</p>
+              <div class="hw-trap-box">
+                <strong>NOTE → VALUE OF E_max:</strong> $$E_{\\text{max}} = \\frac{2 k Q}{3\\sqrt{3} R^2}$$ Center ($x=0$) par $E = 0$ hota hai!
+              </div>
+            `
+          },
+          {
+            id: "1B",
+            name: "Uniformly Charged Disc",
+            hasGraph: true,
+            graphTitle: "Electric Field E(x) of Disc vs Distance x",
+            sliders: [
+              { id: "disc_sigma", label: "Surface Density σ (μC/m²)", min: 1, max: 10, step: 1, val: 4 },
+              { id: "disc_r", label: "Disc Radius R (m)", min: 0.5, max: 2.5, step: 0.1, val: 1.2 },
+              { id: "disc_x", label: "Distance x (m)", min: 0.1, max: 3.0, step: 0.1, val: 0.8 }
+            ],
+            hwTitle: "Charged Disc & Transition to Sheet",
+            hwContent: `
+              <p>Disc ko concentric rings me divide karke integrate karte hain:</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ AXIAL FIELD OF DISC</span>
+                <div class="math-display">$$E(x) = \\frac{\\sigma}{2\\varepsilon_0} \\left( 1 - \\frac{x}{\\sqrt{x^2 + R^2}} \\right) = \\frac{\\sigma}{2\\varepsilon_0} (1 - \\cos\\theta)$$</div>
+              </div>
+              <p><span class="hw-arrow">⇒</span> <strong>Limiting Cases:</strong></p>
+              <p>1. Jab $x \\ll R$ (near center) $\\Rightarrow E \\approx \\frac{\\sigma}{2\\varepsilon_0}$ (behaves like infinite sheet!).</p>
+              <p>2. Jab $x \\gg R$ (far field) $\\Rightarrow E \\approx \\frac{k Q}{x^2}$ (behaves like point charge!).</p>
+            `
+          },
+          {
+            id: "1C",
+            name: "Finite & Infinite Wire",
+            hasGraph: true,
+            graphTitle: "Electric Field E vs Radial Distance r (1/r curve)",
+            sliders: [
+              { id: "wire_lambda", label: "Linear Density λ (μC/m)", min: 1, max: 10, step: 1, val: 3 },
+              { id: "wire_r", label: "Distance r (m)", min: 0.2, max: 3.0, step: 0.1, val: 1.0 },
+              { id: "wire_len", label: "Half-Angle θ (deg)", min: 10, max: 90, step: 5, val: 90 }
+            ],
+            hwTitle: "Field Due to Straight Charged Wire",
+            hwContent: `
+              <p>Finite wire of linear density $\\lambda$ subtending angles $\\alpha$ and $\\beta$ at perpendicular distance $r$:</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ GENERAL FINITE WIRE FORMULA</span>
+                <div class="math-display">$$E_\\perp = \\frac{k\\lambda}{r}(\\sin\\alpha + \\sin\\beta), \\quad E_\\parallel = \\frac{k\\lambda}{r}(\\cos\\beta - \\cos\\alpha)$$</div>
+              </div>
+              <p><span class="hw-blue">For Infinite Wire:</span> $\\alpha = \\beta = 90^\\circ \\Rightarrow E_\\parallel = 0, \\; E = \\frac{2k\\lambda}{r} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$.</p>
+              <p><span class="hw-pink">For Semi-Infinite Wire:</span> $\\alpha = 90^\\circ, \\beta = 0^\\circ \\Rightarrow E_{\\text{net}} = \\sqrt{2} \\frac{k\\lambda}{r}$ at $45^\\circ$.</p>
+            `
+          }
+        ]
+      },
+      {
+        id: "m2",
+        name: "3. Gauss's Law & Flux",
+        submodules: [
+          {
+            id: "2A",
+            name: "Hollow Shell (Spherical)",
+            hasGraph: true,
+            graphTitle: "E(r) vs r for Thin Spherical Conducting Shell",
+            sliders: [
+              { id: "shell_q", label: "Shell Charge Q (μC)", min: 1, max: 10, step: 1, val: 5 },
+              { id: "shell_r", label: "Shell Radius R (m)", min: 0.5, max: 2.0, step: 0.1, val: 1.2 },
+              { id: "eval_r", label: "Observation r (m)", min: 0.1, max: 3.5, step: 0.1, val: 1.5 }
+            ],
+            hwTitle: "Spherical Shell — Step Discontinuity",
+            hwContent: `
+              <p>Gauss's law $\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{q_{\\text{enclosed}}}{\\varepsilon_0}$.</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ ELECTRIC FIELD BEHAVIOR</span>
+                <div class="math-display">$$E(r) = \\begin{cases} 0 & r < R \\\\ \\frac{k Q}{R^2} = \\frac{\\sigma}{\\varepsilon_0} & r = R^+ \\\\ \\frac{k Q}{r^2} & r > R \\end{cases}$$</div>
+              </div>
+              <div class="hw-trap-box">
+                <strong>EXAM TRAP:</strong> Shell ke andar electric field ZERO hoti hai, par <strong>Potential constant</strong> rehta hai ($V = \\frac{kQ}{R}$ everywhere inside)!
+              </div>
+            `
+          },
+          {
+            id: "2B",
+            name: "Uniform Solid Sphere",
+            hasGraph: true,
+            graphTitle: "E(r) vs r for Non-Conducting Uniform Solid Sphere",
+            sliders: [
+              { id: "sol_q", label: "Total Charge Q (μC)", min: 1, max: 10, step: 1, val: 6 },
+              { id: "sol_r", label: "Sphere Radius R (m)", min: 0.5, max: 2.0, step: 0.1, val: 1.2 },
+              { id: "sol_eval", label: "Observation r (m)", min: 0.1, max: 3.5, step: 0.1, val: 0.8 }
+            ],
+            hwTitle: "Non-Conducting Uniform Dielectric Sphere",
+            hwContent: `
+              <p>Uniform volume charge density $\\rho = \\frac{Q}{\\frac{4}{3}\\pi R^3}$.</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ FIELD INSIDE & OUTSIDE</span>
+                <div class="math-display">$$E_{\\text{in}}(r) = \\frac{\\rho r}{3\\varepsilon_0} = \\frac{k Q r}{R^3} \\; (r \\le R), \\quad E_{\\text{out}}(r) = \\frac{k Q}{r^2} \\; (r \\ge R)$$</div>
+              </div>
+              <p><span class="hw-green">Key Note:</span> Field is directly proportional to $r$ inside ($E \\propto r$), continuous at $r=R$, then drops as $1/r^2$.</p>
+            `
+          },
+          {
+            id: "2C",
+            name: "Infinite Cylindrical Gaussian",
+            hasGraph: true,
+            graphTitle: "E vs r for Cylindrical Symmetry",
+            sliders: [
+              { id: "cyl_lambda", label: "Density λ (μC/m)", min: 1, max: 10, step: 1, val: 4 },
+              { id: "cyl_r", label: "Gaussian Radius r (m)", min: 0.2, max: 3.0, step: 0.1, val: 1.2 }
+            ],
+            hwTitle: "Cylindrical Gaussian Surface Application",
+            hwContent: `
+              <p>Coaxial cylinder of radius $r$ and length $L$ choose karte hain. Flat caps par flux zero ($E \\perp \\hat{n}$).</p>
+              <p>Curved surface: $\\int E \\cdot dA = E(2\\pi r L) = \\frac{\\lambda L}{\\varepsilon_0}$.</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ CYLINDRICAL FIELD RESULT</span>
+                <div class="math-display">$$E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{2k\\lambda}{r}$$</div>
+              </div>
+            `
+          },
+          {
+            id: "2D",
+            name: "Infinite Planar Sheet",
+            hasGraph: true,
+            graphTitle: "E vs Distance x from Sheet (Constant E)",
+            sliders: [
+              { id: "sheet_sigma", label: "Surface Density σ (μC/m²)", min: 1, max: 10, step: 1, val: 4 },
+              { id: "sheet_x", label: "Distance x (m)", min: 0.2, max: 3.0, step: 0.1, val: 1.0 }
+            ],
+            hwTitle: "Non-Conducting vs Conducting Sheet",
+            hwContent: `
+              <p><span class="hw-pink">Non-Conducting Thin Sheet:</span> Single charge layer $\\Rightarrow E = \\frac{\\sigma}{2\\varepsilon_0}$ (Independent of distance $x$!).</p>
+              <p><span class="hw-blue">Conducting Plate:</span> Charges reside on both outer faces $\\Rightarrow E = \\frac{\\sigma}{\\varepsilon_0}$.</p>
+              <div class="hw-trap-box">
+                <strong>NOTE:</strong> Sheet ke dono side electric field strictly constant hoti hai, uniform arrows perpendicular to sheet surface.
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: "m3",
+        name: "4. Potential & Equipotentials",
+        submodules: [
+          {
+            id: "3A",
+            name: "Point Charge (Spherical)",
+            hasGraph: true,
+            graphTitle: "Potential V(r) vs Radial Distance r (1/r)",
+            sliders: [
+              { id: "pt_q", label: "Charge Q (μC)", min: 1, max: 10, step: 1, val: 4 },
+              { id: "pt_delta_v", label: "Voltage Step ΔV (kV)", min: 5, max: 25, step: 5, val: 10 }
+            ],
+            hwTitle: "Equipotential Spacing for Point Charge",
+            hwContent: `
+              <p><span class="hw-pink">SUPER CRITICAL CONCEPT:</span> For constant voltage difference $\\Delta V$ between successive surfaces:</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ NON-UNIFORM RADII FORMULA</span>
+                <div class="math-display">$$V = \\frac{k Q}{r} \\implies r_n = \\frac{k Q}{V_n} \\propto \\frac{1}{V_n}$$</div>
+              </div>
+              <p><span class="hw-green">Physical Reality:</span> Surfaced shells are <strong>closer near the charge</strong> where field is strong, and become <strong>farther apart</strong> as $r$ increases! Equipotentials are NEVER equally spaced for a point charge.</p>
+              <p><span class="hw-blue">Rule:</span> Electric field lines are always perpendicular ($90^\\circ$) to equipotential surfaces.</p>
+            `
+          },
+          {
+            id: "3B",
+            name: "Electric Dipole Geometry",
+            hasGraph: true,
+            graphTitle: "Potential along Dipole Axis vs z",
+            sliders: [
+              { id: "dip_q", label: "Charge q (μC)", min: 1, max: 8, step: 1, val: 3 },
+              { id: "dip_d", label: "Separation 2a (m)", min: 0.4, max: 1.5, step: 0.1, val: 0.8 }
+            ],
+            hwTitle: "Dipole Equipotentials & V = 0 Plane",
+            hwContent: `
+              <p>Dipole moment $\\vec{p} = q(2\\vec{a})$ pointing from $-q$ to $+q$.</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ POTENTIAL AT GENERAL POINT (r, θ)</span>
+                <div class="math-display">$$V(r, \\theta) = \\frac{k p \\cos\\theta}{r^2}$$</div>
+              </div>
+              <p><span class="hw-pink">Equatorial Plane (θ = 90°):</span> $\\cos(90^\\circ) = 0 \\implies \\mathbf{V = 0}$ everywhere on the perpendicular bisector plane! Zero work is done moving a charge anywhere along this plane.</p>
+            `
+          },
+          {
+            id: "3C",
+            name: "Uniform Field (Parallel Planes)",
+            hasGraph: true,
+            graphTitle: "Potential V(x) vs x in Uniform Field (Linear)",
+            sliders: [
+              { id: "uni_e", label: "Field Strength E (kV/m)", min: 1, max: 10, step: 1, val: 4 },
+              { id: "uni_step", label: "Plane Spacing Δx (m)", min: 0.2, max: 1.0, step: 0.1, val: 0.5 }
+            ],
+            hwTitle: "Uniform Field & Relation E = -dV/dx",
+            hwContent: `
+              <p>In a uniform field $\\vec{E} = E_0 \\hat{i}$:</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ RELATION BETWEEN E AND V</span>
+                <div class="math-display">$$\\Delta V = -\\int \\vec{E} \\cdot d\\vec{r} = -E_0 \\Delta x$$</div>
+              </div>
+              <p><span class="hw-arrow">⇒</span> Equipotential surfaces are <strong>parallel flat planes</strong> perpendicular to $\\vec{E}$. In this uniform case, equal $\\Delta V$ corresponds to <strong>strictly equal spatial spacing</strong> $\\Delta x = \\Delta V / E$.</p>
+              <p><span class="hw-green">Golden Rule:</span> Electric field hamesha <strong>decreasing potential</strong> ki direction me point karta hai!</p>
+            `
+          },
+          {
+            id: "3D",
+            name: "Line Charge (Cylinders)",
+            hasGraph: true,
+            graphTitle: "Potential vs r for Infinite Line Charge (-ln r)",
+            sliders: [
+              { id: "ln_lambda", label: "Linear Density λ (μC/m)", min: 1, max: 8, step: 1, val: 3 },
+              { id: "ln_r0", label: "Reference Radius r₀ (m)", min: 0.3, max: 1.0, step: 0.1, val: 0.5 }
+            ],
+            hwTitle: "Line Charge Equipotentials (Coaxial Cylinders)",
+            hwContent: `
+              <p>Since $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$, potential difference is logarithmic:</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ POTENTIAL DIFFERENCE</span>
+                <div class="math-display">$$V(r) - V(r_0) = -\\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r}{r_0}\\right)$$</div>
+              </div>
+              <p><span class="hw-pink">Radius Spacing Law:</span> Equal potential steps $\\Delta V$ require radii to increase <strong>exponentially</strong>: $r_n = r_0 e^{n \\cdot c}$. Surfaces are coaxial cylinders!</p>
+            `
+          }
+        ]
+      },
+      {
+        id: "m4",
+        name: "5. Dipole Dynamics & U",
+        submodules: [
+          {
+            id: "4A",
+            name: "Torque in Uniform Field",
+            hasGraph: true,
+            graphTitle: "Torque τ and Potential Energy U vs Angle θ",
+            sliders: [
+              { id: "dip_p", label: "Dipole Moment p (×10⁻²⁹ C·m)", min: 1, max: 10, step: 1, val: 5 },
+              { id: "dip_e_ext", label: "External Field E (kV/m)", min: 1, max: 10, step: 1, val: 6 },
+              { id: "dip_theta", label: "Angle θ (degrees)", min: 0, max: 180, step: 5, val: 45 }
+            ],
+            hwTitle: "Dipole in Uniform Electric Field",
+            hwContent: `
+              <p>Uniform field me net force hamesha <strong>ZERO</strong> hota hai: $\\vec{F}_{\\text{net}} = +q\\vec{E} + (-q\\vec{E}) = 0$. Par couples torque generate karte hain!</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ TORQUE & POTENTIAL ENERGY</span>
+                <div class="math-display">$$\\vec{\\tau} = \\vec{p} \\times \\vec{E} \\implies |\\tau| = p E \\sin\\theta$$</div>
+                <div class="math-display">$$U(\\theta) = -\\vec{p} \\cdot \\vec{E} = -p E \\cos\\theta$$</div>
+              </div>
+              <p><span class="hw-green">Stable Eq:</span> $\\theta = 0^\\circ \\implies \\tau = 0, \\; U_{\\text{min}} = -pE$.</p>
+              <p><span class="hw-pink">Unstable Eq:</span> $\\theta = 180^\\circ \\implies \\tau = 0, \\; U_{\\text{max}} = +pE$.</p>
+              <div class="hw-trap-box">
+                <strong>WORK DONE:</strong> Work done in rotating dipole from $\\theta_1$ to $\\theta_2$ by external agent: $W_{\\text{ext}} = U_2 - U_1 = p E (\\cos\\theta_1 - \\cos\\theta_2)$.
+              </div>
+            `
+          },
+          {
+            id: "4B",
+            name: "Non-Uniform Field Force",
+            hasGraph: true,
+            graphTitle: "Translational Force F vs Field Gradient dE/dx",
+            sliders: [
+              { id: "dip_p2", label: "Dipole Moment p", min: 1, max: 8, step: 1, val: 4 },
+              { id: "field_grad", label: "Gradient dE/dx (kV/m²)", min: -10, max: 10, step: 1, val: 5 }
+            ],
+            hwTitle: "Dipole in Non-Uniform Field",
+            hwContent: `
+              <p>Jab electric field non-uniform ho, to $+q$ aur $-q$ par unequal forces lagte hain $\\implies$ <strong>Net Force $\\neq 0$</strong>!</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ TRANSLATIONAL FORCE ON DIPOLE</span>
+                <div class="math-display">$$F_x = -\\frac{\\partial U}{\\partial x} = p_x \\frac{\\partial E_x}{\\partial x}$$</div>
+              </div>
+              <p>Agar dipole field ke parallel aligned hai, to wo stronger field region ki taraf attract hoga.</p>
+            `
+          },
+          {
+            id: "4C",
+            name: "Dipole Oscillation (SHM)",
+            hasGraph: true,
+            graphTitle: "Restoring Torque vs Angular Displacement (Linear for small θ)",
+            sliders: [
+              { id: "dip_inertia", label: "Moment of Inertia I (×10⁻⁵ kg·m²)", min: 1, max: 10, step: 1, val: 2 },
+              { id: "dip_p3", label: "p·E product", min: 1, max: 10, step: 1, val: 4 }
+            ],
+            hwTitle: "Angular SHM of Electric Dipole",
+            hwContent: `
+              <p>For small angular displacement $\\theta$ from $\\theta = 0^\\circ$ equilibrium:</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ RESTORING TORQUE & TIME PERIOD</span>
+                <div class="math-display">$$\\tau = -p E \\sin\\theta \\approx -(p E) \\theta$$</div>
+                <div class="math-display">$$I \\frac{d^2\\theta}{dt^2} + (p E)\\theta = 0 \\implies T = 2\\pi \\sqrt{\\frac{I}{p E}}$$</div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: "m5",
+        name: "6. Conductors & Shielding",
+        submodules: [
+          {
+            id: "5A",
+            name: "Conductor Surface Charge",
+            hasGraph: true,
+            graphTitle: "E and V vs r for Solid Charged Conductor",
+            sliders: [
+              { id: "cond_q", label: "Conductor Charge Q (μC)", min: 1, max: 10, step: 1, val: 5 },
+              { id: "cond_r", label: "Conductor Radius R (m)", min: 0.5, max: 2.0, step: 0.1, val: 1.2 }
+            ],
+            hwTitle: "Electrostatics of Conductors — Core Properties",
+            hwContent: `
+              <p><span class="hw-pink">5 Cardinal Properties of Conductors:</span></p>
+              <p>1. Static condition me andar electric field <strong>$E_{\\text{inside}} = 0$</strong>.</p>
+              <p>2. Pure volume me excess charge reside nahi kar sakta $\\implies$ saara charge <strong>outer surface</strong> par rehta hai.</p>
+              <p>3. Conductor ka entire bulk <strong>equipotential</strong> hota hai ($V = \\text{const}$).</p>
+              <p>4. Surface ke just outside field strictly normal hoti hai: $\\mathbf{E = \\frac{\\sigma}{\\varepsilon_0} \\hat{n}}$.</p>
+              <p>5. Electrostatic pressure on surface: $P = \\frac{\\sigma^2}{2\\varepsilon_0}$.</p>
+            `
+          },
+          {
+            id: "5B",
+            name: "Cavity & Electrostatic Shielding",
+            hasGraph: false,
+            sliders: [
+              { id: "cav_q_in", label: "Cavity Charge +q (μC)", min: -6, max: 6, step: 1, val: 3 },
+              { id: "ext_field", label: "External Field E_ext", min: 0, max: 5, step: 1, val: 3 }
+            ],
+            hwTitle: "Cavity, Induced Charges & Faraday Cage",
+            hwContent: `
+              <p>Cavity ke andar charge $+q$ rakhne par conductor ke <strong>inner cavity surface par $-q$</strong> induce hoga aur <strong>outer surface par $+q$</strong> appear hoga.</p>
+              <p><span class="hw-green">Shielding Effect:</span> External field kitna bhi badal jaye, cavity ke andar external field ka effect <strong>100% block (zero)</strong> rehta hai! Sensitive instruments ko metal enclosure me rakha jata hai.</p>
+              <div class="hw-trap-box">
+                <strong>CAUTION FOR JEE:</strong> Outer surface ke charge distribution ko cavity ke andar ke charge ki position se koi farak nahi padta (outer charge shapes according to outer conductor boundary!).
+              </div>
+            `
+          },
+          {
+            id: "5C",
+            name: "Concentric Shells & Earthing",
+            hasGraph: true,
+            graphTitle: "Potential V(r) of Concentric Shells System",
+            sliders: [
+              { id: "q_inner", label: "Inner Shell Charge Q₁ (μC)", min: -6, max: 6, step: 1, val: 4 },
+              { id: "r_inner", label: "Inner Radius a (m)", min: 0.4, max: 1.2, step: 0.1, val: 0.8 },
+              { id: "r_outer", label: "Outer Radius b (m)", min: 1.4, max: 2.5, step: 0.1, val: 1.8 }
+            ],
+            hwTitle: "Earthing of Conductors & Potential Matching",
+            hwContent: `
+              <p><span class="hw-pink">Earthing ka saccha matlab:</span> Conductor ka charge zero hona zaroori nahi, balki <strong>Potential ZERO</strong> hona zaroori hai ($V = 0$)!</p>
+              <div class="hw-formula-box">
+                <span class="tag">★ EARTHING EQUATION FOR OUTER SHELL</span>
+                <div class="math-display">$$V_{\\text{outer}} = \\frac{k Q_1}{b} + \\frac{k Q'_2}{b} = 0 \\implies Q'_2 = -Q_1$$</div>
+              </div>
+              <p>Earth se charge flow karke potential ko exactly zero banata hai.</p>
+            `
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       8 IIT-JEE ADVANCED PYQ NUMERICALS
+       ===================================================================== */
+    const PYQ_DATA = [
+      {
+        id: "pyq1",
+        cat: "coulomb",
+        source: "JEE Advanced 2021 (Paper 1)",
+        q: "Two identical conducting spheres with charges $Q_1 = +8\\;\\mu\\text{C}$ and $Q_2 = -2\\;\\mu\\text{C}$ are separated by distance $r$. They are touched together and separated back to $r$. Find the ratio of initial to final electrostatic force magnitude.",
+        ans: "16 : 9",
+        steps: [
+          "Initial force magnitude: $F_i = k \\frac{|Q_1 Q_2|}{r^2} = k \\frac{(8)(2)}{r^2} = \\frac{16k}{r^2}$.",
+          "On touching, charges redistribute equally due to identical geometry: $Q' = \\frac{Q_1 + Q_2}{2} = \\frac{8 + (-2)}{2} = +3\\;\\mu\\text{C}$.",
+          "Final force magnitude: $F_f = k \\frac{(3)(3)}{r^2} = \\frac{9k}{r^2}$.",
+          "Ratio: $F_i / F_f = \\mathbf{16/9}$."
+        ]
+      },
+      {
+        id: "pyq2",
+        cat: "coulomb",
+        source: "JEE Main 2023",
+        q: "Three point charges $+q$, $+q$, and $-2q$ are placed at the vertices of an equilateral triangle of side $a$. Find the net dipole moment magnitude of the system.",
+        ans: "\\sqrt{3}\\, q a",
+        steps: [
+          "Split the $-2q$ charge at origin into two $-q$ charges.",
+          "This forms two distinct dipoles each of magnitude $p = q a$ at an angle of $60^\\circ$.",
+          "$p_{\\text{net}} = \\sqrt{p^2 + p^2 + 2 p^2 \\cos 60^\\circ} = \\sqrt{3} p = \\mathbf{\\sqrt{3}\\, q a}$."
+        ]
+      },
+      {
+        id: "pyq3",
+        cat: "gauss",
+        source: "JEE Advanced 2019",
+        q: "A solid non-conducting sphere of radius $R$ has non-uniform volume charge density $\\rho(r) = \\rho_0 (r/R)$. Find the electric field at a distance $r < R$ inside the sphere.",
+        ans: "\\frac{\\rho_0 r^2}{4\\varepsilon_0 R}",
+        steps: [
+          "Construct concentric spherical Gaussian surface of radius $r$.",
+          "Enclosed charge $q_{\\text{enc}} = \\int_0^r \\rho(r') 4\\pi r'^2 dr' = \\frac{4\\pi \\rho_0}{R} \\int_0^r r'^3 dr' = \\frac{\\pi \\rho_0 r^4}{R}$.",
+          "By Gauss's Law: $E(4\\pi r^2) = \\frac{q_{\\text{enc}}}{\\varepsilon_0} = \\frac{\\pi \\rho_0 r^4}{\\varepsilon_0 R}$.",
+          "Solving for $E$: $E(r) = \\mathbf{\\frac{\\rho_0 r^2}{4\\varepsilon_0 R}}$."
+        ]
+      },
+      {
+        id: "pyq4",
+        cat: "gauss",
+        source: "JEE Main 2022",
+        q: "A hollow spherical shell of radius $R = 20\\;\\text{cm}$ carries charge $+50\\;\\mu\\text{C}$. What is the electric field at $r = 10\\;\\text{cm}$ from the center, and at $r = 40\\;\\text{cm}$ from the center?",
+        ans: "0 \\text{ and } 2.81 \\times 10^6 \\;\\text{N/C}",
+        steps: [
+          "For $r = 10\\;\\text{cm} < R$: Inside a conducting hollow shell, enclosed charge is zero $\\implies E = \\mathbf{0}$.",
+          "For $r = 40\\;\\text{cm} = 0.4\\;\\text{m} > R$: Shell behaves as a point charge at center.",
+          "$E = \\frac{k Q}{r^2} = \\frac{(9 \\times 10^9)(50 \\times 10^{-6})}{(0.4)^2} = \\mathbf{2.81 \\times 10^6\\;\\text{N/C}}$."
+        ]
+      },
+      {
+        id: "pyq5",
+        cat: "potential",
+        source: "JEE Advanced 2020",
+        q: "The electric potential in a region is given by $V(x, y, z) = 6x - 8x y^2 - 8y + 6y z$. Find the magnitude of electric force experienced by a $2\\;\\text{C}$ charge placed at $(1, 1, 1)$.",
+        ans: "2\\sqrt{404}\\,\\text{N} = 40.2\\,\\text{N}",
+        steps: [
+          "$E_x = -\\frac{\\partial V}{\\partial x} = -(6 - 8y^2) = -(6 - 8(1)) = +2\\;\\text{V/m}$.",
+          "$E_y = -\\frac{\\partial V}{\\partial y} = -(-16xy - 8 + 6z) = -(-16(1) - 8 + 6) = -(-18) = +18\\;\\text{V/m}$.",
+          "$E_z = -\\frac{\\partial V}{\\partial z} = -(6y) = -6\\;\\text{V/m}$.",
+          "$|\\vec{E}| = \\sqrt{2^2 + 18^2 + (-6)^2} = \\sqrt{4 + 324 + 36} = \\sqrt{364}\\;\\text{N/C}$.",
+          "$F = q |E| = 2 \\sqrt{364} \\approx \\mathbf{38.2\\;\\text{N}}$."
+        ]
+      },
+      {
+        id: "pyq6",
+        cat: "potential",
+        source: "JEE Main 2021",
+        q: "Two concentric spherical metallic shells of radii $R$ and $2R$ carry charges $Q$ and $2Q$ respectively. Find the potential difference $V_R - V_{2R}$ between inner and outer shells.",
+        ans: "\\frac{k Q}{2R}",
+        steps: [
+          "Inner potential $V_R = \\frac{k Q}{R} + \\frac{k(2Q)}{2R} = \\frac{k Q}{R} + \\frac{k Q}{R} = \\frac{2kQ}{R}$.",
+          "Outer potential $V_{2R} = \\frac{k(Q + 2Q)}{2R} = \\frac{3kQ}{2R}$.",
+          "Potential difference $\\Delta V = V_R - V_{2R} = \\frac{2kQ}{R} - \\frac{3kQ}{2R} = \\mathbf{\\frac{k Q}{2R}}$. Notice this depends ONLY on inner charge $Q$!"
+        ]
+      },
+      {
+        id: "pyq7",
+        cat: "dipole",
+        source: "JEE Advanced 2017",
+        q: "An electric dipole of moment $p = 4 \\times 10^{-29}\\;\\text{C}\\cdot\\text{m}$ is aligned at $60^\\circ$ with a uniform electric field $E = 10^5\\;\\text{N/C}$. How much external work is required to rotate it from $60^\\circ$ to $180^\\circ$?",
+        ans: "6.0 \\times 10^{-24} \\;\\text{J}",
+        steps: [
+          "Work done by external agent: $W_{\\text{ext}} = U_f - U_i = -p E \\cos(180^\\circ) - [-p E \\cos(60^\\circ)]$.",
+          "$W_{\\text{ext}} = p E (-\\cos 180^\\circ + \\cos 60^\\circ) = p E (1 + 0.5) = 1.5\\, p E$.",
+          "$W_{\\text{ext}} = 1.5 \\times (4 \\times 10^{-29}) \\times 10^5 = \\mathbf{6.0 \\times 10^{-24}\\;\\text{J}}$."
+        ]
+      },
+      {
+        id: "pyq8",
+        cat: "dipole",
+        source: "JEE Main 2023",
+        q: "A small dipole of dipole moment $p$ is placed at distance $r$ along the axis of an infinitely long straight wire with uniform linear charge density $\\lambda$. Find the magnitude of electrostatic force on the dipole if $\\vec{p}$ points radially outward.",
+        ans: "\\frac{p \\lambda}{2\\pi \\varepsilon_0 r^2}",
+        steps: [
+          "Field of infinite wire: $E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$.",
+          "Field gradient: $\\frac{dE}{dr} = -\\frac{\\lambda}{2\\pi\\varepsilon_0 r^2}$.",
+          "Force magnitude on dipole: $F = |p \\frac{dE}{dr}| = \\mathbf{\\frac{p\\lambda}{2\\pi\\varepsilon_0 r^2}}$."
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       8 EXAM MCQs WITH INSTANT VALIDATION
+       ===================================================================== */
+    const MCQ_DATA = [
+      {
+        id: "mcq1",
+        q: "For a point charge $q$, four equipotential surfaces are drawn with a constant potential step $\\Delta V = 10\\;\\text{V}$. The successive radii $r_1, r_2, r_3, r_4$ will satisfy:",
+        opts: [
+          "r_4 - r_3 = r_3 - r_2 = r_2 - r_1 (Equal spacing)",
+          "r_4 - r_3 > r_3 - r_2 > r_2 - r_1 (Spacing increases outward)",
+          "r_4 - r_3 < r_3 - r_2 < r_2 - r_1 (Spacing decreases outward)",
+          "Radii remain independent of potential difference"
+        ],
+        correct: 1,
+        exp: "Since $V = kQ/r \\implies r = kQ/V$. For equal drops in $V$, $\\Delta r \\approx |\\frac{dr}{dV}| \\Delta V = \\frac{kQ}{V^2} \\Delta V$. As $r$ grows (and $V$ drops), $1/V^2$ increases, making outer surfaces progressively farther apart!"
+      },
+      {
+        id: "mcq2",
+        q: "A spherical conductor of radius $R$ has a hollow cavity of arbitrary shape inside it. A point charge $q$ is placed inside the cavity. The electric field outside the conductor at distance $r > R$ from its center depends on:",
+        opts: [
+          "Both magnitude and precise location of charge inside the cavity",
+          "Only magnitude of $q$, and acts as if $q$ is at the center of the outer spherical surface",
+          "The shape of the cavity only",
+          "Electric field outside is zero due to shielding"
+        ],
+        correct: 1,
+        exp: "The induced $+q$ on the outer surface redistributes uniformly across the outer sphere regardless of where inside the cavity $q$ is placed. Hence, outside field is strictly spherically symmetric: $E = kq/r^2$."
+      },
+      {
+        id: "mcq3",
+        q: "A uniformly charged ring of radius $R$ produces maximum electric field on its axis at a distance $x$ equal to:",
+        opts: [
+          "x = R",
+          "x = R / 2",
+          "x = R / \\sqrt{2}",
+          "x = \\sqrt{2} R"
+        ],
+        correct: 2,
+        exp: "Differentiating $E(x) = \\frac{k Q x}{(x^2+R^2)^{3/2}}$ with respect to $x$ and setting to zero yields $R^2 - 2x^2 = 0 \\implies x = R/\\sqrt{2}$."
+      },
+      {
+        id: "mcq4",
+        q: "An uncharged conducting slab is placed in an external uniform electric field $E_0$. The induced surface charge density $\\sigma_i$ produces an internal electric field $E_i$ such that inside the metal:",
+        opts: [
+          "E_i = 0",
+          "E_i = E_0 / 2 opposite to E_0",
+          "E_i = E_0 opposite to E_0, making net field zero",
+          "E_i = \\infty"
+        ],
+        correct: 2,
+        exp: "Mobile electrons shift until the internal induced field cancels the external field completely: $\\vec{E}_{\\text{net}} = \\vec{E}_0 + \\vec{E}_i = 0$."
+      },
+      {
+        id: "mcq5",
+        q: "If an electric dipole is placed in a non-uniform electric field with $\\vec{p}$ parallel to $\\vec{E}$, the dipole experiences:",
+        opts: [
+          "Zero force and zero torque",
+          "Only torque, zero net force",
+          "Net force in direction of increasing field and zero torque",
+          "Both non-zero torque and net force"
+        ],
+        correct: 2,
+        exp: "Since $\\vec{p} \\parallel \\vec{E}$, $\\theta = 0 \\implies \\tau = p E \\sin 0 = 0$. But since field is non-uniform, $F = p \\frac{\\partial E}{\\partial x} \\neq 0$, pulling dipole toward stronger field."
+      },
+      {
+        id: "mcq6",
+        q: "An infinite line charge has linear charge density $\\lambda$. Work done by electrostatic force in taking a charge $q_0$ from radial distance $r_1$ to $r_2$ is:",
+        opts: [
+          "\\frac{q_0 \\lambda}{2\\pi\\varepsilon_0} (r_2 - r_1)",
+          "\\frac{q_0 \\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r_1}{r_2}\\right)",
+          "\\frac{q_0 \\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r_2}{r_1}\\right)",
+          "Zero"
+        ],
+        correct: 1,
+        exp: "$W = -q_0 \\Delta V = q_0 [V(r_1) - V(r_2)] = \\frac{q_0 \\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r_1}{r_2}\\right)$."
+      },
+      {
+        id: "mcq7",
+        q: "When a conductor is grounded (earthed), which of the following is GUARANTEED to occur?",
+        opts: [
+          "Its total charge becomes zero",
+          "Its potential becomes equal to earth's potential (V = 0)",
+          "No charge flows between earth and conductor",
+          "All electric field lines terminating on it vanish"
+        ],
+        correct: 1,
+        exp: "Earthing defines $V = 0$. The conductor can still retain a net bound charge if an external charge is nearby maintaining the potential at zero!"
+      },
+      {
+        id: "mcq8",
+        q: "A soap bubble is given a negative electric charge. Its radius will:",
+        opts: [
+          "Decrease",
+          "Increase",
+          "Remain unchanged",
+          "Fluctuate in SHM"
+        ],
+        correct: 1,
+        exp: "Due to electrostatic repulsion between charges on its surface (electrostatic pressure $P = \\sigma^2 / 2\\varepsilon_0$ acts radially outward), the radius always increases regardless of whether charge is positive or negative!"
+      }
+    ];
+
+    /* =====================================================================
+       APP STATE & THREE.JS ENGINE CORE
+       ===================================================================== */
+    let currentModIndex = 0;
+    let currentSubIndex = 0;
+    let isPlaying = true;
+    let userMCQScore = 0;
+    const answeredMCQs = new Set();
+
+    // Scene & Viewport
+    let scene, camera, renderer, animationFrameId;
+    let active3DGroup = new THREE.Group();
+    const container = document.getElementById('three-viewport');
+
+    // Camera controller state (Zero external OrbitControls)
+    let camRadius = 8.5;
+    let camTheta = Math.PI / 4;
+    let camPhi = Math.PI / 3;
+    let targetTheta = camTheta;
+    let targetPhi = camPhi;
+    let targetRadius = camRadius;
+    let isPointerDown = false;
+    let prevPointerX = 0, prevPointerY = 0;
+    let pinchStartDist = 0;
+
+    function initThreeEngine() {
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050308);
+      scene.add(active3DGroup);
+
+      const w = Math.max(container.clientWidth, 320);
+      const h = Math.max(container.clientHeight, 340);
+
+      camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      updateCameraCoords();
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Bright 3-Point Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 1.05);
+      scene.add(ambientLight);
+
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1f172e, 0.9);
+      scene.add(hemiLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffecd1, 0.95);
+      dirLight1.position.set(10, 15, 10);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.6);
+      dirLight2.position.set(-10, -5, -10);
+      scene.add(dirLight2);
+
+      // Touch & Mouse Controller Bindings
+      setupPointerEvents();
+
+      // Window & Element Resize
+      const resizeObserver = new ResizeObserver(() => handleResize());
+      resizeObserver.observe(container);
+
+      // Start Loop
+      animateLoop();
+    }
+
+    function updateCameraCoords() {
+      camTheta += (targetTheta - camTheta) * 0.12;
+      camPhi += (targetPhi - camPhi) * 0.12;
+      camRadius += (targetRadius - camRadius) * 0.12;
+
+      // Restrict phi to avoid pole flip
+      camPhi = Math.max(0.08, Math.min(Math.PI - 0.08, camPhi));
+
+      camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+      camera.position.y = camRadius * Math.cos(camPhi);
+      camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+      camera.lookAt(0, 0, 0);
+    }
+
+    function setupPointerEvents() {
+      container.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - prevPointerX;
+        const dy = e.clientY - prevPointerY;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+
+        targetTheta -= dx * 0.007;
+        targetPhi -= dy * 0.007;
+      });
+
+      window.addEventListener('pointerup', () => { isPointerDown = false; });
+      window.addEventListener('pointercancel', () => { isPointerDown = false; });
+
+      // Wheel Zoom
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetRadius = Math.max(3.0, Math.min(22.0, targetRadius + e.deltaY * 0.008));
+      }, { passive: false });
+
+      // Touch Pinch Zoom
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      container.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const diff = pinchStartDist - dist;
+          targetRadius = Math.max(3.0, Math.min(22.0, targetRadius + diff * 0.02));
+          pinchStartDist = dist;
+        }
+      }, { passive: true });
+    }
+
+    function handleResize() {
+      if (!renderer || !camera || !container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function animateLoop() {
+      animationFrameId = requestAnimationFrame(animateLoop);
+      updateCameraCoords();
+
+      if (isPlaying) {
+        // Subtle ambient idle rotation
+        if (!isPointerDown) {
+          targetTheta += 0.0018;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /* Helper: Dispose geometries & materials */
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const obj = grp.children[0];
+        grp.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+      }
+    }
+
+    /* Helper: Auto-fit camera distance */
+    function autoFitGroup(group) {
+      const box = new THREE.Box3().setFromObject(group);
+      const sphere = new THREE.Sphere();
+      box.getBoundingSphere(sphere);
+      const r = Math.max(sphere.radius, 1.8);
+      const fovRad = (camera.fov * Math.PI) / 180;
+      targetRadius = (r / Math.sin(fovRad / 2)) * 1.35;
+    }
+
+    /* Arrow Cone Builder */
+    function createFieldVector(origin, dir, length, color = 0x38bdf8) {
+      const g = new THREE.Group();
+      const normDir = dir.clone().normalize();
+      const cylLen = Math.max(0.1, length * 0.75);
+      const coneLen = length * 0.25;
+
+      const cylGeo = new THREE.CylinderGeometry(0.025, 0.025, cylLen, 8);
+      const cylMat = new THREE.MeshBasicMaterial({ color });
+      const cyl = new THREE.Mesh(cylGeo, cylMat);
+      cyl.position.y = cylLen / 2;
+
+      const coneGeo = new THREE.ConeGeometry(0.08, coneLen, 10);
+      const coneMat = new THREE.MeshBasicMaterial({ color });
+      const cone = new THREE.Mesh(coneGeo, coneMat);
+      cone.position.y = cylLen + coneLen / 2;
+
+      g.add(cyl);
+      g.add(cone);
+
+      const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), normDir);
+      g.quaternion.copy(quat);
+      g.position.copy(origin);
+      return g;
+    }
+
+    /* =====================================================================
+       3D SCENE GENERATION DISPATCHER (Strictly Accurate Physics)
+       ===================================================================== */
+    function rebuild3DScene() {
+      clearGroup(active3DGroup);
+
+      const mod = MODULE_DATA[currentModIndex];
+      const sub = mod.submodules[currentSubIndex];
+
+      // Read current slider inputs
+      const vals = {};
+      sub.sliders.forEach(s => {
+        const el = document.getElementById("slider-" + s.id);
+        vals[s.id] = el ? parseFloat(el.value) : s.val;
+      });
+
+      // Module Switchboard
+      if (currentModIndex === 0) {
+        // Module 1: Coulomb & Superposition
+        if (currentSubIndex === 0) buildCoulombPair(vals);
+        else if (currentSubIndex === 1) buildLinearEquilibrium(vals);
+        else buildTriangleSuperposition(vals);
+      } else if (currentModIndex === 1) {
+        // Module 2: Field & Geometries
+        if (currentSubIndex === 0) buildRingAxis(vals);
+        else if (currentSubIndex === 1) buildDiscField(vals);
+        else buildWireField(vals);
+      } else if (currentModIndex === 2) {
+        // Module 3: Gauss's Law
+        if (currentSubIndex === 0) buildHollowShell(vals);
+        else if (currentSubIndex === 1) buildSolidSphere(vals);
+        else if (currentSubIndex === 2) buildCylindricalGauss(vals);
+        else buildPlanarSheet(vals);
+      } else if (currentModIndex === 3) {
+        // Module 4: Potential & Equipotentials
+        if (currentSubIndex === 0) buildPointEquipotentials(vals);
+        else if (currentSubIndex === 1) buildDipoleEquipotentials(vals);
+        else if (currentSubIndex === 2) buildUniformEquipotentials(vals);
+        else buildLineEquipotentials(vals);
+      } else if (currentModIndex === 4) {
+        // Module 5: Dipole Dynamics
+        if (currentSubIndex === 0) buildDipoleTorque(vals);
+        else if (currentSubIndex === 1) buildDipoleGradient(vals);
+        else buildDipoleSHM(vals);
+      } else if (currentModIndex === 5) {
+        // Module 6: Conductors
+        if (currentSubIndex === 0) buildConductorBulk(vals);
+        else if (currentSubIndex === 1) buildConductorCavity(vals);
+        else buildConcentricShells(vals);
+      }
+
+      autoFitGroup(active3DGroup);
+      updatePillsAndGraph(vals);
+    }
+
+    /* -------------------------------------------------------------
+       SCENE BUILDERS FOR EACH TOPIC
+       ------------------------------------------------------------- */
+    function buildCoulombPair(vals) {
+      const q1 = vals.q1, q2 = vals.q2, r = vals.r;
+      const x1 = -r / 2, x2 = r / 2;
+
+      // Charge 1
+      const c1Geo = new THREE.SphereGeometry(0.28, 24, 24);
+      const c1Mat = new THREE.MeshStandardMaterial({
+        color: q1 >= 0 ? 0xef4444 : 0x3b82f6,
+        roughness: 0.3, metalness: 0.2
+      });
+      const m1 = new THREE.Mesh(c1Geo, c1Mat);
+      m1.position.set(x1, 0, 0);
+      active3DGroup.add(m1);
+
+      // Charge 2
+      const c2Geo = new THREE.SphereGeometry(0.28, 24, 24);
+      const c2Mat = new THREE.MeshStandardMaterial({
+        color: q2 >= 0 ? 0xef4444 : 0x3b82f6,
+        roughness: 0.3, metalness: 0.2
+      });
+      const m2 = new THREE.Mesh(c2Geo, c2Mat);
+      m2.position.set(x2, 0, 0);
+      active3DGroup.add(m2);
+
+      // Line joining
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(x1, 0, 0), new THREE.Vector3(x2, 0, 0)
+      ]);
+      const lineMat = new THREE.LineDashedMaterial({ color: 0x94a3b8, dashSize: 0.15, gapSize: 0.08 });
+      const dashedLine = new THREE.Line(lineGeo, lineMat);
+      dashedLine.computeLineDistances();
+      active3DGroup.add(dashedLine);
+
+      // Action-Reaction Force Vectors
+      const isAttract = (q1 * q2) < 0;
+      const fDir1 = isAttract ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(-1, 0, 0);
+      const fDir2 = isAttract ? new THREE.Vector3(-1, 0, 0) : new THREE.Vector3(1, 0, 0);
+      const fLen = Math.min(1.6, 0.4 + Math.abs(q1 * q2) / (r * r * 8));
+
+      active3DGroup.add(createFieldVector(new THREE.Vector3(x1, 0, 0), fDir1, fLen, 0xe2a93b));
+      active3DGroup.add(createFieldVector(new THREE.Vector3(x2, 0, 0), fDir2, fLen, 0xe2a93b));
+    }
+
+    function buildLinearEquilibrium(vals) {
+      const d = 1.6;
+      const x = vals.x_pos;
+
+      // Two fixed outer charges
+      [-d, d].forEach(pos => {
+        const sp = new THREE.Mesh(
+          new THREE.SphereGeometry(0.25, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0xef4444 })
+        );
+        sp.position.set(pos, 0, 0);
+        active3DGroup.add(sp);
+      });
+
+      // Displaced center charge
+      const testSp = new THREE.Mesh(
+        new THREE.SphereGeometry(0.2, 20, 20),
+        new THREE.MeshStandardMaterial({ color: vals.q_test >= 0 ? 0xef4444 : 0x3b82f6 })
+      );
+      testSp.position.set(x, 0, 0);
+      active3DGroup.add(testSp);
+
+      // Restoring or repulsive force vector
+      const netF = (x !== 0) ? -Math.sign(x) * (Math.abs(x) * 1.2) : 0;
+      if (Math.abs(netF) > 0.05) {
+        const dir = new THREE.Vector3(Math.sign(netF), 0, 0);
+        active3DGroup.add(createFieldVector(new THREE.Vector3(x, 0, 0), dir, Math.min(1.4, Math.abs(netF)), 0x4ade80));
+      }
+    }
+
+    function buildTriangleSuperposition(vals) {
+      const a = vals.tri_side;
+      const h = (Math.sqrt(3) / 2) * a;
+      const r_cent = h / 3;
+
+      const v1 = new THREE.Vector3(-a / 2, -r_cent, 0);
+      const v2 = new THREE.Vector3(a / 2, -r_cent, 0);
+      const v3 = new THREE.Vector3(0, h - r_cent, 0);
+      const cent = new THREE.Vector3(0, 0, 0);
+
+      [v1, v2, v3].forEach(v => {
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(0.22, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0xef4444 })
+        );
+        m.position.copy(v);
+        active3DGroup.add(m);
+
+        // Vector from vertex towards centroid
+        const toCent = cent.clone().sub(v).normalize();
+        active3DGroup.add(createFieldVector(v, toCent, 0.7, 0x38bdf8));
+      });
+
+      // Centroid charge
+      const cm = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0xe2a93b })
+      );
+      cm.position.copy(cent);
+      active3DGroup.add(cm);
+
+      // Connecting triangle outline
+      const triGeo = new THREE.BufferGeometry().setFromPoints([v1, v2, v3, v1]);
+      active3DGroup.add(new THREE.Line(triGeo, new THREE.LineBasicMaterial({ color: 0x475569 })));
+    }
+
+    function buildRingAxis(vals) {
+      const R = vals.ring_r, x = vals.ring_x;
+
+      // Charged Ring Mesh
+      const torusGeo = new THREE.TorusGeometry(R, 0.05, 16, 64);
+      const torusMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 });
+      const torus = new THREE.Mesh(torusGeo, torusMat);
+      torus.rotation.y = Math.PI / 2; // Lie in YZ plane
+      active3DGroup.add(torus);
+
+      // Central Axis line
+      const axisPts = [new THREE.Vector3(-0.5, 0, 0), new THREE.Vector3(3.5, 0, 0)];
+      active3DGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(axisPts),
+        new THREE.LineDashedMaterial({ color: 0x64748b, dashSize: 0.15, gapSize: 0.1 })
+      ));
+
+      // Test point on Axis
+      const ptMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xe2a93b })
+      );
+      ptMesh.position.set(x, 0, 0);
+      active3DGroup.add(ptMesh);
+
+      // Net axial field vector
+      const eMag = (vals.ring_q * x) / Math.pow(x * x + R * R, 1.5);
+      const vLen = Math.min(2.0, eMag * 0.8);
+      if (vLen > 0.05) {
+        active3DGroup.add(createFieldVector(new THREE.Vector3(x, 0, 0), new THREE.Vector3(1, 0, 0), vLen, 0x38bdf8));
+      }
+
+      // Maxima landmark ring at x = R/sqrt(2)
+      const xMax = R / Math.SQRT2;
+      const maxMarker = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 0.3),
+        new THREE.MeshBasicMaterial({ color: 0x4ade80 })
+      );
+      maxMarker.position.set(xMax, 0, 0);
+      active3DGroup.add(maxMarker);
+    }
+
+    function buildDiscField(vals) {
+      const R = vals.disc_r, x = vals.disc_x;
+
+      // Disc mesh
+      const discGeo = new THREE.CylinderGeometry(R, R, 0.04, 48);
+      const discMat = new THREE.MeshStandardMaterial({
+        color: 0xef4444, transparent: true, opacity: 0.65, roughness: 0.4
+      });
+      const disc = new THREE.Mesh(discGeo, discMat);
+      disc.rotation.z = Math.PI / 2;
+      active3DGroup.add(disc);
+
+      // Axis
+      const axisGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0), new THREE.Vector3(3.5, 0, 0)
+      ]);
+      active3DGroup.add(new THREE.Line(axisGeo, new THREE.LineBasicMaterial({ color: 0x475569 })));
+
+      // Axial field vector
+      const eMag = 1.0 - (x / Math.sqrt(x * x + R * R));
+      active3DGroup.add(createFieldVector(new THREE.Vector3(x, 0, 0), new THREE.Vector3(1, 0, 0), Math.max(0.3, eMag * 1.8), 0x38bdf8));
+    }
+
+    function buildWireField(vals) {
+      const r = vals.wire_r;
+      const wireLen = 5.0;
+
+      // Long vertical wire
+      const wireGeo = new THREE.CylinderGeometry(0.04, 0.04, wireLen, 16);
+      const wireMat = new THREE.MeshStandardMaterial({ color: 0xef4444 });
+      const wire = new THREE.Mesh(wireGeo, wireMat);
+      active3DGroup.add(wire);
+
+      // Radial field rings at different heights
+      [-1.0, 0, 1.0].forEach(y => {
+        for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+          const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+          const origin = new THREE.Vector3(0, y, 0).add(dir.clone().multiplyScalar(0.1));
+          active3DGroup.add(createFieldVector(origin, dir, Math.min(1.5, 1.2 / r), 0x38bdf8));
+        }
+      });
+    }
+
+    function buildHollowShell(vals) {
+      const R = vals.shell_r, r = vals.eval_r;
+
+      // Translucent Shell
+      const shellGeo = new THREE.SphereGeometry(R, 32, 32);
+      const shellMat = new THREE.MeshStandardMaterial({
+        color: 0xef4444, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide
+      });
+      active3DGroup.add(new THREE.Mesh(shellGeo, shellMat));
+
+      // Shell wireframe contour
+      const wireGeo = new THREE.WireframeGeometry(shellGeo);
+      const wireMat = new THREE.LineBasicMaterial({ color: 0xef4444, opacity: 0.3, transparent: true });
+      active3DGroup.add(new THREE.LineSegments(wireGeo, wireMat));
+
+      // Gaussian Surface sphere at observation r
+      const gaussGeo = new THREE.SphereGeometry(r, 24, 24);
+      const gaussMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.4
+      });
+      active3DGroup.add(new THREE.Mesh(gaussGeo, gaussMat));
+
+      // Field Arrows outside only! E=0 inside
+      if (r > R) {
+        for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+          const dir = new THREE.Vector3(Math.cos(a), 0.2, Math.sin(a)).normalize();
+          const origin = dir.clone().multiplyScalar(r);
+          active3DGroup.add(createFieldVector(origin, dir, 0.7, 0x4ade80));
+        }
+      }
+    }
+
+    function buildSolidSphere(vals) {
+      const R = vals.sol_r, r = vals.sol_eval;
+
+      // Solid sphere bulk
+      const sphereGeo = new THREE.SphereGeometry(R, 32, 32);
+      const sphereMat = new THREE.MeshStandardMaterial({
+        color: 0xe2a93b, transparent: true, opacity: 0.45, depthWrite: false
+      });
+      active3DGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
+
+      // Gaussian observer surface
+      const gGeo = new THREE.SphereGeometry(r, 24, 24);
+      const gMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.5
+      });
+      active3DGroup.add(new THREE.Mesh(gGeo, gMat));
+
+      // Field arrows (growing linearly inside, falling as 1/r^2 outside)
+      const eLen = r <= R ? (r / R) * 0.9 : (R * R / (r * r)) * 0.9;
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 2.5) {
+        const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)).normalize();
+        const origin = dir.clone().multiplyScalar(r);
+        active3DGroup.add(createFieldVector(origin, dir, Math.max(0.2, eLen), 0x38bdf8));
+      }
+    }
+
+    function buildCylindricalGauss(vals) {
+      const r = vals.cyl_r;
+
+      // Inner wire
+      active3DGroup.add(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 4.0, 16),
+        new THREE.MeshStandardMaterial({ color: 0xef4444 })
+      ));
+
+      // Gaussian Cylinder
+      const cylGeo = new THREE.CylinderGeometry(r, r, 2.5, 24, 1, true);
+      const cylMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8, transparent: true, opacity: 0.25, depthWrite: false, side: THREE.DoubleSide
+      });
+      active3DGroup.add(new THREE.Mesh(cylGeo, cylMat));
+
+      // Field vectors piercing through curved surface
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+        const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+        const origin = dir.clone().multiplyScalar(r);
+        active3DGroup.add(createFieldVector(origin, dir, 0.7, 0x4ade80));
+      }
+    }
+
+    function buildPlanarSheet(vals) {
+      const x = vals.sheet_x;
+
+      // Sheet in YZ plane
+      const sheetGeo = new THREE.BoxGeometry(0.04, 3.2, 3.2);
+      const sheetMat = new THREE.MeshStandardMaterial({
+        color: 0xef4444, transparent: true, opacity: 0.45, roughness: 0.3
+      });
+      active3DGroup.add(new THREE.Mesh(sheetGeo, sheetMat));
+
+      // Uniform Field arrows pointing outward perpendicular both sides
+      [-1, 1].forEach(side => {
+        [-0.8, 0, 0.8].forEach(y => {
+          [-0.8, 0, 0.8].forEach(z => {
+            const origin = new THREE.Vector3(side * 0.1, y, z);
+            const dir = new THREE.Vector3(side, 0, 0);
+            active3DGroup.add(createFieldVector(origin, dir, Math.min(1.5, x), 0x38bdf8));
+          });
+        });
+      });
+    }
+
+    /* 4A: EQUICAPACITOR / EQUIPOTENTIAL SPHERES (r_n propto 1/V_n) */
+    function buildPointEquipotentials(vals) {
+      // Center Point Charge
+      const pt = new THREE.Mesh(
+        new THREE.SphereGeometry(0.2, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0xef4444 })
+      );
+      active3DGroup.add(pt);
+
+      // NON-UNIFORM RADII for equal Delta V: r = kQ / V
+      // Let V = 40, 30, 20, 10 => radii proportional to 1, 1.33, 2.0, 4.0
+      const radii = [0.8, 1.25, 2.0, 3.2];
+
+      radii.forEach((r_shell, idx) => {
+        const sGeo = new THREE.SphereGeometry(r_shell, 28, 28);
+        const sMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.20 - idx * 0.03,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        active3DGroup.add(new THREE.Mesh(sGeo, sMat));
+
+        // Subtle wire rings for equipotential visibility
+        const ringGeo = new THREE.RingGeometry(r_shell - 0.015, r_shell + 0.015, 48);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI / 2;
+        active3DGroup.add(ringMesh);
+      });
+
+      // Normal field lines piercing equipotential at strict 90 degrees
+      for (let th = 0; th < Math.PI; th += Math.PI / 3) {
+        for (let ph = 0; ph < Math.PI * 2; ph += Math.PI / 2) {
+          const dir = new THREE.Vector3(
+            Math.sin(th) * Math.cos(ph),
+            Math.cos(th),
+            Math.sin(th) * Math.sin(ph)
+          );
+          if (dir.lengthSq() > 0.01) {
+            active3DGroup.add(createFieldVector(dir.clone().multiplyScalar(0.25), dir, 2.8, 0xe2a93b));
+          }
+        }
+      }
+    }
+
+    function buildDipoleEquipotentials(vals) {
+      const d = vals.dip_d;
+      const x1 = -d / 2, x2 = d / 2;
+
+      // Positive charge
+      const p1 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+      p1.position.set(x1, 0, 0);
+      active3DGroup.add(p1);
+
+      // Negative charge
+      const p2 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+      p2.position.set(x2, 0, 0);
+      active3DGroup.add(p2);
+
+      // Equipotential V = 0 Bisecting Plane (Strictly Flat Orthogonal Plane)
+      const planeGeo = new THREE.PlaneGeometry(3.5, 3.5);
+      const planeMat = new THREE.MeshStandardMaterial({
+        color: 0x4ade80, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false
+      });
+      const v0Plane = new THREE.Mesh(planeGeo, planeMat);
+      v0Plane.rotation.y = Math.PI / 2; // Lie in YZ plane at x = 0
+      active3DGroup.add(v0Plane);
+
+      // Translucent shells tighter around each charge
+      [0.45, 0.85].forEach(r_s => {
+        const s1 = new THREE.Mesh(new THREE.SphereGeometry(r_s, 20, 20), new THREE.MeshStandardMaterial({
+          color: 0xef4444, transparent: true, opacity: 0.2, depthWrite: false
+        }));
+        s1.position.set(x1, 0, 0);
+        active3DGroup.add(s1);
+
+        const s2 = new THREE.Mesh(new THREE.SphereGeometry(r_s, 20, 20), new THREE.MeshStandardMaterial({
+          color: 0x3b82f6, transparent: true, opacity: 0.2, depthWrite: false
+        }));
+        s2.position.set(x2, 0, 0);
+        active3DGroup.add(s2);
+      });
+    }
+
+    function buildUniformEquipotentials(vals) {
+      const step = vals.uni_step;
+
+      // Parallel flat planes with equal spacing
+      [-1.5 * step, -0.5 * step, 0.5 * step, 1.5 * step].forEach((xp, i) => {
+        const pGeo = new THREE.PlaneGeometry(2.8, 2.8);
+        const pMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false
+        });
+        const plane = new THREE.Mesh(pGeo, pMat);
+        plane.rotation.y = Math.PI / 2;
+        plane.position.x = xp;
+        active3DGroup.add(plane);
+      });
+
+      // Perpendicular uniform E arrows
+      [-0.8, 0, 0.8].forEach(y => {
+        [-0.8, 0, 0.8].forEach(z => {
+          active3DGroup.add(createFieldVector(new THREE.Vector3(-1.8, y, z), new THREE.Vector3(1, 0, 0), 3.6, 0xe2a93b));
+        });
+      });
+    }
+
+    function buildLineEquipotentials(vals) {
+      // Line charge
+      active3DGroup.add(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 4.0, 16),
+        new THREE.MeshStandardMaterial({ color: 0xef4444 })
+      ));
+
+      // Coaxial Cylinders with exponentially growing radii r_n = r0 * e^(n*c)
+      const r_cyls = [0.6, 1.1, 1.9];
+      r_cyls.forEach((rc, i) => {
+        const cGeo = new THREE.CylinderGeometry(rc, rc, 3.2, 24, 1, true);
+        const cMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.22 - i * 0.04, side: THREE.DoubleSide, depthWrite: false
+        });
+        active3DGroup.add(new THREE.Mesh(cGeo, cMat));
+      });
+    }
+
+    function buildDipoleTorque(vals) {
+      const rad = (vals.dip_theta * Math.PI) / 180;
+      const d = 1.0;
+
+      // Uniform Field arrows background
+      [-1.2, 0, 1.2].forEach(y => {
+        active3DGroup.add(createFieldVector(new THREE.Vector3(-2.2, y, 0), new THREE.Vector3(1, 0, 0), 4.4, 0x475569));
+      });
+
+      // Dipole rod
+      const p1 = new THREE.Vector3(- (d / 2) * Math.cos(rad), - (d / 2) * Math.sin(rad), 0);
+      const p2 = new THREE.Vector3((d / 2) * Math.cos(rad), (d / 2) * Math.sin(rad), 0);
+
+      const rodGeo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+      active3DGroup.add(new THREE.Line(rodGeo, new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 3 })));
+
+      // Negative charge
+      const sNeg = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+      sNeg.position.copy(p1);
+      active3DGroup.add(sNeg);
+
+      // Positive charge
+      const sPos = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+      sPos.position.copy(p2);
+      active3DGroup.add(sPos);
+
+      // Forces producing torque
+      active3DGroup.add(createFieldVector(p2, new THREE.Vector3(1, 0, 0), 0.9, 0xe2a93b));
+      active3DGroup.add(createFieldVector(p1, new THREE.Vector3(-1, 0, 0), 0.9, 0xe2a93b));
+    }
+
+    function buildDipoleGradient(vals) {
+      buildDipoleTorque({ dip_theta: 0 });
+      // Extra arrows indicating increasing density
+      for (let x = -1.5; x <= 1.5; x += 0.6) {
+        const len = 0.5 + (x + 1.5) * 0.4;
+        active3DGroup.add(createFieldVector(new THREE.Vector3(x, 1.2, 0), new THREE.Vector3(1, 0, 0), len, 0x38bdf8));
+      }
+    }
+
+    function buildDipoleSHM(vals) {
+      buildDipoleTorque({ dip_theta: 25 });
+    }
+
+    function buildConductorBulk(vals) {
+      const R = vals.cond_r;
+
+      // Solid metallic sphere
+      const condGeo = new THREE.SphereGeometry(R, 32, 32);
+      const condMat = new THREE.MeshStandardMaterial({
+        color: 0x94a3b8, metalness: 0.85, roughness: 0.25
+      });
+      active3DGroup.add(new THREE.Mesh(condGeo, condMat));
+
+      // Plus charges residing strictly on outer boundary
+      for (let th = 0.3; th < Math.PI; th += 0.6) {
+        for (let ph = 0; ph < Math.PI * 2; ph += 0.8) {
+          const pt = new THREE.Vector3(
+            R * Math.sin(th) * Math.cos(ph),
+            R * Math.cos(th),
+            R * Math.sin(th) * Math.sin(ph)
+          );
+          const sp = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+          sp.position.copy(pt);
+          active3DGroup.add(sp);
+        }
+      }
+
+      // Normal field lines outward from surface
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+        const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+        active3DGroup.add(createFieldVector(dir.clone().multiplyScalar(R), dir, 0.8, 0x38bdf8));
+      }
+    }
+
+    function buildConductorCavity(vals) {
+      // Outer conductor cube/shell with cutaway
+      const outGeo = new THREE.BoxGeometry(2.6, 2.6, 2.6);
+      const outMat = new THREE.MeshStandardMaterial({
+        color: 0x64748b, transparent: true, opacity: 0.45, depthWrite: false
+      });
+      active3DGroup.add(new THREE.Mesh(outGeo, outMat));
+
+      // Cavity sphere inside
+      const cavGeo = new THREE.SphereGeometry(0.8, 24, 24);
+      const cavMat = new THREE.MeshStandardMaterial({
+        color: 0x09070c, wireframe: true
+      });
+      active3DGroup.add(new THREE.Mesh(cavGeo, cavMat));
+
+      // Point charge inside cavity
+      const qIn = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18, 16, 16),
+        new THREE.MeshStandardMaterial({ color: vals.cav_q_in >= 0 ? 0xef4444 : 0x3b82f6 })
+      );
+      qIn.position.set(0.2, 0.1, 0);
+      active3DGroup.add(qIn);
+    }
+
+    function buildConcentricShells(vals) {
+      const a = vals.r_inner, b = vals.r_outer;
+
+      // Inner shell
+      active3DGroup.add(new THREE.Mesh(
+        new THREE.SphereGeometry(a, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.5 })
+      ));
+
+      // Outer shell
+      active3DGroup.add(new THREE.Mesh(
+        new THREE.SphereGeometry(b, 28, 28),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide })
+      ));
+    }
+
+    /* =====================================================================
+       2D TEXTBOOK GRAPH & LIVE PARAMETER STRIP
+       ===================================================================== */
+    function updatePillsAndGraph(vals) {
+      const mod = MODULE_DATA[currentModIndex];
+      const sub = mod.submodules[currentSubIndex];
+      const graphCard = document.getElementById("graph-card");
+
+      // Dynamic calculation for live strip
+      let fStr = "--", vStr = "--", eStr = "--", rStr = "--";
+
+      if (currentModIndex === 0) {
+        const q1 = vals.q1 || 5, q2 = vals.q2 || -5, r = vals.r || 1.5;
+        const F = (8.99 * Math.abs(q1 * q2)) / (r * r);
+        fStr = F.toFixed(1) + " N";
+        rStr = r.toFixed(2) + " m";
+      } else if (currentModIndex === 1) {
+        if (currentSubIndex === 0) {
+          const R = vals.ring_r || 1.0, x = vals.ring_x || 0.71, Q = vals.ring_q || 6;
+          const E = (8.99 * Q * x) / Math.pow(x * x + R * R, 1.5);
+          eStr = E.toFixed(2) + " kV/m";
+          rStr = "x = " + x.toFixed(2) + " m";
+        }
+      } else if (currentModIndex === 3) {
+        if (currentSubIndex === 0) {
+          const Q = vals.pt_q || 4;
+          vStr = (8.99 * Q).toFixed(1) + " / r kV";
+        }
+      }
+
+      document.getElementById("pill-field-mag").textContent = eStr;
+      document.getElementById("pill-pot-mag").textContent = vStr;
+      document.getElementById("pill-force-mag").textContent = fStr;
+      document.getElementById("pill-r-val").textContent = rStr;
+
+      // Graph handling
+      if (!sub.hasGraph) {
+        graphCard.style.display = "none";
+        return;
+      }
+
+      graphCard.style.display = "block";
+      document.getElementById("graph-title").textContent = sub.graphTitle;
+      drawTextbook2DGraph(currentModIndex, currentSubIndex, vals);
+    }
+
+    function drawTextbook2DGraph(mIdx, sIdx, vals) {
+      const cvs = document.getElementById("canvas-2d-graph");
+      const ctx = cvs.getContext("2d");
+      const w = cvs.width, h = cvs.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Margins
+      const padL = 60, padR = 30, padT = 30, padB = 40;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Gridlines
+      ctx.strokeStyle = "#1e172a";
+      ctx.lineWidth = 1;
+      for (let x = padL; x <= w - padR; x += plotW / 6) {
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+      }
+      for (let y = padT; y <= h - padB; y += plotH / 4) {
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      }
+
+      // Axes with Arrowheads
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      // Y-axis
+      ctx.moveTo(padL, h - padB); ctx.lineTo(padL, padT - 10);
+      ctx.lineTo(padL - 4, padT - 2); ctx.moveTo(padL, padT - 10); ctx.lineTo(padL + 4, padT - 2);
+      // X-axis
+      ctx.moveTo(padL, h - padB); ctx.lineTo(w - padR + 15, h - padB);
+      ctx.lineTo(w - padR + 8, h - padB - 4); ctx.moveTo(w - padR + 15, h - padB); ctx.lineTo(w - padR + 8, h - padB + 4);
+      ctx.stroke();
+
+      // Axis Labels
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "11px 'JetBrains Mono', monospace";
+      ctx.fillText("0", padL - 14, h - padB + 14);
+
+      let xLabel = "r (m)";
+      let yLabel = "E (N/C)";
+      let fn = (x) => 0;
+      let xMax = 4.0;
+      let yMax = 10.0;
+      let markerX = 1.5;
+
+      // Curve equations per subcase
+      if (mIdx === 0 && sIdx === 0) {
+        xLabel = "r (m)"; yLabel = "Force F (N)";
+        xMax = 4.0; yMax = 40.0;
+        const q1 = Math.abs(vals.q1 || 5), q2 = Math.abs(vals.q2 || 5);
+        fn = (x) => (8.99 * q1 * q2) / (x * x);
+        markerX = vals.r || 1.5;
+      } else if (mIdx === 1 && sIdx === 0) {
+        xLabel = "x (m)"; yLabel = "E(x)";
+        const R = vals.ring_r || 1.0;
+        xMax = 3.5; yMax = 3.0;
+        fn = (x) => (6.0 * x) / Math.pow(x * x + R * R, 1.5);
+        markerX = vals.ring_x || 0.71;
+
+        // Draw dashed marker at x = R / sqrt(2)
+        const xPeak = R / Math.SQRT2;
+        const peakPixX = padL + (xPeak / xMax) * plotW;
+        ctx.strokeStyle = "#4ade80";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(peakPixX, h - padB); ctx.lineTo(peakPixX, padT); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#4ade80";
+        ctx.fillText("R/√2", peakPixX - 12, h - padB + 16);
+      } else if (mIdx === 2 && sIdx === 0) {
+        // Hollow Shell step function
+        xLabel = "r (m)"; yLabel = "E(r)";
+        const R = vals.shell_r || 1.2;
+        xMax = 3.5; yMax = 6.0;
+        fn = (x) => x < R ? 0 : 5.0 / (x * x);
+        markerX = vals.eval_r || 1.5;
+
+        // R boundary dashed
+        const rPix = padL + (R / xMax) * plotW;
+        ctx.strokeStyle = "#e2a93b";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(rPix, h - padB); ctx.lineTo(rPix, padT); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#e2a93b";
+        ctx.fillText("R", rPix - 4, h - padB + 16);
+      } else if (mIdx === 2 && sIdx === 1) {
+        // Solid sphere: Linear inside, 1/r^2 outside
+        xLabel = "r (m)"; yLabel = "E(r)";
+        const R = vals.sol_r || 1.2;
+        xMax = 3.5; yMax = 5.0;
+        fn = (x) => x <= R ? (4.0 * x) / (R * R * R) : 4.0 / (x * x);
+        markerX = vals.sol_eval || 0.8;
+      } else {
+        // Generic 1/r curve for potential
+        xLabel = "r (m)"; yLabel = "V (kV)";
+        xMax = 4.0; yMax = 12.0;
+        fn = (x) => (x > 0.1 ? 8.0 / x : 0);
+        markerX = 1.5;
+      }
+
+      ctx.fillText(xLabel, w - padR - 10, h - padB + 28);
+      ctx.fillText(yLabel, padL - 45, padT - 14);
+
+      // Plot smooth curve
+      ctx.beginPath();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+
+      let started = false;
+      const stepPx = 2;
+      for (let px = 0; px <= plotW; px += stepPx) {
+        const xVal = (px / plotW) * xMax;
+        if (xVal <= 0.05) continue;
+        const yVal = fn(xVal);
+        const py = h - padB - (Math.min(yVal, yMax) / yMax) * plotH;
+        if (!started) { ctx.moveTo(padL + px, py); started = true; }
+        else { ctx.lineTo(padL + px, py); }
+      }
+      ctx.stroke();
+
+      // Glowing live tracking dot
+      if (markerX <= xMax) {
+        const mxPix = padL + (markerX / xMax) * plotW;
+        const myVal = fn(markerX);
+        const myPix = h - padB - (Math.min(myVal, yMax) / yMax) * plotH;
+
+        ctx.shadowColor = "#e2a93b";
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = "#e2a93b";
+        ctx.beginPath();
+        ctx.arc(mxPix, myPix, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0; // reset
+      }
+    }
+
+    /* =====================================================================
+       MODULE, SUBMODULE & UI SWITCHING
+       ===================================================================== */
+    function selectModule(modIdx) {
+      currentModIndex = modIdx;
+      currentSubIndex = 0;
+
+      // Update module tab styling
+      document.querySelectorAll(".asl-mod-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === modIdx);
+      });
+
+      renderSubmodulePills();
+      rebuildControlsCard();
+      renderHandwrittenNotes();
+      rebuild3DScene();
+    }
+
+    function selectSubmodule(subIdx) {
+      currentSubIndex = subIdx;
+
+      document.querySelectorAll(".sub-pill-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === subIdx);
+      });
+
+      rebuildControlsCard();
+      renderHandwrittenNotes();
+      rebuild3DScene();
+    }
+
+    function renderSubmodulePills() {
+      const container = document.getElementById("submodule-pill-container");
+      container.innerHTML = "";
+      const mod = MODULE_DATA[currentModIndex];
+
+      mod.submodules.forEach((sub, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "sub-pill-btn" + (idx === currentSubIndex ? " active" : "");
+        btn.textContent = sub.name;
+        btn.onclick = () => selectSubmodule(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function rebuildControlsCard() {
+      const mod = MODULE_DATA[currentModIndex];
+      const sub = mod.submodules[currentSubIndex];
+
+      document.getElementById("active-sub-tag").textContent = sub.name;
+      const sContainer = document.getElementById("sliders-container");
+      sContainer.innerHTML = "";
+
+      sub.sliders.forEach(s => {
+        const row = document.createElement("div");
+        row.className = "control-row";
+
+        const label = document.createElement("div");
+        label.className = "control-label";
+        label.innerHTML = `<span>${s.label}</span><span class="num" id="val-${s.id}">${s.val}</span>`;
+
+        const input = document.createElement("input");
+        input.type = "range";
+        input.id = "slider-" + s.id;
+        input.min = s.min;
+        input.max = s.max;
+        input.step = s.step;
+        input.value = s.val;
+
+        input.oninput = (e) => {
+          document.getElementById("val-" + s.id).textContent = e.target.value;
+          rebuild3DScene();
+        };
+
+        row.appendChild(label);
+        row.appendChild(input);
+        sContainer.appendChild(row);
+      });
+    }
+
+    function renderHandwrittenNotes() {
+      const mod = MODULE_DATA[currentModIndex];
+      const sub = mod.submodules[currentSubIndex];
+
+      document.getElementById("hw-note-heading").textContent = sub.hwTitle;
+      const body = document.getElementById("hw-note-body");
+      body.innerHTML = sub.hwContent;
+
+      // Render KaTeX crisp formulas
+      if (window.renderMathInElement) {
+        renderMathInElement(body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* Camera Preset Buttons */
+    function setCameraView(view) {
+      if (view === 'iso') {
+        targetTheta = Math.PI / 4; targetPhi = Math.PI / 3;
+      } else if (view === 'front') {
+        targetTheta = 0; targetPhi = Math.PI / 2;
+      } else if (view === 'top') {
+        targetTheta = 0; targetPhi = 0.08;
+      }
+    }
+
+    function reset3DCamera() {
+      targetTheta = Math.PI / 4;
+      targetPhi = Math.PI / 3;
+      targetRadius = 8.5;
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById("btn-play-pause");
+      btn.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+    }
+
+    /* Nav Tabs Switcher */
+    function switchNavTab(tabId) {
+      document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+
+      const targetTab = document.getElementById("tab-" + tabId);
+      if (targetTab) targetTab.classList.add("active");
+
+      // Set active nav btn
+      event.currentTarget.classList.add("active");
+
+      if (tabId === 'capsule') {
+        setTimeout(() => handleResize(), 50);
+      }
+    }
+
+    /* =====================================================================
+       POPULATE PYQ LAB & EXAM MCQS
+       ===================================================================== */
+    function initPYQTab() {
+      const cont = document.getElementById("pyq-list-container");
+      cont.innerHTML = "";
+
+      PYQ_DATA.forEach(item => {
+        const c = document.createElement("div");
+        c.className = "pyq-card";
+        c.setAttribute("data-cat", item.cat);
+
+        c.innerHTML = `
+          <div class="pyq-top">
+            <span class="pyq-tag">${item.cat.toUpperCase()}</span>
+            <span class="pyq-source">${item.source}</span>
+          </div>
+          <div class="pyq-q">${item.q}</div>
+          <div class="pyq-actions">
+            <button class="pyq-btn" onclick="toggleSolution('${item.id}')">💡 Hinglish Solution</button>
+            <button class="pyq-btn" onclick="jumpTo3DForPYQ('${item.cat}')">⚛ Visualise in 3D</button>
+          </div>
+          <div class="pyq-solution" id="sol-${item.id}">
+            <div style="font-weight: 700; color: var(--emerald); margin-bottom: 6px;">Correct Answer: $$${item.ans}$$</div>
+            ${item.steps.map(s => `<div class="step">${s}</div>`).join('')}
+          </div>
+        `;
+        cont.appendChild(c);
+      });
+
+      if (window.renderMathInElement) {
+        renderMathInElement(cont, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    }
+
+    function toggleSolution(id) {
+      const s = document.getElementById("sol-" + id);
+      if (s) s.classList.toggle("open");
+    }
+
+    function filterPYQ(cat) {
+      document.querySelectorAll(".pyq-filter-btn").forEach(b => b.classList.remove("active"));
+      event.currentTarget.classList.add("active");
+
+      document.querySelectorAll(".pyq-card").forEach(c => {
+        if (cat === "all" || c.getAttribute("data-cat") === cat) c.style.display = "block";
+        else c.style.display = "none";
+      });
+    }
+
+    function jumpTo3DForPYQ(cat) {
+      switchNavTab('capsule');
+      if (cat === 'coulomb') selectModule(0);
+      else if (cat === 'gauss') selectModule(2);
+      else if (cat === 'potential') selectModule(3);
+      else if (cat === 'dipole') selectModule(4);
+    }
+
+    function initMCQTab() {
+      const cont = document.getElementById("exam-mcq-container");
+      cont.innerHTML = "";
+
+      MCQ_DATA.forEach((m, idx) => {
+        const card = document.createElement("div");
+        card.className = "mcq-card";
+
+        const optHtml = m.opts.map((opt, oIdx) => `
+          <button class="mcq-opt" onclick="checkAnswer(${idx}, ${oIdx}, this)">
+            ${String.fromCharCode(65 + oIdx)}. ${opt}
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="mcq-q"><strong>Q${idx + 1}.</strong> ${m.q}</div>
+          <div class="mcq-options">${optHtml}</div>
+          <div class="mcq-exp" id="exp-${idx}">
+            <strong>Prateek Sir Explains:</strong> ${m.exp}
+          </div>
+        `;
+        cont.appendChild(card);
+      });
+
+      if (window.renderMathInElement) {
+        renderMathInElement(cont, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    }
+
+    function checkAnswer(qIdx, selectedOptIdx, btnEl) {
+      const q = MCQ_DATA[qIdx];
+      const parent = btnEl.parentElement;
+      const allBtns = parent.querySelectorAll(".mcq-opt");
+      const expEl = document.getElementById("exp-" + qIdx);
+
+      // Disable further clicks
+      allBtns.forEach(b => b.style.pointerEvents = "none");
+
+      if (selectedOptIdx === q.correct) {
+        btnEl.classList.add("correct");
+        if (!answeredMCQs.has(qIdx)) {
+          userMCQScore++;
+          answeredMCQs.add(qIdx);
+        }
+      } else {
+        btnEl.classList.add("incorrect");
+        allBtns[q.correct].classList.add("correct");
+      }
+
+      document.getElementById("score-readout").textContent = `Score: ${userMCQScore} / ${MCQ_DATA.length}`;
+      if (expEl) expEl.classList.add("open");
+    }
+
+    /* =====================================================================
+       ALL NOTES MODAL & SHARE FUNCTIONS
+       ===================================================================== */
+    function openNotesModal() {
+      const modal = document.getElementById("all-notes-modal");
+      const content = document.getElementById("all-notes-content");
+      content.innerHTML = "";
+
+      MODULE_DATA.forEach(m => {
+        const mWrap = document.createElement("div");
+        mWrap.style.marginBottom = "24px";
+        mWrap.innerHTML = `<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #9b1d2c; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px;">${m.name}</h3>`;
+
+        m.submodules.forEach(s => {
+          const sBox = document.createElement("div");
+          sBox.style.margin = "12px 0 16px 10px";
+          sBox.innerHTML = `
+            <div style="font-size: 18px; font-weight: 700; color: #0284c7;">✦ ${s.hwTitle}</div>
+            <div>${s.hwContent}</div>
+          `;
+          mWrap.appendChild(sBox);
+        });
+        content.appendChild(mWrap);
+      });
+
+      modal.classList.add("open");
+
+      if (window.renderMathInElement) {
+        renderMathInElement(content, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    }
+
+    function closeNotesModal() {
+      document.getElementById("all-notes-modal").classList.remove("open");
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href);
+      alert("Study link copied to clipboard!");
+    }
+
+    function shareOnWhatsApp() {
+      const text = encodeURIComponent("Check out Prateek Sir's 3D Interactive Electrostatics Master Capsule on A Stem Lounge: " + window.location.href);
+      window.open("https://api.whatsapp.com/send?text=" + text, "_blank");
+    }
+
+    /* =====================================================================
+       PAGE BOOTSTRAP
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      initThreeEngine();
+      selectModule(0);
+      initPYQTab();
+      initMCQTab();
+    });
+  </script>
+<script id="asl-math-guard-v2">(function(){  function fixOverflowGrids(){    if (!document.body) return;    var vw = window.innerWidth || document.documentElement.clientWidth;    var nodes = document.querySelectorAll("main, section, div");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      var cs = window.getComputedStyle(el);      if (cs.display === "grid" && cs.gridTemplateColumns && cs.gridTemplateColumns.split(" ").length === 2) {        el.style.maxWidth = "100%";        if (vw > 1024) {          var sideW = Math.min(370, Math.max(300, Math.floor(vw * 0.30)));          el.style.gridTemplateColumns = "minmax(0, 1fr) " + sideW + "px";          el.style.alignItems = "start";          if (el.children && el.children[0]) { el.children[0].style.position = "sticky"; el.children[0].style.top = "10px"; }        } else {          el.style.gridTemplateColumns = "minmax(0, 1fr)";          if (el.children && el.children[0]) { el.children[0].style.position = "static"; }        }      }      if (cs.display === "flex" && el.scrollWidth > el.clientWidth + 4 && el.querySelectorAll("button").length >= 4) {        el.style.flexWrap = "wrap";        el.style.maxWidth = "100%";      }    }  }  var running = false;  function sweepMath(){    if (running || !document.body) return;    if (!window.renderMathInElement) return;    running = true;    try {      window.renderMathInElement(document.body, {        delimiters: [          { left: "$", right: "$", display: true },          { left: "$", right: "$", display: false },          { left: "\\(", right: "\\)", display: false },          { left: "\\[", right: "\\]", display: true }        ],        ignoredTags: ["script","noscript","style","textarea","pre","code"],        throwOnError: false      });    } catch(e) {}    running = false;  }  function runAll(){ fixOverflowGrids(); sweepMath(); }  window.addEventListener("DOMContentLoaded", runAll);  window.addEventListener("load", function(){ setTimeout(runAll, 200); setTimeout(sweepMath, 800); });  window.addEventListener("resize", fixOverflowGrids);  var t = null;  var obs = new MutationObserver(function(){    if (running) return;    clearTimeout(t);    t = setTimeout(sweepMath, 150);  });  window.addEventListener("DOMContentLoaded", function(){    if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });  });})();</script></body>
+</html>
