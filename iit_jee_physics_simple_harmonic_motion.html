@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Simple Harmonic Motion | IIT-JEE Physics | A Stem Lounge</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <!-- KaTeX Math CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070c;
+      --panel-bg: #130f18;
+      --panel-border: #261f30;
+      --gold: #e2a93b;
+      --gold-glow: rgba(226, 169, 59, 0.25);
+      --crimson: #9b1d2c;
+      --cyan: #38bdf8;
+      --emerald: #4ade80;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      width: 100vw;
+    }
+
+    /* PURE BLACK OFFICIAL HEADER */
+    header.asl-header {
+      background-color: #000000;
+      border-bottom: 1px solid #1a1a1a;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .asl-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .asl-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .asl-logo-text span {
+      color: var(--gold);
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-track { background: rgba(226, 169, 59, 0.15); color: var(--gold); border: 1px solid var(--gold); }
+    .badge-faculty { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+
+    /* NAVIGATION TABS */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #000;
+      padding: 8px 20px;
+      border-bottom: 1px solid var(--panel-border);
+      overflow-x: auto;
+    }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .nav-tab-btn.active {
+      color: var(--gold);
+      background: rgba(226, 169, 59, 0.1);
+      border-color: var(--gold);
+    }
+
+    /* LAYOUT CONTAINER */
+    .app-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* MODULE SELECTOR STRIP */
+    .modules-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .asl-mod-btn {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .asl-mod-btn:hover { border-color: rgba(226, 169, 59, 0.5); color: #fff; }
+    .asl-mod-btn.active {
+      background: linear-gradient(135deg, rgba(226, 169, 59, 0.15), rgba(155, 29, 44, 0.15));
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .asl-mod-btn .mod-num { font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* 3D + SIDEBAR GRID */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* LEFT 3D VIEWPPER & GRAPH CONTAINER */
+    .viewport-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .camera-preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+    }
+
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    
+    .ctrl-btn {
+      background: #1a1522;
+      border: 1px solid #332840;
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ctrl-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+    .ctrl-btn.active { background: var(--gold); color: #000; font-weight: 700; }
+
+    /* SUBMODULE PILLS BAR */
+    #submodule-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .submod-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--panel-border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .submod-pill:hover { color: var(--gold); border-color: rgba(226, 169, 59, 0.4); }
+    .submod-pill.active {
+      background: rgba(226, 169, 59, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* 3D CANVAS STAGE */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      background: #000000;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    @media (max-width: 768px) {
+      .stage-wrapper { height: 350px; }
+    }
+
+    #webgl-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 3D OVERLAY LABELS LAYER */
+    #labels-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .asl-3d-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(9, 7, 12, 0.85);
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      transition: opacity 0.15s ease;
+    }
+
+    /* LIVE PARAMETER STRIP */
+    .param-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--panel-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      min-height: 42px;
+      align-items: center;
+    }
+
+    .param-pill {
+      background: #09070c;
+      border: 1px solid #2a2235;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+    .param-pill span { color: var(--gold); font-weight: 700; }
+
+    /* 2D GRAPH CARD */
+    #graph-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .graph-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    #graph2d {
+      width: 100%;
+      max-width: 560px;
+      height: 240px;
+      display: block;
+      margin: 0 auto;
+      background: #050407;
+      border-radius: 6px;
+      border: 1px solid #1a1522;
+    }
+
+    /* RIGHT SIDEBAR */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SLIDERS CONTROLS */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .slider-val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #231b2e;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    /* HANDWRITTEN CLASS-NOTES CARD (PRATEEK SIR HANDWRITING) */
+    #hw-notes-card {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border: 1px solid #cbd5e1;
+      border-left: 6px solid #c2185b;
+      font-family: 'Kalam', 'Patrick Hand', cursive;
+      font-size: 16px;
+      line-height: 1.66;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    #hw-notes-card h3 {
+      font-family: 'Kalam', cursive;
+      color: #c2185b;
+      font-size: 20px;
+      font-weight: 700;
+      border-bottom: 2px dashed #f472b6;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    #hw-notes-card h4 {
+      color: #0284c7;
+      font-size: 17px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .hw-def {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .hw-highlight {
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    .hw-formula-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    .hw-formula-title {
+      font-family: 'Kalam', cursive;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .hw-trap-box {
+      background: #fff7ed;
+      border: 1.5px dashed #f97316;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #9a3412;
+    }
+
+    .hw-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: #94a3b8;
+      text-align: right;
+      margin-top: 12px;
+    }
+
+    .notes-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-notes {
+      flex: 1;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 8px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-notes:hover { background: #0369a1; }
+
+    /* SHARE CARD */
+    .share-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .share-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      background: #1a1522;
+      border: 1px solid var(--panel-border);
+      color: var(--cyan);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .share-btn:hover { background: rgba(56, 189, 248, 0.15); }
+
+    /* PYQ NUMERICALS TAB */
+    .pyq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .pyq-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pyq-badge {
+      align-self: flex-start;
+      background: rgba(226, 169, 59, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pyq-question {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .pyq-hint {
+      background: rgba(255,255,255,0.02);
+      border-left: 3px solid var(--cyan);
+      padding: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .pyq-solution {
+      display: none;
+      background: #09070c;
+      border: 1px solid #231b2e;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .btn-toggle-sol {
+      background: #1e1728;
+      border: 1px solid var(--panel-border);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* EXAM MCQs TAB */
+    .mcq-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mcq-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mcq-opt-btn {
+      background: #16111e;
+      border: 1px solid #282035;
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mcq-opt-btn:hover { border-color: var(--gold); }
+    .mcq-opt-btn.correct { background: rgba(74, 222, 128, 0.2); border-color: var(--emerald); color: var(--emerald); }
+    .mcq-opt-btn.wrong { background: rgba(155, 29, 44, 0.2); border-color: var(--crimson); color: #f87171; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      color: #1e293b;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      font-family: 'Kalam', cursive;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: #cbd5e1;
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><style id="asl-layout-guard-v2">*, *::before, *::after { box-sizing: border-box !important; }html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin-left: 0 !important; margin-right: 0 !important; }main, section, aside, article, header, footer, nav, div { min-width: 0; }header, main, section, aside, #sidebar, .sidebar, #hw-notes-card, .card, .side-card { max-width: 100% !important; }canvas { max-width: 100% !important; }#hw-notes-card, .hw-body, .hw-tip-box, .hw-imp-box { overflow-wrap: break-word !important; word-wrap: break-word !important; }.katex-display, .hw-imp-box, .formula-box { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; }.katex-mathml { display: none !important; }.katex, .katex * { font-family: KaTeX_Main, "Times New Roman", serif !important; letter-spacing: normal !important; }.katex .mathnormal, .katex .mathit { font-family: KaTeX_Math, "Times New Roman", serif !important; }.katex { font-size: 1.02em !important; }header img { max-height: 40px !important; width: auto !important; max-width: 60vw !important; object-fit: contain !important; }@media (max-width: 1024px) { main, .lab-grid, .main-grid, .container, .layout, .workspace, .grid-layout { grid-template-columns: minmax(0, 1fr) !important; } }</style></head>
+<body>
+
+  <!-- PURE BLACK HEADER -->
+  <header style="background:#000000;border-bottom:1.5px solid #e2a93b;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%;">  <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;text-decoration:none;">    <img src="data:image/png;base64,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" alt="A Stem Lounge — Beyond The Classroom Factory" style="height:34px;width:auto;display:block;background:#000000;">  </a>  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">    <span style="color:#e2a93b;font-family:Inter,sans-serif;font-size:12px;font-weight:700;">By Prateek Sir</span>    <span style="background:#9b1d2c;color:#ffffff;font-family:Inter,sans-serif;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;">IIT-JEE · Simple Harmonic Motion</span>  </div></header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs">
+    <button class="nav-tab-btn active" onclick="switchMainTab('lab')">3D Interactive Lab & Notes</button>
+    <button class="nav-tab-btn" onclick="switchMainTab('pyqs')">PYQ Numericals Lab (8 High-Yield)</button>
+    <button class="nav-tab-btn" onclick="switchMainTab('mcqs')">Exam MCQs & Checklist</button>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="app-container">
+
+    <!-- TAB 1: 3D LAB & NOTES -->
+    <div id="tab-lab" class="tab-content active">
+      
+      <!-- 6 MAIN MODULE SELECTOR STRIP -->
+      <div class="modules-strip">
+        <button class="asl-mod-btn active" data-mod-index="0" onclick="selectModule(0)">
+          <span class="mod-num">Module 1</span>
+          <span>Kinematics & Phasor</span>
+        </button>
+        <button class="asl-mod-btn" data-mod-index="1" onclick="selectModule(1)">
+          <span class="mod-num">Module 2</span>
+          <span>Energy in SHM</span>
+        </button>
+        <button class="asl-mod-btn" data-mod-index="2" onclick="selectModule(2)">
+          <span class="mod-num">Module 3</span>
+          <span>Spring-Mass Systems</span>
+        </button>
+        <button class="asl-mod-btn" data-mod-index="3" onclick="selectModule(3)">
+          <span class="mod-num">Module 4</span>
+          <span>Pendulums & Rigid Bodies</span>
+        </button>
+        <button class="asl-mod-btn" data-mod-index="4" onclick="selectModule(4)">
+          <span class="mod-num">Module 5</span>
+          <span>Superposition of SHMs</span>
+        </button>
+        <button class="asl-mod-btn" data-mod-index="5" onclick="selectModule(5)">
+          <span class="mod-num">Module 6</span>
+          <span>Damped & Forced SHM</span>
+        </button>
+      </div>
+
+      <!-- MAIN LAB GRID -->
+      <div class="lab-grid">
+        
+        <!-- LEFT 3D VIEWPORT & GRAPH COLUMN -->
+        <div class="viewport-column">
+          
+          <!-- CAMERA & PRESET BAR -->
+          <div class="camera-preset-bar">
+            <div class="btn-group">
+              <button class="ctrl-btn" onclick="setCameraView('iso')">3D Iso</button>
+              <button class="ctrl-btn" onclick="setCameraView('front')">Front</button>
+              <button class="ctrl-btn" onclick="setCameraView('top')">Top</button>
+              <button class="ctrl-btn" onclick="resetCamera()">Reset View</button>
+            </div>
+            <div class="btn-group">
+              <button id="btn-labels-toggle" class="ctrl-btn active" onclick="toggleLabels()">Labels: ON</button>
+              <button id="btn-play-pause" class="ctrl-btn active" onclick="togglePlayPause()">Pause</button>
+            </div>
+          </div>
+
+          <!-- MANDATORY SUBMODULE PILL BAR -->
+          <div id="submodule-bar"></div>
+
+          <!-- 3D STAGE WRAPPER -->
+          <div class="stage-wrapper" id="stage-wrapper">
+            <canvas id="webgl-canvas"></canvas>
+            <div id="labels-overlay"></div>
+          </div>
+
+          <!-- LIVE PARAMETER STRIP -->
+          <div class="param-strip" id="param-strip">
+            <!-- Dynamic parameter pills -->
+          </div>
+
+          <!-- 2D GRAPH CARD -->
+          <div id="graph-card">
+            <div class="graph-title">
+              <span id="graph-heading">Real-Time Analytical Curve</span>
+              <span id="graph-equation" style="color:var(--cyan); font-family:'JetBrains Mono'; font-size:11px;"></span>
+            </div>
+            <canvas id="graph2d"></canvas>
+          </div>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR (CONTROLS + HANDWRITTEN NOTES + SHARE) -->
+        <div class="sidebar-column">
+          
+          <!-- CONTROLS CARD -->
+          <div class="card" id="controls-card">
+            <div class="card-title">Interactive Controls</div>
+            <div class="slider-group" id="sliders-container">
+              <!-- Sliders generated dynamically -->
+            </div>
+          </div>
+
+          <!-- HANDWRITTEN CLASS-NOTES CARD (PRATEEK SIR STYLE) -->
+          <div class="card" id="hw-notes-card">
+            <div id="hw-notes-content">
+              <!-- Handwritten notes dynamically injected -->
+            </div>
+            <div class="hw-signature">~ Prateek Sir</div>
+            <div class="notes-actions">
+              <button class="btn-notes" onclick="openNotesModal()">Full Printable Class Notes</button>
+            </div>
+          </div>
+
+          <!-- SHARE CARD -->
+          <div class="card">
+            <div class="card-title">A Stem Lounge · Share Node</div>
+            <div class="share-card-content">
+              <p>Empower your fellow IIT-JEE aspirants with conceptual clarity and 3D visual intuition.</p>
+              <div class="share-links">
+                <a href="https://www.astemlounge.com" target="_blank" class="share-btn">Website</a>
+                <a href="https://www.youtube.com/@ASTEMLounge" target="_blank" class="share-btn">YouTube</a>
+                <a href="https://www.instagram.com/astemlounge" target="_blank" class="share-btn">Instagram</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TAB 2: PYQ NUMERICALS LAB -->
+    <div id="tab-pyqs" class="tab-content">
+      <h2 style="color:var(--gold); font-size:18px; margin-bottom:12px;">IIT-JEE PYQ Numericals Lab (Hand-Picked High Yield)</h2>
+      <div class="pyq-grid" id="pyq-grid-container">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM MCQs -->
+    <div id="tab-mcqs" class="tab-content">
+      <h2 style="color:var(--gold); font-size:18px; margin-bottom:12px;">Concept Mastery MCQs & Checklist</h2>
+      <div class="mcq-container" id="mcq-grid-container">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PRINTABLE NOTES MODAL -->
+  <div class="modal-overlay" id="notes-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeNotesModal()">✕</button>
+      <h2 style="color:#c2185b; border-bottom:2px solid #c2185b; padding-bottom:8px; margin-bottom:16px;">
+        Complete Master Notes: Simple Harmonic Motion (IIT-JEE)
+      </h2>
+      <div id="modal-notes-body" style="font-size:15px; line-height:1.7;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MODULES & SUBMODULES DATA ARCHITECTURE
+       ========================================================================= */
+    const MODULES = [
+      {
+        id: 0,
+        title: "1. Kinematics & Phasor",
+        submodules: [
+          {
+            id: "1a",
+            label: "Displacement & Phase",
+            hasGraph: true,
+            graphTitle: "Displacement vs Time Curve: x(t) = A sin(ωt + φ)",
+            controls: [
+              { id: "amp", label: "Amplitude A (m)", min: 0.5, max: 4.0, step: 0.1, val: 2.5 },
+              { id: "omega", label: "Angular Freq ω (rad/s)", min: 0.5, max: 5.0, step: 0.1, val: 2.0 },
+              { id: "phi", label: "Initial Phase φ (rad)", min: 0, max: 3.14, step: 0.1, val: 0.0 }
+            ],
+            notesHtml: `
+              <h3>1A. Kinematics of SHM</h3>
+              <p><span class="hw-def">Definition of SHM:</span> A periodic motion where restoring force is directly proportional to displacement from mean position and acts towards mean position: <span class="hw-highlight">F = -k x</span>.</p>
+              <p>Differential equation: <span class="hw-highlight">\\frac{d^2x}{dt^2} + \\omega^2 x = 0</span>, where <span class="hw-highlight">\\omega = \\sqrt{k/m}</span>.</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ IMP FORMULAS</div>
+                \\[ x(t) = A \\sin(\\omega t + \\phi) \\]
+                \\[ v(t) = \\frac{dx}{dt} = A\\omega \\cos(\\omega t + \\phi) = \\pm \\omega \\sqrt{A^2 - x^2} \\]
+                \\[ a(t) = \\frac{dv}{dt} = -A\\omega^2 \\sin(\\omega t + \\phi) = -\\omega^2 x \\]
+              </div>
+              <div class="hw-trap-box">
+                <strong>NOTE → JEE TRAP:</strong> Phase difference between displacement and velocity is <span class="hw-highlight">\\pi/2</span> (90°). Phase difference between displacement and acceleration is <span class="hw-highlight">\\pi</span> (180°). Velocity leads displacement by 90°!
+              </div>
+            `
+          },
+          {
+            id: "1b",
+            label: "Reference Circle / Phasor",
+            hasGraph: true,
+            graphTitle: "Phasor Projection & Phase Angle",
+            controls: [
+              { id: "amp", label: "Radius A (m)", min: 1.0, max: 3.5, step: 0.1, val: 2.5 },
+              { id: "omega", label: "Angular Velocity ω (rad/s)", min: 0.5, max: 4.0, step: 0.1, val: 2.0 }
+            ],
+            notesHtml: `
+              <h3>1B. Reference Circle & Phasor Technique</h3>
+              <p>Uniform circular motion projected onto a diameter yields Linear SHM! The radius vector rotating at angular speed <span class="hw-highlight">\\omega</span> is called a <span class="hw-def">Phasor</span>.</p>
+              <p>⇒ Projection on X-axis: <span class="hw-highlight">x = A \\cos(\\omega t + \\phi)</span></p>
+              <p>⇒ Projection on Y-axis: <span class="hw-highlight">y = A \\sin(\\omega t + \\phi)</span></p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ PHASOR TIME SAVER TRICK</div>
+                Time taken to move from mean position <span class="hw-highlight">x = 0</span> to <span class="hw-highlight">x = A/2</span> is <span class="hw-highlight">T/12</span>, while time from <span class="hw-highlight">x = A/2</span> to <span class="hw-highlight">x = A</span> is <span class="hw-highlight">T/6</span>!
+              </div>
+            `
+          },
+          {
+            id: "1c",
+            label: "Phase Space (v vs x)",
+            hasGraph: true,
+            graphTitle: "Phase Space Ellipse: (v/ω)² + x² = A²",
+            controls: [
+              { id: "amp", label: "Amplitude A (m)", min: 1.0, max: 4.0, step: 0.1, val: 2.5 },
+              { id: "omega", label: "Angular Freq ω (rad/s)", min: 0.5, max: 4.0, step: 0.1, val: 2.0 }
+            ],
+            notesHtml: `
+              <h3>1C. Phase Space Diagram (v vs x)</h3>
+              <p>In classical mechanics, plotting velocity <span class="hw-highlight">v</span> vs position <span class="hw-highlight">x</span> gives the Phase Orbit.</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ ELLIPSE EQUATION IN PHASE SPACE</div>
+                \\[ \\frac{x^2}{A^2} + \\frac{v^2}{(A\\omega)^2} = 1 \\]
+              </div>
+              <p>If axes are scaled as <span class="hw-highlight">(v/\\omega)</span> vs <span class="hw-highlight">x</span>, the trajectory becomes a perfect circle of radius <span class="hw-highlight">A</span>!</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "2. Energy in SHM",
+        submodules: [
+          {
+            id: "2a",
+            label: "KE, PE & Total Energy",
+            hasGraph: true,
+            graphTitle: "Energy vs Position Curve: U(x), K(x), E_total",
+            controls: [
+              { id: "amp", label: "Amplitude A (m)", min: 1.0, max: 4.0, step: 0.1, val: 2.5 },
+              { id: "k_spring", label: "Spring Constant k (N/m)", min: 5, max: 50, step: 1, val: 20 },
+              { id: "mass", label: "Mass m (kg)", min: 0.5, max: 5.0, step: 0.1, val: 2.0 }
+            ],
+            notesHtml: `
+              <h3>2A. Energy Conservation in SHM</h3>
+              <p>As the particle oscillates, kinetic energy converts continuously into potential energy and vice-versa, but <span class="hw-def">Total Mechanical Energy remains CONSTANT!</span></p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ ENERGY FORMULAS</div>
+                \\[ U(x) = \\frac{1}{2} k x^2 = \\frac{1}{2} m \\omega^2 x^2 \\]
+                \\[ K(x) = \\frac{1}{2} m v^2 = \\frac{1}{2} k (A^2 - x^2) \\]
+                \\[ E_{total} = U + K = \\frac{1}{2} k A^2 = \\frac{1}{2} m \\omega^2 A^2 = \\text{Constant} \\]
+              </div>
+              <div class="hw-trap-box">
+                <strong>JEE KEY FACT:</strong> At <span class="hw-highlight">x = \\pm A/\\sqrt{2} \\approx 0.707 A</span>, Potential Energy equals Kinetic Energy (<span class="hw-highlight">U = K = E_{total}/2</span>)! Frequency of <span class="hw-highlight">U(t)</span> and <span class="hw-highlight">K(t)</span> is <span class="hw-highlight">2\\cdot f_{SHM}</span>!
+              </div>
+            `
+          },
+          {
+            id: "2b",
+            label: "PE Curve & Small Oscillations",
+            hasGraph: true,
+            graphTitle: "Potential Well U(x) and Local Stability Minimum",
+            controls: [
+              { id: "k_spring", label: "Curvature k = U''(x₀)", min: 10, max: 60, step: 5, val: 30 }
+            ],
+            notesHtml: `
+              <h3>2B. Small Oscillations & PE Method</h3>
+              <p>For any system near stable equilibrium position <span class="hw-highlight">x_0</span> where <span class="hw-highlight">dU/dx = 0</span> and <span class="hw-highlight">d^2U/dx^2 > 0</span>:</p>
+              <p>Expand <span class="hw-highlight">U(x)</span> using Taylor Series near <span class="hw-highlight">x_0</span>:</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ TAYLOR EXPANSION METHOD</div>
+                \\[ U(x) \\approx U(x_0) + \\frac{1}{2} \\left( \\frac{d^2 U}{dx^2} \\right)_{x_0} (x - x_0)^2 \\]
+                \\[ k_{eff} = \\left( \\frac{d^2 U}{dx^2} \\right)_{x_0} \\implies \\omega = \\sqrt{\\frac{k_{eff}}{m_{eff}}} \\]
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "3. Spring-Mass Systems",
+        submodules: [
+          {
+            id: "3a",
+            label: "Single Spring-Mass",
+            hasGraph: true,
+            graphTitle: "Displacement x(t) of Mass",
+            controls: [
+              { id: "mass", label: "Mass m (kg)", min: 0.5, max: 5.0, step: 0.1, val: 2.0 },
+              { id: "k_spring", label: "Stiffness k (N/m)", min: 5, max: 50, step: 1, val: 20 },
+              { id: "amp", label: "Initial Pull (m)", min: 0.5, max: 3.5, step: 0.1, val: 2.0 }
+            ],
+            notesHtml: `
+              <h3>3A. Standard Spring-Mass Oscillator</h3>
+              <p>For a mass <span class="hw-highlight">m</span> connected to an ideal spring of stiffness <span class="hw-highlight">k</span>:</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ TIME PERIOD FORMULA</div>
+                \\[ T = 2\\pi \\sqrt{\\frac{m}{k}} \\]
+              </div>
+              <p>Note: Time period is independent of gravity <span class="hw-highlight">g</span> in both horizontal and vertical spring-mass systems!</p>
+            `
+          },
+          {
+            id: "3b",
+            label: "Series & Parallel Springs",
+            hasGraph: true,
+            graphTitle: "Equivalent Oscillations",
+            controls: [
+              { id: "k1", label: "Spring 1 k₁ (N/m)", min: 5, max: 40, step: 1, val: 20 },
+              { id: "k2", label: "Spring 2 k₂ (N/m)", min: 5, max: 40, step: 1, val: 20 },
+              { id: "mass", label: "Mass m (kg)", min: 0.5, max: 5.0, step: 0.1, val: 2.0 }
+            ],
+            notesHtml: `
+              <h3>3B. Series & Parallel Combinations</h3>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">1. PARALLEL COMBINATION (Same displacement)</div>
+                \\[ k_{eq} = k_1 + k_2 \\implies T = 2\\pi \\sqrt{\\frac{m}{k_1 + k_2}} \\]
+                <div class="hw-formula-title">2. SERIES COMBINATION (Same force/tension)</div>
+                \\[ \\frac{1}{k_{eq}} = \\frac{1}{k_1} + \\frac{1}{k_2} \\implies k_{eq} = \\frac{k_1 k_2}{k_1 + k_2} \\]
+              </div>
+            `
+          },
+          {
+            id: "3c",
+            label: "Cut Springs & Effective k",
+            hasGraph: false,
+            controls: [
+              { id: "ratio", label: "Cut Ratio L1 / L2", min: 0.2, max: 0.8, step: 0.1, val: 0.5 }
+            ],
+            notesHtml: `
+              <h3>3C. Cutting a Spring Rule</h3>
+              <p>For a homogeneous spring of original length <span class="hw-highlight">L</span> and spring constant <span class="hw-highlight">k</span>:</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ LAW OF SPRING STIFFNESS</div>
+                \\[ k \\cdot L = \\text{Constant} \\]
+              </div>
+              <p>If a spring is cut into two pieces of lengths <span class="hw-highlight">L_1</span> and <span class="hw-highlight">L_2</span>:</p>
+              <p>⇒ <span class="hw-highlight">k_1 = k \\left( \\frac{L_1 + L_2}{L_1} \\right)</span> and <span class="hw-highlight">k_2 = k \\left( \\frac{L_1 + L_2}{L_2} \\right)</span>.</p>
+              <p>Cut springs become <strong>stiffer</strong> (higher spring constant)!</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "4. Pendulums & Rigid Bodies",
+        submodules: [
+          {
+            id: "4a",
+            label: "Simple Pendulum",
+            hasGraph: true,
+            graphTitle: "Angular Displacement θ(t) [Small Angle Approx]",
+            controls: [
+              { id: "length", label: "Length L (m)", min: 0.5, max: 4.0, step: 0.1, val: 2.0 },
+              { id: "g_acc", label: "Gravity g (m/s²)", min: 2.0, max: 20.0, step: 0.5, val: 9.8 },
+              { id: "theta0", label: "Initial Angle θ₀ (deg)", min: 2, max: 25, step: 1, val: 10 }
+            ],
+            notesHtml: `
+              <h3>4A. Simple Pendulum</h3>
+              <p>Restoring torque: <span class="hw-highlight">\\tau = -mg L \\sin\\theta</span>.</p>
+              <p>For small angular displacements (<span class="hw-highlight">\\sin\\theta \\approx \\theta</span> in radians):</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ SIMPLE PENDULUM TIME PERIOD</div>
+                \\[ T = 2\\pi \\sqrt{\\frac{L}{g}} \\]
+              </div>
+              <div class="hw-trap-box">
+                <strong>TRAP:</strong> If amplitude <span class="hw-highlight">\\theta_0</span> is not small, <span class="hw-highlight">T = 2\\pi\\sqrt{\\frac{L}{g}}\\left(1 + \\frac{\\theta_0^2}{16}\\right)</span>. Second pendulum has time period <span class="hw-highlight">T = 2\\text{ s}</span> (Length <span class="hw-highlight">L \\approx 1\\text{ m}</span>).
+              </div>
+            `
+          },
+          {
+            id: "4b",
+            label: "Physical / Compound Pendulum",
+            hasGraph: true,
+            graphTitle: "Oscillations of Rigid Body",
+            controls: [
+              { id: "dist_d", label: "Pivot Distance d (m)", min: 0.2, max: 2.0, step: 0.1, val: 0.8 },
+              { id: "rod_len", label: "Total Rod Length L (m)", min: 1.0, max: 4.0, step: 0.2, val: 2.5 }
+            ],
+            notesHtml: `
+              <h3>4B. Physical (Compound) Pendulum</h3>
+              <p>Any rigid body pivoted about a horizontal axis at distance <span class="hw-highlight">d</span> from its Center of Mass (CM):</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ COMPOUND PENDULUM FORMULA</div>
+                \\[ T = 2\\pi \\sqrt{\\frac{I_{pivot}}{mgd}} = 2\\pi \\sqrt{\\frac{k_g^2 + d^2}{g d}} \\]
+              </div>
+              <p>Here <span class="hw-highlight">I_{pivot} = I_{cm} + m d^2</span> by parallel axis theorem.</p>
+            `
+          },
+          {
+            id: "4c",
+            label: "Torsional Pendulum",
+            hasGraph: true,
+            graphTitle: "Torsional Angle θ(t)",
+            controls: [
+              { id: "torsion_C", label: "Torsional Constant C (N·m/rad)", min: 1, max: 20, step: 1, val: 5 },
+              { id: "inertia_I", label: "Moment of Inertia I (kg·m²)", min: 0.2, max: 3.0, step: 0.1, val: 1.0 }
+            ],
+            notesHtml: `
+              <h3>4C. Torsional Pendulum</h3>
+              <p>Restoring torque provided by twisted wire: <span class="hw-highlight">\\tau = -C \\theta</span>.</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ TORSIONAL PERIOD</div>
+                \\[ T = 2\\pi \\sqrt{\\frac{I}{C}} \\]
+              </div>
+              <p>Commonly used in Cavendish torsional balance and galvanometer movement mechanisms.</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "5. Superposition of SHMs",
+        submodules: [
+          {
+            id: "5a",
+            label: "Parallel SHMs (Collinear)",
+            hasGraph: true,
+            graphTitle: "Resultant Wave: x_net(t) = x₁(t) + x₂(t)",
+            controls: [
+              { id: "amp1", label: "Amplitude A₁ (m)", min: 0.5, max: 3.0, step: 0.1, val: 2.0 },
+              { id: "amp2", label: "Amplitude A₂ (m)", min: 0.5, max: 3.0, step: 0.1, val: 1.5 },
+              { id: "delta_phi", label: "Phase Diff Δφ (deg)", min: 0, max: 180, step: 5, val: 60 }
+            ],
+            notesHtml: `
+              <h3>5A. Superposition of Collinear SHMs</h3>
+              <p>Superposition of two SHMs along same line: <span class="hw-highlight">x_1 = A_1 \\sin(\\omega t)</span> and <span class="hw-highlight">x_2 = A_2 \\sin(\\omega t + \\delta)</span>.</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ RESULTANT AMPLITUDE & PHASE</div>
+                \\[ A_{net} = \\sqrt{A_1^2 + A_2^2 + 2 A_1 A_2 \\cos\\delta} \\]
+                \\[ \\tan\\phi_{net} = \\frac{A_2 \\sin\\delta}{A_1 + A_2 \\cos\\delta} \\]
+              </div>
+              <p>This is mathematically IDENTICAL to vector addition of two vectors <span class="hw-highlight">\\vec{A_1}</span> and <span class="hw-highlight">\\vec{A_2}</span>!</p>
+            `
+          },
+          {
+            id: "5b",
+            label: "Perpendicular SHMs (Lissajous)",
+            hasGraph: true,
+            graphTitle: "Lissajous Pattern: y vs x Trajectory",
+            controls: [
+              { id: "freq_ratio", label: "Freq Ratio ωy / ωx", min: 1, max: 3, step: 1, val: 2 },
+              { id: "delta_phi", label: "Phase Diff Δφ (deg)", min: 0, max: 180, step: 15, val: 90 }
+            ],
+            notesHtml: `
+              <h3>5B. Lissajous Figures</h3>
+              <p>When two perpendicular SHMs combine: <span class="hw-highlight">x = A_1 \\sin(\\omega_x t)</span> and <span class="hw-highlight">y = A_2 \\sin(\\omega_y t + \\delta)</span>.</p>
+              <p>If <span class="hw-highlight">\\omega_x = \\omega_y</span>:</p>
+              <p>⇒ <span class="hw-highlight">\\delta = 0^\\circ \\rightarrow</span> Straight line (<span class="hw-highlight">y = (A_2/A_1) x</span>)</p>
+              <p>⇒ <span class="hw-highlight">\\delta = 90^\\circ \\rightarrow</span> Ellipse / Circle (<span class="hw-highlight">x^2/A_1^2 + y^2/A_2^2 = 1</span>)</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "6. Damped & Forced SHM",
+        submodules: [
+          {
+            id: "6a",
+            label: "Damped Harmonic Motion",
+            hasGraph: true,
+            graphTitle: "Damped Oscillation x(t) with Exponential Envelope",
+            controls: [
+              { id: "b_damping", label: "Damping Coeff b (kg/s)", min: 0.1, max: 2.0, step: 0.1, val: 0.4 },
+              { id: "mass", label: "Mass m (kg)", min: 1.0, max: 4.0, step: 0.2, val: 2.0 },
+              { id: "k_spring", label: "Stiffness k (N/m)", min: 10, max: 50, step: 2, val: 30 }
+            ],
+            notesHtml: `
+              <h3>6A. Damped Oscillations</h3>
+              <p>Damping force: <span class="hw-highlight">F_{damp} = -b v</span>.</p>
+              <p>Differential Eq: <span class="hw-highlight">m \\frac{d^2x}{dt^2} + b \\frac{dx}{dt} + k x = 0</span>.</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ DAMPED MOTION FORMULAS</div>
+                \\[ x(t) = A_0 e^{-\\frac{b}{2m} t} \\cos(\\omega' t + \\phi) \\]
+                \\[ \\omega' = \\sqrt{\\omega_0^2 - \\left(\\frac{b}{2m}\\right)^2} \\quad \\text{where } \\omega_0 = \\sqrt{\\frac{k}{m}} \\]
+              </div>
+            `
+          },
+          {
+            id: "6b",
+            label: "Forced SHM & Resonance",
+            hasGraph: true,
+            graphTitle: "Resonance Curve: Amplitude A vs Driving Frequency ω_d",
+            controls: [
+              { id: "b_damping", label: "Damping Coeff b", min: 0.1, max: 1.5, step: 0.1, val: 0.3 },
+              { id: "f_driver", label: "Driving Freq ω_d (rad/s)", min: 0.5, max: 6.0, step: 0.1, val: 3.16 }
+            ],
+            notesHtml: `
+              <h3>6B. Forced Oscillations & Resonance</h3>
+              <p>External periodic driving force: <span class="hw-highlight">F_{ext} = F_0 \\sin(\\omega_d t)</span>.</p>
+              <div class="hw-formula-box">
+                <div class="hw-formula-title">★ STEADY STATE AMPLITUDE</div>
+                \\[ A(\\omega_d) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega_d^2)^2 + \\left(\\frac{b \\omega_d}{m}\\right)^2}} \\]
+              </div>
+              <p><span class="hw-def">RESONANCE:</span> When driving frequency <span class="hw-highlight">\\omega_d \\approx \\omega_0</span>, the amplitude reaches a massive peak!</p>
+            `
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       GLOBAL APP STATE & THREE.JS ENGINE
+       ========================================================================= */
+    let currentModIndex = 0;
+    let currentSubmodIndex = 0;
+    let isPlaying = true;
+    let labelsVisible = true;
+    let simTime = 0;
+
+    // Three.js variables
+    let scene, camera, renderer, activeGroup;
+    let labelsContainer;
+
+    // Camera spherical orbit controls
+    let isDragging = false;
+    let previousMousePosition = { x: 0, y: 0 };
+    let cameraSpherical = { radius: 12, theta: Math.PI / 4, phi: Math.PI / 6 };
+    let cameraTarget = new THREE.Vector3(0, 0, 0);
+
+    /* Dynamic parameters container */
+    let params = {
+      amp: 2.5,
+      omega: 2.0,
+      phi: 0.0,
+      k_spring: 20,
+      mass: 2.0,
+      k1: 20,
+      k2: 20,
+      ratio: 0.5,
+      length: 2.0,
+      g_acc: 9.8,
+      theta0: 10,
+      dist_d: 0.8,
+      rod_len: 2.5,
+      torsion_C: 5,
+      inertia_I: 1.0,
+      amp1: 2.0,
+      amp2: 1.5,
+      delta_phi: 60,
+      freq_ratio: 2,
+      b_damping: 0.4,
+      f_driver: 3.16
+    };
+
+    /* 3D Dynamic Objects */
+    let springMesh, massMesh, pendulumBob, pendulumString, phasorArrow, phasorCircle;
+    let trailLine, trailGeometry;
+
+    /* Initialization */
+    window.addEventListener('DOMContentLoaded', () => {
+      initThreeJS();
+      selectModule(0);
+      setupEventListeners();
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+      loadPYQs();
+      loadMCQs();
+      animate();
+    });
+
+    /* THREE.JS INITIALIZATION */
+    function initThreeJS() {
+      const container = document.getElementById('stage-wrapper');
+      const canvas = document.getElementById('webgl-canvas');
+      labelsContainer = document.getElementById('labels-overlay');
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x000000);
+
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      updateCameraPosition();
+
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lighting setup
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+      scene.add(ambientLight);
+
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x111122, 0.85);
+      hemiLight.position.set(0, 20, 0);
+      scene.add(hemiLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xe2a93b, 1.2);
+      dirLight1.position.set(10, 15, 10);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.8);
+      dirLight2.position.set(-10, -10, -10);
+      scene.add(dirLight2);
+
+      // Grid helper floor
+      const gridHelper = new THREE.GridHelper(20, 20, 0x332840, 0x16111e);
+      gridHelper.position.y = -4;
+      scene.add(gridHelper);
+
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+
+      // Mouse Orbit Controls (Inline spherical math)
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        previousMousePosition = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - previousMousePosition.x;
+        const deltaY = e.clientY - previousMousePosition.y;
+
+        cameraSpherical.theta -= deltaX * 0.008;
+        cameraSpherical.phi -= deltaY * 0.008;
+
+        // Clamp phi to avoid pole flipping
+        cameraSpherical.phi = Math.max(0.05, Math.min(Math.PI - 0.05, cameraSpherical.phi));
+
+        previousMousePosition = { x: e.clientX, y: e.clientY };
+        updateCameraPosition();
+      });
+
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cameraSpherical.radius += e.deltaY * 0.01;
+        cameraSpherical.radius = Math.max(4, Math.min(30, cameraSpherical.radius));
+        updateCameraPosition();
+      }, { passive: false });
+
+      window.addEventListener('resize', onWindowResize);
+    }
+
+    function updateCameraPosition() {
+      camera.position.x = cameraTarget.x + cameraSpherical.radius * Math.sin(cameraSpherical.phi) * Math.sin(cameraSpherical.theta);
+      camera.position.y = cameraTarget.y + cameraSpherical.radius * Math.cos(cameraSpherical.phi);
+      camera.position.z = cameraTarget.z + cameraSpherical.radius * Math.sin(cameraSpherical.phi) * Math.cos(cameraSpherical.theta);
+      camera.lookAt(cameraTarget);
+    }
+
+    function setCameraView(type) {
+      if (type === 'iso') {
+        cameraSpherical.radius = 12; cameraSpherical.theta = Math.PI / 4; cameraSpherical.phi = Math.PI / 3;
+      } else if (type === 'front') {
+        cameraSpherical.radius = 12; cameraSpherical.theta = 0; cameraSpherical.phi = Math.PI / 2;
+      } else if (type === 'top') {
+        cameraSpherical.radius = 14; cameraSpherical.theta = 0; cameraSpherical.phi = 0.01;
+      }
+      updateCameraPosition();
+    }
+
+    function resetCamera() {
+      setCameraView('iso');
+      cameraTarget.set(0, 0, 0);
+      updateCameraPosition();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('stage-wrapper');
+      if (!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+
+    /* =========================================================================
+       MODULE & SUBMODULE SWITCHING LOGIC
+       ========================================================================= */
+    function selectModule(modIdx) {
+      currentModIndex = modIdx;
+      currentSubmodIndex = 0;
+
+      // Update module strip UI
+      document.querySelectorAll('.asl-mod-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === modIdx);
+      });
+
+      buildSubmodulePills();
+      loadSubmodule(0);
+    }
+
+    function buildSubmodulePills() {
+      const subBar = document.getElementById('submodule-bar');
+      subBar.innerHTML = '';
+      const submods = MODULES[currentModIndex].submodules;
+
+      submods.forEach((sub, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `submod-pill ${idx === 0 ? 'active' : ''}`;
+        btn.innerText = sub.label;
+        btn.onclick = () => loadSubmodule(idx);
+        subBar.appendChild(btn);
+      });
+    }
+
+    function loadSubmodule(subIdx) {
+      currentSubmodIndex = subIdx;
+
+      // Update Submodule Pills active state
+      document.querySelectorAll('.submod-pill').forEach((pill, idx) => {
+        pill.classList.toggle('active', idx === subIdx);
+      });
+
+      const submod = MODULES[currentModIndex].submodules[subIdx];
+
+      // Update Controls Sidebar
+      buildControlsUI(submod.controls);
+
+      // Update Handwritten Notes
+      document.getElementById('hw-notes-content').innerHTML = submod.notesHtml;
+      renderMathInElement(document.getElementById('hw-notes-content'), {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+
+      // Show/Hide 2D Graph Card
+      const graphCard = document.getElementById('graph-card');
+      if (submod.hasGraph) {
+        graphCard.style.display = 'block';
+        document.getElementById('graph-heading').innerText = submod.graphTitle || '2D Analytical Graph';
+      } else {
+        graphCard.style.display = 'none';
+      }
+
+      // Rebuild 3D Scene
+      build3DScene();
+      simTime = 0;
+    }
+
+    /* CONTROLS SLIDERS DYNAMIC BUILDER */
+    function buildControlsUI(controls) {
+      const container = document.getElementById('sliders-container');
+      container.innerHTML = '';
+
+      if (!controls || controls.length === 0) {
+        container.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">No adjustable sliders for this mode.</div>';
+        return;
+      }
+
+      controls.forEach(ctrl => {
+        if (params[ctrl.id] === undefined) params[ctrl.id] = ctrl.val;
+
+        const row = document.createElement('div');
+        row.className = 'slider-row';
+        row.innerHTML = `
+          <div class="slider-header">
+            <span>${ctrl.label}</span>
+            <span class="slider-val" id="val-${ctrl.id}">${params[ctrl.id]}</span>
+          </div>
+          <input type="range" id="input-${ctrl.id}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${params[ctrl.id]}">
+        `;
+        container.appendChild(row);
+
+        const input = row.querySelector(`#input-${ctrl.id}`);
+        input.addEventListener('input', (e) => {
+          params[ctrl.id] = parseFloat(e.target.value);
+          document.getElementById(`val-${ctrl.id}`).innerText = params[ctrl.id];
+          onParamChange();
+        });
+      });
+
+      updateParamStrip();
+    }
+
+    function onParamChange() {
+      updateParamStrip();
+      if (currentModIndex === 3 && currentSubmodIndex === 0) {
+        // Simple pendulum length change
+        if (pendulumString && pendulumBob) {
+          pendulumString.scale.set(1, params.length, 1);
+          pendulumBob.position.y = -params.length;
+        }
+      }
+    }
+
+    function updateParamStrip() {
+      const strip = document.getElementById('param-strip');
+      strip.innerHTML = '';
+
+      const modId = MODULES[currentModIndex].submodules[currentSubmodIndex].id;
+      
+      let p1 = `A = <span>${params.amp || 2.5} m</span>`;
+      let p2 = `ω = <span>${params.omega || 2.0} rad/s</span>`;
+      let p3 = `T = <span>${(2 * Math.PI / (params.omega || 2.0)).toFixed(2)} s</span>`;
+
+      if (modId.startsWith("3")) {
+        const omega = Math.sqrt((params.k_spring || 20) / (params.mass || 2));
+        p1 = `k = <span>${params.k_spring} N/m</span>`;
+        p2 = `m = <span>${params.mass} kg</span>`;
+        p3 = `T = <span>${(2 * Math.PI / omega).toFixed(2)} s</span>`;
+      } else if (modId.startsWith("4a")) {
+        const omega = Math.sqrt((params.g_acc || 9.8) / (params.length || 2));
+        p1 = `L = <span>${params.length} m</span>`;
+        p2 = `g = <span>${params.g_acc} m/s²</span>`;
+        p3 = `T = <span>${(2 * Math.PI / omega).toFixed(2)} s</span>`;
+      }
+
+      strip.innerHTML = `<div class="param-pill">${p1}</div><div class="param-pill">${p2}</div><div class="param-pill">${p3}</div>`;
+    }
+
+    /* =========================================================================
+       3D SCENE CREATION FOR EACH SUBMODULE
+       ========================================================================= */
+    function clearGroup(group) {
+      while (group.children.length > 0) {
+        const obj = group.children[0];
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+        group.remove(obj);
+      }
+    }
+
+    function build3DScene() {
+      clearGroup(activeGroup);
+
+      const subId = MODULES[currentModIndex].submodules[currentSubmodIndex].id;
+
+      if (subId === '1a' || subId === '2a' || subId === '3a' || subId === '6a') {
+        // Horizontal Spring Mass System
+        buildSpringMassScene();
+      } else if (subId === '1b') {
+        // Phasor Reference Circle
+        buildPhasorScene();
+      } else if (subId === '1c') {
+        // Phase Space Trajectory (v vs x)
+        buildPhaseSpaceScene();
+      } else if (subId === '2b') {
+        // Potential Well Curve in 3D
+        buildPotentialWellScene();
+      } else if (subId === '3b') {
+        // Series / Parallel Springs
+        buildSeriesParallelScene();
+      } else if (subId === '3c') {
+        // Cut Spring Demo
+        buildCutSpringScene();
+      } else if (subId === '4a') {
+        // Simple Pendulum
+        buildSimplePendulumScene();
+      } else if (subId === '4b') {
+        // Physical Pendulum (Pivoted Rod)
+        buildPhysicalPendulumScene();
+      } else if (subId === '4c') {
+        // Torsional Pendulum (Disc on Wire)
+        buildTorsionalPendulumScene();
+      } else if (subId === '5a') {
+        // Superposition Parallel
+        buildParallelSuperpositionScene();
+      } else if (subId === '5b') {
+        // Lissajous Figure 3D Curve
+        buildLissajousScene();
+      } else if (subId === '6b') {
+        // Forced Oscillations Resonance 3D Curve
+        buildResonanceScene();
+      }
+
+      autoFitCamera();
+    }
+
+    /* SPRING CREATION HELPER */
+    function createSpringTube(turns = 12, radius = 0.4, length = 4.0) {
+      const points = [];
+      const samples = turns * 20;
+      for (let i = 0; i <= samples; i++) {
+        const t = i / samples;
+        const x = (t - 0.5) * length;
+        const angle = t * turns * Math.PI * 2;
+        const y = Math.sin(angle) * radius;
+        const z = Math.cos(angle) * radius;
+        points.push(new THREE.Vector3(x, y, z));
+      }
+      const curve = new THREE.CatmullRomCurve3(points);
+      const geom = new THREE.TubeGeometry(curve, 100, 0.06, 8, false);
+      const mat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.8, roughness: 0.2 });
+      return new THREE.Mesh(geom, mat);
+    }
+
+    function buildSpringMassScene() {
+      // Wall
+      const wallGeom = new THREE.BoxGeometry(0.3, 4, 4);
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x332840 });
+      const wall = new THREE.Mesh(wallGeom, wallMat);
+      wall.position.x = -5;
+      activeGroup.add(wall);
+
+      // Spring
+      springMesh = createSpringTube(12, 0.4, 5.0);
+      springMesh.position.set(-2.5, 0, 0);
+      activeGroup.add(springMesh);
+
+      // Mass Block
+      const blockGeom = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+      const blockMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.5, roughness: 0.3 });
+      massMesh = new THREE.Mesh(blockGeom, blockMat);
+      massMesh.position.set(0, 0, 0);
+      activeGroup.add(massMesh);
+
+      // Mean Position Marker
+      const lineGeom = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -2, 0), new THREE.Vector3(0, 2, 0)]);
+      const lineMat = new THREE.LineDashedMaterial({ color: 0x4ade80, dashSize: 0.2, gapSize: 0.1 });
+      const line = new THREE.Line(lineGeom, lineMat);
+      line.computeLineDistances();
+      activeGroup.add(line);
+    }
+
+    function buildPhasorScene() {
+      // Reference Circle
+      const circleGeom = new THREE.RingGeometry(2.48, 2.52, 64);
+      const circleMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide });
+      phasorCircle = new THREE.Mesh(circleGeom, circleMat);
+      activeGroup.add(phasorCircle);
+
+      // Rotating Arrow (Phasor)
+      const dir = new THREE.Vector3(1, 0, 0);
+      phasorArrow = new THREE.ArrowHelper(dir, new THREE.Vector3(0,0,0), 2.5, 0xe2a93b, 0.4, 0.2);
+      activeGroup.add(phasorArrow);
+
+      // Projection Dot on Axis
+      const dotGeom = new THREE.SphereGeometry(0.2, 16, 16);
+      const dotMat = new THREE.MeshStandardMaterial({ color: 0x4ade80 });
+      massMesh = new THREE.Mesh(dotGeom, dotMat);
+      activeGroup.add(massMesh);
+    }
+
+    function buildPhaseSpaceScene() {
+      // Phase Ellipse Wireframe
+      const curve = new THREE.EllipseCurve(0, 0, 3.0, 2.0, 0, 2 * Math.PI, false, 0);
+      const points = curve.getPoints(100).map(p => new THREE.Vector3(p.x, p.y, 0));
+      const geom = new THREE.BufferGeometry().setFromPoints(points);
+      const mat = new THREE.LineBasicMaterial({ color: 0xe2a93b, linewidth: 2 });
+      const ellipse = new THREE.Line(geom, mat);
+      activeGroup.add(ellipse);
+
+      // Orbiting Dot
+      const dotGeom = new THREE.SphereGeometry(0.2, 16, 16);
+      const dotMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8 });
+      massMesh = new THREE.Mesh(dotGeom, dotMat);
+      activeGroup.add(massMesh);
+    }
+
+    function buildPotentialWellScene() {
+      // Parabolic Surface U(x) = 1/2 k x^2
+      const geom = new THREE.ParametricGeometry((u, v, target) => {
+        const x = (u - 0.5) * 6;
+        const z = (v - 0.5) * 4;
+        const y = 0.25 * x * x;
+        target.set(x, y - 2, z);
+      }, 30, 20);
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x9b1d2c,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.6
+      });
+      const surface = new THREE.Mesh(geom, mat);
+      activeGroup.add(surface);
+
+      // Oscillating Sphere in Well
+      const sphereGeom = new THREE.SphereGeometry(0.3, 32, 32);
+      const sphereMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b });
+      massMesh = new THREE.Mesh(sphereGeom, sphereMat);
+      activeGroup.add(massMesh);
+    }
+
+    function buildSeriesParallelScene() {
+      // Parallel Springs Demo
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4, 3), new THREE.MeshStandardMaterial({ color: 0x332840 }));
+      wall.position.x = -4;
+      activeGroup.add(wall);
+
+      const sp1 = createSpringTube(10, 0.3, 4.0);
+      sp1.position.set(-2, 1, 0);
+      activeGroup.add(sp1);
+
+      const sp2 = createSpringTube(10, 0.3, 4.0);
+      sp2.position.set(-2, -1, 0);
+      activeGroup.add(sp2);
+
+      massMesh = new THREE.Mesh(new THREE.BoxGeometry(1.2, 3.0, 1.2), new THREE.MeshStandardMaterial({ color: 0x4ade80 }));
+      massMesh.position.set(0, 0, 0);
+      activeGroup.add(massMesh);
+    }
+
+    function buildCutSpringScene() {
+      // Full vs Cut Spring Visualizer
+      const spOriginal = createSpringTube(16, 0.35, 6.0);
+      spOriginal.position.set(0, 1.5, 0);
+      activeGroup.add(spOriginal);
+
+      const spCut = createSpringTube(8, 0.35, 3.0);
+      spCut.position.set(-1.5, -1.5, 0);
+      activeGroup.add(spCut);
+    }
+
+    function buildSimplePendulumScene() {
+      // Support Stand
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(3, 0.2, 1), new THREE.MeshStandardMaterial({ color: 0x332840 }));
+      stand.position.set(0, 3, 0);
+      activeGroup.add(stand);
+
+      // String + Bob Pivot Group
+      const pivot = new THREE.Group();
+      pivot.position.set(0, 3, 0);
+      activeGroup.add(pivot);
+
+      // String
+      const stringGeom = new THREE.CylinderGeometry(0.03, 0.03, params.length || 2.0);
+      stringGeom.translate(0, -(params.length || 2.0)/2, 0);
+      const stringMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8 });
+      pendulumString = new THREE.Mesh(stringGeom, stringMat);
+      pivot.add(pendulumString);
+
+      // Metallic Bob
+      const bobGeom = new THREE.SphereGeometry(0.4, 32, 32);
+      const bobMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.9, roughness: 0.1 });
+      pendulumBob = new THREE.Mesh(bobGeom, bobMat);
+      pendulumBob.position.set(0, -(params.length || 2.0), 0);
+      pivot.add(pendulumBob);
+
+      massMesh = pivot; // Rotate pivot group for pendulum oscillation
+    }
+
+    function buildPhysicalPendulumScene() {
+      // Pivoted Metallic Uniform Rod
+      const pivot = new THREE.Group();
+      pivot.position.set(0, 2.5, 0);
+      activeGroup.add(pivot);
+
+      const rodGeom = new THREE.CylinderGeometry(0.12, 0.12, 3.5);
+      rodGeom.translate(0, -1.75, 0);
+      const rodMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.2 });
+      const rod = new THREE.Mesh(rodGeom, rodMat);
+      pivot.add(rod);
+
+      // Center of Mass Sphere Marker
+      const cmSphere = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16), new THREE.MeshStandardMaterial({ color: 0x9b1d2c }));
+      cmSphere.position.set(0, -1.75, 0);
+      pivot.add(cmSphere);
+
+      massMesh = pivot;
+    }
+
+    function buildTorsionalPendulumScene() {
+      // Wire
+      const wireGeom = new THREE.CylinderGeometry(0.04, 0.04, 3.5);
+      const wireMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8 });
+      const wire = new THREE.Mesh(wireGeom, wireMat);
+      wire.position.set(0, 1.0, 0);
+      activeGroup.add(wire);
+
+      // Torsional Disc
+      const discGeom = new THREE.CylinderGeometry(2.0, 2.0, 0.3, 32);
+      const discMat = new THREE.MeshStandardMaterial({ color: 0xe2a93b, metalness: 0.6, roughness: 0.3 });
+      massMesh = new THREE.Mesh(discGeom, discMat);
+      massMesh.position.set(0, -0.75, 0);
+      activeGroup.add(massMesh);
+    }
+
+    function buildParallelSuperpositionScene() {
+      buildSpringMassScene(); // Base horizontal spring mass for wave visualization
+    }
+
+    function buildLissajousScene() {
+      // 3D Lissajous Dynamic Curve Line
+      trailGeometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(500 * 3);
+      trailGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const trailMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 2 });
+      trailLine = new THREE.Line(trailGeometry, trailMat);
+      activeGroup.add(trailLine);
+
+      // Tracer Sphere
+      massMesh = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16), new THREE.MeshStandardMaterial({ color: 0xe2a93b }));
+      activeGroup.add(massMesh);
+    }
+
+    function buildResonanceScene() {
+      // Resonance Curve Surface & Dynamic Pointer
+      buildSpringMassScene();
+    }
+
+    function autoFitCamera() {
+      const box = new THREE.Box3().setFromObject(activeGroup);
+      const sphere = box.getBoundingSphere(new THREE.Sphere());
+      if (sphere.radius > 0) {
+        cameraTarget.copy(sphere.center);
+        cameraSpherical.radius = sphere.radius * 2.5;
+        updateCameraPosition();
+      }
+    }
+
+    /* =========================================================================
+       ANIMATION LOOP & 2D GRAPH RENDERER
+       ========================================================================= */
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (isPlaying) {
+        simTime += 0.02;
+        updatePhysicsAnimation();
+      }
+
+      update3DOverlayLabels();
+      render2DGraph();
+      renderer.render(scene, camera);
+    }
+
+    function updatePhysicsAnimation() {
+      const subId = MODULES[currentModIndex].submodules[currentSubmodIndex].id;
+      const A = params.amp || 2.5;
+      const w = params.omega || 2.0;
+      const phi = params.phi || 0;
+
+      if (subId === '1a' || subId === '2a' || subId === '3a') {
+        const x = A * Math.sin(w * simTime + phi);
+        if (massMesh) massMesh.position.x = x;
+        if (springMesh) {
+          const currentLen = 5.0 + x;
+          springMesh.scale.x = currentLen / 5.0;
+          springMesh.position.x = -5.0 + currentLen / 2.0;
+        }
+      } else if (subId === '1b') {
+        const angle = w * simTime + phi;
+        const r = A;
+        if (phasorArrow) {
+          phasorArrow.setDirection(new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0));
+          phasorArrow.setLength(r);
+        }
+        if (massMesh) massMesh.position.set(r * Math.cos(angle), 0, 0);
+      } else if (subId === '1c') {
+        const x = A * Math.cos(w * simTime);
+        const v = -A * w * Math.sin(w * simTime);
+        if (massMesh) massMesh.position.set(x, v / w, 0);
+      } else if (subId === '2b') {
+        const x = A * Math.sin(w * simTime);
+        const y = 0.25 * x * x - 2;
+        if (massMesh) massMesh.position.set(x, y + 0.3, 0);
+      } else if (subId === '3b') {
+        const x = 1.8 * Math.sin(w * simTime);
+        if (massMesh) massMesh.position.x = x;
+      } else if (subId === '4a' || subId === '4b') {
+        const theta0Rad = (params.theta0 || 10) * (Math.PI / 180);
+        const g = params.g_acc || 9.8;
+        const L = params.length || 2.0;
+        const w_pend = Math.sqrt(g / L);
+        const theta = theta0Rad * Math.cos(w_pend * simTime);
+        if (massMesh) massMesh.rotation.z = theta;
+      } else if (subId === '4c') {
+        const theta = 0.8 * Math.cos(3.0 * simTime);
+        if (massMesh) massMesh.rotation.y = theta;
+      } else if (subId === '5a') {
+        const A1 = params.amp1 || 2.0;
+        const A2 = params.amp2 || 1.5;
+        const dPhi = (params.delta_phi || 60) * (Math.PI / 180);
+        const x_net = A1 * Math.sin(w * simTime) + A2 * Math.sin(w * simTime + dPhi);
+        if (massMesh) massMesh.position.x = x_net * 0.8;
+      } else if (subId === '5b') {
+        const ratio = params.freq_ratio || 2;
+        const dPhi = (params.delta_phi || 90) * (Math.PI / 180);
+        const x = 2.5 * Math.sin(w * simTime);
+        const y = 2.5 * Math.sin(ratio * w * simTime + dPhi);
+        if (massMesh) massMesh.position.set(x, y, 0);
+
+        // Update Lissajous trail
+        if (trailGeometry) {
+          const positions = trailGeometry.attributes.position.array;
+          for (let i = positions.length - 1; i >= 3; i--) {
+            positions[i] = positions[i - 3];
+          }
+          positions[0] = x;
+          positions[1] = y;
+          positions[2] = 0;
+          trailGeometry.attributes.position.needsUpdate = true;
+        }
+      } else if (subId === '6a') {
+        const b = params.b_damping || 0.4;
+        const m = params.mass || 2.0;
+        const gamma = b / (2 * m);
+        const x = A * Math.exp(-gamma * simTime) * Math.cos(w * simTime);
+        if (massMesh) massMesh.position.x = x;
+      } else if (subId === '6b') {
+        const wd = params.f_driver || 3.16;
+        const x = 2.0 * Math.sin(wd * simTime);
+        if (massMesh) massMesh.position.x = x;
+      }
+    }
+
+    /* 3D OVERLAY LABELS UPDATE */
+    function update3DOverlayLabels() {
+      labelsContainer.innerHTML = '';
+      if (!labelsVisible) return;
+
+      const subId = MODULES[currentModIndex].submodules[currentSubmodIndex].id;
+
+      let labelText = "Mass (m)";
+      let targetObj = massMesh;
+
+      if (subId === '1b') labelText = "Phasor Pointer";
+      else if (subId === '4a') labelText = "Pendulum Bob";
+      else if (subId === '4b') labelText = "Center of Mass";
+
+      if (targetObj) {
+        const worldPos = new THREE.Vector3();
+        targetObj.getWorldPosition(worldPos);
+
+        const screenPos = worldPos.clone().project(camera);
+        const x = (screenPos.x * 0.5 + 0.5) * labelsContainer.clientWidth;
+        const y = (-screenPos.y * 0.5 + 0.5) * labelsContainer.clientHeight;
+
+        if (screenPos.z < 1.0) {
+          const pill = document.createElement('div');
+          pill.className = 'asl-3d-label';
+          pill.style.left = `${x}px`;
+          pill.style.top = `${y - 25}px`;
+          pill.innerText = labelText;
+          labelsContainer.appendChild(pill);
+        }
+      }
+    }
+
+    /* 2D GRAPH CANVAS RENDERER */
+    function render2DGraph() {
+      const submod = MODULES[currentModIndex].submodules[currentSubmodIndex];
+      if (!submod.hasGraph) return;
+
+      const canvas = document.getElementById('graph2d');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const padding = { left: 45, right: 20, top: 20, bottom: 35 };
+      const graphW = width - padding.left - padding.right;
+      const graphH = height - padding.top - padding.bottom;
+      const centerY = padding.top + graphH / 2;
+
+      // Gridlines
+      ctx.strokeStyle = '#1e1728';
+      ctx.lineWidth = 1;
+      for (let x = padding.left; x <= width - padding.right; x += graphW / 6) {
+        ctx.beginPath(); ctx.moveTo(x, padding.top); ctx.lineTo(x, height - padding.bottom); ctx.stroke();
+      }
+      for (let y = padding.top; y <= height - padding.bottom; y += graphH / 4) {
+        ctx.beginPath(); ctx.moveTo(padding.left, y); ctx.lineTo(width - padding.right, y); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      // X Axis
+      ctx.moveTo(padding.left, centerY); ctx.lineTo(width - padding.right, centerY);
+      // Y Axis
+      ctx.moveTo(padding.left, padding.top); ctx.lineTo(padding.left, height - padding.bottom);
+      ctx.stroke();
+
+      // Axis Labels
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Inter';
+      ctx.fillText('Time (t)', width - padding.right - 40, centerY + 20);
+      ctx.fillText('x (m)', padding.left - 35, padding.top + 10);
+
+      // Plot Dynamic Curve
+      const subId = submod.id;
+      const A = params.amp || 2.5;
+      const w = params.omega || 2.0;
+      const phi = params.phi || 0;
+
+      ctx.beginPath();
+      ctx.lineWidth = 2;
+
+      if (subId === '2a') {
+        // PE and KE Curves vs Displacement
+        ctx.strokeStyle = '#38bdf8'; // KE curve
+        for (let i = 0; i <= graphW; i++) {
+          const xVal = ((i / graphW) - 0.5) * 2 * A;
+          const k_sp = params.k_spring || 20;
+          const KE = 0.5 * k_sp * (A * A - xVal * xVal);
+          const maxE = 0.5 * k_sp * A * A;
+          const yPixel = height - padding.bottom - (KE / maxE) * graphH;
+          if (i === 0) ctx.moveTo(padding.left + i, yPixel);
+          else ctx.lineTo(padding.left + i, yPixel);
+        }
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#9b1d2c'; // PE curve
+        for (let i = 0; i <= graphW; i++) {
+          const xVal = ((i / graphW) - 0.5) * 2 * A;
+          const k_sp = params.k_spring || 20;
+          const PE = 0.5 * k_sp * xVal * xVal;
+          const maxE = 0.5 * k_sp * A * A;
+          const yPixel = height - padding.bottom - (PE / maxE) * graphH;
+          if (i === 0) ctx.moveTo(padding.left + i, yPixel);
+          else ctx.lineTo(padding.left + i, yPixel);
+        }
+        ctx.stroke();
+      } else {
+        // Standard sine curve
+        ctx.strokeStyle = '#e2a93b';
+        for (let i = 0; i <= graphW; i++) {
+          const tVal = (i / graphW) * 4 * Math.PI;
+          let yVal = 0;
+
+          if (subId === '6a') {
+            const b = params.b_damping || 0.4;
+            yVal = A * Math.exp(-0.1 * b * tVal) * Math.cos(w * tVal);
+          } else {
+            yVal = A * Math.sin(w * tVal / 2 + phi);
+          }
+
+          const yPixel = centerY - (yVal / 4.0) * (graphH / 2);
+          if (i === 0) ctx.moveTo(padding.left + i, yPixel);
+          else ctx.lineTo(padding.left + i, yPixel);
+        }
+        ctx.stroke();
+
+        // Animated Tracking Marker Dot
+        const currentT = (simTime % (4 * Math.PI));
+        const dotX = padding.left + (currentT / (4 * Math.PI)) * graphW;
+        let currentYVal = A * Math.sin(w * currentT / 2 + phi);
+        const dotY = centerY - (currentYVal / 4.0) * (graphH / 2);
+
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 5, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    /* CONTROLS TOGGLES */
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('btn-play-pause');
+      btn.innerText = isPlaying ? 'Pause' : 'Play';
+      btn.classList.toggle('active', isPlaying);
+    }
+
+    function toggleLabels() {
+      labelsVisible = !labelsVisible;
+      const btn = document.getElementById('btn-labels-toggle');
+      btn.innerText = `Labels: ${labelsVisible ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active', labelsVisible);
+    }
+
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+
+      event.target.classList.add('active');
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+    }
+
+    /* =========================================================================
+       PYQ NUMERICALS DATA & HANDLER
+       ========================================================================= */
+    const PYQ_LIST = [
+      {
+        id: 1,
+        exam: "JEE Advanced 2022",
+        question: "A particle executes SHM with amplitude A. At what displacement x from mean position is its kinetic energy equal to three times its potential energy?",
+        hint: "Use \\( K = \\frac{1}{2} k (A^2 - x^2) \\) and \\( U = \\frac{1}{2} k x^2 \\). Set \\( K = 3 U \\).",
+        solution: "Given \\( K = 3 U \\)<br>\\(\\Rightarrow \\frac{1}{2} k (A^2 - x^2) = 3 \\cdot \\frac{1}{2} k x^2\\)<br>\\(\\Rightarrow A^2 - x^2 = 3 x^2 \\Rightarrow 4 x^2 = A^2 \\Rightarrow x = \\pm \\frac{A}{2}\\)."
+      },
+      {
+        id: 2,
+        exam: "JEE Main 2023",
+        question: "A spring of stiffness k is cut into two parts of lengths in ratio 1:2. Find the spring constant of the shorter part.",
+        hint: "Remember \\( k \\cdot L = \\text{constant} \\). Total length \\( L_{total} = L_1 + L_2 = 3x \\).",
+        solution: "Shorter length \\( L_1 = L/3 \\).<br>Since \\( k_1 L_1 = k L \\)<br>\\(\\Rightarrow k_1 \\left(\\frac{L}{3}\\right) = k L \\Rightarrow k_1 = 3k\\)."
+      },
+      {
+        id: 3,
+        exam: "JEE Main 2021",
+        question: "The displacement of a particle is given by \\( x = 3 \\sin(10 t) + 4 \\cos(10 t) \\). Find the amplitude of oscillation.",
+        hint: "Combine harmonic terms using vector addition of phasor amplitudes.",
+        solution: "Amplitude \\( A = \\sqrt{A_1^2 + A_2^2} = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5 \\text{ units} \\)."
+      },
+      {
+        id: 4,
+        exam: "JEE Advanced 2020",
+        question: "A simple pendulum of length L has time period T. If it is taken into an elevator accelerating upwards with acceleration a = g/2, find its new time period.",
+        hint: "Effective acceleration due to gravity in upward accelerating frame is \\( g_{eff} = g + a \\).",
+        solution: "\\( g_{eff} = g + \\frac{g}{2} = \\frac{3g}{2} \\).<br>New Period \\( T' = 2\\pi \\sqrt{\\frac{L}{g_{eff}}} = 2\\pi \\sqrt{\\frac{L}{3g/2}} = T \\sqrt{\\frac{2}{3}} \\)."
+      },
+      {
+        id: 5,
+        exam: "JEE Main 2022",
+        question: "Two springs of stiffness \\( k_1 = 100 \\text{ N/m} \\) and \\( k_2 = 200 \\text{ N/m} \\) are connected in series with mass m = 2 kg. Find the angular frequency \\( \\omega \\).",
+        hint: "Series equivalent \\( k_{eq} = \\frac{k_1 k_2}{k_1 + k_2} \\).",
+        solution: "\\( k_{eq} = \\frac{100 \\times 200}{300} = \\frac{200}{3} \\text{ N/m} \\).<br>\\( \\omega = \\sqrt{\\frac{k_{eq}}{m}} = \\sqrt{\\frac{200/3}{2}} = \\sqrt{\\frac{100}{3}} = \\frac{10}{\\sqrt{3}} \\text{ rad/s} \\)."
+      },
+      {
+        id: 6,
+        exam: "JEE Advanced 2019",
+        question: "A uniform rod of mass m and length L is pivoted at one end. Find the time period of small angular oscillations.",
+        hint: "Compound pendulum formula \\( T = 2\\pi \\sqrt{\\frac{I_{pivot}}{mgd}} \\) with \\( I_{pivot} = \\frac{1}{3} m L^2 \\) and \\( d = L/2 \\).",
+        solution: "\\( T = 2\\pi \\sqrt{\\frac{\\frac{1}{3} m L^2}{mg (L/2)}} = 2\\pi \\sqrt{\\frac{2L}{3g}} \\)."
+      },
+      {
+        id: 7,
+        exam: "JEE Main 2020",
+        question: "In damped harmonic motion, the amplitude drops to 1/2 of its initial value in 10 seconds. In how many seconds will it drop to 1/8 of initial value?",
+        hint: "Amplitude decay follows exponential law: \\( A(t) = A_0 e^{-\\gamma t} \\).",
+        solution: "Dropping to \\( 1/8 = (1/2)^3 \\) requires 3 half-life intervals.<br>Time \\( t = 3 \\times 10 = 30 \\text{ seconds} \\)."
+      },
+      {
+        id: 8,
+        exam: "JEE Main 2023",
+        question: "The potential energy of a particle of mass 1 kg moving along x-axis is \\( U(x) = (x^2 - 4x + 3) \\text{ J} \\). Find frequency of small oscillations.",
+        hint: "Equilibrium is where \\( dU/dx = 0 \\). Effective stiffness \\( k_{eff} = \\frac{d^2U}{dx^2} \\).",
+        solution: "\\( \\frac{dU}{dx} = 2x - 4 = 0 \\implies x_0 = 2 \\text{ m} \\).<br>\\( k_{eff} = \\frac{d^2U}{dx^2} = 2 \\text{ N/m} \\).<br>\\( \\omega = \\sqrt{\\frac{k_{eff}}{m}} = \\sqrt{\\frac{2}{1}} = \\sqrt{2} \\text{ rad/s} \\implies f = \\frac{\\sqrt{2}}{2\\pi} \\text{ Hz} \\)."
+      }
+    ];
+
+    function loadPYQs() {
+      const container = document.getElementById('pyq-grid-container');
+      container.innerHTML = '';
+
+      PYQ_LIST.forEach((pyq) => {
+        const card = document.createElement('div');
+        card.className = 'pyq-card';
+        card.innerHTML = `
+          <div class="pyq-badge">${pyq.exam}</div>
+          <div class="pyq-question">${pyq.question}</div>
+          <div class="pyq-hint"><strong>Formula Hint:</strong> ${pyq.hint}</div>
+          <button class="btn-toggle-sol" onclick="toggleSolution(${pyq.id})">Show Step-by-Step Solution</button>
+          <div class="pyq-solution" id="sol-${pyq.id}">${pyq.solution}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleSolution(id) {
+      const sol = document.getElementById(`sol-${id}`);
+      sol.style.display = sol.style.display === 'block' ? 'none' : 'block';
+    }
+
+    /* =========================================================================
+       CONCEPT MCQs DATA & HANDLER
+       ========================================================================= */
+    const MCQ_LIST = [
+      {
+        id: 1,
+        question: "Phase difference between velocity and acceleration of a particle executing simple harmonic motion is:",
+        opts: ["0 rad", "π/2 rad", "π rad", "3π/2 rad"],
+        ans: 1
+      },
+      {
+        id: 2,
+        question: "If a simple pendulum is taken inside a satellite orbiting around the earth, its frequency of oscillation will be:",
+        opts: ["Zero", "Infinite", "Same as on earth", "Double"],
+        ans: 0
+      },
+      {
+        id: 3,
+        question: "The total energy of a particle executing SHM is proportional to:",
+        opts: ["Displacement", "Frequency", "Square of Amplitude", "Velocity"],
+        ans: 2
+      },
+      {
+        id: 4,
+        question: "At resonance, the amplitude of forced oscillations becomes maximum when driving frequency is equal to:",
+        opts: ["Zero", "Natural frequency of system", "Half natural frequency", "Double natural frequency"],
+        ans: 1
+      }
+    ];
+
+    function loadMCQs() {
+      const container = document.getElementById('mcq-grid-container');
+      container.innerHTML = '';
+
+      MCQ_LIST.forEach((mcq, idx) => {
+        const card = document.createElement('div');
+        card.className = 'mcq-card';
+        let optionsHtml = '';
+        mcq.opts.forEach((opt, oIdx) => {
+          optionsHtml += `<button class="mcq-opt-btn" onclick="checkMCQ(${idx}, ${oIdx}, this)">${opt}</button>`;
+        });
+
+        card.innerHTML = `
+          <div style="font-weight:700; color:var(--gold); margin-bottom:6px;">Q${idx + 1}.</div>
+          <div>${mcq.question}</div>
+          <div class="mcq-options" id="mcq-opts-${idx}">${optionsHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkMCQ(qIdx, selectedOpt, btn) {
+      const parent = document.getElementById(`mcq-opts-${qIdx}`);
+      const buttons = parent.querySelectorAll('.mcq-opt-btn');
+      const correctOpt = MCQ_LIST[qIdx].ans;
+
+      buttons.forEach(b => b.disabled = true);
+
+      if (selectedOpt === correctOpt) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        buttons[correctOpt].classList.add('correct');
+      }
+    }
+
+    /* NOTES MODAL HANDLER */
+    function openNotesModal() {
+      const modal = document.getElementById('notes-modal');
+      const body = document.getElementById('modal-notes-body');
+      
+      let fullHtml = '';
+      MODULES.forEach(m => {
+        m.submodules.forEach(s => {
+          fullHtml += `<div style="margin-bottom:20px; border-bottom:1px dashed #ccc; padding-bottom:10px;">${s.notesHtml}</div>`;
+        });
+      });
+
+      body.innerHTML = fullHtml;
+      renderMathInElement(body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+
+      modal.style.display = 'flex';
+    }
+
+    function closeNotesModal() {
+      document.getElementById('notes-modal').style.display = 'none';
+    }
+  </script>
+<footer id="asl-social-bar" style="max-width:960px;margin:20px auto 28px;padding:18px 20px;background:linear-gradient(145deg,#14101c,#0c0912);border:1px solid rgba(226,169,59,0.38);border-radius:16px;text-align:center;font-family:Inter,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,0.45);">  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">      <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">        <img src="data:image/png;base64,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" alt="A Stem Lounge" style="height:28px;width:auto;display:block;">        <span style="font-family:'Dancing Script',cursive;font-size:24px;font-weight:700;color:#e2a93b;letter-spacing:0.02em;">Follow us on</span>      </a>    </div>    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">      <a href="https://www.facebook.com/share/1MnRBTq23e" target="_blank" rel="noopener noreferrer" aria-label="Facebook — A Stem Lounge" title="Follow A Stem Lounge on Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#1877F2,#0d5bd9);box-shadow:0 6px 16px rgba(24,119,242,0.35);transition:transform 0.18s ease;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px) scale(1.06)'" onmouseout="this.style.transform='none'">        <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>      </a>      <a href="https://www.instagram.com/astemlounge" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @astemlounge" title="Follow @astemlounge on Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:13px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 6px 16px rgba(214,36,159,0.35);transition:transform 0.18s ease;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px) scale(1.06)'" onmouseout="this.style.transform='none'">        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="#ffffff" stroke="none"/></svg>      </a>      <a href="https://www.youtube.com/@ASTEMLounge" target="_blank" rel="noopener noreferrer" aria-label="YouTube — @ASTEMLounge" title="Subscribe to A Stem Lounge on YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:48px;border-radius:13px;background:linear-gradient(135deg,#FF0000,#cc0000);box-shadow:0 6px 16px rgba(255,0,0,0.35);transition:transform 0.18s ease;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px) scale(1.06)'" onmouseout="this.style.transform='none'">        <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>      </a>    </div>    <a href="https://www.astemlounge.com" target="_blank" rel="noopener noreferrer" style="color:#e2a93b;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.03em;padding:4px 12px;border:1px solid rgba(226,169,59,0.35);border-radius:999px;background:rgba(226,169,59,0.08);">www.astemlounge.com</a>  </div></footer><script id="asl-math-guard-v2">(function(){  function fixOverflowGrids(){    if (!document.body) return;    var vw = window.innerWidth || document.documentElement.clientWidth;    var nodes = document.querySelectorAll("main, section, div");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      var cs = window.getComputedStyle(el);      if (cs.display === "grid" && cs.gridTemplateColumns && cs.gridTemplateColumns.split(" ").length === 2) {        el.style.maxWidth = "100%";        if (vw > 1024) {          var sideW = Math.min(370, Math.max(300, Math.floor(vw * 0.30)));          el.style.gridTemplateColumns = "minmax(0, 1fr) " + sideW + "px";          el.style.alignItems = "start";          if (el.children && el.children[0]) { el.children[0].style.position = "sticky"; el.children[0].style.top = "10px"; }        } else {          el.style.gridTemplateColumns = "minmax(0, 1fr)";          if (el.children && el.children[0]) { el.children[0].style.position = "static"; }        }      }      if (cs.display === "flex" && el.scrollWidth > el.clientWidth + 4 && el.querySelectorAll("button").length >= 4) {        el.style.flexWrap = "wrap";        el.style.maxWidth = "100%";      }    }  }  function killBrowserVoiceCards(){    if (!document.body) return;    var nodes = document.querySelectorAll("button, div, section, aside");    for (var i = 0; i < nodes.length; i++) {      var el = nodes[i];      if (!el || el.id === "asl-studio-voice-dock" || (el.closest && el.closest("#asl-studio-voice-dock"))) continue;      var txt = (el.textContent || "").trim();      if (txt.length > 0 && txt.length < 380 && (        txt.indexOf("Listen (Hinglish)") !== -1 ||        txt.indexOf("Hinglish Audio Guide") !== -1 ||        txt.indexOf("Play Classroom Guide") !== -1 ||        (txt.indexOf("Custom MP3") !== -1 && txt.indexOf("Show Script") !== -1)      )) {        var card = el.closest(".card, .side-card, .audio-card, .voice-card, section, aside") || el;        if (card && card.id !== "sidebar" && card.tagName !== "MAIN" && card.tagName !== "BODY" && card.id !== "asl-studio-voice-dock") {          card.style.display = "none";        }      }    }  }  var running = false;  var obs = null;  function sweepMath(){    if (running || !document.body) return;    if (!window.renderMathInElement) return;    running = true;    try {      if (obs) obs.disconnect();      window.renderMathInElement(document.body, {        delimiters: [          { left: "$", right: "$", display: true },          { left: "$", right: "$", display: false },          { left: "\\(", right: "\\)", display: false },          { left: "\\[", right: "\\]", display: true }        ],        ignoredTags: ["script","noscript","style","textarea","pre","code","annotation"],        ignoredClasses: ["katex","katex-display","katex-mathml","katex-html","no-math"],        throwOnError: false      });    } catch(e) {}    if (obs && document.body) obs.observe(document.body, { childList: true, subtree: true });    running = false;  }  function linkBrandLogos(){    var imgs = document.querySelectorAll("header img, img[alt*='Stem Lounge'], img[alt*='A Stem']");    for (var i = 0; i < imgs.length; i++) {      var img = imgs[i];      var parentA = img.closest ? img.closest("a") : null;      if (parentA) {        if (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#") {          parentA.setAttribute("href", "https://www.astemlounge.com");          parentA.setAttribute("target", "_blank");          parentA.setAttribute("rel", "noopener noreferrer");        }      } else if (img.parentNode) {        var a = document.createElement("a");        a.href = "https://www.astemlounge.com";        a.target = "_blank";        a.rel = "noopener noreferrer";        a.title = "Visit A Stem Lounge (www.astemlounge.com)";        a.style.display = "inline-flex";        a.style.alignItems = "center";        a.style.cursor = "pointer";        img.parentNode.insertBefore(a, img);        a.appendChild(img);      }    }  }  function runAll(){ fixOverflowGrids(); linkBrandLogos(); killBrowserVoiceCards(); sweepMath(); }  window.addEventListener("DOMContentLoaded", runAll);  window.addEventListener("load", function(){ setTimeout(runAll, 200); setTimeout(function(){ killBrowserVoiceCards(); sweepMath(); }, 800); });  window.addEventListener("resize", fixOverflowGrids);  var t = null;  obs = new MutationObserver(function(){    if (running) return;    clearTimeout(t);    t = setTimeout(function(){ killBrowserVoiceCards(); sweepMath(); }, 180);  });  window.addEventListener("DOMContentLoaded", function(){    if (document.body) obs.observe(document.body, { childList: true, subtree: true });  });})();</script></body>
+</html>
