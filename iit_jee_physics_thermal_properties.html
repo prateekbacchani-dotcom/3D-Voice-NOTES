@@ -2277,7 +2277,7 @@ function buildM1() {
 
   makeLabel(`T = ${curT.toFixed(0)}°C (${phase})`, [-0.35, 3.65, 0], '#B91C1C');
   makeLabel(`Q = ${STATE.m1_Q.toFixed(0)} cal/g`, [2.55, -1.25, 0], '#92400E');
-  makeLabel('Brass Calorimeter (W_eq)', [2.55, 0.55, 0], '#0284C7');
+  makeLabel('Brass Calorimeter (W_eq)', [2.55, 0.55, 0], '#0369A1');
 
   animRefs = { type: 'm1', stirrer, coil, bubbles, iceCubes, boiling: qPerG > 190 };
 }
@@ -2363,8 +2363,8 @@ function buildM2() {
   heater.position.set(-0.8, -1.9, 0);
   rootGroup.add(heater);
 
-  makeLabel(`Copper (α_1 = ${STATE.m2_a1})`, [-1.2, 1.35, 0], '#C2592B');
-  makeLabel(`Steel (α_2 = ${STATE.m2_a2})`, [-1.2, -1.35, 0], '#0284C7');
+  makeLabel(`Copper (α_1 = ${STATE.m2_a1})`, [-1.2, 1.35, 0], '#9A3412');
+  makeLabel(`Steel (α_2 = ${STATE.m2_a2})`, [-1.2, -1.35, 0], '#0369A1');
   makeLabel('Cavity Expands (+Δr)!', [3.4, 2.05, 0], '#B91C1C');
 
   animRefs = { type: 'm2', heater };
@@ -2440,7 +2440,7 @@ function buildM3() {
   warmBottom.position.set(2.45, -1.84, 0);
   rootGroup.add(warmBottom);
 
-  makeLabel(`Beaker T = ${STATE.m3_T.toFixed(1)}°C`, [-1.3, 2.05, 0], '#0284C7');
+  makeLabel(`Beaker T = ${STATE.m3_T.toFixed(1)}°C`, [-1.3, 2.05, 0], '#0369A1');
   makeLabel('0°C Ice Surface', [2.45, 1.62, 0], '#0369A1');
   makeLabel('4°C Dense Bottom (ρ_max)', [2.45, -1.42, 1.35], '#15803D');
 
@@ -2504,7 +2504,7 @@ function buildM4() {
   }
 
   makeLabel(`T_H = ${STATE.m4_TH.toFixed(0)}°C`, [-3.75, 1.25, 0], '#B91C1C');
-  makeLabel(`T_C = ${STATE.m4_TC.toFixed(0)}°C`, [3.75, 1.25, 0], '#0284C7');
+  makeLabel(`T_C = ${STATE.m4_TC.toFixed(0)}°C`, [3.75, 1.25, 0], '#0369A1');
   makeLabel('H = KAΔT / L (Steady State)', [0, 1.55, 0], '#92400E');
 
   animRefs = { type: 'm4', fluxArrows };
@@ -2567,7 +2567,7 @@ function buildM5() {
 
   makeLabel(`T_1 = ${T1.toFixed(0)}°C (K_1=${K1.toFixed(1)})`, [-3.3, 2.35, 0], '#B91C1C');
   makeLabel(`T_2 = ${T2.toFixed(0)}°C (K_2=${K2.toFixed(1)})`, [-3.3, -2.35, 0], '#15803D');
-  makeLabel(`T_3 = ${T3.toFixed(0)}°C`, [3.4, 0.85, 0], '#0284C7');
+  makeLabel(`T_3 = ${T3.toFixed(0)}°C`, [3.4, 0.85, 0], '#0369A1');
   makeLabel(`T_J = ${TJ.toFixed(1)}°C`, [0, 0.95, 0], '#92400E');
 
   animRefs = { type: 'm5', arrows };
@@ -2617,7 +2617,7 @@ function buildM6() {
   }
 
   makeLabel(`Body: T = ${STATE.m6_T.toFixed(0)} K, e = ${STATE.m6_e.toFixed(2)}`, [0, 2.45, 0], '#B91C1C');
-  makeLabel(`Enclosure: T_0 = ${STATE.m6_T0.toFixed(0)} K`, [3.2, -1.45, 0], '#0284C7');
+  makeLabel(`Enclosure: T_0 = ${STATE.m6_T0.toFixed(0)} K`, [3.2, -1.45, 0], '#0369A1');
 
   animRefs = { type: 'm6', waves, rVis };
 }
@@ -2681,7 +2681,7 @@ function buildM7() {
 
   const lamNm = (2.898e6 / STATE.m7_T).toFixed(0);
   makeLabel(`Star T = ${STATE.m7_T.toFixed(0)} K · λ_m = ${lamNm} nm`, [-2.5, 2.15, 0], '#92400E');
-  makeLabel(`Planet (d = ${STATE.m7_d.toFixed(1)} AU)`, [px, 1.35, 0], '#0284C7');
+  makeLabel(`Planet (d = ${STATE.m7_d.toFixed(1)} AU)`, [px, 1.35, 0], '#0369A1');
 
   animRefs = { type: 'm7', photons, x0: -2.5 + rStar, x1: px - 0.48, halo };
 }
@@ -2754,7 +2754,7 @@ function buildM8() {
   }
 
   makeLabel(`T_i = ${STATE.m8_Ti.toFixed(0)}°C → T_0 = ${STATE.m8_T0.toFixed(0)}°C`, [0, 2.95, 0], '#B91C1C');
-  makeLabel(`k = ${STATE.m8_k.toFixed(2)} min^−1`, [2.6, 0.4, 0], '#0284C7');
+  makeLabel(`k = ${STATE.m8_k.toFixed(2)} min^−1`, [2.6, 0.4, 0], '#0369A1');
 
   animRefs = { type: 'm8', liqMat, merc, wisps };
 }
