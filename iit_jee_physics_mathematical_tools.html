@@ -932,6 +932,185 @@
     }
   }
 </style>
+
+<style id="asl-v25-1-hotfix-css">
+  /* === FIX 1: Prevent #live-eq-badge from crushing .hud-pill & squishing 3D viewport === */
+  #hud-top {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 6px 14px !important;
+    margin-bottom: 0 !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+  }
+  #hud-top .hud-pill {
+    flex: 1 1 56% !important;
+    min-width: 220px !important;
+    overflow: hidden !important;
+  }
+  #hud-kicker, #hud-top .hud-kicker {
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #hud-title, #hud-top .hud-title, #hud-top h1, #hud-top h2 {
+    font-size: 15.5px !important;
+    line-height: 1.22 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin: 1px 0 !important;
+  }
+  #hud-sub, #hud-top .hud-sub, #hud-top p {
+    font-size: 11.4px !important;
+    line-height: 1.25 !important;
+    -webkit-line-clamp: 1 !important;
+    margin: 0 !important;
+  }
+  #live-eq-badge {
+    flex: 0 1 42% !important;
+    max-width: 44% !important;
+    min-width: 180px !important;
+    width: auto !important;
+    padding: 5px 10px !important;
+    box-sizing: border-box !important;
+  }
+  #live-eq-vals {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  @media (max-width: 768px) {
+    #hud-top { flex-wrap: wrap !important; gap: 6px !important; }
+    #hud-top .hud-pill, #live-eq-badge {
+      flex: 1 1 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+    #hud-title, #hud-top .hud-title { white-space: normal !important; }
+  }
+
+  /* === FIX 2: Never vertically clip #submod-bar or Pace bar; keep 3D viewport tall === */
+  #submod-bar, .submod-bar {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    min-height: 40px !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: center !important;
+    scrollbar-width: thin !important;
+  }
+  #asl-lvl-bar, .asl-lvl-bar, #asl-lvl-wrap, .asl-lvl-wrap {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    padding: 4px 12px !important;
+    margin: 4px 10px !important;
+    min-height: 36px !important;
+  }
+  #viewport-wrap, #canvas-wrap {
+    flex: 1 1 320px !important;
+    min-height: 300px !important;
+  }
+
+  /* === FIX 3: PYQ & Concept Check Option Letter Badges (No 'ARefraction') === */
+  .q-opt {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    text-align: left !important;
+    line-height: 1.38 !important;
+  }
+  .q-opt .opt-lbl {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 7px !important;
+    background: #FDF2F4 !important;
+    border: 1px solid rgba(163, 0, 31, 0.28) !important;
+    color: #A3001F !important;
+    font-weight: 800 !important;
+    font-size: 11.5px !important;
+    margin-right: 2px !important;
+    line-height: 1 !important;
+  }
+  .q-opt.correct .opt-lbl {
+    background: #15803D !important;
+    color: #FFFFFF !important;
+    border-color: #15803D !important;
+  }
+  .q-opt.wrong .opt-lbl {
+    background: #A3001F !important;
+    color: #FFFFFF !important;
+    border-color: #A3001F !important;
+  }
+  .q-opt > b {
+    flex-shrink: 0 !important;
+    margin-right: 2px !important;
+  }
+
+  /* === FIX 4: Telemetry Pills — Clean Fonts, Zero '...' Truncation & Proper Subscripts === */
+  #telemetry-strip .tpill, .telemetry-strip .tpill,
+  #telemetry-strip .t-pill, .telemetry-strip .t-pill,
+  #telemetry-strip .tele-pill, .telemetry-strip .tele-pill {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 6px 10px !important;
+    gap: 4px 8px !important;
+  }
+  .tpill-v, .t-pill .t-val, .tele-pill .t-val {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+    font-size: 11.8px !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    line-height: 1.32 !important;
+    text-align: right !important;
+  }
+  .tpill-v sub, .t-pill .t-val sub, .tele-pill .t-val sub,
+  .tpill-v sup, .t-pill .t-val sup, .tele-pill .t-val sup {
+    font-size: 0.72em !important;
+    line-height: 0 !important;
+  }
+
+  /* === FIX 5: Visible Audio Pill inside Sync Bar === */
+  #asl-voice-pill-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px 11px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #A3001F !important;
+    background: #A3001F !important;
+    color: #FFFDF9 !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    transition: all 0.15s ease !important;
+  }
+  #asl-voice-pill-btn.playing {
+    background: #15803D !important;
+    border-color: #15803D !important;
+  }
+</style>
+
 </head>
 <body>
 <div id="app-shell">
@@ -4190,6 +4369,254 @@ window.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 
+
+
+<script id="asl-v25-1-hotfix-js">
+(function() {
+  if (window.__ASL_V25_1_HOTFIX_LOADED) return;
+  window.__ASL_V25_1_HOTFIX_LOADED = true;
+
+  // === 1. Clean raw underscore subscripts in Telemetry Pills (e.g. N_T->B -> N<sub>T->B</sub>) ===
+  function formatSubscriptsInText(str) {
+    if (!str || str.indexOf('_') === -1) return null;
+    // Match variable_subscript tokens like N_T→B, mg_E→B, F_12, v_cm, a_net, T_1
+    const formatted = str.replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9→←↔+\-]+)/g, '$1<sub>$2</sub>');
+    return formatted !== str ? formatted : null;
+  }
+
+  function cleanTelemetryPills() {
+    const strip = document.getElementById('telemetry-strip') || document.querySelector('.telemetry-strip');
+    if (!strip) return;
+    strip.querySelectorAll('.tpill-v, .t-val, .tpill, .t-pill, .tele-pill').forEach(el => {
+      if (el.children.length === 0 && el.textContent && el.textContent.indexOf('_') !== -1) {
+        const html = formatSubscriptsInText(el.textContent);
+        if (html) el.innerHTML = html;
+      }
+    });
+  }
+
+  // === 2. Universal Master Audio Player wired to embedded const VOICES ===
+  let masterAudio = null;
+  let currentTrackMod = null;
+  let currentRate = 1.0;
+
+  function getVoicesMap() {
+    try {
+      if (typeof VOICES !== 'undefined' && VOICES && typeof VOICES === 'object') return VOICES;
+    } catch (_) {}
+    if (window.VOICES && typeof window.VOICES === 'object') return window.VOICES;
+    return {};
+  }
+
+  function getActiveModKey() {
+    const activeTab = document.querySelector('.mod-tab.active[data-mod]');
+    if (activeTab && activeTab.dataset.mod) return activeTab.dataset.mod;
+    try { if (typeof STATE !== 'undefined' && (STATE.mod || STATE.modId)) return STATE.mod || STATE.modId; } catch (_) {}
+    try { if (typeof curModId !== 'undefined' && curModId) return curModId; } catch (_) {}
+    return 'm1';
+  }
+
+  function resolveVoiceSrc(modKey) {
+    const map = getVoicesMap();
+    if (!map) return null;
+    if (map[modKey]) return map[modKey];
+    const lower = String(modKey || '').toLowerCase();
+    if (map[lower]) return map[lower];
+    const numMatch = lower.match(/(\d+)/);
+    if (numMatch && map['m' + numMatch[1]]) return map['m' + numMatch[1]];
+    return null;
+  }
+
+  function ensureAudio() {
+    if (!masterAudio) {
+      masterAudio = document.createElement('audio');
+      masterAudio.id = 'asl-master-voice';
+      masterAudio.preload = 'auto';
+      masterAudio.style.display = 'none';
+      document.body.appendChild(masterAudio);
+      masterAudio.addEventListener('ended', () => updateAudioUI(false));
+      masterAudio.addEventListener('pause', () => updateAudioUI(false));
+      masterAudio.addEventListener('play', () => updateAudioUI(true));
+      masterAudio.addEventListener('timeupdate', () => {
+        if (!masterAudio || !masterAudio.duration || !isFinite(masterAudio.duration)) return;
+        const pct = Math.min(100, (masterAudio.currentTime / masterAudio.duration) * 100);
+        const fill = document.getElementById('v25-sync-prog-fill');
+        if (fill) fill.style.width = pct.toFixed(1) + '%';
+        const timer = document.getElementById('v25-sync-timer');
+        if (timer) {
+          const fmt = s => {
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+          };
+          timer.textContent = fmt(masterAudio.currentTime) + ' / ' + fmt(masterAudio.duration);
+        }
+      });
+    }
+    return masterAudio;
+  }
+
+  function updateAudioUI(isPlaying) {
+    const pill = document.getElementById('asl-voice-pill-btn');
+    if (pill) {
+      pill.classList.toggle('playing', isPlaying);
+      pill.textContent = isPlaying ? '⏸ Pause Voice' : '🔊 Play Voice';
+    }
+    const p1 = document.getElementById('v25-sync-playbtn');
+    if (p1) p1.textContent = isPlaying ? '⏸' : '▶';
+    const p2 = document.getElementById('v25-play');
+    if (p2) {
+      p2.textContent = isPlaying ? '⏸' : '▶';
+      p2.classList.toggle('active', isPlaying);
+    }
+    const vs = document.getElementById('voice-status');
+    if (vs) {
+      const hasSrc = !!resolveVoiceSrc(getActiveModKey());
+      vs.textContent = isPlaying
+        ? "Playing Prateek Sir's explanation..."
+        : (hasSrc ? 'Hinglish audio ready · Click Play' : 'Practice / PYQ module');
+    }
+  }
+
+  function stopMasterAudio() {
+    if (masterAudio) {
+      try { masterAudio.pause(); masterAudio.currentTime = 0; } catch (_) {}
+    }
+    currentTrackMod = null;
+    updateAudioUI(false);
+  }
+
+  function toggleMasterAudio(forcePlay) {
+    const modKey = getActiveModKey();
+    const src = resolveVoiceSrc(modKey);
+    if (!src) {
+      if (typeof showToast === 'function') showToast('Voice explanation is for concept modules (M1, M2, ...).');
+      return;
+    }
+    const a = ensureAudio();
+    const isPlaying = !a.paused && !a.ended;
+    if (forcePlay === false || (forcePlay === undefined && isPlaying && currentTrackMod === modKey)) {
+      a.pause();
+      updateAudioUI(false);
+      return;
+    }
+    if (currentTrackMod !== modKey || a.src !== src) {
+      a.src = src;
+      currentTrackMod = modKey;
+    }
+    try { a.playbackRate = currentRate; } catch (_) {}
+    a.play().then(() => updateAudioUI(true)).catch(() => updateAudioUI(false));
+  }
+
+  function wireAudioControls() {
+    // 1. Add visible Audio Pill button inside #v25-sync-bar if present
+    const syncBar = document.getElementById('v25-sync-bar');
+    if (syncBar && !document.getElementById('asl-voice-pill-btn')) {
+      const btn = document.createElement('button');
+      btn.id = 'asl-voice-pill-btn';
+      btn.type = 'button';
+      btn.textContent = '🔊 Play Voice';
+      btn.title = "Play / Pause Prateek Sir's Hinglish Voice Explanation";
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMasterAudio();
+      });
+      syncBar.appendChild(btn);
+    }
+
+    // 2. Wire #v25-sync-playbtn, #v25-play, and #btn-voice-play cleanly
+    ['v25-sync-playbtn', 'v25-play'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.dataset.aslAudioWired) {
+        el.dataset.aslAudioWired = '1';
+        el.addEventListener('click', () => {
+          toggleMasterAudio();
+        });
+      }
+    });
+
+    // Replace native #btn-voice-play click to prevent double-audio echo
+    const nativeBtn = document.getElementById('btn-voice-play');
+    if (nativeBtn && !nativeBtn.dataset.aslAudioWired) {
+      const clone = nativeBtn.cloneNode(true);
+      clone.dataset.aslAudioWired = '1';
+      nativeBtn.parentNode.replaceChild(clone, nativeBtn);
+      clone.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleMasterAudio();
+      });
+    }
+
+    // 3. Seek audio when clicking #v25-sync-prog-wrap
+    const progWrap = document.getElementById('v25-sync-prog-wrap');
+    if (progWrap && !progWrap.dataset.aslAudioWired) {
+      progWrap.dataset.aslAudioWired = '1';
+      progWrap.addEventListener('click', (e) => {
+        if (masterAudio && masterAudio.duration && isFinite(masterAudio.duration)) {
+          const r = e.currentTarget.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+          masterAudio.currentTime = frac * masterAudio.duration;
+        }
+      });
+    }
+
+    // 4. Stop audio on module tab switch
+    document.querySelectorAll('.mod-tab').forEach(tab => {
+      if (!tab.dataset.aslAudioTabWired) {
+        tab.dataset.aslAudioTabWired = '1';
+        tab.addEventListener('click', () => {
+          stopMasterAudio();
+          setTimeout(() => { updateAudioUI(false); cleanTelemetryPills(); }, 150);
+        });
+      }
+    });
+
+    // 5. Sync playbackRate with Pace buttons & speed buttons
+    document.querySelectorAll('.asl-lvl-pill, .v25-spd-btn, [data-lvl], [data-spd]').forEach(btn => {
+      if (!btn.dataset.aslRateWired) {
+        btn.dataset.aslRateWired = '1';
+        btn.addEventListener('click', () => {
+          const txt = (btn.textContent || '').toLowerCase();
+          const spd = Number(btn.dataset.spd || 0);
+          if (spd > 0) currentRate = spd;
+          else if (txt.includes('foundation')) currentRate = 0.85;
+          else if (txt.includes('rapid')) currentRate = 1.25;
+          else if (txt.includes('standard')) currentRate = 1.0;
+          if (masterAudio) { try { masterAudio.playbackRate = currentRate; } catch (_) {} }
+        });
+      }
+    });
+
+    updateAudioUI(false);
+  }
+
+  function bootHotfix() {
+    cleanTelemetryPills();
+    wireAudioControls();
+    // Observe telemetry strip for dynamic updates on slider/submod change
+    const strip = document.getElementById('telemetry-strip') || document.querySelector('.telemetry-strip');
+    if (strip && !strip.dataset.aslObs) {
+      strip.dataset.aslObs = '1';
+      let tmr = null;
+      const obs = new MutationObserver(() => {
+        if (tmr) clearTimeout(tmr);
+        tmr = setTimeout(cleanTelemetryPills, 30);
+      });
+      obs.observe(strip, { childList: true, subtree: true, characterData: true });
+    }
+    // Re-check wiring briefly in case Gold v25 mounts #v25-sync-bar slightly after DOMContentLoaded
+    setTimeout(() => { wireAudioControls(); cleanTelemetryPills(); }, 600);
+    setTimeout(() => { wireAudioControls(); cleanTelemetryPills(); }, 1500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootHotfix);
+  } else {
+    bootHotfix();
+  }
+})();
+</script>
 
 </body>
 </html>
