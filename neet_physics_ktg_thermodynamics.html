@@ -1841,7 +1841,7 @@ function buildM1() {
       s.position.copy(p); world.add(s);
     });
     makeLabel('Mean Free Path: λ = 1 / (√2 π d² n)', 0, 3.1, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.08);
-    makeLabel('λ ∝ T / P  &  λ ∝ 1 / d²', 0, -1.25, 1.8, '#EFF6FF', '#0369A1', '#0284C7', 0.92);
+    makeLabel('λ ∝ T / P  &  λ ∝ 1 / d²', 0, -1.25, 1.8, '#EFF6FF', '#0369A1', '#0369A1', 0.92);
   }
 }
 
@@ -1881,8 +1881,8 @@ function buildM2() {
       o2.userData = { vx: (Math.random() - 0.5) * 0.045, vy: (Math.random() - 0.5) * 0.045, vz: (Math.random() - 0.5) * 0.045, cx: 2.4, box: true };
       world.add(o2); simRefs.mols.push(o2);
     }
-    makeLabel('H₂ (M=2): 4× Faster!', -2.4, 2.55, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.92);
-    makeLabel('O₂ (M=32): 1× Speed', 2.4, 2.55, 0, '#FEF2F2', '#C2410C', '#EA580C', 0.92);
+    makeLabel('H₂ (M=2): 4× Faster!', -2.4, 2.55, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.92);
+    makeLabel('O₂ (M=32): 1× Speed', 2.4, 2.55, 0, '#FEF2F2', '#C2410C', '#B43809', 0.92);
     makeLabel('Same T ⇒ Same Avg Translational KE!', 0, -1.5, 2.1, '#FFFBEB', '#A3001F', '#C89B3C', 1.02);
   }
 }
@@ -1896,7 +1896,7 @@ function buildM3() {
     // Monoatomic (f=3), Diatomic Dumbbell (f=5), Polyatomic Bent (f=6)
     const g1 = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 24), new THREE.MeshStandardMaterial({ color: 0x0EA5E9, emissive: 0x0284C7, emissiveIntensity: 0.3 }));
     g1.position.set(-3.8, 0.9, 0); world.add(g1);
-    makeLabel('Mono (He): f=3, γ=1.67', -3.8, 2.5, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.86);
+    makeLabel('Mono (He): f=3, γ=1.67', -3.8, 2.5, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.86);
 
     const g2 = new THREE.Group();
     const a1 = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 20), new THREE.MeshStandardMaterial({ color: 0xDC2626, emissive: 0xEF4444, emissiveIntensity: 0.3 }));
@@ -1906,7 +1906,7 @@ function buildM3() {
     bond.rotation.z = Math.PI / 2;
     g2.add(a1, a2, bond); g2.position.set(0, 0.9, 0); world.add(g2);
     simRefs.rotMol = g2;
-    makeLabel('Dia (O₂): f=5, γ=1.40', 0, 2.5, 0, '#FEF2F2', '#A3001F', '#DC2626', 0.86);
+    makeLabel('Dia (O₂): f=5, γ=1.40', 0, 2.5, 0, '#FEF2F2', '#A3001F', '#B91C1C', 0.86);
 
     const g3 = new THREE.Group();
     const oAtom = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 20), new THREE.MeshStandardMaterial({ color: 0x059669, emissive: 0x10B981, emissiveIntensity: 0.3 }));
@@ -1915,7 +1915,7 @@ function buildM3() {
     const h2 = h1.clone(); h2.position.set(0.62, -0.45, 0);
     g3.add(oAtom, h1, h2); g3.position.set(3.8, 0.9, 0); world.add(g3);
     simRefs.rotMol2 = g3;
-    makeLabel('Poly (H₂O): f=6, γ=1.33', 3.8, 2.5, 0, '#ECFDF5', '#065F46', '#059669', 0.86);
+    makeLabel('Poly (H₂O): f=6, γ=1.33', 3.8, 2.5, 0, '#ECFDF5', '#065F46', '#047857', 0.86);
   } else if (sub === '3B') {
     // Locked Piston (Cv) vs Free Piston (Cp)
     const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xE0F2FE, transparent: true, opacity: 0.36 });
@@ -1927,7 +1927,7 @@ function buildM3() {
       pist.position.set(x, pY, 0); world.add(pist);
     });
     world.add(makeArrow3D(new THREE.Vector3(2.4, 1.75, 0), new THREE.Vector3(0, 1, 0), 1.0, 0x059669));
-    makeLabel('Locked V: Q = n C_v ΔT', -2.4, 2.7, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.9);
+    makeLabel('Locked V: Q = n C_v ΔT', -2.4, 2.7, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.9);
     makeLabel('Free P: Q = n C_p ΔT (+ Work RΔT)', 2.4, 3.1, 0, '#FFFBEB', '#A3001F', '#C89B3C', 0.96);
     makeLabel('Mayer Relation: C_p - C_v = R', 0, -1.5, 2.0, '#FDF2F4', '#A3001F', '#A3001F', 1.02);
   } else {
@@ -1937,8 +1937,8 @@ function buildM3() {
     const c2 = new THREE.Mesh(new THREE.SphereGeometry(1.45, 24, 24), matGlass); c2.position.set(2.5, 0.6, 0); world.add(c2);
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 2.2, 18), matBrass);
     pipe.rotation.z = Math.PI / 2; pipe.position.set(0, 0.6, 0); world.add(pipe);
-    makeLabel('Gas 1 (n₁, f₁)', -2.5, 2.6, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.86);
-    makeLabel('Gas 2 (n₂, f₂)', 2.5, 2.6, 0, '#FEF2F2', '#DC2626', '#DC2626', 0.86);
+    makeLabel('Gas 1 (n₁, f₁)', -2.5, 2.6, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.86);
+    makeLabel('Gas 2 (n₂, f₂)', 2.5, 2.6, 0, '#FEF2F2', '#B91C1C', '#B91C1C', 0.86);
     makeLabel('f_mix = (n₁f₁ + n₂f₂)/(n₁+n₂) · γ = 1 + 2/f_mix', 0, -1.35, 1.9, '#FFFBEB', '#A3001F', '#C89B3C', 1.08);
   }
 }
@@ -1956,8 +1956,8 @@ function buildM4() {
     bB.position.set(2.4, 0.2, 0); world.add(bB);
     const bC = new THREE.Mesh(new THREE.BoxGeometry(4.8, 1.1, 1.6), new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.3 }));
     bC.position.set(0, 1.55, 0); world.add(bC);
-    makeLabel('Block A', -2.4, -0.95, 1.1, '#FEF2F2', '#DC2626', '#DC2626', 0.78);
-    makeLabel('Block B', 2.4, -0.95, 1.1, '#EFF6FF', '#0284C7', '#0284C7', 0.78);
+    makeLabel('Block A', -2.4, -0.95, 1.1, '#FEF2F2', '#B91C1C', '#B91C1C', 0.78);
+    makeLabel('Block B', 2.4, -0.95, 1.1, '#EFF6FF', '#0369A1', '#0369A1', 0.78);
     makeLabel('Block C (Thermometer) ⇒ T_A = T_B = T_C', 0, 2.85, 0, '#FFFBEB', '#92400E', '#C89B3C', 1.06);
   } else if (sub === '4B') {
     // 1st Law Cylinder: Heat Q in, Work W out, Internal Energy ΔU
@@ -2004,7 +2004,7 @@ function buildM5() {
       const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.8, 12), new THREE.MeshStandardMaterial({ color: 0xDC2626 }));
       pin.rotation.z = Math.PI / 2; pin.position.set(x, pY, 0); world.add(pin);
     });
-    makeLabel('ISOCHORIC (V = const): W = 0 · ΔQ = n C_v ΔT', 0, 3.3, 0, '#FEF2F2', '#A3001F', '#DC2626', 1.08);
+    makeLabel('ISOCHORIC (V = const): W = 0 · ΔQ = n C_v ΔT', 0, 3.3, 0, '#FEF2F2', '#A3001F', '#B91C1C', 1.08);
   } else if (sub === '5B') {
     const wt = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.7, 20), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7 }));
     wt.position.set(0, pY + 0.5, 0); world.add(wt);
@@ -2013,7 +2013,7 @@ function buildM5() {
     // Constant-Temp Water Bath surrounding Copper Cylinder
     const bath = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.2, 4.2), new THREE.MeshPhysicalMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.35 }));
     bath.position.set(0, -0.7, 0); world.add(bath);
-    makeLabel('ISOTHERMAL (T = const): ΔU = 0 · W = nRT ln(V₂/V₁)', 0, 3.4, 0, '#EFF6FF', '#0369A1', '#0284C7', 1.1);
+    makeLabel('ISOTHERMAL (T = const): ΔU = 0 · W = nRT ln(V₂/V₁)', 0, 3.4, 0, '#EFF6FF', '#0369A1', '#0369A1', 1.1);
   }
 }
 
@@ -2043,8 +2043,8 @@ function buildM6() {
     }
     world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(isoPts), 32, 0.08, 10, false), new THREE.MeshStandardMaterial({ color: 0x0284C7, emissive: 0x0EA5E9, emissiveIntensity: 0.4 })));
     world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(adiPts), 32, 0.08, 10, false), new THREE.MeshStandardMaterial({ color: 0xDC2626, emissive: 0xEF4444, emissiveIntensity: 0.4 })));
-    makeLabel('Cyan: Isothermal (PV = const)', 1.5, 2.3, 0.3, '#EFF6FF', '#0369A1', '#0284C7', 0.92);
-    makeLabel('Crimson: Adiabatic (Steeper by γ!)', 1.5, 0.5, -0.3, '#FEF2F2', '#A3001F', '#DC2626', 0.94);
+    makeLabel('Cyan: Isothermal (PV = const)', 1.5, 2.3, 0.3, '#EFF6FF', '#0369A1', '#0369A1', 0.92);
+    makeLabel('Crimson: Adiabatic (Steeper by γ!)', 1.5, 0.5, -0.3, '#FEF2F2', '#A3001F', '#B91C1C', 0.94);
   } else {
     // 6C: Free Expansion Insulated Double Chamber (Gas -> Vacuum)
     const box = new THREE.Mesh(new THREE.BoxGeometry(6.8, 2.8, 2.8), new THREE.MeshPhysicalMaterial({ color: 0xE0F2FE, transparent: true, opacity: 0.34 }));
@@ -2052,7 +2052,7 @@ function buildM6() {
     const divider = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.7, 2.7), new THREE.MeshStandardMaterial({ color: 0xA3001F, transparent: true, opacity: 0.45 }));
     divider.position.set(0, 0.4, 0); world.add(divider);
     world.add(makeArrow3D(new THREE.Vector3(-1.2, 0.4, 0.4), new THREE.Vector3(1, 0, 0), 2.4, 0x059669));
-    makeLabel('Gas Chamber', -1.8, 2.35, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.82);
+    makeLabel('Gas Chamber', -1.8, 2.35, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.82);
     makeLabel('Vacuum (P_ext = 0)', 1.8, 2.35, 0, '#F1F5F9', '#334155', '#64748B', 0.85);
     makeLabel('Free Expansion: Q = 0, W = 0 ⇒ ΔU = 0 (T_f = T_i, Irreversible)', 0, -1.45, 2.0, '#FFFBEB', '#A3001F', '#C89B3C', 1.1);
   }
