@@ -1489,7 +1489,7 @@ function buildScene() {
       cb.position.set(c.x, c.cbY, 0);
       stageRoot.add(cb);
 
-      const lb = makeLabel(c.name, '#1C2A3A', '#FAF6EE', 3.0);
+      const lb = makeLabel(c.name, '#1C2A3A', '#FAF6EE', 0.92);
       lb.position.set(c.x, -2.0, 0);
       stageRoot.add(lb);
     });
@@ -1503,7 +1503,7 @@ function buildScene() {
     stageRoot.add(eDot);
     animObjs.push({ type: 'band_hop', mesh: eDot });
 
-    const topL = makeLabel('As Temp Increases: Semiconductor Resistance DECREASES (Negative alpha)', '#166534', '#FAF6EE', 5.4);
+    const topL = makeLabel('As Temp Increases: Semiconductor Resistance DECREASES (Negative alpha)', '#166534', '#FAF6EE', 1.66);
     topL.position.set(0, 2.55, 0); stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = 'Si: E<sub>g</sub> = 1.1 eV · Ge: E<sub>g</sub> = 0.7 eV · Rising T breaks covalent bonds &rarr; Conductivity Increases';
   }
@@ -1546,7 +1546,7 @@ function buildScene() {
       'n-Type (Pentavalent P/As): Majority e-, ne >> nh (Electrically NEUTRAL!)',
       'p-Type (Trivalent B/Al): Majority Holes, nh >> ne (Electrically NEUTRAL!)'
     ];
-    const topL = makeLabel(titles[mode], mode === 1 ? '#0369A1' : (mode === 2 ? '#9A3412' : '#1E293B'), '#FAF6EE', 5.6);
+    const topL = makeLabel(titles[mode], mode === 1 ? '#0369A1' : (mode === 2 ? '#9A3412' : '#1E293B'), '#FAF6EE', 1.72);
     topL.position.set(0, 2.45, 0); stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = 'Mass-Action Law: n<sub>e</sub> &middot; n<sub>h</sub> = n<sub>i</sub><sup>2</sup> · Both p-type &amp; n-type crystals are ELECTRICALLY NEUTRAL!';
   }
@@ -1593,16 +1593,16 @@ function buildScene() {
       }
     }
 
-    const l1 = makeLabel('p-side (Holes +)', '#9A3412', '#FAF6EE', 2.2);
+    const l1 = makeLabel('p-side (Holes +)', '#9A3412', '#FAF6EE', 0.75);
     l1.position.set(-2.5, -1.5, 0); stageRoot.add(l1);
-    const l2 = makeLabel('n-side (Electrons -)', '#0369A1', '#FAF6EE', 2.4);
+    const l2 = makeLabel('n-side (Electrons -)', '#0369A1', '#FAF6EE', 0.75);
     l2.position.set(2.5, -1.5, 0); stageRoot.add(l2);
     const stateTxt = V >= 0.7
       ? 'FORWARD BIAS (V = +' + V.toFixed(1) + ' V): Narrow Depletion · High Current (mA)'
       : (isFwd ? 'FORWARD BIAS (Below 0.7 V Knee): Depletion Narrowing'
       : (isRev ? 'REVERSE BIAS (V = ' + V.toFixed(1) + ' V): Wide Depletion · Tiny Drift (uA)'
       : 'UNBIASED (V = 0 V): Barrier Vb ~ 0.7 V (Si), E-field n -> p'));
-    const topL = makeLabel(stateTxt, V >= 0.7 ? '#166534' : (isRev ? '#991B1B' : '#1C2A3A'), '#FAF6EE', 5.4);
+    const topL = makeLabel(stateTxt, V >= 0.7 ? '#166534' : (isRev ? '#991B1B' : '#1C2A3A'), '#FAF6EE', 1.66);
     topL.position.set(0, 2.35, 0); stageRoot.add(topL);
 
     document.getElementById('hudPrimary').innerHTML = stateTxt;
@@ -1643,7 +1643,7 @@ function buildScene() {
     ];
     stageRoot.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(revPts), new THREE.LineBasicMaterial({ color: 0xDC2626 })));
 
-    const l1 = makeLabel('Forward: Si Knee 0.7V, Ge 0.3V (mA) | Reverse: Tiny uA -> Breakdown', '#1C2A3A', '#FAF6EE', 5.4);
+    const l1 = makeLabel('Forward: Si Knee 0.7V, Ge 0.3V (mA) | Reverse: Tiny uA -> Breakdown', '#1C2A3A', '#FAF6EE', 1.66);
     l1.position.set(0, 2.65, 0); stageRoot.add(l1);
     document.getElementById('hudPrimary').innerHTML = 'Dynamic Resistance r<sub>d</sub> = &Delta;V / &Delta;I · Ideal Diode: R = 0 (Forward), R = &infin; (Reverse)';
   }
@@ -1678,9 +1678,9 @@ function buildScene() {
     }
     stageRoot.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(outPts), new THREE.LineBasicMaterial({ color: 0xEA580C })));
 
-    const l1 = makeLabel('Input AC: f = 50 Hz', '#0369A1', '#FAF6EE', 2.4);
+    const l1 = makeLabel('Input AC: f = 50 Hz', '#0369A1', '#FAF6EE', 0.75);
     l1.position.set(-2.9, -1.35, 0); stageRoot.add(l1);
-    const l2 = makeLabel(isFull ? 'Full-Wave Output: f_out = 2f = 100 Hz!' : 'Half-Wave Output: f_out = f = 50 Hz', '#9A3412', '#FAF6EE', 3.4);
+    const l2 = makeLabel(isFull ? 'Full-Wave Output: f_out = 2f = 100 Hz!' : 'Half-Wave Output: f_out = f = 50 Hz', '#9A3412', '#FAF6EE', 1.05);
     l2.position.set(2.8, -1.35, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = isFull
@@ -1706,7 +1706,7 @@ function buildScene() {
     cap.position.set(0, -1.35, 0);
     stageRoot.add(cap);
 
-    const topL = makeLabel(hasC ? 'Shunt Capacitor Filter ON: Smooth Steady DC Output!' : 'Capacitor Filter OFF: Pulsating DC Ripple', hasC ? '#166534' : '#9A3412', '#FAF6EE', 4.8);
+    const topL = makeLabel(hasC ? 'Shunt Capacitor Filter ON: Smooth Steady DC Output!' : 'Capacitor Filter OFF: Pulsating DC Ripple', hasC ? '#166534' : '#9A3412', '#FAF6EE', 1.48);
     topL.position.set(0, 2.35, 0); stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = 'Capacitor connected in PARALLEL with load R<sub>L</sub> bypasses AC ripple &amp; maintains steady DC';
   }
@@ -1745,9 +1745,9 @@ function buildScene() {
     loadBox.position.set(2.8, 0.0, 0);
     stageRoot.add(loadBox);
 
-    const topL = makeLabel('Vin = ' + Vin + 'V -> Vout = Vz = 6.0V (CONSTANT!) | Iz = Is - IL = ' + Iz_mA.toFixed(1) + ' mA', '#4C1D95', '#FAF6EE', 5.6);
+    const topL = makeLabel('Vin = ' + Vin + 'V -> Vout = Vz = 6.0V (CONSTANT!) | Iz = Is - IL = ' + Iz_mA.toFixed(1) + ' mA', '#4C1D95', '#FAF6EE', 1.72);
     topL.position.set(0, 2.45, 0); stageRoot.add(topL);
-    const botL = makeLabel('Zener Always Operates in REVERSE BREAKDOWN Region!', '#991B1B', '#FAF6EE', 4.6);
+    const botL = makeLabel('Zener Always Operates in REVERSE BREAKDOWN Region!', '#991B1B', '#FAF6EE', 1.42);
     botL.position.set(0, -1.65, 0); stageRoot.add(botL);
 
     document.getElementById('hudPrimary').innerHTML = 'V<sub>in</sub> = ' + Vin + ' V &rarr; I<sub>S</sub> = ' + Is_mA.toFixed(1) + ' mA, I<sub>L</sub> = ' + IL_mA.toFixed(1) + ' mA, I<sub>Z</sub> = ' + Iz_mA.toFixed(1) + ' mA (V<sub>out</sub> locked at 6 V)';
@@ -1769,9 +1769,9 @@ function buildScene() {
     stageRoot.add(dome);
     animObjs.push({ type: 'pulse', mesh: dome });
 
-    const l1 = makeLabel(specs.name + ' — ' + specs.bias, '#1C2A3A', '#FAF6EE', 4.8);
+    const l1 = makeLabel(specs.name + ' — ' + specs.bias, '#1C2A3A', '#FAF6EE', 1.48);
     l1.position.set(0, 2.45, 0); stageRoot.add(l1);
-    const l2 = makeLabel(specs.desc, '#0F172A', '#FAF6EE', 5.6);
+    const l2 = makeLabel(specs.desc, '#0F172A', '#FAF6EE', 1.72);
     l2.position.set(0, -1.65, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = specs.name + ': <strong>' + specs.bias + '</strong>';
@@ -1825,7 +1825,7 @@ function buildScene() {
     ledY.position.set(3.2, 0.25, 0);
     stageRoot.add(ledY);
 
-    const topL = makeLabel(gateInfo.name + ' Gate (' + gateInfo.expr + ') | A=' + A + (g === 0 ? '' : ', B=' + B) + ' -> Output Y = ' + gateInfo.out, '#1C2A3A', '#FAF6EE', 5.2);
+    const topL = makeLabel(gateInfo.name + ' Gate (' + gateInfo.expr + ') | A=' + A + (g === 0 ? '' : ', B=' + B) + ' -> Output Y = ' + gateInfo.out, '#1C2A3A', '#FAF6EE', 1.6);
     topL.position.set(0, 2.45, 0); stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = gateInfo.name + ' Gate: Input A=' + A + (g === 0 ? '' : ', B=' + B) + ' &rarr; <strong>Output Y = ' + gateInfo.out + '</strong>';
   }
@@ -1843,11 +1843,11 @@ function buildScene() {
       );
       box.position.set(t.x, t.y, 0);
       stageRoot.add(box);
-      const lb = makeLabel(t.txt, '#1C2A3A', '#FAF6EE', 2.9);
+      const lb = makeLabel(t.txt, '#1C2A3A', '#FAF6EE', 0.89);
       lb.position.set(t.x, -0.45, 0);
       stageRoot.add(lb);
     });
-    const topL = makeLabel('Universal Gates: NAND & NOR can build ANY Logic Gate! (De Morgan Law)', '#9A3412', '#FAF6EE', 5.6);
+    const topL = makeLabel('Universal Gates: NAND & NOR can build ANY Logic Gate! (De Morgan Law)', '#9A3412', '#FAF6EE', 1.72);
     topL.position.set(0, 2.45, 0); stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = 'De Morgan Laws: <span class="bar">A + B</span> = <span class="bar">A</span>&middot;<span class="bar">B</span> &nbsp;|&nbsp; <span class="bar">A &middot; B</span> = <span class="bar">A</span> + <span class="bar">B</span>';
   }
