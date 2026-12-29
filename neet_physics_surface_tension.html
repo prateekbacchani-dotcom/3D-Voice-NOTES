@@ -1777,7 +1777,7 @@ function buildM1() {
   world.add(makeArrow3D(new THREE.Vector3(0.7, 2.3 - filmH, -0.3), new THREE.Vector3(0, 1, 0), 1.1, 0x059669));
   world.add(makeArrow3D(new THREE.Vector3(0, 2.3 - filmH, 0), new THREE.Vector3(0, -1, 0), 1.3, 0xA3001F));
 
-  world.add(makeLabel('2 Free Surfaces (Front + Back) ⇒ Upward F = 2TL', new THREE.Vector3(0, 3.0, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.96));
+  world.add(makeLabel('2 Free Surfaces (Front + Back) ⇒ Upward F = 2TL', new THREE.Vector3(0, 3.0, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.96));
   world.add(makeLabel(`Balancing Load W = ${(2 * STATE.m1SurfT * (STATE.m1LenCm / 100) * 1000).toFixed(1)} mN`, new THREE.Vector3(0, -1.7, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.9));
   simRefs = { type: 'm1_film', film, slider, wVis };
 }
@@ -1846,7 +1846,7 @@ function buildM3() {
     world.add(makeArrow3D(new THREE.Vector3(-1.3, -0.2, 0), new THREE.Vector3(1, 0, 0), 2.6, 0x059669));
     world.add(makeLabel('Smaller Bubble = HIGHER Pressure (4T/R₁)', new THREE.Vector3(-2.9, 2.1, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.82));
     world.add(makeLabel('Bigger Bubble = LOWER Pressure (4T/R₂)', new THREE.Vector3(2.9, 3.0, 0), '#0369A1', 'rgba(240,249,255,0.95)', '#0369A1', 0.82));
-    world.add(makeLabel('Air Flows SMALL → BIG!', new THREE.Vector3(0, -1.65, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.94));
+    world.add(makeLabel('Air Flows SMALL → BIG!', new THREE.Vector3(0, -1.65, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.94));
     simRefs = { type: 'm3_paradox', bSmall, bBig };
   }
 }
