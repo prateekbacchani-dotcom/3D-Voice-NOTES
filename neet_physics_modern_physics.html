@@ -1591,11 +1591,11 @@ function buildScene() {
       }
     }
 
-    const l1 = makeLabel('Cathode (phi0 = ' + phi.toFixed(2) + ' eV)', '#92400E', '#FAF6EE', 2.6);
+    const l1 = makeLabel('Cathode (phi0 = ' + phi.toFixed(2) + ' eV)', '#92400E', '#FAF6EE', 0.8);
     l1.position.set(-2.6, -1.65, 0); stageRoot.add(l1);
-    const l2 = makeLabel('Collector (V = ' + (STATE.m1Volt >= 0 ? '+' : '') + STATE.m1Volt.toFixed(1) + ' V)', anodeCol === 0x2563EB ? '#1E40AF' : '#991B1B', '#FAF6EE', 2.6);
+    const l2 = makeLabel('Collector (V = ' + (STATE.m1Volt >= 0 ? '+' : '') + STATE.m1Volt.toFixed(1) + ' V)', anodeCol === 0x2563EB ? '#1E40AF' : '#991B1B', '#FAF6EE', 0.8);
     l2.position.set(2.6, -1.65, 0); stageRoot.add(l2);
-    const l3 = makeLabel('Photon E = ' + E.toFixed(2) + ' eV', '#4C1D95', '#FAF6EE', 2.2);
+    const l3 = makeLabel('Photon E = ' + E.toFixed(2) + ' eV', '#4C1D95', '#FAF6EE', 0.75);
     l3.position.set(-3.9, 2.75, 0); stageRoot.add(l3);
 
     const statusTxt = !emitted
@@ -1660,9 +1660,9 @@ function buildScene() {
       stageRoot.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: c.col })));
     });
 
-    const l1 = makeLabel('V0 vs f: Parallel Lines (Slope = h/e)', '#1E3A5F', '#FAF6EE', 3.4);
+    const l1 = makeLabel('V0 vs f: Parallel Lines (Slope = h/e)', '#1E3A5F', '#FAF6EE', 1.05);
     l1.position.set(-2.8, 2.45, 0); stageRoot.add(l1);
-    const l2 = makeLabel('I vs V: Same -V0, Sat. Current ~ Intensity', '#9A3412', '#FAF6EE', 3.6);
+    const l2 = makeLabel('I vs V: Same -V0, Sat. Current ~ Intensity', '#9A3412', '#FAF6EE', 1.11);
     l2.position.set(2.8, 2.45, 0); stageRoot.add(l2);
     document.getElementById('hudPrimary').innerHTML = 'Universal Slope tan&theta; = h/e · Stopping Potential V<sub>0</sub> is Independent of Intensity';
   }
@@ -1710,9 +1710,9 @@ function buildScene() {
     stageRoot.add(particle);
     animObjs.push({ type: 'debroglie', mesh: particle, speed: 0.45 + Math.sqrt(V) * 0.03 });
 
-    const l1 = makeLabel('Accel. Potential V = ' + V + ' V', '#1E3A5F', '#FAF6EE', 2.7);
+    const l1 = makeLabel('Accel. Potential V = ' + V + ' V', '#1E3A5F', '#FAF6EE', 0.83);
     l1.position.set(-2.8, 2.1, 0); stageRoot.add(l1);
-    const l2 = makeLabel(partData.name + ': lambda = ' + partData.lam.toFixed(3) + ' A', '#0F172A', '#FAF6EE', 3.4);
+    const l2 = makeLabel(partData.name + ': lambda = ' + partData.lam.toFixed(3) + ' A', '#0F172A', '#FAF6EE', 1.05);
     l2.position.set(1.6, 1.55, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = partData.name + ' at V = ' + V + ' V &rarr; &lambda; = ' + partData.lam.toFixed(3) + ' &Aring; (&lambda; &prop; 1/&radic;V)';
@@ -1730,11 +1730,11 @@ function buildScene() {
       const cycles = Math.round(5 / r.rel);
       const line = addWaveCurve(new THREE.Vector3(-2.6, r.y, 0), new THREE.Vector3(4.2, r.y, 0), 0.26, cycles, r.col);
       stageRoot.add(line);
-      const sp = makeLabel(r.label + ' -> ' + r.rel.toFixed(2) + 'x', '#1E293B', '#FAF6EE', 2.9);
+      const sp = makeLabel(r.label + ' -> ' + r.rel.toFixed(2) + 'x', '#1E293B', '#FAF6EE', 0.89);
       sp.position.set(-4.3, r.y, 0);
       stageRoot.add(sp);
     });
-    const topL = makeLabel(isEqualV ? 'Same Voltage V: p : d : alpha = 2sqrt2 : 2 : 1' : 'Same Kinetic Energy K: p : d : alpha = 2 : sqrt2 : 1', '#0F172A', '#FAF6EE', 4.8);
+    const topL = makeLabel(isEqualV ? 'Same Voltage V: p : d : alpha = 2sqrt2 : 2 : 1' : 'Same Kinetic Energy K: p : d : alpha = 2 : sqrt2 : 1', '#0F172A', '#FAF6EE', 1.48);
     topL.position.set(0.2, 2.5, 0);
     stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = isEqualV
@@ -1783,9 +1783,9 @@ function buildScene() {
       new THREE.LineBasicMaterial({ color: 0x0284C7 })
     ));
 
-    const l1 = makeLabel('Nucleus (Z = ' + Z + ')', '#92400E', '#FAF6EE', 2.2);
+    const l1 = makeLabel('Nucleus (Z = ' + Z + ')', '#92400E', '#FAF6EE', 0.75);
     l1.position.set(2.2, -1.2, 0); stageRoot.add(l1);
-    const l2 = makeLabel('r0 = ' + r0fm.toFixed(1) + ' fm (Turnaround: v = 0)', '#991B1B', '#FAF6EE', 3.4);
+    const l2 = makeLabel('r0 = ' + r0fm.toFixed(1) + ' fm (Turnaround: v = 0)', '#991B1B', '#FAF6EE', 1.05);
     l2.position.set(-0.8, 2.2, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = 'K = ' + K.toFixed(1) + ' MeV, Z = ' + Z + ' &rarr; Distance of Closest Approach r<sub>0</sub> = ' + r0fm.toFixed(1) + ' fm';
@@ -1841,7 +1841,7 @@ function buildScene() {
     stageRoot.add(alpha);
     animObjs.push({ type: 'curve_move', mesh: alpha, curve });
 
-    const l1 = makeLabel('Impact Param b = ' + b.toFixed(1) + ' · Deflection = ' + thetaDeg.toFixed(1) + ' deg', '#1E3A5F', '#FAF6EE', 4.2);
+    const l1 = makeLabel('Impact Param b = ' + b.toFixed(1) + ' · Deflection = ' + thetaDeg.toFixed(1) + ' deg', '#1E3A5F', '#FAF6EE', 1.29);
     l1.position.set(0, 2.6, 0); stageRoot.add(l1);
     document.getElementById('hudPrimary').innerHTML = 'Impact Parameter b &rarr; Scattering Angle &theta; = ' + thetaDeg.toFixed(1) + '&deg; (Smaller b &rarr; Larger &theta;)';
   }
@@ -1888,7 +1888,7 @@ function buildScene() {
     stageRoot.add(elec);
     animObjs.push({ type: 'bohr_orbit', mesh: elec, R: actR, omega: 2.2 * Z / n });
 
-    const l1 = makeLabel(species + ' · n = ' + n + ' · r = ' + rn.toFixed(2) + ' A · E = ' + En.toFixed(2) + ' eV', '#1C2A3A', '#FAF6EE', 4.6);
+    const l1 = makeLabel(species + ' · n = ' + n + ' · r = ' + rn.toFixed(2) + ' A · E = ' + En.toFixed(2) + ' eV', '#1C2A3A', '#FAF6EE', 1.42);
     l1.position.set(0, 2.5, 0); stageRoot.add(l1);
 
     document.getElementById('hudPrimary').innerHTML = species + ', n=' + n + ': r<sub>n</sub>=' + rn.toFixed(2) + ' &Aring; · v<sub>n</sub>=' + vn.toFixed(2) + '&times;10<sup>6</sup> m/s · E<sub>n</sub>=' + En.toFixed(2) + ' eV';
@@ -1929,7 +1929,7 @@ function buildScene() {
     stageRoot.add(waveRing);
     animObjs.push({ type: 'spin_y', mesh: waveRing, speed: 0.45 });
 
-    const l1 = makeLabel('de Broglie Standing Wave: 2pi r = ' + n + ' lambda (Constructive!)', '#0369A1', '#FAF6EE', 4.6);
+    const l1 = makeLabel('de Broglie Standing Wave: 2pi r = ' + n + ' lambda (Constructive!)', '#0369A1', '#FAF6EE', 1.42);
     l1.position.set(0, 2.35, 0); stageRoot.add(l1);
     document.getElementById('hudPrimary').innerHTML = 'Orbit n = ' + n + ' fits exactly ' + n + ' full de Broglie wavelengths: 2&pi;r<sub>n</sub> = n&lambda; &hArr; L = nh/2&pi;';
   }
@@ -1956,7 +1956,7 @@ function buildScene() {
       stageRoot.add(bar);
 
       const ek = (-13.6 / (k * k)).toFixed(2);
-      const lbl = makeLabel('n=' + k + ' (' + ek + ' eV)', isAct ? '#1E3A5F' : '#475569', '#FAF6EE', 1.85);
+      const lbl = makeLabel('n=' + k + ' (' + ek + ' eV)', isAct ? '#1E3A5F' : '#475569', '#FAF6EE', 0.75);
       lbl.position.set(-4.65, yLevels[k], 0);
       stageRoot.add(lbl);
     }
@@ -1979,7 +1979,7 @@ function buildScene() {
     stageRoot.add(pWave);
     animObjs.push({ type: 'photon_fly', mesh: pWave });
 
-    const infoL = makeLabel(sName + ': n=' + n2 + ' -> n=' + n1 + ' | ' + dE.toFixed(2) + ' eV | ' + Math.round(lamNm) + ' nm', '#0F172A', '#FAF6EE', 4.6);
+    const infoL = makeLabel(sName + ': n=' + n2 + ' -> n=' + n1 + ' | ' + dE.toFixed(2) + ' eV | ' + Math.round(lamNm) + ' nm', '#0F172A', '#FAF6EE', 1.42);
     infoL.position.set(1.6, 2.35, 0);
     stageRoot.add(infoL);
 
@@ -2017,7 +2017,7 @@ function buildScene() {
     const uv = N - 1;
     const vis = Math.max(0, N - 2);
     const ir = totalLines - uv - vis;
-    const topL = makeLabel('Excited n=' + N + ' -> Total Lines = n(n-1)/2 = ' + totalLines + ' (UV:' + uv + ', Vis:' + vis + ', IR:' + ir + ')', '#1E293B', '#FAF6EE', 5.2);
+    const topL = makeLabel('Excited n=' + N + ' -> Total Lines = n(n-1)/2 = ' + totalLines + ' (UV:' + uv + ', Vis:' + vis + ', IR:' + ir + ')', '#1E293B', '#FAF6EE', 1.6);
     topL.position.set(0, 2.35, 0);
     stageRoot.add(topL);
     document.getElementById('hudPrimary').innerHTML = 'From n = ' + N + ' &rarr; Total Emission Lines = ' + totalLines + ' (UV: ' + uv + ', Visible: ' + vis + ', IR: ' + ir + ')';
