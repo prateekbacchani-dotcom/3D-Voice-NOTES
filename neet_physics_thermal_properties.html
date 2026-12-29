@@ -1877,12 +1877,12 @@ function buildM1() {
     const hotTank = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 1.4), new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.3 }));
     hotTank.position.set(-4.0, 1.8, 0); world.add(hotTank);
     world.add(makeArrow3D(new THREE.Vector3(-2.9, 1.6, 0), new THREE.Vector3(1, -0.55, 0), 2.1, 0xDC2626));
-    makeLabel(`Hot Water: ${STATE.m1WaterMass}g @ ${STATE.m1WaterTemp}°C`, -4.0, 3.0, 0, '#FEF2F2', '#DC2626', '#DC2626', 0.92);
+    makeLabel(`Hot Water: ${STATE.m1WaterMass}g @ ${STATE.m1WaterTemp}°C`, -4.0, 3.0, 0, '#FEF2F2', '#B91C1C', '#B91C1C', 0.92);
 
     const iceBlock = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.2, 1.3), new THREE.MeshPhysicalMaterial({ color: 0x7DD3FC, transparent: true, opacity: 0.85, roughness: 0.1 }));
     iceBlock.position.set(4.0, 1.8, 0); world.add(iceBlock);
     world.add(makeArrow3D(new THREE.Vector3(2.9, 1.6, 0), new THREE.Vector3(-1, -0.55, 0), 2.1, 0x0284C7));
-    makeLabel(`Ice: ${STATE.m1IceMass}g @ 0°C`, 4.0, 3.0, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.90);
+    makeLabel(`Ice: ${STATE.m1IceMass}g @ 0°C`, 4.0, 3.0, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.90);
 
     const qAvail = STATE.m1WaterMass * 1 * STATE.m1WaterTemp;
     const qMelt = STATE.m1IceMass * 80;
@@ -1919,7 +1919,7 @@ function buildM2() {
     washer.position.set(-2.3, 0.8, 0); world.add(washer);
     world.add(makeArrow3D(new THREE.Vector3(-2.3, 0.8, 0.4), new THREE.Vector3(1, 0, 0), 1.0 * s, 0xDC2626));
     world.add(makeArrow3D(new THREE.Vector3(-2.3, 0.8, 0.4), new THREE.Vector3(-1, 0, 0), 1.0 * s, 0xDC2626));
-    makeLabel('Cavity Diameter INCREASES!', -2.3, 3.2, 0, '#FEF2F2', '#A3001F', '#DC2626', 0.92);
+    makeLabel('Cavity Diameter INCREASES!', -2.3, 3.2, 0, '#FEF2F2', '#A3001F', '#B91C1C', 0.92);
 
     const splitRing = new THREE.Mesh(new THREE.TorusGeometry(1.4 * s, 0.26 * s, 16, 40, Math.PI * 1.72), new THREE.MeshStandardMaterial({ color: 0xEA580C, metalness: 0.78, roughness: 0.24 }));
     splitRing.position.set(2.5, 0.8, 0); splitRing.rotation.z = 0.45; world.add(splitRing);
@@ -1938,7 +1938,7 @@ function buildM2() {
     pendGroup.add(pRod, bob);
     world.add(pendGroup);
     simRefs.pendGroup = pendGroup;
-    makeLabel('Summer: L↑ ⇒ T↑ ⇒ Clock SLOW', -2.8, 3.85, 0, '#FFFFFF', '#0369A1', '#0284C7', 0.92);
+    makeLabel('Summer: L↑ ⇒ T↑ ⇒ Clock SLOW', -2.8, 3.85, 0, '#FFFFFF', '#0369A1', '#0369A1', 0.92);
 
     // Clamped Steel Rod between rigid crimson walls
     [-0.1, 4.7].forEach(x => {
@@ -1992,7 +1992,7 @@ function buildM3() {
     const liqStem = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 1.4 + rise, 20), new THREE.MeshStandardMaterial({ color: 0x0284C7, emissive: 0x0284C7, emissiveIntensity: 0.2 }));
     liqStem.position.set(0, 1.2 + (1.4 + rise) / 2, 0); world.add(liqStem);
 
-    makeLabel(gApp > 0 ? 'γ_L > 3α_v ⇒ Level RISES' : (gApp < 0 ? 'γ_L < 3α_v ⇒ Level FALLS' : 'γ_L = 3α_v ⇒ Level CONSTANT'), 0, 4.45, 0, '#FFFFFF', '#0369A1', '#0284C7', 1.0);
+    makeLabel(gApp > 0 ? 'γ_L > 3α_v ⇒ Level RISES' : (gApp < 0 ? 'γ_L < 3α_v ⇒ Level FALLS' : 'γ_L = 3α_v ⇒ Level CONSTANT'), 0, 4.45, 0, '#FFFFFF', '#0369A1', '#0369A1', 1.0);
     makeLabel('γ_real = γ_app + 3 α_vessel', 3.4, 0.8, 0, '#FDF2F4', '#A3001F', '#A3001F', 0.94);
   } else if (sub === '3B') {
     // Spring Balance Holding Brass Sinker in Heated Liquid (Buoyancy Decreases)
@@ -2035,7 +2035,7 @@ function buildM3() {
     world.add(fish);
     simRefs.fish = fish;
 
-    makeLabel('Top Ice Crust: 0°C (Insulator)', 0, 2.55, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.95);
+    makeLabel('Top Ice Crust: 0°C (Insulator)', 0, 2.55, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.95);
     makeLabel('Lake Bottom: 4°C (Max ρ = 1000 kg/m³)', 0, -1.35, 2.2, '#FFFBEB', '#92400E', '#C89B3C', 1.0);
   }
 }
@@ -2075,7 +2075,7 @@ function buildM4() {
 
   if (sub === '4B') {
     makeLabel('Electrical Analogy: H = ΔT / R_th ↔ I = ΔV / R', 0, 3.1, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.12);
-    makeLabel('R_th = L / (K A)', 0, -0.75, 1.4, '#FFFFFF', '#0369A1', '#0284C7', 0.92);
+    makeLabel('R_th = L / (K A)', 0, -0.75, 1.4, '#FFFFFF', '#0369A1', '#0369A1', 0.92);
   } else if (sub === '4C') {
     // Melting Ice Droplets under Cold Ice Block
     simRefs.drops = [];
@@ -2085,10 +2085,10 @@ function buildM4() {
       world.add(d);
       simRefs.drops.push(d);
     }
-    makeLabel('Melting Rate: dm/dt = H / L_f', 0, 3.1, 0, '#EFF6FF', '#0369A1', '#0284C7', 1.05);
+    makeLabel('Melting Rate: dm/dt = H / L_f', 0, 3.1, 0, '#EFF6FF', '#0369A1', '#0369A1', 1.05);
   } else {
-    makeLabel(`Hot: ${STATE.m4Thot}°C`, -4.2, 2.35, 0, '#FEF2F2', '#DC2626', '#DC2626', 0.82);
-    makeLabel('Cold: 0°C', 4.2, 2.35, 0, '#EFF6FF', '#0284C7', '#0284C7', 0.82);
+    makeLabel(`Hot: ${STATE.m4Thot}°C`, -4.2, 2.35, 0, '#FEF2F2', '#B91C1C', '#B91C1C', 0.82);
+    makeLabel('Cold: 0°C', 4.2, 2.35, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.82);
     makeLabel('Steady State: H = K A (T₁ - T₂) / L', 0, 3.15, 0, '#FFFFFF', '#A3001F', '#C89B3C', 1.05);
   }
 }
@@ -2114,7 +2114,7 @@ function buildM5() {
 
     const tj = (STATE.m5K1 * STATE.m5T1 + STATE.m5K2 * STATE.m5T2) / (STATE.m5K1 + STATE.m5K2);
     makeLabel(`Junction T_j = ${tj.toFixed(1)}°C`, 0, 3.45, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.0);
-    makeLabel(`K₁ = ${STATE.m5K1}`, -1.6, -0.95, 1.2, '#FFFFFF', '#C2410C', '#EA580C', 0.78);
+    makeLabel(`K₁ = ${STATE.m5K1}`, -1.6, -0.95, 1.2, '#FFFFFF', '#C2410C', '#B43809', 0.78);
     makeLabel(`K₂ = ${STATE.m5K2}`, 1.6, -0.95, 1.2, '#FFFFFF', '#0369A1', '#0EA5E9', 0.78);
   } else if (sub === '5B') {
     // Parallel Bars (Top & Bottom) Bridging Hot & Cold Plates
@@ -2129,7 +2129,7 @@ function buildM5() {
     world.add(makeArrow3D(new THREE.Vector3(-1.4, 1.45, 0.95), new THREE.Vector3(1, 0, 0), 2.6, 0xDC2626));
     world.add(makeArrow3D(new THREE.Vector3(-1.4, -0.25, 0.95), new THREE.Vector3(1, 0, 0), 2.6, 0x0284C7));
     makeLabel('Parallel: K_eq = (K₁A₁ + K₂A₂)/(A₁ + A₂)', 0, 3.2, 0, '#FFFFFF', '#A3001F', '#C89B3C', 1.08);
-    makeLabel('Same ΔT · H_total = H₁ + H₂', 0, -1.4, 1.4, '#EFF6FF', '#0369A1', '#0284C7', 0.9);
+    makeLabel('Same ΔT · H_total = H₁ + H₂', 0, -1.4, 1.4, '#EFF6FF', '#0369A1', '#0369A1', 0.9);
   } else {
     // 5C: Y-Junction (3 Identical Rods at 0°C, 90°C, 90°C ⇒ Tj = 60°C)
     const node = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 24), new THREE.MeshStandardMaterial({ color: 0x92400E, emissive: 0x92400E, emissiveIntensity: 0.55, metalness: 0.6 }));
@@ -2161,7 +2161,7 @@ function buildM6() {
     // 1. Conduction
     const cRod = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 2.4, 18), new THREE.MeshStandardMaterial({ color: 0xEA580C, metalness: 0.72, roughness: 0.25 }));
     cRod.rotation.z = Math.PI / 2; cRod.position.set(-4.0, 0.4, 0); world.add(cRod);
-    makeLabel('1. Conduction (Solids)', -4.0, 2.1, 0, '#FEF2F2', '#A3001F', '#DC2626', 0.82);
+    makeLabel('1. Conduction (Solids)', -4.0, 2.1, 0, '#FEF2F2', '#A3001F', '#B91C1C', 0.82);
 
     // 2. Convection Beaker
     const bkr = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.05, 2.1, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xE0F2FE, transparent: true, opacity: 0.4 }));
@@ -2170,7 +2170,7 @@ function buildM6() {
     wtr.position.set(0, 0.05, 0); world.add(wtr);
     world.add(makeArrow3D(new THREE.Vector3(-0.35, -0.45, 0.3), new THREE.Vector3(0, 1, 0), 1.15, 0xDC2626));
     world.add(makeArrow3D(new THREE.Vector3(0.35, 0.65, 0.3), new THREE.Vector3(0, -1, 0), 1.15, 0x0284C7));
-    makeLabel('2. Convection (Fluids + g)', 0, 2.1, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.85);
+    makeLabel('2. Convection (Fluids + g)', 0, 2.1, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.85);
 
     // 3. Radiation IR Lamp across Vacuum
     const sun = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 24), new THREE.MeshStandardMaterial({ color: 0x92400E, emissive: 0x92400E, emissiveIntensity: 0.95 }));
@@ -2193,7 +2193,7 @@ function buildM6() {
       world.add(makeArrow3D(new THREE.Vector3(-2.3, -0.3, 0), new THREE.Vector3(0, 1, 0), 1.9, 0xDC2626));
       world.add(makeArrow3D(new THREE.Vector3(2.0, -0.25, 0), new THREE.Vector3(-1, 0, 0), 3.2, 0x0284C7));
       world.add(makeArrow3D(new THREE.Vector3(-1.8, 1.8, 0), new THREE.Vector3(1, 0, 0), 3.2, 0xF97316));
-      makeLabel('DAYTIME: Cool SEA BREEZE (Sea → Land)', 0, 3.6, 0, '#EFF6FF', '#0369A1', '#0284C7', 1.05);
+      makeLabel('DAYTIME: Cool SEA BREEZE (Sea → Land)', 0, 3.6, 0, '#EFF6FF', '#0369A1', '#0369A1', 1.05);
     } else {
       // Warm air rises over sea (+2.3), cool land breeze blows land->sea near ground
       world.add(makeArrow3D(new THREE.Vector3(2.3, -0.3, 0), new THREE.Vector3(0, 1, 0), 1.9, 0xDC2626));
@@ -2202,7 +2202,7 @@ function buildM6() {
       makeLabel('NIGHTTIME: Cool LAND BREEZE (Land → Sea)', 0, 3.6, 0, '#FDF2F4', '#7A0017', '#A3001F', 1.05);
     }
     makeLabel('LAND (Lower c)', -2.3, -1.2, 2.1, '#FFFBEB', '#92400E', '#C89B3C', 0.78);
-    makeLabel('SEA (Higher c)', 2.3, -1.2, 2.1, '#EFF6FF', '#0369A1', '#0284C7', 0.78);
+    makeLabel('SEA (Higher c)', 2.3, -1.2, 2.1, '#EFF6FF', '#0369A1', '#0369A1', 0.78);
   } else {
     // 6C: Cutaway Dewar Thermos Flask + Black vs Silver Absorber
     const outer = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 3.6, 28, 1, true, 0, Math.PI * 1.45), new THREE.MeshStandardMaterial({ color: 0xA3001F, metalness: 0.4, roughness: 0.35, side: THREE.DoubleSide }));
