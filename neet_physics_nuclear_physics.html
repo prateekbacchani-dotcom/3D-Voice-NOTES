@@ -1521,9 +1521,9 @@ function buildScene() {
     );
     stageRoot.add(line);
 
-    const l1 = makeLabel('A = ' + A + ' -> R = 1.2 * A^(1/3) = ' + R_fm.toFixed(2) + ' fm', '#1C2A3A', '#FAF6EE', 4.2);
+    const l1 = makeLabel('A = ' + A + ' -> R = 1.2 * A^(1/3) = ' + R_fm.toFixed(2) + ' fm', '#1C2A3A', '#FAF6EE', 1.29);
     l1.position.set(0, 2.55, 0); stageRoot.add(l1);
-    const l2 = makeLabel('Volume V proportional to A | Density = 2.3 x 10^17 kg/m^3', '#92400E', '#FAF6EE', 4.6);
+    const l2 = makeLabel('Volume V proportional to A | Density = 2.3 x 10^17 kg/m^3', '#92400E', '#FAF6EE', 1.42);
     l2.position.set(0, -1.65, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = 'A = ' + A + ' &rarr; R = ' + R_fm.toFixed(2) + ' fm · Volume &prop; A · Density = Constant';
@@ -1540,10 +1540,10 @@ function buildScene() {
       const cl = createNucleusCluster(it.A, visR, new THREE.Vector3(it.x, 0.35, 0));
       stageRoot.add(cl);
       animObjs.push({ type: 'spin', mesh: cl, speed: 0.38 });
-      const lb = makeLabel(it.name + ' (rho = 2.3e17)', '#1E3A5F', '#FAF6EE', 2.8);
+      const lb = makeLabel(it.name + ' (rho = 2.3e17)', '#1E3A5F', '#FAF6EE', 0.86);
       lb.position.set(it.x, -1.45, 0); stageRoot.add(lb);
     });
-    const top = makeLabel('Nuclear Density Ratio (He : Fe : U) = 1 : 1 : 1 (Independent of A!)', '#991B1B', '#FAF6EE', 5.4);
+    const top = makeLabel('Nuclear Density Ratio (He : Fe : U) = 1 : 1 : 1 (Independent of A!)', '#991B1B', '#FAF6EE', 1.66);
     top.position.set(0, 2.55, 0); stageRoot.add(top);
     document.getElementById('hudPrimary').innerHTML = '&rho; = 3m / (4&pi;R<sub>0</sub><sup>3</sup>) &approx; 2.3 &times; 10<sup>17</sup> kg/m<sup>3</sup> — Same for ALL Nuclei!';
   }
@@ -1591,11 +1591,11 @@ function buildScene() {
     stageRoot.add(rightNuc);
     animObjs.push({ type: 'spin', mesh: rightNuc, speed: 0.5 });
 
-    const l1 = makeLabel('Free Nucleons: Zmp + (A-Z)mn (HEAVIER)', '#991B1B', '#FAF6EE', 3.4);
+    const l1 = makeLabel('Free Nucleons: Zmp + (A-Z)mn (HEAVIER)', '#991B1B', '#FAF6EE', 1.05);
     l1.position.set(-2.9, 1.85, 0); stageRoot.add(l1);
-    const l2 = makeLabel('Bound ' + nuclei.name + ' (LIGHTER by dm)', '#0369A1', '#FAF6EE', 3.4);
+    const l2 = makeLabel('Bound ' + nuclei.name + ' (LIGHTER by dm)', '#0369A1', '#FAF6EE', 1.05);
     l2.position.set(2.9, 2.05, 0); stageRoot.add(l2);
-    const l3 = makeLabel('dm = ' + nuclei.dm.toFixed(4) + ' u -> Eb = ' + nuclei.Eb.toFixed(1) + ' MeV (Ebn = ' + nuclei.Ebn.toFixed(2) + ' MeV)', '#1C2A3A', '#FAF6EE', 5.2);
+    const l3 = makeLabel('dm = ' + nuclei.dm.toFixed(4) + ' u -> Eb = ' + nuclei.Eb.toFixed(1) + ' MeV (Ebn = ' + nuclei.Ebn.toFixed(2) + ' MeV)', '#1C2A3A', '#FAF6EE', 1.6);
     l3.position.set(0, -1.85, 0); stageRoot.add(l3);
 
     document.getElementById('hudPrimary').innerHTML = nuclei.name + ': &Delta;m = ' + nuclei.dm.toFixed(4) + ' u &rarr; E<sub>b</sub> = &Delta;m &times; 931.5 = ' + nuclei.Eb.toFixed(1) + ' MeV';
@@ -1625,7 +1625,7 @@ function buildScene() {
       stageRoot.add(arr);
     }
 
-    const top = makeLabel('To break ' + nuclei.name + ' into free nucleons: Supply Eb = ' + nuclei.Eb.toFixed(1) + ' MeV', '#92400E', '#FAF6EE', 5.2);
+    const top = makeLabel('To break ' + nuclei.name + ' into free nucleons: Supply Eb = ' + nuclei.Eb.toFixed(1) + ' MeV', '#92400E', '#FAF6EE', 1.6);
     top.position.set(0, 2.45, 0); stageRoot.add(top);
     document.getElementById('hudPrimary').innerHTML = '1 u = 931.5 MeV · Binding Energy E<sub>b</sub> = Energy released on formation = Energy needed to separate';
   }
@@ -1674,9 +1674,9 @@ function buildScene() {
     stageRoot.add(dot);
 
     const zone = selA < 30 ? 'Light Nucleus -> FUSION gains Ebn' : (selA > 170 ? 'Heavy Nucleus -> FISSION gains Ebn' : 'Flat Peak (30 < A < 170) -> Most Stable (Peak Fe-56)');
-    const l1 = makeLabel('A = ' + selA + ' | Ebn = ' + selEbn.toFixed(2) + ' MeV/nucleon', '#1C2A3A', '#FAF6EE', 4.2);
+    const l1 = makeLabel('A = ' + selA + ' | Ebn = ' + selEbn.toFixed(2) + ' MeV/nucleon', '#1C2A3A', '#FAF6EE', 1.29);
     l1.position.set(0, 2.65, 0); stageRoot.add(l1);
-    const l2 = makeLabel(zone, selA < 30 ? '#0369A1' : (selA > 170 ? '#991B1B' : '#166534'), '#FAF6EE', 4.8);
+    const l2 = makeLabel(zone, selA < 30 ? '#0369A1' : (selA > 170 ? '#991B1B' : '#166534'), '#FAF6EE', 1.48);
     l2.position.set(0, -1.9, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = 'A = ' + selA + ' &rarr; E<sub>bn</sub> &approx; ' + selEbn.toFixed(2) + ' MeV/nucleon · Peak at <sup>56</sup>Fe (8.75 MeV)';
@@ -1721,9 +1721,9 @@ function buildScene() {
     beam.position.set(0, 0.25, 0);
     stageRoot.add(beam);
 
-    const l1 = makeLabel('Nucleon Separation r = ' + r.toFixed(1) + ' fm', '#1C2A3A', '#FAF6EE', 3.4);
+    const l1 = makeLabel('Nucleon Separation r = ' + r.toFixed(1) + ' fm', '#1C2A3A', '#FAF6EE', 1.05);
     l1.position.set(0, 2.25, 0); stageRoot.add(l1);
-    const l2 = makeLabel(regime, col, '#FAF6EE', 5.4);
+    const l2 = makeLabel(regime, col, '#FAF6EE', 1.66);
     l2.position.set(0, -1.45, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = 'Separation r = ' + r.toFixed(1) + ' fm · Strongest, Short-Range, Charge-Independent &amp; Saturating Force';
@@ -1743,7 +1743,7 @@ function buildScene() {
       stageRoot.add(nSlow);
       animObjs.push({ type: 'neutron_in', mesh: nSlow });
 
-      const lb = makeLabel('Stage 1: Thermal Neutron (~0.025 eV) strikes U-235', '#1E3A5F', '#FAF6EE', 4.6);
+      const lb = makeLabel('Stage 1: Thermal Neutron (~0.025 eV) strikes U-235', '#1E3A5F', '#FAF6EE', 1.42);
       lb.position.set(0, 2.45, 0); stageRoot.add(lb);
       document.getElementById('hudPrimary').innerHTML = 'Step 1: Slow Thermal Neutron captured by <sup>235</sup>U nucleus';
     } else if (st === 1) {
@@ -1758,7 +1758,7 @@ function buildScene() {
       glow.position.set(0, 0.25, 0); stageRoot.add(glow);
       animObjs.push({ type: 'pulse', mesh: glow });
 
-      const lb = makeLabel('Stage 2: Excited Compound Nucleus U-236* Oscillates & Necks', '#92400E', '#FAF6EE', 4.8);
+      const lb = makeLabel('Stage 2: Excited Compound Nucleus U-236* Oscillates & Necks', '#92400E', '#FAF6EE', 1.48);
       lb.position.set(0, 2.45, 0); stageRoot.add(lb);
       document.getElementById('hudPrimary').innerHTML = 'Step 2: Unstable <sup>236</sup>U* elongates as Coulomb repulsion beats surface tension';
     } else {
@@ -1785,7 +1785,7 @@ function buildScene() {
         animObjs.push({ type: 'neutron_out', mesh: nMesh, y: cfg.y, idx });
       });
 
-      const lb = makeLabel('Stage 3: Ba-141 + Kr-92 + 3n + ~200 MeV Energy!', '#166534', '#FAF6EE', 4.8);
+      const lb = makeLabel('Stage 3: Ba-141 + Kr-92 + 3n + ~200 MeV Energy!', '#166534', '#FAF6EE', 1.48);
       lb.position.set(0, 2.45, 0); stageRoot.add(lb);
       document.getElementById('hudPrimary').innerHTML = '<sup>235</sup>U + n &rarr; <sup>141</sup>Ba + <sup>92</sup>Kr + 3n + Q (&approx; 200 MeV)';
     }
@@ -1815,9 +1815,9 @@ function buildScene() {
       stageRoot.add(rod);
     });
 
-    const l1 = makeLabel('Multiplication Factor k = ' + k.toFixed(2), '#1C2A3A', '#FAF6EE', 3.4);
+    const l1 = makeLabel('Multiplication Factor k = ' + k.toFixed(2), '#1C2A3A', '#FAF6EE', 1.05);
     l1.position.set(0, 2.65, 0); stageRoot.add(l1);
-    const l2 = makeLabel(mode, k <= 1.02 && k >= 0.98 ? '#166534' : '#991B1B', '#FAF6EE', 4.8);
+    const l2 = makeLabel(mode, k <= 1.02 && k >= 0.98 ? '#166534' : '#991B1B', '#FAF6EE', 1.48);
     l2.position.set(0, -1.75, 0); stageRoot.add(l2);
     document.getElementById('hudPrimary').innerHTML = 'Moderator (Heavy Water/Graphite) slows neutrons · Cadmium Control Rods absorb excess neutrons (k = ' + k.toFixed(2) + ')';
   }
@@ -1842,9 +1842,9 @@ function buildScene() {
       animObjs.push({ type: 'pulse', mesh: flash });
     }
 
-    const l1 = makeLabel('Plasma Temp T = ' + T + ' Million K ' + (fused ? '(COULOMB BARRIER OVERCOME!)' : '(Too Cool: Repelled!)'), fused ? '#166534' : '#991B1B', '#FAF6EE', 5.2);
+    const l1 = makeLabel('Plasma Temp T = ' + T + ' Million K ' + (fused ? '(COULOMB BARRIER OVERCOME!)' : '(Too Cool: Repelled!)'), fused ? '#166534' : '#991B1B', '#FAF6EE', 1.6);
     l1.position.set(0, 2.45, 0); stageRoot.add(l1);
-    const l2 = makeLabel('D + T -> He-4 + n + 17.6 MeV | Solar p-p cycle: 4p -> He-4 + 26.7 MeV', '#1E3A5F', '#FAF6EE', 5.4);
+    const l2 = makeLabel('D + T -> He-4 + n + 17.6 MeV | Solar p-p cycle: 4p -> He-4 + 26.7 MeV', '#1E3A5F', '#FAF6EE', 1.66);
     l2.position.set(0, -1.65, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = 'Thermonuclear Fusion needs T ~ 10<sup>7</sup>&ndash;10<sup>8</sup> K to overcome electrostatic Coulomb repulsion';
@@ -1866,9 +1866,9 @@ function buildScene() {
     bar2.position.set(2.2, -0.05, 0);
     stageRoot.add(bar2);
 
-    const l1 = makeLabel('U-235 Fission: ~0.85 MeV/nucleon', '#1E3A5F', '#FAF6EE', 3.4);
+    const l1 = makeLabel('U-235 Fission: ~0.85 MeV/nucleon', '#1E3A5F', '#FAF6EE', 1.05);
     l1.position.set(-2.2, -0.45, 0); stageRoot.add(l1);
-    const l2 = makeLabel('p-p Fusion: ~6.7 MeV/nucleon (8x Higher!)', '#9A3412', '#FAF6EE', 3.8);
+    const l2 = makeLabel('p-p Fusion: ~6.7 MeV/nucleon (8x Higher!)', '#9A3412', '#FAF6EE', 1.17);
     l2.position.set(2.2, 2.25, 0); stageRoot.add(l2);
 
     document.getElementById('hudPrimary').innerHTML = 'Per reaction: Fission (200 MeV) &gt; Fusion (26.7 MeV) · Per nucleon / per kg: Fusion (&sim;6.7 MeV) &gt;&gt; Fission (&sim;0.85 MeV)';
