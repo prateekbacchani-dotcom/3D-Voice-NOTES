@@ -2770,7 +2770,7 @@ function rebuild3DScene() {
       const mEq = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 14), MAT.cobalt);
       mEq.position.copy(pEq); worldGroup.add(mEq);
       worldGroup.add(makeArrow(pEq, new THREE.Vector3(-1, 0, 0), 0.85, 0x0284C7, 0.24, 0.09));
-      worldGroup.add(makeLabel('Equatorial: E_eq = kp/r^3 (opp. p)', new THREE.Vector3(-0.4, 2.75, 0), '#0284C7'));
+      worldGroup.add(makeLabel('Equatorial: E_eq = kp/r^3 (opp. p)', new THREE.Vector3(-0.4, 2.75, 0), '#0369A1'));
     } else if (sub === 'dip_gen') {
       // Sculpted 3D Dipole + General Point P(r, θ) with E_r, E_θ, and E_net!
       const pNeg = new THREE.Vector3(-0.85, 0.1, 0), pPos = new THREE.Vector3(0.85, 0.1, 0);
