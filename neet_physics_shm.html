@@ -2075,7 +2075,7 @@ function buildScene() {
       worldGroup.add(makeLabel('0 → A/2 : 30° = T/12', new THREE.Vector3(R * 0.95, R * 0.32, 0.2), '#047857'));
       worldGroup.add(makeLabel('A/2 → A : 60° = T/6', new THREE.Vector3(R * 0.55, R * 1.05, 0.2), '#B45309'));
     } else {
-      worldGroup.add(makeLabel('Reference Circle (Radius A)', new THREE.Vector3(0, R + 0.55, 0), '#9A7222'));
+      worldGroup.add(makeLabel('Reference Circle (Radius A)', new THREE.Vector3(0, R + 0.55, 0), '#78510E'));
     }
     const ucmBall = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), MAT.amber);
     ucmBall.add(new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 12), MAT.haloGold));
@@ -2211,7 +2211,7 @@ function buildScene() {
       arm.rotation.z = Math.PI / 2;
       arm.position.set(-0.95, 2.15, 0);
       worldGroup.add(stand, arm);
-      worldGroup.add(makeLabel('Simple Pendulum: T = 2π√(L/g)', new THREE.Vector3(0.4, 2.75, 0), '#9A7222'));
+      worldGroup.add(makeLabel('Simple Pendulum: T = 2π√(L/g)', new THREE.Vector3(0.4, 2.75, 0), '#78510E'));
     }
     const pivot = new THREE.Group();
     pivot.position.set(0, 2.15, 0);
