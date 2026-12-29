@@ -1909,7 +1909,7 @@ function buildM1() {
     const waveDirArrow = makeArrow3D(new THREE.Vector3(-1.4, 2.35, 0), new THREE.Vector3(1, 0, 0), 2.8, 0xA3001F);
     world.add(waveDirArrow);
     world.add(makeLabel('Wave Velocity v = ω/k (+x)', new THREE.Vector3(0, 2.85, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.95));
-    const lbl1 = makeLabel(sub === 'phase' ? 'Particle P₁ (x₀)' : 'vₚ = −v(∂y/∂x)', new THREE.Vector3(-2.0, 2.1, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.88);
+    const lbl1 = makeLabel(sub === 'phase' ? 'Particle P₁ (x₀)' : 'vₚ = −v(∂y/∂x)', new THREE.Vector3(-2.0, 2.1, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.88);
     world.add(lbl1);
 
     simRefs = { type: 'm1_trans', beads, p1, p2, vpArrow, dxBar, lbl1, lbl2 };
@@ -1958,7 +1958,7 @@ function buildM2() {
       beads.push({ mesh: b, x });
     }
     world.add(makeLabel('v = √(T / μ)', new THREE.Vector3(-0.4, 2.45, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 1.0));
-    world.add(makeLabel('Tension T = Mg', new THREE.Vector3(5.0, -0.5, 0.8), '#9A7222', 'rgba(255,252,246,0.95)', '#C89B3C', 0.85));
+    world.add(makeLabel('Tension T = Mg', new THREE.Vector3(5.0, -0.5, 0.8), '#78510E', 'rgba(255,252,246,0.95)', '#C89B3C', 0.85));
     simRefs = { type: 'm2_string', beads, weight };
   } else {
     // Gas acoustic chamber showing Adiabatic (Laplace) vs Isothermal (Newton) wavefronts
@@ -2046,7 +2046,7 @@ function buildM3() {
       ring.position.set(4.8, 0.1, 0);
       world.add(ring);
       simRefs.freeRing = ring;
-      world.add(makeLabel('Free Ring: 0 Phase Change (Crest → Crest)', new THREE.Vector3(0, 2.55, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.98));
+      world.add(makeLabel('Free Ring: 0 Phase Change (Crest → Crest)', new THREE.Vector3(0, 2.55, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.98));
     }
     world.add(makeBrassPost(-5.0, -2.3, 2.4));
     const beads = [];
@@ -2107,7 +2107,7 @@ function buildM4() {
     nodeDot.position.set(nx, 0.1, 0);
     world.add(nodeDot);
     if (k === 0 || k === 1) {
-      world.add(makeLabel('Node (N)', new THREE.Vector3(nx, -1.1, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.72));
+      world.add(makeLabel('Node (N)', new THREE.Vector3(nx, -1.1, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.72));
     }
   }
   for (let k = 0; k < n; k++) {
@@ -2215,7 +2215,7 @@ function buildM5() {
     if (isClosed) {
       const oddH = 2 * STATE.m5Mode - 1;
       world.add(makeLabel(`Closed Pipe · ${oddH === 1 ? 'Fundamental (1st)' : oddH + 'th Harmonic'} (Odd Only)`, new THREE.Vector3(0, 2.55, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.96));
-      world.add(makeLabel('Closed End: Disp. Node (N)', new THREE.Vector3(-4.2, -1.55, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.8));
+      world.add(makeLabel('Closed End: Disp. Node (N)', new THREE.Vector3(-4.2, -1.55, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.8));
       world.add(makeLabel('Open End: Disp. Antinode (A)', new THREE.Vector3(4.2, -1.55, 0), '#0369A1', 'rgba(240,249,255,0.95)', '#0369A1', 0.8));
     } else {
       world.add(makeLabel(`Open Pipe · ${STATE.m5Mode === 1 ? 'Fundamental (1st)' : STATE.m5Mode + (STATE.m5Mode === 2 ? 'nd' : 'rd') + ' Harmonic'} (All Harmonics)`, new THREE.Vector3(0, 2.55, 0), '#0369A1', 'rgba(240,249,255,0.95)', '#0369A1', 0.96));
