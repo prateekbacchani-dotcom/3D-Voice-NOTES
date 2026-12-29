@@ -3525,7 +3525,7 @@ function buildMod1Bands(subId, p) {
   const cb = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.25, 1.5), makeMat(PAL.cobalt, { transparent: true, opacity: 0.72, emissive: PAL.cobalt, emissiveIntensity: 0.18 }));
   cb.position.set(0, cbY, 0);
   sceneGroup.add(cb);
-  sceneGroup.add(makeLabel('Conduction Band (CB)', [-2.85, cbY, 0.3], '#0284c7', 'rgba(240,249,255,0.95)', 2.2));
+  sceneGroup.add(makeLabel('Conduction Band (CB)', [-2.85, cbY, 0.3], '#0369A1', 'rgba(240,249,255,0.95)', 2.2));
 
   // Gap bracket & label
   if (gapVis > 0.08) {
@@ -3589,7 +3589,7 @@ function buildMod2Doping(subId, p) {
   }
   sceneGroup.add(lattice);
   sceneGroup.add(makeLabel(isP ? 'Acceptor Ion (B^- / Al^-)' : 'Donor Ion (P^+ / As^+)', [0, 0.95, 0.5], isP ? '#b91c1c' : '#b45309', 'rgba(255,255,255,0.95)', 2.4));
-  sceneGroup.add(makeLabel(isP ? 'p-Type: Majority Holes (n_h ≈ N_a)' : 'n-Type: Majority Electrons (n_e ≈ N_d)', [0, 2.55, 0], isP ? '#b91c1c' : '#0284c7', 'rgba(255,255,255,0.96)', 2.9));
+  sceneGroup.add(makeLabel(isP ? 'p-Type: Majority Holes (n_h ≈ N_a)' : 'n-Type: Majority Electrons (n_e ≈ N_d)', [0, 2.55, 0], isP ? '#b91c1c' : '#0369A1', 'rgba(255,255,255,0.96)', 2.9));
 
   // Mobile carriers
   const movers = [];
@@ -3688,13 +3688,13 @@ function buildMod4Rectifier(subId, p) {
     sceneGroup.add(dg);
     diodes.push(body);
   });
-  sceneGroup.add(makeLabel(subId === 'm4_s1' ? 'Ge (0.3V) || Si (0.7V)' : 'Diode Bridge', [0, 1.05, 0], '#0284c7', 'rgba(240,249,255,0.96)', 2.1));
+  sceneGroup.add(makeLabel(subId === 'm4_s1' ? 'Ge (0.3V) || Si (0.7V)' : 'Diode Bridge', [0, 1.05, 0], '#0369A1', 'rgba(240,249,255,0.96)', 2.1));
 
   // Filter Capacitor + Load Resistor
   const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 1.3, 20), makeMat(PAL.cobalt, { metalness: 0.4, roughness: 0.25 }));
   cap.position.set(2.3, -1.1, 0);
   sceneGroup.add(cap);
-  sceneGroup.add(makeLabel('Filter C', [2.3, 0.0, 0], '#0284c7', 'rgba(240,249,255,0.95)', 1.4));
+  sceneGroup.add(makeLabel('Filter C', [2.3, 0.0, 0], '#0369A1', 'rgba(240,249,255,0.95)', 1.4));
 
   const load = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.5, 16), makeMat(PAL.emerald, { roughness: 0.4 }));
   load.position.set(3.6, -1.1, 0);
@@ -3847,7 +3847,7 @@ function buildMod7AmpSwitchOsc(subId, p) {
     sceneGroup.add(makeSegmentRope([-2.0, -0.8, 0], [-0.85, -0.8, 0], 0.05, PAL.emerald));
     sceneGroup.add(makeSegmentRope([0.85, -0.8, 0], [2.4, -0.8, 0], 0.05, PAL.crimson));
     sceneGroup.add(makeLabel('Inductor L', [-2.8, 0.55, 0], '#c2410c', 'rgba(255,247,237,0.96)', 1.7));
-    sceneGroup.add(makeLabel('Capacitor C', [2.7, 0.55, 0], '#0284c7', 'rgba(240,249,255,0.96)', 1.7));
+    sceneGroup.add(makeLabel('Capacitor C', [2.7, 0.55, 0], '#0369A1', 'rgba(240,249,255,0.96)', 1.7));
     sceneGroup.add(makeLabel('Positive Feedback (360°): f = 1/(2π√LC)', [0, 1.65, 0], '#15803d', 'rgba(240,253,244,0.96)', 3.0));
     animState = { type: 'mod7_osc', ind };
   } else {
