@@ -1821,19 +1821,19 @@ function buildM1() {
       world.add(makeArrow3D(new THREE.Vector3(0, 1.0, 0).addScaledVector(d.clone().normalize(), 1.55), d, 1.15, 0xDC2626));
     });
     makeLabel('Isolated Sphere: C = 4 π ε₀ R', 0, 3.65, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.05);
-    makeLabel('Earth (R = 6400 km) ⇒ C ≈ 711 μF', 0, -1.45, 2.0, '#EFF6FF', '#0369A1', '#0284C7', 0.94);
+    makeLabel('Earth (R = 6400 km) ⇒ C ≈ 711 μF', 0, -1.45, 2.0, '#EFF6FF', '#0369A1', '#0369A1', 0.94);
   } else {
     const sep = 1.6 + (STATE.m1SepMm / 10) * 3.4;
     addParallelPlateUnit(0, 0.75, sep, 1.1, true);
     if (sub === '1C') {
       world.add(makeArrow3D(new THREE.Vector3(-sep / 2 + 0.1, 2.55, 0), new THREE.Vector3(1, 0, 0), 1.25, 0x059669));
       world.add(makeArrow3D(new THREE.Vector3(sep / 2 - 0.1, 2.55, 0), new THREE.Vector3(-1, 0, 0), 1.25, 0x059669));
-      makeLabel('Attractive Force: F = Q² / (2 ε₀ A)', 0, 3.55, 0, '#ECFDF5', '#065F46', '#059669', 1.08);
+      makeLabel('Attractive Force: F = Q² / (2 ε₀ A)', 0, 3.55, 0, '#ECFDF5', '#065F46', '#047857', 1.08);
     } else {
       makeLabel(`Parallel Plate: C = ε₀ A / d (d = ${STATE.m1SepMm} mm)`, 0, 3.55, 0, '#FFFFFF', '#A3001F', '#C89B3C', 1.08);
     }
-    makeLabel('+Q Plate', -sep / 2 - 0.9, 0.75, 1.6, '#FEF2F2', '#DC2626', '#DC2626', 0.76);
-    makeLabel('-Q Plate', sep / 2 + 0.9, 0.75, 1.6, '#EFF6FF', '#0284C7', '#0284C7', 0.76);
+    makeLabel('+Q Plate', -sep / 2 - 0.9, 0.75, 1.6, '#FEF2F2', '#B91C1C', '#B91C1C', 0.76);
+    makeLabel('-Q Plate', sep / 2 + 0.9, 0.75, 1.6, '#EFF6FF', '#0369A1', '#0369A1', 0.76);
   }
 }
 
@@ -1850,10 +1850,10 @@ function buildM2() {
   if (sub === '2A') {
     const U = (0.5 * STATE.m2CapUf * STATE.m2Volt * STATE.m2Volt / 1000).toFixed(2);
     makeLabel(`Stored Energy U = ½CV² = ${U} mJ`, 0, 3.55, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.08);
-    makeLabel('Battery Work = CV² · Heat Lost = ½CV² (50%!)', 0, -1.45, 2.0, '#FEF2F2', '#7A0017', '#DC2626', 1.02);
+    makeLabel('Battery Work = CV² · Heat Lost = ½CV² (50%!)', 0, -1.45, 2.0, '#FEF2F2', '#7A0017', '#B91C1C', 1.02);
   } else {
-    makeLabel('Unit Volume Energy Density: u = ½ ε₀ E²', 0, 3.55, 0, '#ECFDF5', '#065F46', '#059669', 1.08);
-    makeLabel('Dimensions = Pressure = [M L⁻¹ T⁻²]', 0, -1.45, 2.0, '#EFF6FF', '#0369A1', '#0284C7', 0.96);
+    makeLabel('Unit Volume Energy Density: u = ½ ε₀ E²', 0, 3.55, 0, '#ECFDF5', '#065F46', '#047857', 1.08);
+    makeLabel('Dimensions = Pressure = [M L⁻¹ T⁻²]', 0, -1.45, 2.0, '#EFF6FF', '#0369A1', '#0369A1', 0.96);
   }
 }
 
@@ -1870,7 +1870,7 @@ function buildM3() {
     const cs = (STATE.m3C1 * STATE.m3C2 / (STATE.m3C1 + STATE.m3C2)).toFixed(2);
     makeLabel(`Series: Same Q · C_eq = ${cs} μF`, 0, 3.2, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.06);
     makeLabel(`C₁ = ${STATE.m3C1} μF`, -2.3, -1.1, 1.2, '#FFFFFF', '#A3001F', '#C89B3C', 0.78);
-    makeLabel(`C₂ = ${STATE.m3C2} μF`, 2.3, -1.1, 1.2, '#FFFFFF', '#0369A1', '#0284C7', 0.78);
+    makeLabel(`C₂ = ${STATE.m3C2} μF`, 2.3, -1.1, 1.2, '#FFFFFF', '#0369A1', '#0369A1', 0.78);
   } else if (sub === '3B') {
     addParallelPlateUnit(0, 2.1, 1.5, 0.65, true);
     addParallelPlateUnit(0, -0.4, 1.5, 0.65, true);
@@ -1879,7 +1879,7 @@ function buildM3() {
       bus.position.set(x, 0.85, 0); world.add(bus);
     });
     const cp = (STATE.m3C1 + STATE.m3C2).toFixed(1);
-    makeLabel(`Parallel: Same V · C_eq = ${cp} μF`, 0, 3.7, 0, '#EFF6FF', '#0369A1', '#0284C7', 1.06);
+    makeLabel(`Parallel: Same V · C_eq = ${cp} μF`, 0, 3.7, 0, '#EFF6FF', '#0369A1', '#0369A1', 1.06);
   } else {
     // 3C: Diamond Wheatstone Bridge of 5 Capacitors
     const nodes = [[-3.4, 0.7], [0, 2.5], [3.4, 0.7], [0, -1.1]];
@@ -1915,7 +1915,7 @@ function buildM4() {
       [-0.7, 0.7].forEach(yy => {
         world.add(makeArrow3D(new THREE.Vector3(0.6, 0.75 + yy, 1.45), new THREE.Vector3(-1, 0, 0), 1.2, 0xDC2626));
       });
-      makeLabel(`Polarization: E_net = E₀ / K (K = ${STATE.m4K})`, 0, 3.55, 0, '#ECFDF5', '#065F46', '#059669', 1.08);
+      makeLabel(`Polarization: E_net = E₀ / K (K = ${STATE.m4K})`, 0, 3.55, 0, '#ECFDF5', '#065F46', '#047857', 1.08);
     } else {
       makeLabel(`Partial Slab (t/d = ${STATE.m4FracT}): C = ε₀A / (d - t + t/K)`, 0, 3.55, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.12);
     }
@@ -1926,7 +1926,7 @@ function buildM4() {
     const s2 = new THREE.Mesh(new THREE.BoxGeometry(1.72, 2.9, 2.7), new THREE.MeshPhysicalMaterial({ color: 0x92400E, transparent: true, opacity: 0.55 }));
     s2.position.set(0.9, 0.75, 0); world.add(s2);
     makeLabel('Series Split (d/2): K_eq = 2K₁K₂/(K₁+K₂)', 0, 3.55, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.08);
-    makeLabel('Area Split (A/2): K_eq = (K₁+K₂)/2', 0, -1.45, 2.0, '#EFF6FF', '#0369A1', '#0284C7', 0.96);
+    makeLabel('Area Split (A/2): K_eq = (K₁+K₂)/2', 0, -1.45, 2.0, '#EFF6FF', '#0369A1', '#0369A1', 0.96);
   }
 }
 
@@ -1945,9 +1945,9 @@ function buildM5() {
       const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.1, 10), new THREE.MeshStandardMaterial({ color: 0x92400E, emissive: 0x92400E, emissiveIntensity: 0.5 }));
       wire.position.set(x, -0.35, 0); world.add(wire);
     });
-    makeLabel(`BATTERY ON (V const): Q↑ (${STATE.m5K}×) · U↑ (${STATE.m5K}×)`, 0, 3.55, 0, '#FEF2F2', '#A3001F', '#DC2626', 1.12);
+    makeLabel(`BATTERY ON (V const): Q↑ (${STATE.m5K}×) · U↑ (${STATE.m5K}×)`, 0, 3.55, 0, '#FEF2F2', '#A3001F', '#B91C1C', 1.12);
   } else {
-    makeLabel(`BATTERY OFF (Q const): V↓ (1/${STATE.m5K}) · U↓ (1/${STATE.m5K})`, 0, 3.55, 0, '#EFF6FF', '#0369A1', '#0284C7', 1.12);
+    makeLabel(`BATTERY OFF (Q const): V↓ (1/${STATE.m5K}) · U↓ (1/${STATE.m5K})`, 0, 3.55, 0, '#EFF6FF', '#0369A1', '#0369A1', 1.12);
   }
 }
 
@@ -1967,8 +1967,8 @@ function buildM6() {
   const vc = ((STATE.m6C1 * STATE.m6V1 + STATE.m6C2 * STATE.m6V2) / (STATE.m6C1 + STATE.m6C2)).toFixed(1);
   const dH = (0.5 * (STATE.m6C1 * STATE.m6C2 / (STATE.m6C1 + STATE.m6C2)) * Math.pow(STATE.m6V1 - STATE.m6V2, 2)).toFixed(0);
   makeLabel(`Common V_c = ${vc} V · Heat Lost ΔH = ${dH} μJ`, 0, 3.5, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.12);
-  makeLabel(`C₁=${STATE.m6C1}μF, V₁=${STATE.m6V1}V`, -2.7, -1.1, 1.2, '#FEF2F2', '#DC2626', '#DC2626', 0.82);
-  makeLabel(`C₂=${STATE.m6C2}μF, V₂=${STATE.m6V2}V`, 2.7, -1.1, 1.2, '#EFF6FF', '#0369A1', '#0284C7', 0.82);
+  makeLabel(`C₁=${STATE.m6C1}μF, V₁=${STATE.m6V1}V`, -2.7, -1.1, 1.2, '#FEF2F2', '#B91C1C', '#B91C1C', 0.82);
+  makeLabel(`C₂=${STATE.m6C2}μF, V₂=${STATE.m6V2}V`, 2.7, -1.1, 1.2, '#EFF6FF', '#0369A1', '#0369A1', 0.82);
 }
 
 // =========================================================================
