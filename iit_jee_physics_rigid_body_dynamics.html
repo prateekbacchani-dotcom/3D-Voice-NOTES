@@ -117,13 +117,15 @@
   .sub-btn.active { background: var(--gold); border-color: var(--gold-dark); color: #1A1412; }
 
   #cam-bar {
-    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
-    border: 1px solid #DFD3C0; border-radius: 999px;
-    padding: 5px 10px; display: flex; align-items: center; gap: 6px; z-index: 15;
-    box-shadow: 0 6px 20px rgba(26, 20, 18, 0.12);
+    position: relative; flex: 0 0 auto; width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--border);
+    padding: 5px 12px; display: flex; align-items: center; justify-content: center;
+    gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; z-index: 16;
+    box-shadow: 0 -2px 10px rgba(26, 20, 18, 0.04);
   }
-  .cam-btn { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: transparent; border: none; color: #1A1412; cursor: pointer; transition: all .15s; }
+  #cam-bar::-webkit-scrollbar { display: none; }
+  .cam-btn { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: transparent; border: none; color: #1A1412; white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: all .15s; }
   .cam-btn:hover { background: var(--gold-light); color: var(--crimson-dark); }
   .cam-btn.active { background: var(--crimson); color: #FFFFFF; }
 
@@ -329,9 +331,9 @@
     .hud-title { font-size: 12.2px; }
     .hud-sub { display: none; }
     #live-eq-badge { width: 100%; min-width: 0; padding: 5px 9px; }
-    #viewport-wrap { flex: none; width: 100%; height: 44vh; min-height: 290px; max-height: 390px; }
+    #viewport-wrap { flex: none; width: 100%; height: 50vh; min-height: 310px; max-height: 440px; }
 
-    #cam-bar { bottom: 6px; padding: 3px 6px; gap: 2px; max-width: calc(100% - 12px); }
+    #cam-bar { padding: 5px 8px; gap: 4px; justify-content: flex-start; max-width: 100%; }
     .cam-btn { font-size: 10px; padding: 4px 7px; white-space: nowrap; }
 
     #sidebar { width: 100%; max-width: 100%; flex: none; overflow: visible; border-left: none; border-top: 1px solid var(--border); padding: 10px 10px 96px; }
@@ -340,6 +342,548 @@
   }
   sup { font-size: 0.74em; line-height: 0; vertical-align: super; font-weight: 700; }
   sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
+</style>
+<style id="astem-vibrant-theme">
+  /* === A Stem Lounge — Vibrant High-Contrast Studio Theme === */
+  #top-bar {
+    border-top: 3.5px solid transparent !important;
+    border-image: linear-gradient(90deg, #A3001F 0%, #E11D48 24%, #F59E0B 50%, #0284C7 76%, #059669 100%) 1 !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%) !important;
+    box-shadow: 0 3px 14px rgba(26, 20, 18, 0.06) !important;
+  }
+
+  /* Module tabs with subtle rainbow cycle accents */
+  .mod-tab {
+    background: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    color: #334155 !important;
+    transition: all .18s cubic-bezier(.22,1,.36,1) !important;
+  }
+  .mod-tab:nth-child(5n+1):not(.active):hover { background: #FFF1F2 !important; border-color: #FB7185 !important; color: #9F1239 !important; }
+  .mod-tab:nth-child(5n+2):not(.active):hover { background: #EFF6FF !important; border-color: #60A5FA !important; color: #1E40AF !important; }
+  .mod-tab:nth-child(5n+3):not(.active):hover { background: #ECFDF5 !important; border-color: #34D399 !important; color: #065F46 !important; }
+  .mod-tab:nth-child(5n+4):not(.active):hover { background: #FFFBEB !important; border-color: #FBBF24 !important; color: #92400E !important; }
+  .mod-tab:nth-child(5n+5):not(.active):hover { background: #F5F3FF !important; border-color: #A78BFA !important; color: #5B21B6 !important; }
+  .mod-tab.active {
+    background: linear-gradient(135deg, #BE123C 0%, #881337 100%) !important;
+    border-color: #881337 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(190, 18, 60, 0.28) !important;
+    transform: translateY(-1px);
+  }
+
+  /* Crisp HUD header + Sapphire live check pill */
+  #hud-top {
+    background: linear-gradient(90deg, #FFFFFF 0%, #FFF9F0 62%, #F0F9FF 100%) !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+  }
+  .hud-kicker { color: #BE123C !important; }
+  .hud-title { color: #0F172A !important; }
+  #live-eq-badge {
+    background: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 100%) !important;
+    border: 1.5px solid #7DD3FC !important;
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.12) !important;
+  }
+  #live-eq-vals { color: #0C4A6E !important; }
+
+  /* Color-coded sub-module bar */
+  #submod-bar {
+    background: linear-gradient(90deg, #F0F9FF 0%, #FFFBEB 100%) !important;
+    border-bottom: 1px solid #DCE7F3 !important;
+  }
+  .sub-btn {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #334155 !important;
+  }
+  .sub-btn:hover {
+    background: #E0F2FE !important;
+    border-color: #38BDF8 !important;
+    color: #0369A1 !important;
+  }
+  .sub-btn.active {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    border-color: #0369A1 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25) !important;
+  }
+
+  /* Bright luminous 3D studio backdrop with subtle dot grid */
+  #viewport-wrap {
+    background-color: #F4F8FD !important;
+    background-image:
+      radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+      radial-gradient(circle at 50% 34%, #FFFFFF 0%, #EBF5FF 48%, #FBF2E1 100%) !important;
+    background-size: 22px 22px, 100% 100% !important;
+  }
+
+  /* Sleek docked color-coded camera control bar */
+  #cam-bar {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+    border-top: 1.5px solid #E2E8F0 !important;
+    box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.05) !important;
+    padding: 6px 12px !important;
+  }
+  .cam-btn {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #1E293B !important;
+    font-weight: 700 !important;
+    padding: 4.5px 11px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .cam-btn:hover {
+    background: #EEF2FF !important;
+    border-color: #818CF8 !important;
+    color: #3730A3 !important;
+    transform: translateY(-1px);
+  }
+  .cam-btn.active {
+    background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%) !important;
+    border-color: #3730A3 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 9px rgba(79, 70, 229, 0.28) !important;
+  }
+  #btn-play.active {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    border-color: #047857 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 9px rgba(5, 150, 105, 0.28) !important;
+  }
+  #btn-toggle-labels.active {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border-color: #B45309 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 9px rgba(217, 119, 6, 0.28) !important;
+  }
+  #btn-reset-cam:hover {
+    background: #FFF1F2 !important;
+    border-color: #FB7185 !important;
+    color: #BE123C !important;
+  }
+
+  /* Vibrant, easily scannable sidebar */
+  #sidebar {
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFBF5 100%) !important;
+    border-left: 1px solid #E2E8F0 !important;
+  }
+  .card {
+    border-radius: 15px !important;
+    border-color: #E2E8F0 !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045) !important;
+    transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover {
+    border-color: #CBD5E1 !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07) !important;
+  }
+
+  /* Color-coded telemetry pills */
+  .ro-pill { border-width: 1.5px !important; font-weight: 600 !important; }
+  .ro-pill:nth-child(4n+1) { background: #EFF6FF !important; border-color: #93C5FD !important; }
+  .ro-pill:nth-child(4n+1) .ro-pill-v { color: #1D4ED8 !important; }
+  .ro-pill:nth-child(4n+2) { background: #ECFDF5 !important; border-color: #6EE7B7 !important; }
+  .ro-pill:nth-child(4n+2) .ro-pill-v { color: #047857 !important; }
+  .ro-pill:nth-child(4n+3) { background: #FFFBEB !important; border-color: #FCD34D !important; }
+  .ro-pill:nth-child(4n+3) .ro-pill-v { color: #B45309 !important; }
+  .ro-pill:nth-child(4n+4) { background: #FFF1F2 !important; border-color: #FDA4AF !important; }
+  .ro-pill:nth-child(4n+4) .ro-pill-v { color: #BE123C !important; }
+
+  /* Crisp formula & notes card */
+  .card-notes {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%) !important;
+    border-left: 4.5px solid #BE123C !important;
+  }
+  .notes-eq {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
+    border: 1.5px solid #F59E0B !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+  }
+
+  /* Interactive presets & sliders */
+  .preset-mini {
+    background: #F8FAFC !important;
+    border-color: #CBD5E1 !important;
+    color: #1E293B !important;
+  }
+  .preset-mini:hover {
+    background: #EEF2FF !important;
+    border-color: #818CF8 !important;
+    color: #3730A3 !important;
+  }
+  .preset-mini.active {
+    background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%) !important;
+    border-color: #4338CA !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25) !important;
+  }
+  input[type=range] {
+    height: 6px !important;
+    accent-color: #BE123C !important;
+  }
+  .voice-btn {
+    background: linear-gradient(135deg, #E11D48 0%, #9F1239 100%) !important;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.34) !important;
+    transition: transform .18s ease, box-shadow .18s ease !important;
+  }
+  .voice-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.44) !important;
+  }
+  .trap-opt:hover {
+    border-color: #38BDF8 !important;
+    background: #F0F9FF !important;
+  }
+</style>
+
+<style id="astem-v25-gold-css">
+  /* === A Stem Lounge v25 Gold Master: Watermark, Focus 2-Tab Dock, Chalkboard & Cumulative Academic Kundali === */
+  #focusCheckBox, .focus-check-box { display: none !important; }
+  #canvas-wrap, #viewport-wrap { position: relative !important; }
+  /* === v25.2 Unified Brand Shell (100% Identical Header, Tabs & Buttons across all IIT-JEE & NEET chapters) === */
+  #top-bar {
+    background: #FFFFFF !important;
+    border-bottom: 1.5px solid #E8DFD3 !important;
+    box-shadow: 0 2px 10px rgba(26, 20, 18, 0.04) !important;
+  }
+  #top-bar .hdr-row {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    gap: 10px !important; flex-wrap: wrap !important; padding: 7px 14px !important;
+  }
+  #top-bar .brand-wrap, #top-bar .brand-pill {
+    display: inline-flex !important; align-items: center !important; gap: 10px !important;
+    min-width: 0 !important; background: transparent !important; border: none !important; padding: 0 !important;
+  }
+  #top-bar .brand-logo { height: 32px !important; width: auto !important; object-fit: contain !important; }
+  #top-bar .brand-name, #top-bar .brand-title {
+    font-family: 'Poppins', sans-serif !important; font-size: 12.5px !important; font-weight: 800 !important;
+    letter-spacing: 0.04em !important; color: #A3001F !important; line-height: 1.2 !important;
+  }
+  #top-bar .brand-sub {
+    font-family: 'Poppins', sans-serif !important; font-size: 11px !important; color: #5A504B !important; line-height: 1.25 !important;
+  }
+  #top-bar .chapter-pill, #top-bar #scorePill { display: none !important; }
+  #top-bar .top-actions, #top-bar .hdr-actions {
+    display: inline-flex !important; align-items: center !important; gap: 7px !important; flex-wrap: wrap !important;
+  }
+  #top-bar .hdr-btn, #top-bar .btn-cta {
+    display: inline-flex !important; align-items: center !important; gap: 5px !important;
+    padding: 6px 11px !important; border-radius: 999px !important;
+    font-family: 'Poppins', sans-serif !important; font-size: 11.5px !important; font-weight: 700 !important;
+    border: 1.5px solid #E8DFD3 !important; background: #FFFDF9 !important; color: #1A1412 !important;
+    cursor: pointer !important; text-decoration: none !important; line-height: 1.2 !important;
+    transition: all 0.16s ease !important;
+  }
+  #top-bar #btn-open-diag, #top-bar #diagBtn {
+    background: linear-gradient(135deg, #FFFDF7, #FBF0D9) !important;
+    border-color: #D4A94E !important; color: #7A0017 !important;
+  }
+  #top-bar #btn-open-notes, #top-bar #revBtn {
+    background: #A3001F !important; border-color: #A3001F !important; color: #FFFFFF !important;
+  }
+  #top-bar .btn-gold, #top-bar .v25-study-cta {
+    background: linear-gradient(135deg, #F7EFE0, #F3DFA8) !important;
+    border-color: #C89B3C !important; color: #7A0017 !important;
+  }
+  #nav-strip, #mod-tabs {
+    display: flex !important; align-items: center !important; gap: 6px !important;
+    overflow-x: auto !important; padding: 6px 14px 8px !important;
+    background: #FBF8F3 !important; border-top: 1px solid #EFE7DA !important;
+    scrollbar-width: none !important;
+  }
+  #nav-strip::-webkit-scrollbar, #mod-tabs::-webkit-scrollbar { display: none !important; }
+  #nav-strip .nav-pill, #mod-tabs .mod-tab {
+    flex: 0 0 auto !important; display: inline-flex !important; align-items: center !important; gap: 5px !important;
+    padding: 5px 11px !important; border-radius: 999px !important;
+    background: #FFFFFF !important; border: 1.2px solid #E5DAC9 !important;
+    color: #3D332E !important; font-family: 'Poppins', sans-serif !important;
+    font-size: 11.5px !important; font-weight: 600 !important; cursor: pointer !important; white-space: nowrap !important;
+  }
+  #nav-strip .nav-pill.active, #mod-tabs .mod-tab.active {
+    background: #A3001F !important; border-color: #A3001F !important; color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(163, 0, 31, 0.22) !important;
+  }
+  #nav-strip .nav-pill .np-num {
+    font-size: 10px !important; opacity: 0.8 !important; font-weight: 700 !important;
+  }
+  @media (max-width: 720px) {
+    #top-bar .hdr-row { padding: 6px 10px !important; gap: 6px !important; }
+    #top-bar .brand-logo { height: 26px !important; }
+    #top-bar .hdr-btn, #top-bar .btn-cta { padding: 5px 9px !important; font-size: 10.8px !important; }
+  }
+
+
+  #vp-brand-wm {
+    position: absolute; bottom: 12px; left: 12px; z-index: 22;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px 4px 7px; border-radius: 999px;
+    background: rgba(255, 253, 249, 0.90); backdrop-filter: blur(8px);
+    border: 1px solid rgba(200, 155, 60, 0.50);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10);
+    pointer-events: none; user-select: none;
+  }
+  #vp-brand-wm span {
+    font-family: 'DM Serif Display', Georgia, serif; font-size: 12.5px; font-weight: 700;
+    color: #A3001F; letter-spacing: 0.01em; line-height: 1;
+  }
+  #btn-vp-focus {
+    position: absolute; top: 10px; right: 10px; z-index: 24;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.80); color: #FFFDF9;
+    border: 1px solid rgba(253, 230, 138, 0.58); backdrop-filter: blur(8px);
+    font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24); transition: all 0.18s ease;
+  }
+  #btn-vp-focus:hover, body.focus-study-mode #btn-vp-focus { background: #A3001F; border-color: #FDE68A; }
+
+  #vp-inspect-pill {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 26;
+    display: none; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88); color: #FDE68A;
+    border: 1.5px solid #C89B3C; backdrop-filter: blur(8px);
+    font-family: 'Poppins', sans-serif; font-size: 11.2px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3); pointer-events: none;
+  }
+  #vp-inspect-pill.show { display: inline-flex; }
+
+  /* Focus Mode Overlay Bottom Dock (Works Universally for Family A & Family B!) */
+  #v25-focus-dock {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 44dvh; z-index: 60;
+    background: #0D1E19; border-top: 2.5px solid #C89B3C;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.38);
+    padding: 8px 11px 10px; flex-direction: column; overflow: hidden;
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  body.focus-study-mode { overflow: hidden !important; height: 100dvh !important; }
+  body.focus-study-mode #top-bar,
+  body.focus-study-mode #nav-strip,
+  body.focus-study-mode #mod-tabs,
+  body.focus-study-mode #stage-header,
+  body.focus-study-mode #hud-top,
+  body.focus-study-mode #submod-bar,
+  body.focus-study-mode #submodRow,
+  body.focus-study-mode #cam-bar,
+  body.focus-study-mode .cam-bar,
+  body.focus-study-mode #voiceBar,
+  body.focus-study-mode #notes-pane,
+  body.focus-study-mode #sidebar { display: none !important; }
+
+  body.focus-study-mode #app-shell,
+  body.focus-study-mode #workspace,
+  body.focus-study-mode #main-stage,
+  body.focus-study-mode #stage-pane,
+  body.focus-study-mode #stage-left {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+    height: 56dvh !important; width: 100vw !important; max-width: none !important;
+    padding: 0 !important; margin: 0 !important; gap: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 50 !important;
+  }
+  body.focus-study-mode #canvas-wrap,
+  body.focus-study-mode #viewport-wrap {
+    flex: 1 1 auto !important; height: 56dvh !important; min-height: 0 !important; max-height: none !important;
+    width: 100vw !important; border-radius: 0 !important; border: none !important; margin: 0 !important;
+  }
+  body.focus-study-mode #v25-focus-dock { display: flex !important; }
+
+  .v25-dock-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-bottom: 6px; border-bottom: 1px solid rgba(253, 230, 138, 0.22); margin-bottom: 6px; flex-shrink: 0;
+  }
+  .v25-seg-tabs {
+    display: inline-flex; background: rgba(255,255,255,0.08); border-radius: 999px;
+    padding: 2px; border: 1px solid rgba(253, 230, 138, 0.32);
+  }
+  .v25-seg-btn {
+    padding: 5px 11px; border-radius: 999px; border: none; background: transparent;
+    color: #CBD5E1; font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+  }
+  .v25-seg-btn.active {
+    background: linear-gradient(135deg, #C89B3C, #E5B95C); color: #1A1412;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  }
+  .v25-qnav { display: inline-flex; align-items: center; gap: 4px; }
+  .v25-qbtn {
+    padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+    border: 1px solid rgba(253, 230, 138, 0.38); background: rgba(255,255,255,0.09);
+    color: #FFFDF9; cursor: pointer;
+  }
+  .v25-qbtn.active { background: #A3001F; border-color: #FDE68A; color: #FFFDF9; }
+
+  #v25-chalk-pane {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    background: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.045) 0%, transparent 55%),
+                linear-gradient(160deg, #102620 0%, #132C25 55%, #0D1E19 100%);
+    border: 1px solid rgba(200, 155, 60, 0.55); border-radius: 12px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .v25-bstep {
+    padding: 7px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.18s ease; opacity: 0.78;
+  }
+  .v25-bstep.done { opacity: 0.80; border-left: 3px solid #4ADE80; }
+  .v25-bstep.upcoming { opacity: 0.56; padding: 6px 10px; border-style: dashed; border-color: rgba(255,255,255,0.18); background: rgba(0,0,0,0.16); }
+  .v25-bstep.active {
+    opacity: 1; background: rgba(255,255,255,0.075); border: 1.5px solid #FDE68A;
+    border-left: 4px solid #F59E0B; padding: 10px 12px;
+  }
+  .v25-btop { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .v25-bt { font-size: 12.8px; font-weight: 800; color: #FDE68A; text-transform: none; letter-spacing: 0.015em; }
+  .v25-bstep.done .v25-bt { color: #86EFAC; }
+  .v25-bstep.upcoming .v25-bt { color: #CBD5E1; font-weight: 700; }
+  .v25-btime { font-family: 'JetBrains Mono', monospace; font-size: 9.6px; font-weight: 700; color: #E2E8F0; background: rgba(255,255,255,0.10); padding: 1px 7px; border-radius: 999px; }
+  .v25-btxt { font-size: 16.5px; font-weight: 600; color: #FFFFFF; line-height: 1.62; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+  .v25-bstep.done .v25-btxt { font-size: 14px; font-weight: 500; color: #E2E8F0; line-height: 1.52; }
+  .v25-btxt b, .v25-btxt strong { color: #FDE68A; }
+  .v25-cursor { display: inline-block; margin-left: 3px; color: #FDE68A; font-weight: 800; animation: v25Chalk 0.65s ease-in-out infinite; }
+  @keyframes v25Chalk { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  #v25-ctrl-pane {
+    display: none; flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    background: #FFFDF9; border: 1px solid #E5D7C3; border-radius: 12px;
+    padding: 10px 12px; color: #1E293B;
+  }
+  #v25-focus-dock.tab-controls #v25-chalk-pane { display: none !important; }
+  #v25-focus-dock.tab-controls #v25-ctrl-pane { display: block !important; }
+
+  /* === Cumulative Multi-Chapter Academic Kundali Overlay === */
+  #v25-kundali-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(26, 20, 18, 0.52); backdrop-filter: blur(6px);
+    padding: 18px 14px; overflow-y: auto; font-family: 'Poppins', system-ui, sans-serif;
+  }
+  #v25-kundali-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+  .vk-shell {
+    width: 100%; max-width: 920px; margin: auto; background: #FFFDF9;
+    border: 1px solid #E5D7C3; border-top: 5px solid #A3001F; border-radius: 20px;
+    padding: 22px 24px; box-shadow: 0 24px 64px rgba(15,23,42,0.28); color: #1A1412;
+  }
+  @media (max-width: 640px) { .vk-shell { padding: 15px 13px; border-radius: 16px; } }
+  .vk-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1.5px solid #E5D7C3; margin-bottom: 16px; }
+  .vk-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .vk-btn { padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E293B; }
+  .vk-btn.crimson { background: #A3001F; color: #FFFFFF; border-color: #A3001F; }
+  .vk-btn.gold { background: #FEF3C7; color: #78350F; border-color: #E5B95C; }
+  .vk-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .vk-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .vk-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; background: #FFFFFF; border: 1px solid #E5D7C3; border-radius: 999px; font-size: 12px; font-weight: 700; color: #1E293B; }
+  .vk-pill b { color: #7A0017; font-size: 10.8px; text-transform: uppercase; }
+  .vk-vdot { font-size: 10px; font-weight: 700; color: #15803D; background: #DCFCE7; padding: 2px 7px; border-radius: 999px; }
+  .vk-lock { background: linear-gradient(135deg, #FFFBF2, #FFFFFF); border: 1.5px solid #E5D7C3; border-radius: 16px; padding: 22px 20px; }
+  .vk-req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  @media (max-width: 680px) { .vk-req-grid { grid-template-columns: 1fr; } }
+  .vk-req { background: #FFFFFF; border: 1px solid #E5D7C3; border-radius: 12px; padding: 12px 14px; }
+  .vk-req.done { border-color: #86EFAC; background: #F0FDF4; }
+  .vk-bar { height: 7px; background: #F1F5F9; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .vk-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #A3001F, #C89B3C); }
+  .vk-req.done .vk-fill { background: #16A34A; }
+  .vk-hero { background: #FBF5EA; border: 1px solid #E8D9BE; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .vk-grid { display: grid; grid-template-columns: 1fr 1.06fr; gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .vk-grid { grid-template-columns: 1fr; } }
+  .vk-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #FFFFFF; border: 1px solid #E5D7C3; border-radius: 10px; overflow: hidden; }
+  .vk-table th { background: #A3001F; color: #FFFFFF; padding: 7px 10px; text-align: left; }
+  .vk-table td { padding: 6px 10px; border-bottom: 1px solid #F1EAE0; }
+  .vk-table tr.part td { background: #FBF5EA; color: #7A0017; font-weight: 800; font-size: 11.5px; }
+  .vk-table tr.tot td { background: #FDF2F4; color: #A3001F; font-weight: 800; font-size: 13px; border-top: 2px solid #A3001F; }
+  .vk-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  @media (max-width: 640px) { .vk-zones { grid-template-columns: 1fr; } }
+  .vk-z { background: #FFFFFF; border: 1.5px solid #E5D7C3; border-left: 4px solid #94A3B8; border-radius: 11px; padding: 10px 12px; opacity: 0.65; }
+  .vk-z.active { opacity: 1; box-shadow: 0 6px 18px rgba(15,23,42,0.10); background: #FFFBF2; }
+  .vk-z.siddh { border-left-color: #16A34A; } .vk-z.sadhak { border-left-color: #2563EB; }
+  .vk-z.drifter { border-left-color: #D97706; } .vk-z.avruddh { border-left-color: #DC2626; }
+  .vk-chap { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5D7C3; font-size: 11px; font-weight: 700; color: #334155; }
+</style>
+
+
+<style id="asl-telemetry-pill-css">
+  #telemetry-strip, .telemetry-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin: 8px 0 10px !important;
+    padding: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media (min-width: 640px) {
+    #telemetry-strip, .telemetry-strip {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+      gap: 8px !important;
+    }
+  }
+  #telemetry-strip .tpill, .telemetry-strip .tpill,
+  #telemetry-strip .t-pill, .telemetry-strip .t-pill,
+  #telemetry-strip .tele-pill, .telemetry-strip .tele-pill {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 7px 10px !important;
+    border-radius: 10px !important;
+    background: #FFFDF8 !important;
+    border: 1.5px solid #E5D4B3 !important;
+    border-left: 3.5px solid #92400E !important;
+    box-shadow: 0 1px 3px rgba(30,27,24,0.05) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    line-height: 1.25 !important;
+  }
+  .tpill-k, .t-pill .t-lbl, .tele-pill .t-lbl {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    color: #57534E !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    text-transform: none !important;
+  }
+  .tpill-v, .t-pill .t-val, .tele-pill .t-val {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 12.2px !important;
+    font-weight: 800 !important;
+    color: #1E293B !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: right !important;
+  }
+  .tpill.tp-red, .tpill.c-red, .tpill.red, .tpill.crimson {
+    background: #FEF2F2 !important; border-color: #FECACA !important; border-left-color: #A3001F !important;
+  }
+  .tpill.tp-red .tpill-v, .tpill.c-red .tpill-v, .tpill.red .tpill-v, .tpill.crimson .tpill-v { color: #991B1B !important; }
+
+  .tpill.tp-blue, .tpill.c-blue, .tpill.blue {
+    background: #F0F9FF !important; border-color: #BAE6FD !important; border-left-color: #0369A1 !important;
+  }
+  .tpill.tp-blue .tpill-v, .tpill.c-blue .tpill-v, .tpill.blue .tpill-v { color: #0369A1 !important; }
+
+  .tpill.tp-green, .tpill.c-green, .tpill.green, .tpill.emerald {
+    background: #ECFDF5 !important; border-color: #A7F3D0 !important; border-left-color: #047857 !important;
+  }
+  .tpill.tp-green .tpill-v, .tpill.c-green .tpill-v, .tpill.green .tpill-v, .tpill.emerald .tpill-v { color: #047857 !important; }
+
+  .tpill.tp-gold, .tpill.c-gold, .tpill.c-amber, .tpill.gold, .tpill.amber, .tpill.hi {
+    background: #FFFBEB !important; border-color: #FCD34D !important; border-left-color: #92400E !important;
+  }
+  .tpill.tp-gold .tpill-v, .tpill.c-gold .tpill-v, .tpill.c-amber .tpill-v, .tpill.gold .tpill-v, .tpill.amber .tpill-v, .tpill.hi .tpill-v { color: #92400E !important; }
+
+  .tpill.tp-purple, .tpill.c-purple, .tpill.purple {
+    background: #F5F3FF !important; border-color: #DDD6FE !important; border-left-color: #6D28D9 !important;
+  }
+  .tpill.tp-purple .tpill-v, .tpill.c-purple .tpill-v, .tpill.purple .tpill-v { color: #6D28D9 !important; }
+
+  @media (max-width: 430px) {
+    #hw-notes-card .notes-hdr > span:first-child,
+    .asl-notes-bar-clean .notes-hdr > span:first-child {
+      font-size: 11.2px !important;
+      letter-spacing: 0.01em !important;
+    }
+    #asl-hw-open-btn {
+      padding: 6px 11px !important;
+      font-size: 11.5px !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -356,9 +900,6 @@
       <div class="hdr-actions">
         <button id="btn-open-auth" class="btn-cta" title="Student Account &amp; Track Record">👤 <span id="auth-hdr-name">Student Login</span></button>
         <button id="btn-open-diag" class="btn-cta">📊 Mistake Pattern <span id="diag-hdr-badge" class="mono" style="font-size:10px;background:#F7EFE0;color:#7A0017;padding:1px 6px;border-radius:999px;border:1px solid #C89B3C;">0</span></button>
-        <button id="btn-open-notes" class="btn-cta btn-crimson">📖 Concept Notes</button>
-        <a href="https://astemlounge.com/study-check" target="_blank" rel="noopener" class="btn-cta btn-gold">Free Study Check →</a>
-        <button id="btn-toggle-panel" class="btn-cta hdr-hide-mobile">Hide Panel</button>
       </div>
     </div>
 
@@ -401,16 +942,6 @@
       <div id="viewport-wrap">
         <div id="canvas-host"></div>
 
-        <div id="cam-bar">
-          <button id="btn-play" class="cam-btn active">⏸ Pause</button>
-          <button class="cam-btn" data-cam="3d">3D</button>
-          <button class="cam-btn" data-cam="front">Front</button>
-          <button class="cam-btn" data-cam="top">Top</button>
-          <button id="btn-zoom-out" class="cam-btn" title="Zoom Out">−</button>
-          <button id="btn-zoom-in" class="cam-btn" title="Zoom In">+</button>
-          <button id="btn-reset-cam" class="cam-btn">↺ Reset</button>
-          <button id="btn-toggle-labels" class="cam-btn active" title="Show or Hide 3D Labels">🏷 Labels: ON</button>
-        </div>
 
         <!-- PYQ Practice Overlay (JEE Main & JEE Advanced Separate Modules) -->
         <div id="quiz-overlay">
@@ -452,6 +983,17 @@
           </div>
         </div>
       </div>
+
+      <div id="cam-bar">
+          <button id="btn-play" class="cam-btn active">⏸ Pause</button>
+          <button class="cam-btn" data-cam="3d">3D</button>
+          <button class="cam-btn" data-cam="front">Front</button>
+          <button class="cam-btn" data-cam="top">Top</button>
+          <button id="btn-zoom-out" class="cam-btn" title="Zoom Out">−</button>
+          <button id="btn-zoom-in" class="cam-btn" title="Zoom In">+</button>
+          <button id="btn-reset-cam" class="cam-btn">↺ Reset</button>
+          <button id="btn-toggle-labels" class="cam-btn active" title="Show or Hide 3D Labels">🏷 Labels: ON</button>
+        </div>
     </div>
 
     <aside id="sidebar">
@@ -490,14 +1032,6 @@
 
       <!-- #3 Faculty Voice Player & Share Card -->
       <div id="voice-share-card" class="card">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <button id="btn-voice-play" class="voice-btn" title="Play Prateek Sir's Voice Explanation">▶</button>
-          <div style="min-width:0;flex:1;">
-            <div style="font-size:11.6px;font-weight:800;color:#1A1412;">Prateek Sir's Voice Explanation</div>
-            <div id="voice-status" style="font-size:10.4px;color:#5A504B;">Hinglish concept audio · Preview mode</div>
-          </div>
-          <button id="btn-share-wa" class="preset-mini" style="background:#ECFDF5;border-color:#86EFAC;color:#166534;">Share ↗</button>
-        </div>
         <div class="social-block">
           <span class="social-follow-lbl">Follow A Stem Lounge</span>
           <div class="social-icons-row">
@@ -766,18 +1300,18 @@ const MODULES = {
   m2: {
     kicker: 'MODULE 2 OF 14 · CLASSIFICATION OF RIGID BODY MOTION',
     title: 'Types of Rigid Body Motion: Pure Translation, Pure Rotation &amp; Combined (CRTM)',
-    sub: 'Every rigid body motion falls into 3 fundamental types: Pure Translation (same v⃗ for all particles), Pure Rotation (fixed axis, all circles centered on axis), or Combined (CRTM).',
+    sub: 'Every rigid body motion falls into 3 fundamental types: Pure Translation (same v for all particles), Pure Rotation (fixed axis, all circles centered on axis), or Combined (CRTM).',
     subKey: 'm2Sub',
     subs: [
-      { id: 'pure_trans', label: '1. Pure Translation (v⃗ same)' },
+      { id: 'pure_trans', label: '1. Pure Translation (v same)' },
       { id: 'pure_rot', label: '2. Pure Rotation (Fixed Axis)' },
       { id: 'crtm_brief', label: '3. Combined Motion (CRTM)' }
     ],
-    eq: 'Translation: v⃗<sub>1</sub> = v⃗<sub>2</sub> = v⃗ (ω = 0)  |  Rotation: v<sub>i</sub> = ωr<sub>i</sub> (fixed axis)  |  CRTM: v⃗<sub>P</sub> = v⃗<sub>CM</sub> + ω⃗ × r⃗',
+    eq: 'Translation: v<sub>1</sub> = v<sub>2</sub> = v (ω = 0)  |  Rotation: v<sub>i</sub> = ωr<sub>i</sub> (fixed axis)  |  CRTM: v<sub>P</sub> = v<sub>CM</sub> + ω × r',
     notes: [
-      '<span class="hl-green">1. Pure Translation:</span> Every particle of the rigid body has the <span class="hl-blue">EXACT same velocity v⃗ and acceleration a⃗</span> at any instant (ω = 0). Lines on the body stay parallel to themselves!',
+      '<span class="hl-green">1. Pure Translation:</span> Every particle of the rigid body has the <span class="hl-blue">EXACT same velocity v and acceleration a</span> at any instant (ω = 0). Lines on the body stay parallel to themselves!',
       '<span class="hl-crimson">2. Pure Rotation:</span> The axis of rotation stays <span class="hl-blue">FIXED</span> — <span class="hl-crimson">every particle moves in a circle whose center lies on that SAME axis</span>, all with identical ω and v<sub>i</sub> = ωr<sub>i</sub>.',
-      '<span class="hl-blue">3. Combined Motion (CRTM):</span> Body translates with v⃗<sub>CM</sub> AND rotates about its CM with ω⃗ simultaneously ⇒ <span class="hl-blue">v⃗<sub>P</sub> = v⃗<sub>CM</sub> + ω⃗ × r⃗</span>.',
+      '<span class="hl-blue">3. Combined Motion (CRTM):</span> Body translates with v<sub>CM</sub> AND rotates about its CM with ω simultaneously ⇒ <span class="hl-blue">v<sub>P</sub> = v<sub>CM</sub> + ω × r</span>.',
       '<span class="hl-green">Roadmap Ahead:</span> Next we master MOI, Torque &amp; Equilibrium, then Pure Rotation Dynamics (M6), full CRTM Dynamics (M7), Pure Rolling (M8), IAOR (M9), and Angular Momentum (M12–M13)!'
     ],
     tip: '<strong>Prateek Sir’s Big Picture:</strong> Switch across all 3 sub-modules right here to visually contrast Pure Translation vs Pure Rotation vs Combined Motion before we dive into dynamics!'
@@ -811,10 +1345,10 @@ const MODULES = {
       { id: 'point', label: '3D Torque & Lever Arm (r<sub>⊥</sub>)' },
       { id: 'couple', label: 'Force Couple (F<sub>net</sub> = 0 Proof)' }
     ],
-    eq: 'τ⃗ = r⃗ × F⃗  ⇒  τ = r<sub>⊥</sub>·F = r·F<sub>⊥</sub>  |  If F<sub>net</sub> = 0, τ<sub>A</sub> = F·d = SAME about ALL points!',
+    eq: 'τ = r × F  ⇒  τ = r<sub>⊥</sub>·F = r·F<sub>⊥</sub>  |  If F<sub>net</sub> = 0, τ<sub>A</sub> = F·d = SAME about ALL points!',
     notes: [
-      '<span class="hl-crimson">Proper Lever Arm Method:</span> Extend the <span class="hl-blue">Line of Action of F⃗</span> and drop a perpendicular from pivot O — that distance is <span class="hl-green">r<sub>⊥</sub> = r sinθ</span>, so <span class="hl-blue">τ = r<sub>⊥</sub>F</span>.',
-      '<span class="hl-blue">Direction (Right-Hand Thumb Rule):</span> Curl fingers from r⃗ to F⃗ — thumb points along axial vector τ⃗ (perpendicular to the plane).',
+      '<span class="hl-crimson">Proper Lever Arm Method:</span> Extend the <span class="hl-blue">Line of Action of F</span> and drop a perpendicular from pivot O — that distance is <span class="hl-green">r<sub>⊥</sub> = r sinθ</span>, so <span class="hl-blue">τ = r<sub>⊥</sub>F</span>.',
+      '<span class="hl-blue">Direction (Right-Hand Thumb Rule):</span> Curl fingers from r to F — thumb points along axial vector τ (perpendicular to the plane).',
       '<span class="hl-green">Force Couple Golden Theorem:</span> Two equal &amp; opposite forces separated by d have <span class="hl-blue">F<sub>net</sub> = 0</span>. Whenever F<sub>net</sub> = 0, net torque is <span class="hl-crimson">τ = F·d about EVERY reference point!</span>',
       '<span class="hl-crimson">Try the Slider:</span> Move Reference Point A anywhere left or right — watch τ<sub>A</sub> stay locked to F·d!'
     ],
@@ -866,7 +1400,7 @@ const MODULES = {
       { id: 'crtm_free_rod', label: 'Ex 1: Free Rod Pulled by F' },
       { id: 'crtm_yoyo', label: 'Ex 2: Unwinding Yo-Yo' }
     ],
-    eq: 'F<sub>ext</sub> = M a<sub>CM</sub>  |  τ<sub>CM</sub> = I<sub>CM</sub> α  |  v⃗<sub>P</sub> = v⃗<sub>CM</sub> + ω⃗ × r⃗  |  K = ½Mv<sub>CM</sub>² + ½I<sub>CM</sub>ω²',
+    eq: 'F<sub>ext</sub> = M a<sub>CM</sub>  |  τ<sub>CM</sub> = I<sub>CM</sub> α  |  v<sub>P</sub> = v<sub>CM</sub> + ω × r  |  K = ½Mv<sub>CM</sub>² + ½I<sub>CM</sub>ω²',
     notes: [
       '<span class="hl-crimson">What is CRTM?</span> Combined Rotation &amp; Translation Motion is the MOST GENERAL plane motion — v<sub>CM</sub> and ω are independent (pure rolling is just one special case where v<sub>CM</sub> = ωR!).',
       '<span class="hl-blue">Two Core Equations of CRTM:</span> (1) Translation of CM: <span class="hl-blue">∑F<sub>ext</sub> = M a<sub>CM</sub></span>; (2) Rotation about CM: <span class="hl-blue">∑τ<sub>CM</sub> = I<sub>CM</sub> α</span>.',
@@ -887,7 +1421,7 @@ const MODULES = {
     ],
     eq: 'Pure Rolling: v<sub>CM</sub> = ωR, a<sub>CM</sub> = αR  |  v<sub>P</sub>(φ) = 2v sin(φ/2)  |  K = ½Mv²(1 + K²/R²)',
     notes: [
-      '<span class="hl-crimson">Superposition Principle:</span> At any rim point P (angle φ from bottom), <span class="hl-blue">v⃗<sub>P</sub> = v⃗<sub>CM</sub> + ω⃗ × r⃗</span> ⇒ speed <span class="hl-blue">v<sub>P</sub> = 2v sin(φ/2)</span>. Top = <span class="hl-crimson">2v</span>, Sides = <span class="hl-green">√2 v</span>, Bottom = <span class="hl-blue">v − ωR = 0</span>.',
+      '<span class="hl-crimson">Superposition Principle:</span> At any rim point P (angle φ from bottom), <span class="hl-blue">v<sub>P</sub> = v<sub>CM</sub> + ω × r</span> ⇒ speed <span class="hl-blue">v<sub>P</sub> = 2v sin(φ/2)</span>. Top = <span class="hl-crimson">2v</span>, Sides = <span class="hl-green">√2 v</span>, Bottom = <span class="hl-blue">v − ωR = 0</span>.',
       '<span class="hl-green">Three Regimes of Contact Point:</span> <span class="hl-blue">v = ωR</span> ⇒ Pure Rolling (v<sub>bot</sub>=0); <span class="hl-crimson">v &gt; ωR</span> ⇒ Forward Slipping (f<sub>k</sub> backward); <span class="hl-blue">v &lt; ωR</span> ⇒ Backward Slipping (f<sub>k</sub> forward).',
       '<span class="hl-blue">Total Rolling KE:</span> <span class="hl-blue">K<sub>total</sub> = K<sub>trans</sub> + K<sub>rot</sub> = ½Mv² + ½I<sub>CM</sub>ω² = ½Mv²(1 + K²/R²)</span>.',
       '<span class="hl-crimson">Energy Ratio:</span> <span class="hl-blue">K<sub>rot</sub> / K<sub>trans</sub> = K² / R²</span> (Ring 1:1, Disc 1:2, Hollow Sphere 2:3, Solid Sphere 2:5).'
@@ -897,7 +1431,7 @@ const MODULES = {
   m9: {
     kicker: 'MODULE 9 OF 14 · INSTANTANEOUS AXIS OF ROTATION (IAOR)',
     title: 'Finding IAOR (2-Perpendiculars Method): General Body, Rolling Wheel, Rod &amp; Stairs',
-    sub: 'Draw perpendiculars to the velocities v⃗<sub>A</sub> and v⃗<sub>B</sub> of ANY two points — their intersection I (with axis ⊥ to the plane of motion) is the IAOR where v = 0!',
+    sub: 'Draw perpendiculars to the velocities v<sub>A</sub> and v<sub>B</sub> of ANY two points — their intersection I (with axis ⊥ to the plane of motion) is the IAOR where v = 0!',
     subKey: 'm9Sub',
     subs: [
       { id: 'iaor_method', label: '1. Finding IAOR (2 ⊥ Method)' },
@@ -905,11 +1439,11 @@ const MODULES = {
       { id: 'iaor_rod', label: '3. Sliding Rod / Ladder IAOR' },
       { id: 'iaor_stairs', label: '4. Wheel Climbing a Stair' }
     ],
-    eq: 'Draw ⊥ to v⃗<sub>A</sub> &amp; ⊥ to v⃗<sub>B</sub> ⇒ Intersection I = IAOR (Axis ⊥ to plane)  |  v<sub>Q</sub> = ω·r<sub>IQ</sub>',
+    eq: 'Draw ⊥ to v<sub>A</sub> &amp; ⊥ to v<sub>B</sub> ⇒ Intersection I = IAOR (Axis ⊥ to plane)  |  v<sub>Q</sub> = ω·r<sub>IQ</sub>',
     notes: [
-      '<span class="hl-crimson">How to Find IAOR (Golden 2-Perpendiculars Rule):</span> Take ANY two points A &amp; B with known velocity directions v⃗<sub>A</sub> &amp; v⃗<sub>B</sub>. Draw lines <span class="hl-blue">⊥ to v⃗<sub>A</sub></span> and <span class="hl-green">⊥ to v⃗<sub>B</sub></span> — pass an axis <span class="hl-crimson">perpendicular to the plane</span> through their intersection I. That axis IS the IAOR!',
-      '<span class="hl-blue">Special Case (Parallel Velocities — Pure Rolling):</span> When v⃗<sub>A</sub> ∥ v⃗<sub>B</sub>, join the tips of v⃗<sub>A</sub> and v⃗<sub>B</sub> — where that line meets the common perpendicular is IAOR P (bottom contact point, v<sub>P</sub> = 0, K = ½I<sub>P</sub>ω²).',
-      '<span class="hl-green">Sliding Rod / Ladder IAOR:</span> Line ⊥ to v⃗<sub>A</sub> (horizontal from wall) and line ⊥ to v⃗<sub>B</sub> (vertical from floor) intersect at floating <span class="hl-blue">IAOR I(L cosθ, L sinθ)</span>!',
+      '<span class="hl-crimson">How to Find IAOR (Golden 2-Perpendiculars Rule):</span> Take ANY two points A &amp; B with known velocity directions v<sub>A</sub> &amp; v<sub>B</sub>. Draw lines <span class="hl-blue">⊥ to v<sub>A</sub></span> and <span class="hl-green">⊥ to v<sub>B</sub></span> — pass an axis <span class="hl-crimson">perpendicular to the plane</span> through their intersection I. That axis IS the IAOR!',
+      '<span class="hl-blue">Special Case (Parallel Velocities — Pure Rolling):</span> When v<sub>A</sub> ∥ v<sub>B</sub>, join the tips of v<sub>A</sub> and v<sub>B</sub> — where that line meets the common perpendicular is IAOR P (bottom contact point, v<sub>P</sub> = 0, K = ½I<sub>P</sub>ω²).',
+      '<span class="hl-green">Sliding Rod / Ladder IAOR:</span> Line ⊥ to v<sub>A</sub> (horizontal from wall) and line ⊥ to v<sub>B</sub> (vertical from floor) intersect at floating <span class="hl-blue">IAOR I(L cosθ, L sinθ)</span>!',
       '<span class="hl-crimson">Wheel Climbing a Stair (Step):</span> Step corner P does not slip (v<sub>P</sub> = 0), so perpendiculars to all rim velocities pass through P — the axis through corner P is the IAOR! Torque balance ⇒ <span class="hl-blue">F<sub>min</sub> = mg√(2Rh − h²) / (R − h)</span>.'
     ],
     tip: '<strong>Prateek Sir’s IAOR Rule:</strong> Remember — IAOR is a <strong>line (axis) perpendicular to the plane of motion</strong> passing through the intersection of perpendiculars to any two velocities!'
@@ -950,19 +1484,19 @@ const MODULES = {
   m12: {
     kicker: 'MODULE 12 OF 14 · CALCULATING ANGULAR MOMENTUM (L)',
     title: 'Angular Momentum: Particle, Fixed-Axis Rigid Body & CRTM Combined Motion',
-    sub: 'Now that you know both Pure Rotation and CRTM, calculate L⃗ for all 3 JEE cases: Particle (mvr<sub>⊥</sub>), Fixed-Axis (Iω), and CRTM Combined Motion (I<sub>CM</sub>ω + Mr<sub>CM</sub> × v<sub>CM</sub>).',
+    sub: 'Now that you know both Pure Rotation and CRTM, calculate L for all 3 JEE cases: Particle (mvr<sub>⊥</sub>), Fixed-Axis (Iω), and CRTM Combined Motion (I<sub>CM</sub>ω + Mr<sub>CM</sub> × v<sub>CM</sub>).',
     subKey: 'm12Sub',
     subs: [
       { id: 'particle', label: 'Particle (r × p = mvr<sub>⊥</sub>)' },
       { id: 'rigid_fixed', label: 'Fixed-Axis Rigid Body (Iω)' },
       { id: 'combined', label: 'CRTM Combined (Spin + Orbital)' }
     ],
-    eq: 'Particle: L = mvr<sub>⊥</sub>  |  Fixed Axis: L = Iω  |  CRTM: L⃗<sub>O</sub> = I<sub>CM</sub>ω⃗ + M(r⃗<sub>CM</sub> × v⃗<sub>CM</sub>)',
+    eq: 'Particle: L = mvr<sub>⊥</sub>  |  Fixed Axis: L = Iω  |  CRTM: L<sub>O</sub> = I<sub>CM</sub>ω + M(r<sub>CM</sub> × v<sub>CM</sub>)',
     notes: [
-      '<span class="hl-crimson">1. Moving Particle:</span> <span class="hl-blue">L⃗ = r⃗ × p⃗ = m(r⃗ × v⃗)</span>, magnitude <span class="hl-blue">L = mvr sinθ = mvr<sub>⊥</sub></span>. For straight-line uniform motion, r<sub>⊥</sub> is constant ⇒ L stays constant!',
-      '<span class="hl-green">2. Fixed-Axis Symmetric Rigid Body:</span> Every particle has same ω ⇒ <span class="hl-blue">L⃗ = Iω⃗</span> directed along the rotation axis (Right-Hand Thumb Rule).',
-      '<span class="hl-blue">3. CRTM Combined Motion (Spin + Orbital):</span> About ANY ground/origin point O: <span class="hl-blue">L⃗<sub>O</sub> = L⃗<sub>CM</sub> + M(r⃗<sub>CM</sub> × v⃗<sub>CM</sub>) = I<sub>CM</sub>ω⃗ + Mv<sub>CM</sub>r<sub>⊥</sub></span>.',
-      '<span class="hl-crimson">Sign Care:</span> If spin ω⃗ and orbital (r⃗<sub>CM</sub> × v⃗<sub>CM</sub>) point in the SAME direction (forward rolling), they ADD; for backward spin, they SUBTRACT!'
+      '<span class="hl-crimson">1. Moving Particle:</span> <span class="hl-blue">L = r × p = m(r × v)</span>, magnitude <span class="hl-blue">L = mvr sinθ = mvr<sub>⊥</sub></span>. For straight-line uniform motion, r<sub>⊥</sub> is constant ⇒ L stays constant!',
+      '<span class="hl-green">2. Fixed-Axis Symmetric Rigid Body:</span> Every particle has same ω ⇒ <span class="hl-blue">L = Iω</span> directed along the rotation axis (Right-Hand Thumb Rule).',
+      '<span class="hl-blue">3. CRTM Combined Motion (Spin + Orbital):</span> About ANY ground/origin point O: <span class="hl-blue">L<sub>O</sub> = L<sub>CM</sub> + M(r<sub>CM</sub> × v<sub>CM</sub>) = I<sub>CM</sub>ω + Mv<sub>CM</sub>r<sub>⊥</sub></span>.',
+      '<span class="hl-crimson">Sign Care:</span> If spin ω and orbital (r<sub>CM</sub> × v<sub>CM</sub>) point in the SAME direction (forward rolling), they ADD; for backward spin, they SUBTRACT!'
     ],
     tip: '<strong>JEE Shortcut:</strong> For a pure rolling body about the ground contact point, L<sub>O</sub> = I<sub>CM</sub>ω + MvR = (I<sub>CM</sub> + MR²)ω = I<sub>P</sub>ω!'
   },
@@ -1159,7 +1693,7 @@ const MODULE_CHECKS = {
   m1: [
     {
       q: 'For any two points A and B on a rigid body, what must ALWAYS be equal along the line joining AB?',
-      opts: ['Velocity components along line AB (v<sub>A∥</sub> = v<sub>B∥</sub>)', 'Perpendicular velocity components (v<sub>A⊥</sub> = v<sub>B⊥</sub>)', 'Total speeds (|v⃗<sub>A</sub>| = |v⃗<sub>B</sub>|)'],
+      opts: ['Velocity components along line AB (v<sub>A∥</sub> = v<sub>B∥</sub>)', 'Perpendicular velocity components (v<sub>A⊥</sub> = v<sub>B⊥</sub>)', 'Total speeds (|v<sub>A</sub>| = |v<sub>B</sub>|)'],
       ans: 0,
       exp: 'Rigidity means distance r<sub>AB</sub> cannot change, so relative velocity along line AB is strictly zero: v<sub>A</sub>cosθ<sub>1</sub> = v<sub>B</sub>cosθ<sub>2</sub>.'
     },
@@ -1179,9 +1713,9 @@ const MODULE_CHECKS = {
   m2: [
     {
       q: 'In pure translational motion of a rigid body, at any instant:',
-      opts: ['Every particle has the exact same velocity vector v⃗ and acceleration a⃗ (ω = 0)', 'Particles move in concentric circles around the CM', 'Only the CM moves while rim points stay at rest'],
+      opts: ['Every particle has the exact same velocity vector v and acceleration a (ω = 0)', 'Particles move in concentric circles around the CM', 'Only the CM moves while rim points stay at rest'],
       ans: 0,
-      exp: 'Pure translation has zero rotation (ω = 0, α = 0), so any line drawn on the body remains parallel to itself and all particles share identical v⃗ and a⃗.'
+      exp: 'Pure translation has zero rotation (ω = 0, α = 0), so any line drawn on the body remains parallel to itself and all particles share identical v and a.'
     },
     {
       q: 'In fixed-axis pure rotation, the centres of the circular paths of ALL particles of the rigid body lie:',
@@ -1191,9 +1725,9 @@ const MODULE_CHECKS = {
     },
     {
       q: 'In Combined Rotation and Translation Motion (CRTM), the velocity of any general point P on the body is given by:',
-      opts: ['v⃗<sub>P</sub> = v⃗<sub>CM</sub> + ω⃗ × r⃗<sub>P/CM</sub>', 'v⃗<sub>P</sub> = v⃗<sub>CM</sub> only', 'v⃗<sub>P</sub> = ω⃗ × r⃗<sub>P/CM</sub> only'],
+      opts: ['v<sub>P</sub> = v<sub>CM</sub> + ω × r<sub>P/CM</sub>', 'v<sub>P</sub> = v<sub>CM</sub> only', 'v<sub>P</sub> = ω × r<sub>P/CM</sub> only'],
       ans: 0,
-      exp: 'CRTM is the vector superposition of CM translation (v⃗<sub>CM</sub>) and pure rotation about the CM (ω⃗ × r⃗<sub>P/CM</sub>).'
+      exp: 'CRTM is the vector superposition of CM translation (v<sub>CM</sub>) and pure rotation about the CM (ω × r<sub>P/CM</sub>).'
     }
   ],
   m3: [
@@ -1236,24 +1770,24 @@ const MODULE_CHECKS = {
       exp: 'Torque τ = r<sub>⊥</sub>F = rF sinφ. When the line of action passes through O, r<sub>⊥</sub> = 0 so τ = 0.'
     },
     {
-      q: 'For a force vector F⃗ acting at position r⃗ from pivot O, the torque vector τ⃗ = r⃗ × F⃗ points:',
-      opts: ['Perpendicular to the plane containing r⃗ and F⃗ (right-hand thumb rule)', 'Along the direction of force F⃗', 'Along the position vector r⃗'],
+      q: 'For a force vector F acting at position r from pivot O, the torque vector τ = r × F points:',
+      opts: ['Perpendicular to the plane containing r and F (right-hand thumb rule)', 'Along the direction of force F', 'Along the position vector r'],
       ans: 0,
-      exp: 'By cross-product definition, τ⃗ is an axial vector perpendicular to both r⃗ and F⃗ (out of page for CCW, into page for CW).'
+      exp: 'By cross-product definition, τ is an axial vector perpendicular to both r and F (out of page for CCW, into page for CW).'
     },
     {
       q: 'Two equal and opposite forces F separated by perpendicular distance d form a pure Force Couple. Its net torque about ANY point in space is:',
       opts: ['Always F·d — completely independent of the chosen reference point', 'Zero about the midpoint between the two forces', 'Proportional to the distance from the origin'],
       ans: 0,
-      exp: 'A couple has ΣF⃗ = 0, making its torque a free vector equal to F·d about every point in the plane!'
+      exp: 'A couple has ΣF = 0, making its torque a free vector equal to F·d about every point in the plane!'
     }
   ],
   m5: [
     {
       q: 'For a rigid body to be in COMPLETE static equilibrium, which condition is necessary and sufficient?',
-      opts: ['Both ΣF⃗ = 0 AND Στ⃗ = 0 (about any point)', 'Only ΣF⃗ = 0', 'Only Στ⃗ = 0 about the CM'],
+      opts: ['Both ΣF = 0 AND Στ = 0 (about any point)', 'Only ΣF = 0', 'Only Στ = 0 about the CM'],
       ans: 0,
-      exp: 'ΣF⃗ = 0 prevents CM acceleration (a<sub>CM</sub> = 0), while Στ⃗ = 0 prevents angular acceleration (α = 0); a couple has ΣF⃗ = 0 yet still rotates!'
+      exp: 'ΣF = 0 prevents CM acceleration (a<sub>CM</sub> = 0), while Στ = 0 prevents angular acceleration (α = 0); a couple has ΣF = 0 yet still rotates!'
     },
     {
       q: 'When writing torque equilibrium (Στ = 0) for a beam or ladder, choosing the pivot at a point where unknown contact forces act:',
@@ -1325,7 +1859,7 @@ const MODULE_CHECKS = {
       q: 'For a wheel of radius R in pure rolling on a stationary floor with CM speed v, the speeds of the top point, 90° side point, and bottom contact point are:',
       opts: ['2v, √2 v, and 0 respectively', 'v, v, and 0 respectively', '2v, v, and v respectively'],
       ans: 0,
-      exp: 'Vector sum v⃗<sub>CM</sub> + ω⃗ × r⃗ gives 2v at top, √2 v at horizontal level (90°), and 0 at bottom contact point P.'
+      exp: 'Vector sum v<sub>CM</sub> + ω × r gives 2v at top, √2 v at horizontal level (90°), and 0 at bottom contact point P.'
     },
     {
       q: 'At the bottom contact point P of a purely rolling wheel (constant v<sub>CM</sub>), which statement about velocity and acceleration is TRUE?',
@@ -1348,10 +1882,10 @@ const MODULE_CHECKS = {
   ],
   m9: [
     {
-      q: 'Given the non-parallel velocities v⃗<sub>A</sub> and v⃗<sub>B</sub> of any two points A and B on a planar rigid body, how do you locate its IAOR?',
-      opts: ['Draw perpendiculars to v⃗<sub>A</sub> and v⃗<sub>B</sub>; the axis ⊥ to the plane through their intersection point I is the IAOR', 'Take the midpoint of segment AB', 'Extend velocity vectors v⃗<sub>A</sub> and v⃗<sub>B</sub> until they intersect'],
+      q: 'Given the non-parallel velocities v<sub>A</sub> and v<sub>B</sub> of any two points A and B on a planar rigid body, how do you locate its IAOR?',
+      opts: ['Draw perpendiculars to v<sub>A</sub> and v<sub>B</sub>; the axis ⊥ to the plane through their intersection point I is the IAOR', 'Take the midpoint of segment AB', 'Extend velocity vectors v<sub>A</sub> and v<sub>B</sub> until they intersect'],
       ans: 0,
-      exp: 'About the IAOR, every point moves in pure rotation so v⃗ ⊥ r⃗<sub>I</sub>. Therefore lines perpendicular to v⃗<sub>A</sub> and v⃗<sub>B</sub> must intersect right at I!'
+      exp: 'About the IAOR, every point moves in pure rotation so v ⊥ r<sub>I</sub>. Therefore lines perpendicular to v<sub>A</sub> and v<sub>B</sub> must intersect right at I!'
     },
     {
       q: 'Using the bottom IAOR P of a purely rolling wheel, the speed of a rim point at angular position θ from the bottom is simply:',
@@ -1426,22 +1960,22 @@ const MODULE_CHECKS = {
   ],
   m12: [
     {
-      q: 'A particle of mass m moves with constant velocity v⃗ along a straight line at perpendicular distance r<sub>⊥</sub> from origin O. Its angular momentum L<sub>O</sub> about O:',
+      q: 'A particle of mass m moves with constant velocity v along a straight line at perpendicular distance r<sub>⊥</sub> from origin O. Its angular momentum L<sub>O</sub> about O:',
       opts: ['Remains constant in magnitude (= mvr<sub>⊥</sub>) and direction', 'Increases as the particle moves away', 'Is always zero for straight-line motion'],
       ans: 0,
       exp: 'Even though r and θ both change, r sinθ = r<sub>⊥</sub> stays constant along the straight line, so L<sub>O</sub> = mvr<sub>⊥</sub> is constant!'
     },
     {
-      q: 'For a symmetric rigid body rotating in fixed-axis pure rotation about its symmetry axis with angular velocity ω⃗, its angular momentum is:',
-      opts: ['L⃗ = Iω⃗ (along the axis of rotation)', 'L⃗ = ½Iω²', 'L⃗ = Mv<sub>CM</sub>R'],
+      q: 'For a symmetric rigid body rotating in fixed-axis pure rotation about its symmetry axis with angular velocity ω, its angular momentum is:',
+      opts: ['L = Iω (along the axis of rotation)', 'L = ½Iω²', 'L = Mv<sub>CM</sub>R'],
       ans: 0,
       exp: 'Summing m<sub>i</sub>r<sub>i</sub>²ω over all particles gives L = (Σm<sub>i</sub>r<sub>i</sub>²)ω = Iω.'
     },
     {
       q: 'For a rigid body in CRTM (both translating and rotating), its angular momentum about an arbitrary external point O is:',
-      opts: ['L⃗<sub>O</sub> = L⃗<sub>CM</sub> + M(r⃗<sub>CM</sub> × v⃗<sub>CM</sub>) = I<sub>CM</sub>ω⃗ + M(r⃗<sub>CM</sub> × v⃗<sub>CM</sub>)', 'Only I<sub>CM</sub>ω⃗', 'Only M(r⃗<sub>CM</sub> × v⃗<sub>CM</sub>)'],
+      opts: ['L<sub>O</sub> = L<sub>CM</sub> + M(r<sub>CM</sub> × v<sub>CM</sub>) = I<sub>CM</sub>ω + M(r<sub>CM</sub> × v<sub>CM</sub>)', 'Only I<sub>CM</sub>ω', 'Only M(r<sub>CM</sub> × v<sub>CM</sub>)'],
       ans: 0,
-      exp: 'Always vector-add Spin Angular Momentum about CM (I<sub>CM</sub>ω⃗) and Orbital Angular Momentum of CM about O — watch signs if they point opposite!'
+      exp: 'Always vector-add Spin Angular Momentum about CM (I<sub>CM</sub>ω) and Orbital Angular Momentum of CM about O — watch signs if they point opposite!'
     }
   ],
   m13: [
@@ -1617,63 +2151,141 @@ function makeDashedLine(p1, p2, hex = 0x5A504B) {
   return line;
 }
 
-function makeLabel(text, pos, colorHex = '#1A1412', bgHex = 'rgba(255,252,246,0.96)') {
+function __stripAndParseLabelRuns(rawText) {
+  let s = String(rawText == null ? '' : rawText);
+  s = s.replace(/<span[^>]*class=["']?vec["']?[^>]*>(.*?)<\/span>/gi, '«VEC:$1»');
+  s = s.replace(/<span[^>]*class=["']?hat["']?[^>]*>(.*?)<\/span>/gi, '«HAT:$1»');
+  s = s.replace(/<span[^>]*class=["']?bar["']?[^>]*>(.*?)<\/span>/gi, '«BAR:$1»');
+  s = s.replace(/<sub>(.*?)<\/sub>/gi, '_$1');
+  s = s.replace(/<sup>(.*?)<\/sup>/gi, '^$1');
+  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&times;/g, '×').replace(/&minus;/g, '−');
+  s = s.replace(/[\u20D7\u0302\u0304\u0305]/g, '');
+
+  const runs = [];
+  let i = 0;
+  while (i < s.length) {
+    if (s.startsWith('«VEC:', i)) {
+      const e = s.indexOf('»', i);
+      if (e !== -1) { runs.push({ kind: 'vec', text: s.slice(i + 5, e) }); i = e + 1; continue; }
+    }
+    if (s.startsWith('«HAT:', i)) {
+      const e = s.indexOf('»', i);
+      if (e !== -1) { runs.push({ kind: 'hat', text: s.slice(i + 5, e) }); i = e + 1; continue; }
+    }
+    if (s.startsWith('«BAR:', i)) {
+      const e = s.indexOf('»', i);
+      if (e !== -1) { runs.push({ kind: 'bar', text: s.slice(i + 5, e) }); i = e + 1; continue; }
+    }
+    if ((s[i] === '_' || s[i] === '^') && i + 1 < s.length) {
+      const kind = s[i] === '_' ? 'sub' : 'sup';
+      let j = i + 1;
+      if (s[j] === '{') {
+        const end = s.indexOf('}', j);
+        if (end !== -1) { runs.push({ kind, text: s.slice(j + 1, end) }); i = end + 1; continue; }
+      }
+      let tok = '';
+      while (j < s.length && /[A-Za-z0-9+\-′]/.test(s[j])) { tok += s[j++]; }
+      if (tok) { runs.push({ kind, text: tok }); i = j; continue; }
+    }
+    if (runs.length && runs[runs.length - 1].kind === 'norm') runs[runs.length - 1].text += s[i];
+    else runs.push({ kind: 'norm', text: s[i] });
+    i++;
+  }
+  return runs;
+}
+
+function makeLabel(text, arg2, arg3, arg4, arg5) {
+  let _pos = null, colorHex = '#1E293B', bgHex = 'rgba(255,255,255,0.96)', scale = 1.0;
+  if (arg2 && typeof arg2 === 'object' && typeof arg2.x === 'number') {
+    _pos = arg2;
+    colorHex = (typeof arg3 === 'string' && arg3) ? arg3 : '#1E293B';
+    bgHex = (typeof arg4 === 'string' && arg4) ? arg4 : 'rgba(255,255,255,0.96)';
+    scale = (typeof arg5 === 'number') ? arg5 : 1.0;
+  } else {
+    colorHex = (typeof arg2 === 'string' && arg2) ? arg2 : '#1E293B';
+    bgHex = (typeof arg3 === 'string' && arg3) ? arg3 : 'rgba(255,255,255,0.96)';
+    scale = (typeof arg4 === 'number') ? arg4 : 1.0;
+  }
+  if (/^#(ffff00|fde047|fef08a|fde68a|fcd34d|fbbf24|f59e0b|eab308|facc15|d97706|ca8a04|ffffff)$/i.test(String(colorHex).trim())) {
+    colorHex = '#92400E';
+  }
   const c = document.createElement('canvas');
-  c.width = 320; c.height = 72;
+  c.width = 512; c.height = 128;
   const ctx = c.getContext('2d');
+  const runs = __stripAndParseLabelRuns(text);
+  ctx.textBaseline = 'middle';
+
+  let rawW = 0;
+  runs.forEach(r => {
+    const isSmall = (r.kind === 'sub' || r.kind === 'sup');
+    ctx.font = isSmall ? '700 26px Poppins, sans-serif' : '700 38px Poppins, sans-serif';
+    rawW += ctx.measureText(r.text).width;
+  });
+  const fit = rawW > 440 ? (440 / rawW) : 1.0;
+  const basePx = Math.max(20, Math.round(38 * fit));
+  const subPx  = Math.max(15, Math.round(26 * fit));
+
+  let totalW = 0;
+  runs.forEach(r => {
+    const isSmall = (r.kind === 'sub' || r.kind === 'sup');
+    ctx.font = `700 ${isSmall ? subPx : basePx}px Poppins, sans-serif`;
+    totalW += ctx.measureText(r.text).width;
+  });
+
+  const padX = 24, bw = Math.min(496, totalW + padX * 2), bh = 74;
+  const bx = (512 - bw) / 2, by = (128 - bh) / 2;
   ctx.fillStyle = bgHex;
+  ctx.strokeStyle = 'rgba(200,155,60,0.75)';
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.roundRect(6, 8, 308, 56, 16);
+  if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 18);
+  else ctx.rect(bx, by, bw, bh);
   ctx.fill();
-  ctx.strokeStyle = '#7A4F06';
-  ctx.lineWidth = 3;
   ctx.stroke();
 
-  // Parse X_sub tokens into [text, isSub] runs so no raw '_' ever renders
-  const runs = [];
-  const str = String(text);
-  const re = /_([A-Za-z0-9⊥∥]+)/g;
-  let last = 0, m;
-  while ((m = re.exec(str)) !== null) {
-    if (m.index > last) runs.push({ t: str.slice(last, m.index), sub: false });
-    runs.push({ t: m[1], sub: true });
-    last = re.lastIndex;
-  }
-  if (last < str.length) runs.push({ t: str.slice(last), sub: false });
-
-  let baseSz = 24;
-  const measureRuns = (sz) => {
-    let w = 0;
-    for (const r of runs) {
-      ctx.font = `bold ${r.sub ? Math.round(sz * 0.68) : sz}px Poppins, sans-serif`;
-      w += ctx.measureText(r.t).width;
-    }
-    return w;
-  };
-  let totalW = measureRuns(baseSz);
-  while (totalW > 286 && baseSz > 14) {
-    baseSz -= 1;
-    totalW = measureRuns(baseSz);
-  }
-
+  let x = (512 - totalW) / 2;
   ctx.fillStyle = colorHex;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  let cx = (320 - totalW) / 2;
-  for (const r of runs) {
-    const sz = r.sub ? Math.round(baseSz * 0.68) : baseSz;
-    ctx.font = `bold ${sz}px Poppins, sans-serif`;
-    ctx.fillText(r.t, cx, r.sub ? 36 + Math.round(baseSz * 0.24) : 35);
-    cx += ctx.measureText(r.t).width;
-  }
+  ctx.strokeStyle = colorHex;
+  runs.forEach(r => {
+    const isSmall = (r.kind === 'sub' || r.kind === 'sup');
+    ctx.font = `700 ${isSmall ? subPx : basePx}px Poppins, sans-serif`;
+    const w = ctx.measureText(r.text).width;
+    const dy = r.kind === 'sub' ? Math.round(basePx * 0.34) : (r.kind === 'sup' ? -Math.round(basePx * 0.36) : 0);
+    ctx.fillText(r.text, x, 66 + dy);
+    if (r.kind === 'vec') {
+      const ay = 66 - Math.round(basePx * 0.56);
+      ctx.lineWidth = Math.max(2, Math.round(basePx * 0.075));
+      ctx.beginPath();
+      ctx.moveTo(x + 1, ay); ctx.lineTo(x + w - 1, ay);
+      ctx.lineTo(x + w - 7, ay - 4);
+      ctx.moveTo(x + w - 1, ay); ctx.lineTo(x + w - 7, ay + 4);
+      ctx.stroke();
+    } else if (r.kind === 'hat') {
+      const ay = 66 - Math.round(basePx * 0.52);
+      ctx.lineWidth = Math.max(2, Math.round(basePx * 0.075));
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.2, ay); ctx.lineTo(x + w * 0.5, ay - 6); ctx.lineTo(x + w * 0.8, ay);
+      ctx.stroke();
+    } else if (r.kind === 'bar') {
+      const ay = 66 - Math.round(basePx * 0.54);
+      ctx.lineWidth = Math.max(2, Math.round(basePx * 0.075));
+      ctx.beginPath();
+      ctx.moveTo(x + 1, ay); ctx.lineTo(x + w - 1, ay);
+      ctx.stroke();
+    }
+    x += w;
+  });
 
   const tex = new THREE.CanvasTexture(c);
-  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  spr.position.copy(pos);
-  spr.scale.set(2.0, 0.45, 1);
-  spr.userData.isLabel = true;
-  spr.visible = STATE.showLabels;
-  return spr;
+  tex.minFilter = THREE.LinearFilter;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(3.25 * scale, 0.82 * scale, 1);
+  sp.renderOrder = 999;
+  sp.userData.isLabel = true;
+  if (_pos) sp.position.copy(_pos);
+  return sp;
 }
 
 function makeSpokedWheel(radius, thickness, rimMat, spokeMat) {
@@ -1872,7 +2484,7 @@ function buildScene() {
       body.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1A1412 })));
       transG.add(body);
 
-      // 3 distinct particles P1, P2, P3 all having IDENTICAL parallel velocity arrows v⃗!
+      // 3 distinct particles P1, P2, P3 all having IDENTICAL parallel velocity arrows v!
       const vLen = Math.min(2.1, 0.45 + STATE.m2Vtrans * 0.28);
       const pts = [
         { p: new THREE.Vector3(-0.75, 0.45, 0.3), mat: MAT.crimson, hex: 0x8A0019 },
@@ -2046,7 +2658,7 @@ function buildScene() {
   }
   else if (m === 'm4') {
     if (STATE.m4Sub === 'point') {
-      // Proper 3D Torque Diagram matching Prateek Sir's P_RBD diagram:
+      // Proper 3D Torque Diagram matching Prateek Sir's :
       // Rigid lamina, Pivot O, Point P, vector r = OP, Force F at angle θ, extended dashed Line of Action,
       // perpendicular Lever Arm r_perp from O to Line of Action, and axial vector τ = r × F!
       const r = STATE.m4R, F = STATE.m4F, ang = STATE.m4Angle * Math.PI / 180;
@@ -2169,10 +2781,10 @@ function buildScene() {
 
       worldGroup.add(makeArrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-2.25, yA, 0), 1.35, 0x0284C7));
       worldGroup.add(makeArrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(xB, -1.98, 0), 1.5, 0x15803D));
-      worldGroup.add(makeArrow(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(xB, -1.92, 0), 1.35, 0xD97706));
+      worldGroup.add(makeArrow(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(xB, -1.92, 0), 1.35, 0x92400E));
       worldGroup.add(makeArrow(new THREE.Vector3(0, -1, 0), new THREE.Vector3(cX, cY, 0), 1.2, 0xA3001F));
       worldGroup.add(makeLabel('N_wall', new THREE.Vector3(-1.0, yA + 0.35, 0), '#0284C7'));
-      worldGroup.add(makeLabel('f_s (←)', new THREE.Vector3(xB - 1.0, -1.5, 0), '#D97706'));
+      worldGroup.add(makeLabel('f_s (←)', new THREE.Vector3(xB - 1.0, -1.5, 0), '#92400E'));
       worldGroup.add(makeLabel('N_floor (↑)', new THREE.Vector3(xB + 0.85, -0.9, 0), '#15803D'));
     }
   }
@@ -3552,22 +4164,22 @@ function selectModule(modId) {
 let currentAudio = null;
 function stopVoice() {
   if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
-  document.getElementById('btn-voice-play').textContent = '▶';
+  (document.getElementById('btn-voice-play') || {}).textContent = '▶';
 }
 function updateVoiceStatus() {
   const hasAudio = Boolean(VOICES[STATE.mod]);
-  document.getElementById('voice-status').textContent = hasAudio
+  const __vs = document.getElementById('voice-status'); if (__vs) __vs.textContent = hasAudio
     ? 'Prateek Sir Hinglish explanation ready · Tap Play'
     : 'Preview mode · Voice audio auto-embeds on publish';
 }
-document.getElementById('btn-voice-play').addEventListener('click', () => {
+document.getElementById('btn-voice-play')?.addEventListener('click', () => {
   if (currentAudio && !currentAudio.paused) { stopVoice(); return; }
   const src = VOICES[STATE.mod];
   if (!src) { showToast('Preview mode: Approve script to auto-embed Prateek Sir\'s voice!'); return; }
   currentAudio = new Audio(src);
-  document.getElementById('btn-voice-play').textContent = '⏸';
+  (document.getElementById('btn-voice-play') || {}).textContent = '⏸';
   currentAudio.play();
-  currentAudio.onended = () => { document.getElementById('btn-voice-play').textContent = '▶'; };
+  currentAudio.onended = () => { (document.getElementById('btn-voice-play') || {}).textContent = '▶'; };
 });
 
 // ===================== QUIZ & FULL NOTES =====================
@@ -3575,9 +4187,9 @@ document.getElementById('btn-voice-play').addEventListener('click', () => {
 const MISTAKE_CAT_TIPS = {
   'Kinematics & Constraint Trap': 'Always decompose velocity/acceleration along and perpendicular to the rigid link before writing equations; remember v<sub>P</sub> = 0 does not imply a<sub>P</sub> = 0.',
   'Reference Axis & MOI Theorem Trap': 'Route Parallel Axis Theorem through I<sub>CM</sub> first, apply Perpendicular Axis ONLY to 2D laminas, and compute cavity MOI about the exact same target axis.',
-  'Torque, Pivot & Equilibrium Trap': 'Pick your torque pivot where unknown hinge/floor reactions act so they drop out, and always verify BOTH ΣF⃗ = 0 and Στ⃗ = 0.',
+  'Torque, Pivot & Equilibrium Trap': 'Pick your torque pivot where unknown hinge/floor reactions act so they drop out, and always verify BOTH ΣF = 0 and Στ = 0.',
   'Friction Direction & Rolling Dynamics Trap': 'Check v<sub>CM</sub> vs ωR (or pull height h vs βR) before fixing friction direction; static friction on a rolling incline acts UP and does zero work.',
-  'IAOR & Geometry Shortcut Trap': 'Draw perpendiculars to v⃗<sub>A</sub> and v⃗<sub>B</sub> to locate IAOR I; then v = ω r<sub>I</sub> and taking torque about I eliminates unknown contact forces.',
+  'IAOR & Geometry Shortcut Trap': 'Draw perpendiculars to v<sub>A</sub> and v<sub>B</sub> to locate IAOR I; then v = ω r<sub>I</sub> and taking torque about I eliminates unknown contact forces.',
   'Conservation Law & Collision Trap': 'Check external impulses: a hinge breaks linear momentum P (conserving only L<sub>hinge</sub>), while a smooth free rod conserves BOTH P and L.'
 };
 
@@ -4295,11 +4907,11 @@ function showToast(msg) {
 
 document.querySelectorAll('.mod-tab').forEach(b => b.addEventListener('click', () => selectModule(b.dataset.mod)));
 document.getElementById('btn-close-quiz').addEventListener('click', () => selectModule(STATE.mod));
-document.getElementById('btn-open-notes').addEventListener('click', () => document.getElementById('notes-overlay').classList.add('open'));
+document.getElementById('btn-open-notes')?.addEventListener('click', () => document.getElementById('notes-overlay').classList.add('open'));
 document.getElementById('btn-expand-notes').addEventListener('click', () => document.getElementById('notes-overlay').classList.add('open'));
 document.getElementById('btn-close-notes').addEventListener('click', () => document.getElementById('notes-overlay').classList.remove('open'));
 document.getElementById('btn-print-notes').addEventListener('click', () => window.print());
-document.getElementById('btn-toggle-panel').addEventListener('click', () => {
+document.getElementById('btn-toggle-panel')?.addEventListener('click', () => {
   const sb = document.getElementById('sidebar');
   sb.classList.toggle('collapsed');
   document.getElementById('btn-toggle-panel').textContent = sb.classList.contains('collapsed') ? 'Show Panel' : 'Hide Panel';
@@ -4325,7 +4937,7 @@ document.getElementById('btn-toggle-labels').addEventListener('click', () => {
   });
 });
 document.getElementById('btn-reset-mod').addEventListener('click', () => buildScene());
-document.getElementById('btn-share-wa').addEventListener('click', () => {
+document.getElementById('btn-share-wa')?.addEventListener('click', () => {
   const txt = encodeURIComponent("Explore Rigid Body Dynamics (Rotation) 3D Concept Lab for IIT-JEE by Prateek Sir (A Stem Lounge): https://labs.astemlounge.com/iit_jee_physics_rigid_body_dynamics.html");
   window.open("https://wa.me/?text=" + txt, "_blank");
 });
@@ -4534,5 +5146,2502 @@ function animate(now) {
 selectModule('m1');
 requestAnimationFrame(animate);
 </script>
+
+<script id="astem-v25-gold-js">
+(function() {
+  if (window.__ASTEM_V25_LOADED) return;
+  window.__ASTEM_V25_LOADED = true;
+
+  const SLUG = (location.pathname.split('/').pop() || 'iit_jee_chapter').replace(/\.html$/i, '').replace(/^iit_jee_physics_/, '') || 'chapter';
+  const PAGE_TITLE = (document.title || SLUG).replace(/—.*$|\|.*$|IIT-?JEE.*$|A Stem Lounge/gi, '').trim() || SLUG.replace(/_/g, ' ');
+  const K_KEY = 'asl_academic_kundali_jee_v1';
+
+  // 1. Clean evergreen text polish in header/badges (no 2026 / NMC Syllabus / NCERT labels)
+  function polishEvergreenText() { /* Preserve all IIT-JEE Main & Advanced labels intact */ }
+
+  // 2. Inject Bottom-Left A Stem Lounge Watermark + Top-Right Focus Button + Inspect Pill into 3D viewport
+  const vp = document.getElementById('viewport-wrap') || document.getElementById('canvas-wrap');
+  const canvasHost = document.getElementById('canvas-host') || document.getElementById('three-canvas') || vp;
+  if (vp && !document.getElementById('vp-brand-wm')) {
+    const wm = document.createElement('div');
+    wm.id = 'vp-brand-wm';
+    wm.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" width="21" height="19" style="display:block;flex-shrink:0;">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 80 C41 64, 48 52, 59 38 C64 31, 69 27, 73 24" stroke="#A3001F" stroke-width="7"/>
+        <path d="M40 78 L27 52 L21 55" stroke="#A3001F" stroke-width="6"/>
+        <path d="M51 54 C64 44, 80 41, 98 38" stroke="#A3001F" stroke-width="4.8"/>
+        <path d="M39 78 C32 86, 22 88, 16 92" stroke="#A3001F" stroke-width="3.4"/>
+        <path d="M42 79 C43 88, 45 96, 48 101" stroke="#A3001F" stroke-width="3"/>
+        <path d="M44 79 C52 84, 58 89, 64 89" stroke="#A3001F" stroke-width="3"/>
+      </g>
+      <path d="M45 36 C36 30, 34 21, 38 14 C46 16, 51 24, 45 36 Z" fill="#E39B2D"/>
+      <path d="M58 29 C57 17, 65 9, 77 7 C79 19, 71 27, 58 29 Z" fill="#E39B2D"/>
+      <path d="M90 38 C93 30, 102 25, 113 27 C109 36, 100 41, 90 38 Z" fill="#E39B2D"/>
+      <path d="M58 55 C62 49, 70 49, 76 54 C71 60, 63 60, 58 55 Z" fill="#E39B2D"/>
+    </svg><span>A Stem Lounge</span>`;
+    vp.appendChild(wm);
+
+    const fBtn = document.createElement('button');
+    fBtn.type = 'button'; fBtn.id = 'btn-vp-focus';
+    fBtn.textContent = '⛶ Focus View';
+    fBtn.onclick = () => toggleV25FocusMode();
+    vp.appendChild(fBtn);
+
+    const iPill = document.createElement('div');
+    iPill.id = 'vp-inspect-pill';
+    iPill.textContent = '✋ Inspecting 3D — Voice Paused (release to resume)';
+    vp.appendChild(iPill);
+  }
+
+  // 3. Build Organized 2-Tab Exclusive Focus Dock (Live Board <-> Interactive Controls)
+  const dock = document.createElement('div');
+  dock.id = 'v25-focus-dock';
+  dock.innerHTML = `
+    <div class="v25-dock-hdr">
+      <div class="v25-seg-tabs">
+        <button type="button" class="v25-seg-btn active" id="v25-tab-board">📝 Live Board</button>
+        <button type="button" class="v25-seg-btn" id="v25-tab-ctrl">🎚️ Controls</button>
+      </div>
+      <div class="v25-qnav">
+        <button type="button" class="v25-qbtn" id="v25-prev">◀</button>
+        <span id="v25-step-lbl" style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:800;color:#FDE68A;padding:0 2px;">1/4</span>
+        <button type="button" class="v25-qbtn" id="v25-next">▶</button>
+        <button type="button" class="v25-qbtn" id="v25-play">▶</button>
+      </div>
+    </div>
+    <div id="v25-chalk-pane"></div>
+    <div id="v25-ctrl-pane"></div>
+  `;
+  document.body.appendChild(dock);
+
+  // Move live controls DOM into #v25-ctrl-pane when Controls tab is active, and restore seamlessly on exit
+  const origCtrlNode = document.getElementById('controls-card') || document.getElementById('controls-bar') || document.getElementById('controls-body') || document.getElementById('ctrl-host');
+  const origTeleNode = document.getElementById('telemetry-strip');
+  const origCtrlAnchor = origCtrlNode ? document.createComment('v25-ctrl-anchor') : null;
+  const origTeleAnchor = origTeleNode ? document.createComment('v25-tele-anchor') : null;
+  if (origCtrlNode && origCtrlNode.parentNode) origCtrlNode.parentNode.insertBefore(origCtrlAnchor, origCtrlNode);
+  if (origTeleNode && origTeleNode.parentNode) origTeleNode.parentNode.insertBefore(origTeleAnchor, origTeleNode);
+
+  function mountControlsIntoFocus() {
+    const pane = document.getElementById('v25-ctrl-pane');
+    if (origCtrlNode) pane.appendChild(origCtrlNode);
+    if (origTeleNode) pane.appendChild(origTeleNode);
+  }
+  function restoreControlsToPage() {
+    if (origCtrlNode && origCtrlAnchor && origCtrlAnchor.parentNode) origCtrlAnchor.parentNode.insertBefore(origCtrlNode, origCtrlAnchor);
+    if (origTeleNode && origTeleAnchor && origTeleAnchor.parentNode) origTeleAnchor.parentNode.insertBefore(origTeleNode, origTeleAnchor);
+  }
+
+  // Extract teaching steps dynamically from current module's notes/DOM
+  let v25Steps = [], v25StepIdx = 0, v25Playing = false, v25Time = 0, v25Dur = 36, v25Raf = null, v25LastTs = 0;
+  let v25PausedByInspect = false, v25ResumeTimer = null;
+
+  function collectStepsForActiveModule() {
+    const items = [];
+    const eqEl = document.getElementById('notes-eq');
+    if (eqEl && eqEl.innerHTML.trim()) {
+      items.push({ title: 'Key Formula & Law', html: eqEl.innerHTML.trim() });
+    }
+    const listEls = document.querySelectorAll('#notes-list li, #notesBody li, #notesBody .note-item, #notesBody p, #notesBody .nb-card, #mod-notes li, #mod-notes p, #mod-notes div');
+    listEls.forEach((el, i) => {
+      const h = el.innerHTML.trim();
+      if (h && h.length > 8 && items.length < 5) {
+        items.push({ title: `Concept Point ${items.length + 1}`, html: h });
+      }
+    });
+    if (!items.length) {
+      const t = (document.getElementById('hud-title') || document.getElementById('stageTitle'))?.textContent || PAGE_TITLE;
+      const s = (document.getElementById('hud-sub') || document.getElementById('hudPrimary'))?.textContent || 'Interactive 3D Physics Concept Visualization.';
+      items.push({ title: t.trim(), html: s.trim() });
+    }
+    const perStep = Math.min(10, Math.max(6, Math.round(36 / items.length)));
+    v25Dur = perStep * items.length;
+    v25Steps = items.map((it, i) => ({ title: it.title, html: it.html, t: i * perStep }));
+    if (v25StepIdx >= v25Steps.length) v25StepIdx = 0;
+  }
+
+  function tokHtml(h) {
+    const out = []; let i = 0;
+    while (i < h.length) {
+      if (h[i] === '<') { const e = h.indexOf('>', i); if (e !== -1) { out.push({ tag: true, v: h.slice(i, e + 1) }); i = e + 1; continue; } }
+      if (h[i] === '&') { const s = h.indexOf(';', i); if (s !== -1 && s - i <= 10) { out.push({ tag: false, v: h.slice(i, s + 1) }); i = s + 1; continue; } }
+      out.push({ tag: false, v: h[i++] });
+    }
+    return out;
+  }
+
+  function renderV25Chalk() { return; /* replaced by ASL Gold v25 Sync */
+    const pane = document.getElementById('v25-chalk-pane');
+    const lbl = document.getElementById('v25-step-lbl');
+    if (lbl) lbl.textContent = `${v25StepIdx + 1}/${Math.max(1, v25Steps.length)}`;
+    if (!pane || !v25Steps.length) return;
+    const st = v25Steps[v25StepIdx];
+    const nextSt = v25Steps[v25StepIdx + 1];
+    const span = Math.max(2.5, ((nextSt ? nextSt.t : v25Dur) - st.t) * 0.85);
+    const frac = Math.max(0, Math.min(1, (v25Time - st.t) / span));
+    const toks = tokHtml(st.html);
+    const vis = toks.filter(x => !x.tag).length;
+    const target = Math.round(frac * vis);
+
+    let acc = '', shown = 0;
+    for (let i = 0; i < toks.length; i++) {
+      if (toks[i].tag) acc += toks[i].v;
+      else if (shown < target) { acc += toks[i].v; shown++; }
+      else break;
+    }
+    const activeHtml = (!v25Playing && v25Time <= 0.1)
+      ? '<span style="color:#FDE68A;font-size:12px;">▶ Tap Play to start synced Voice &amp; Live Chalkboard!</span>'
+      : (target >= vis ? st.html : acc + '<span class="v25-cursor">✎</span>');
+
+    pane.innerHTML = v25Steps.map((s, idx) => {
+      if (idx > v25StepIdx) return `<div class="v25-bstep upcoming" data-idx="${idx}"><div class="v25-btop" style="margin:0;"><span class="v25-bt">○ ${idx + 1}. ${s.title}</span><span class="v25-btime">0:${String(s.t).padStart(2,'0')}</span></div></div>`;
+      if (idx < v25StepIdx) return `<div class="v25-bstep done" data-idx="${idx}"><div class="v25-btop"><span class="v25-bt">✓ ${idx + 1}. ${s.title}</span></div><div class="v25-btxt">${s.html}</div></div>`;
+      return `<div class="v25-bstep active" data-idx="${idx}"><div class="v25-btop"><span class="v25-bt">${v25Playing ? '✎' : '▶'} ${idx + 1}. ${s.title}</span><span class="v25-btime" style="color:#FDE68A;">${v25Playing ? 'Synced' : 'Paused'}</span></div><div class="v25-btxt">${activeHtml}</div></div>`;
+    }).join('');
+    pane.querySelectorAll('.v25-bstep').forEach(el => {
+      el.onclick = () => {
+        const idx = Number(el.dataset.idx);
+        v25StepIdx = idx; v25Time = v25Steps[idx].t;
+        if (!v25Playing) startV25Sync();
+        renderV25Chalk();
+      };
+    });
+  }
+
+  function triggerNativeVoice(wantPlay) {
+    const vBtn = document.getElementById('btn-voice-play') || document.getElementById('voicePlayBtn');
+    if (!vBtn) return;
+    const isNativePlaying = /⏸|Pause|Stop/i.test(vBtn.textContent || '');
+    if (wantPlay && !isNativePlaying) vBtn.click();
+    if (!wantPlay && isNativePlaying) vBtn.click();
+  }
+
+  let v25TickTimer = null;
+  function stepV25Clock() {
+    if (!v25Playing) return;
+    const now = performance.now();
+    const dt = Math.min(0.12, Math.max(0.016, (now - v25LastTs) / 1000));
+    v25LastTs = now;
+    v25Time += dt;
+    if (v25Time >= v25Dur) { v25Time = 0.35; v25StepIdx = 0; }
+    let best = 0;
+    for (let i = 0; i < v25Steps.length; i++) if (v25Time >= v25Steps[i].t) best = i;
+    const changed = best !== v25StepIdx;
+    v25StepIdx = best;
+    renderV25Chalk();
+    if (changed) {
+      const act = document.querySelector('#v25-chalk-pane .v25-bstep.active');
+      if (act && act.scrollIntoView) act.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function startV25Sync(isResume = false) {
+    v25PausedByInspect = false;
+    if (v25ResumeTimer) { clearTimeout(v25ResumeTimer); v25ResumeTimer = null; }
+    const pill = document.getElementById('vp-inspect-pill');
+    if (pill) pill.classList.remove('show');
+    if (!isResume) {
+      collectStepsForActiveModule();
+      v25StepIdx = 0;
+      v25Time = 0.45;
+    } else if (!v25Steps.length) {
+      collectStepsForActiveModule();
+    }
+    v25Playing = true;
+    const pb = document.getElementById('v25-play');
+    if (pb) { pb.textContent = '⏸'; pb.classList.add('active'); }
+    try { triggerNativeVoice(true); } catch (_) {}
+    v25LastTs = performance.now();
+    renderV25Chalk();
+    if (v25TickTimer) clearInterval(v25TickTimer);
+    /* replaced by ASL Gold v25 Sync */
+  }
+
+  function stopV25Sync(keepInspect = false) {
+    v25Playing = false;
+    if (v25TickTimer) { clearInterval(v25TickTimer); v25TickTimer = null; }
+    if (!keepInspect) {
+      v25PausedByInspect = false;
+      if (v25ResumeTimer) { clearTimeout(v25ResumeTimer); v25ResumeTimer = null; }
+      const pill = document.getElementById('vp-inspect-pill');
+      if (pill) pill.classList.remove('show');
+    }
+    const pb = document.getElementById('v25-play');
+    if (pb) { pb.textContent = '▶'; pb.classList.remove('active'); }
+    triggerNativeVoice(false);
+    renderV25Chalk();
+  }
+
+  function setV25Tab(tab) {
+    const isCtrl = tab === 'controls';
+    dock.classList.toggle('tab-controls', isCtrl);
+    document.getElementById('v25-tab-board').classList.toggle('active', !isCtrl);
+    document.getElementById('v25-tab-ctrl').classList.toggle('active', isCtrl);
+  }
+
+  function resizeNative3D() {
+    setTimeout(() => {
+      if (typeof window.resize3D === 'function') window.resize3D();
+      if (typeof window.resizeCanvas === 'function') window.resizeCanvas();
+      window.dispatchEvent(new Event('resize'));
+    }, 60);
+  }
+
+  window.toggleV25FocusMode = function(force) {
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('focus-study-mode');
+    document.body.classList.toggle('focus-study-mode', next);
+    const fBtn = document.getElementById('btn-vp-focus');
+    if (fBtn) fBtn.textContent = next ? '✕ Exit Focus' : '⛶ Focus View';
+    if (next) {
+      collectStepsForActiveModule();
+      mountControlsIntoFocus();
+      setV25Tab('board');
+      startV25Sync(false);
+    } else {
+      restoreControlsToPage();
+      stopV25Sync(false);
+    }
+    resizeNative3D();
+  };
+
+  document.getElementById('v25-tab-board').onclick = () => setV25Tab('board');
+  document.getElementById('v25-tab-ctrl').onclick = () => setV25Tab('controls');
+  document.getElementById('v25-prev').onclick = () => {
+    setV25Tab('board');
+    v25StepIdx = Math.max(0, v25StepIdx - 1);
+    if (v25Steps[v25StepIdx]) v25Time = v25Steps[v25StepIdx].t;
+    if (!v25Playing) startV25Sync(false); else renderV25Chalk();
+  };
+  document.getElementById('v25-next').onclick = () => {
+    setV25Tab('board');
+    v25StepIdx = Math.min(Math.max(0, v25Steps.length - 1), v25StepIdx + 1);
+    if (v25Steps[v25StepIdx]) v25Time = v25Steps[v25StepIdx].t;
+    if (!v25Playing) startV25Sync(false); else renderV25Chalk();
+  };
+  document.getElementById('v25-play').onclick = () => {
+    if (v25Playing) stopV25Sync(false); else startV25Sync(false);
+  };
+
+  // Tap-to-Focus + Hold-to-Inspect Auto-Pause/Resume on 3D Canvas & Sliders
+  if (canvasHost) {
+    let dx = 0, dy = 0, dt0 = 0, down = false;
+    canvasHost.addEventListener('pointerdown', e => { down = true; dx = e.clientX; dy = e.clientY; dt0 = Date.now(); });
+    canvasHost.addEventListener('pointermove', e => {
+      if (!down) return;
+      if (Math.hypot(e.clientX - dx, e.clientY - dy) >= 7) {
+        trackChapterEvent('interact');
+        if (v25Playing && !v25PausedByInspect) {
+          v25PausedByInspect = true;
+          stopV25Sync(true);
+          const pill = document.getElementById('vp-inspect-pill');
+          if (pill) pill.classList.add('show');
+        }
+      }
+    });
+    canvasHost.addEventListener('pointerup', e => {
+      if (!down) return;
+      down = false;
+      const dist = Math.hypot(e.clientX - dx, e.clientY - dy);
+      const dur = Date.now() - dt0;
+      if (v25PausedByInspect) {
+        const pill = document.getElementById('vp-inspect-pill');
+        if (pill) pill.classList.remove('show');
+        if (v25ResumeTimer) clearTimeout(v25ResumeTimer);
+        v25ResumeTimer = setTimeout(() => { if (v25PausedByInspect) startV25Sync(true); }, 450);
+        return;
+      }
+      if (dist < 7 && dur < 320 && !document.getElementById('v25-kundali-overlay').classList.contains('open')) {
+        toggleV25FocusMode();
+      }
+    });
+  }
+  document.getElementById('v25-ctrl-pane').addEventListener('pointerdown', e => {
+    if (e.target && e.target.tagName === 'INPUT') {
+      trackChapterEvent('interact');
+      if (v25Playing && !v25PausedByInspect) {
+        v25PausedByInspect = true;
+        stopV25Sync(true);
+        const pill = document.getElementById('vp-inspect-pill');
+        if (pill) pill.classList.add('show');
+      }
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (v25PausedByInspect) {
+      const pill = document.getElementById('vp-inspect-pill');
+      if (pill) pill.classList.remove('show');
+      if (v25ResumeTimer) clearTimeout(v25ResumeTimer);
+      v25ResumeTimer = setTimeout(() => { if (v25PausedByInspect) startV25Sync(true); }, 450);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('focus-study-mode')) toggleV25FocusMode(false);
+  });
+
+  // 4. Shared Multi-Chapter Cumulative Academic Kundali (Auto-Login + Min Criteria + Fair Adaptive Scoring + PNG Export)
+  function loadMasterKundali() {
+    let m = { studentName: '', batchName: 'IIT-JEE (Main & Advanced)', rollNo: '', sessions: 1, chapters: {} };
+    try {
+      const raw = JSON.parse(localStorage.getItem(K_KEY) || 'null');
+      if (raw && typeof raw === 'object') m = Object.assign(m, raw);
+    } catch (_) {}
+    if (!m.chapters) m.chapters = {};
+    if (!m.chapters[SLUG]) {
+      m.chapters[SLUG] = { name: PAGE_TITLE, modsCount: 1, clearedCount: 0, interactions: 0, notesOpened: false, whatIfsTried: [], doubtsExplored: 0, attempted: 0, correct: 0, wrong: 0, updatedAt: '' };
+    }
+    return m;
+  }
+  function saveMasterKundali(m) {
+    try { localStorage.setItem(K_KEY, JSON.stringify(m)); } catch (_) {}
+  }
+  function resolveStudent() {
+    const m = loadMasterKundali();
+    let name = '', batch = '', roll = '', verified = false;
+    try {
+      const u = window.ASL_USER || window.currentUser || window.STUDENT_PROFILE;
+      if (u && typeof u === 'object') {
+        name = (u.name || u.fullName || u.studentName || '').trim();
+        batch = (u.batch || u.target || '').trim();
+        roll = (u.roll || u.rollNo || '').trim();
+        if (name) verified = true;
+      }
+      if (!name) {
+        for (const k of ['asl_user', 'asl_student', 'astemlounge_user', 'asl_auth_user']) {
+          const raw = localStorage.getItem(k); if (!raw) continue;
+          const obj = JSON.parse(raw);
+          const c = (obj.name || obj.fullName || obj.studentName || '').trim();
+          if (c) { name = c; batch = batch || (obj.batch || obj.target || '').trim(); roll = roll || (obj.roll || '').trim(); verified = true; break; }
+        }
+      }
+      if (!name) {
+        const qs = new URLSearchParams(location.search);
+        const qn = (qs.get('student') || qs.get('name') || '').trim();
+        if (qn) { name = qn; batch = batch || (qs.get('batch') || '').trim(); roll = roll || (qs.get('roll') || '').trim(); verified = true; }
+      }
+    } catch (_) {}
+    if (name) { m.studentName = name; if (batch) m.batchName = batch; if (roll) m.rollNo = roll; saveMasterKundali(m); }
+    return { name: (m.studentName || 'A Stem Lounge Student').trim(), batch: (m.batchName || 'IIT-JEE (Main & Advanced)').trim(), roll: (m.rollNo || '').trim(), verified };
+  }
+  window.setASLStudentProfile = function(p) {
+    if (!p || typeof p !== 'object') return;
+    window.ASL_USER = Object.assign({}, window.ASL_USER || {}, p);
+    resolveStudent();
+    if (document.getElementById('v25-kundali-overlay').classList.contains('open')) renderV25Kundali();
+  };
+
+  function trackChapterEvent(kind, ok) {
+    const m = loadMasterKundali();
+    const ch = m.chapters[SLUG];
+    if (kind === 'interact') ch.interactions = Math.min(80, (ch.interactions || 0) + 1);
+    else if (kind === 'mod') ch.modsCount = Math.min(5, Math.max(ch.modsCount || 1, (ch.modsCount || 1) + 1));
+    else if (kind === 'notes') ch.notesOpened = true;
+    else if (kind === 'q') { ch.attempted = (ch.attempted || 0) + 1; if (ok) ch.correct = (ch.correct || 0) + 1; else ch.wrong = (ch.wrong || 0) + 1; }
+    saveMasterKundali(m);
+    updateV25KundaliBadge();
+  }
+
+  // Passive listeners to capture module tabs, quiz answers, and notes clicks across both Family A & B
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t) return;
+    if (t.closest('.mod-tab, .nav-btn')) trackChapterEvent('mod');
+    if (t.closest('#btn-open-notes, #revBtn')) trackChapterEvent('notes');
+    if (t.closest('.q-opt, .opt-btn, .pyq-opt')) {
+      setTimeout(() => {
+        const card = t.closest('.q-card, .pyq-card, .ar-card');
+        if (card) {
+          const isOk = !!card.querySelector('.correct, .is-correct') || /correct|✅/i.test(card.textContent || '');
+          trackChapterEvent('q', isOk);
+        }
+      }, 60);
+    }
+  });
+
+  function computeMetrics() {
+    const m = loadMasterKundali();
+    const chList = Object.values(m.chapters || {});
+    const nCh = Math.max(1, chList.length);
+    const mods = chList.reduce((s, c) => s + (c.modsCount || 0), 0);
+    const inter = chList.reduce((s, c) => s + (c.interactions || 0), 0);
+    const anyNotes = chList.some(c => c.notesOpened);
+    const attempted = chList.reduce((s, c) => s + (c.attempted || 0), 0);
+    const correct = chList.reduce((s, c) => s + (c.correct || 0), 0);
+    const wrong = Math.max(0, attempted - correct);
+    const maxQ = nCh * 20;
+    const acc = attempted > 0 ? correct / attempted : 0;
+
+    const minQs = 5, minMods = 2, fastTrackQs = 8;
+    const hasPractice = attempted >= minQs;
+    const hasConcept = (mods >= minMods && (inter >= 1 || anyNotes)) || attempted >= fastTrackQs;
+    const unlocked = hasPractice && hasConcept;
+
+    const masteryFactor = (attempted >= 6 && acc >= 0.75) ? Math.min(1, (acc - 0.55) / 0.35) * Math.min(1, attempted / 10) : 0;
+    const k1 = Math.max(Math.min(10, Math.round((mods / (nCh * 5)) * 6 + Math.min(1, inter / (nCh * 10)) * 4)), Math.round(masteryFactor * 9));
+    const k2 = Math.min(12, Math.round((attempted / maxQ) * 12));
+    const k3 = Math.max(Math.min(10, Math.round(Math.min(1, inter / 6) * 10)), Math.round(masteryFactor * 9));
+    const k4 = Math.max(Math.min(10, Math.round((mods / (nCh * 5)) * 10)), Math.round(masteryFactor * 9));
+    const k5 = Math.max(anyNotes ? 7 : 2, Math.round(masteryFactor * 7));
+    const karma = Math.min(50, k1 + k2 + k3 + k4 + k5);
+
+    const p6 = Math.min(25, Math.round(Math.min(1, ((correct / maxQ) * 100) / 65) * 25));
+    const p7 = attempted > 0 ? Math.round(acc * 15) : 0;
+    const p8 = attempted > 0 ? Math.max(0, Math.min(10, Math.round(10 - (wrong / Math.max(1, attempted)) * 14))) : 0;
+    const phal = Math.min(50, p6 + p7 + p8);
+    const total = karma + phal;
+
+    let zone = 'avruddh';
+    if ((karma >= 35 && phal >= 30) || (attempted >= 8 && acc >= 0.80)) zone = 'siddh';
+    else if (karma >= 26 && phal < 30) zone = 'sadhak';
+    else if (phal >= 30 && karma < 35) zone = 'drifter';
+
+    return { unlocked, minQs, minMods, fastTrackQs, hasPractice, hasConcept, mods, inter, anyNotes, attempted, correct, wrong, acc, karma, phal, total, zone, k1, k2, k3, k4, k5, p6, p7, p8, chList, isFast: masteryFactor >= 0.65 && inter < 6 };
+  }
+
+  function updateV25KundaliBadge() {
+    const b = document.getElementById('diag-hdr-badge') || document.getElementById('diagBtn');
+    if (!b) return;
+    const m = computeMetrics();
+    if (b.id === 'diag-hdr-badge') b.textContent = m.unlocked ? `${m.total}/100` : `🔒 ${Math.min(m.attempted, m.minQs)}/${m.minQs} Qs`;
+  }
+
+  const kOverlay = document.createElement('div');
+  kOverlay.id = 'v25-kundali-overlay';
+  kOverlay.innerHTML = `<div class="vk-shell">
+    <div class="vk-hdr">
+      <div>
+        <div style="font-size:10px;font-weight:800;color:#C89B3C;letter-spacing:0.12em;">A STEM LOUNGE · CUMULATIVE MENTORSHIP DOSSIER</div>
+        <div style="font-family:'DM Serif Display',Georgia,serif;font-size:26px;font-weight:700;color:#A3001F;line-height:1.1;">Academic Kundali <span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:#64748B;">· शैक्षणिक कुंडली</span></div>
+      </div>
+      <div class="vk-btns">
+        <button type="button" class="vk-btn crimson" id="vk-dl">⬇️ Download Card</button>
+        <button type="button" class="vk-btn gold" id="vk-wa">📲 WhatsApp</button>
+        <button type="button" class="vk-btn" id="vk-close">✕ Close</button>
+      </div>
+    </div>
+    <div id="vk-body"></div>
+  </div>`;
+  document.body.appendChild(kOverlay);
+
+  function buildLagnaSVG(m) {
+    const c = (v, hi, mid) => v >= hi ? '#16A34A' : (v >= mid ? '#F59E0B' : '#DC2626');
+    const hs = [
+      [150, 72, '1. Lagna', c(m.karma, 34, 16)], [75, 34, '2. Basics', c(m.k1, 7, 4)],
+      [34, 72, '3. Physics', c(m.total, 65, 35)], [75, 118, '4. 3D Visuals', c(m.k3, 7, 4)],
+      [34, 164, '5. Formulas', c(m.k5, 6, 3)], [75, 202, '6. Errors', c(10 - m.wrong*2, 8, 4)],
+      [150, 164, '7. Speed', c(m.attempted, 10, 4)], [225, 202, '8. Backlog', c(m.mods, 4, 2)],
+      [266, 164, '9. Habit', c(m.chList.length + m.mods, 5, 2)], [225, 118, '10. -ve Ctrl', c(m.p8, 8, 5)],
+      [266, 72, '11. Doubts', c(m.k3, 7, 4)], [225, 34, '12. Pace', c(m.total, 65, 35)]
+    ];
+    return `<svg viewBox="0 0 300 236" style="width:100%;max-width:340px;display:block;margin:0 auto;background:#FFFDF8;border:1.5px solid #A3001F;border-radius:8px;">
+      <rect x="6" y="6" width="288" height="224" fill="none" stroke="#A3001F" stroke-width="1.6"/>
+      <line x1="6" y1="6" x2="294" y2="230" stroke="#A3001F" stroke-width="1.2"/>
+      <line x1="294" y1="6" x2="6" y2="230" stroke="#A3001F" stroke-width="1.2"/>
+      <polygon points="150,6 294,118 150,230 6,118" fill="none" stroke="#A3001F" stroke-width="1.3"/>
+      ${hs.map(([x, y, nm, col]) => `<text x="${x}" y="${y-7}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7A0017">${nm}</text><circle cx="${x}" cy="${y+5}" r="5.5" fill="${col}"/>`).join('')}
+    </svg>`;
+  }
+
+  function renderV25Kundali() {
+    const m = computeMetrics();
+    const stu = resolveStudent();
+    document.getElementById('vk-dl').disabled = !m.unlocked;
+    document.getElementById('vk-wa').disabled = !m.unlocked;
+    const pills = `<div class="vk-pills">
+      <div class="vk-pill"><b>Student</b> ${stu.name}<span class="vk-vdot">${stu.verified ? '✓ Login Synced' : 'Auto Login'}</span></div>
+      <div class="vk-pill"><b>Target</b> ${stu.batch}</div>
+      ${stu.roll ? `<div class="vk-pill"><b>ID</b> ${stu.roll}</div>` : ''}
+    </div>`;
+
+    if (!m.unlocked) {
+      const qPct = Math.min(100, Math.round((m.attempted / m.minQs) * 100));
+      const cPct = m.attempted >= m.fastTrackQs ? 100 : Math.min(100, Math.round((Math.min(m.mods, m.minMods) / m.minMods) * 75 + ((m.inter >= 1 || m.anyNotes) ? 25 : 0)));
+      document.getElementById('vk-body').innerHTML = `<div class="vk-lock">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">${pills}<span style="padding:4px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🔒 Building Academic Kundali</span></div>
+        <div style="font-family:'DM Serif Display',Georgia,serif;font-size:20px;font-weight:700;color:#A3001F;">Thoda aur data chahiye — tabhi sahi prediction banegi!</div>
+        <div style="font-size:12.4px;color:#475569;margin-top:5px;">Accurate 12-House लग्न चक्र aur 100-Point कर्म–फल Score unlock karne ke liye yeh 2 minimum criteria complete karein:</div>
+        <div class="vk-req-grid">
+          <div class="vk-req ${m.hasPractice ? 'done' : ''}">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>${m.hasPractice ? '✅' : '1️⃣'} Practice Proof</span><span>${Math.min(m.attempted, m.minQs)} / ${m.minQs} Qs</span></div>
+            <div style="font-size:11px;color:#64748B;margin-top:3px;">Kam-se-kam 5 JEE Main / Advanced PYQ questions attempt karein.</div>
+            <div class="vk-bar"><div class="vk-fill" style="width:${qPct}%;"></div></div>
+          </div>
+          <div class="vk-req ${m.hasConcept ? 'done' : ''}">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>${m.hasConcept ? '✅' : '2️⃣'} Concept Lab (ya Fast-Track)</span><span>${m.attempted >= m.fastTrackQs ? 'Fast-Track ✓' : Math.min(m.mods, m.minMods) + '/' + m.minMods + ' Mod'}</span></div>
+            <div style="font-size:11px;color:#64748B;margin-top:3px;">2+ 3D Modules explore karein — YA class-ready topper ke liye seedha 8+ PYQs solve karein.</div>
+            <div class="vk-bar"><div class="vk-fill" style="width:${cPct}%;"></div></div>
+          </div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    const accPct = Math.round(m.acc * 100);
+    const zLbl = { siddh: '🟢 सिद्ध · On Track', sadhak: '🔵 साधक · Sincere Climber', drifter: '🟠 Drifter', avruddh: '🔴 अवरुद्ध · Guided Support' }[m.zone];
+    document.getElementById('vk-body').innerHTML = `
+      <div class="vk-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          ${pills}
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #C89B3C;border-radius:12px;padding:6px 14px;">
+            <div style="font-size:22px;font-weight:800;color:#A3001F;">${m.total}<span style="font-size:12px;color:#64748B;">/100</span></div>
+            <div style="font-size:11px;font-weight:700;color:#334155;"><div>${zLbl}</div><div>कर्म ${m.karma}/50 · फल ${m.phal}/50</div></div>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;">
+          <b style="color:#7A0017;">📚 Chapters Tracked (${m.chList.length}):</b>
+          ${m.chList.map(c => `<span class="vk-chap">📘 ${c.name} · ${c.attempted ? Math.round((c.correct/c.attempted)*100)+'% PYQ' : c.modsCount+'/5 Mod'}</span>`).join('')}
+        </div>
+      </div>
+      <div class="vk-grid">
+        <div>${buildLagnaSVG(m)}</div>
+        <table class="vk-table">
+          <thead><tr><th>Evaluation Parameter</th><th>Max</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr class="part"><td colspan="3">Part A: कर्म (Mehnat &amp; Mastery Credit) — ${m.karma}/50</td></tr>
+            <tr><td>1. Concept Clarity &amp; Exploration</td><td>10</td><td><b>${m.k1}</b></td></tr>
+            <tr><td>2. Practice &amp; PYQ Attempt Rate</td><td>12</td><td><b>${m.k2}</b></td></tr>
+            <tr><td>3. Doubt &amp; Visual Curiosity</td><td>10</td><td><b>${m.k3}</b></td></tr>
+            <tr><td>4. Revision Habit</td><td>10</td><td><b>${m.k4}</b></td></tr>
+            <tr><td>5. Notes &amp; Formula Mastery</td><td>8</td><td><b>${m.k5}</b></td></tr>
+            <tr class="part"><td colspan="3">Part B: फल (Test Result &amp; Accuracy) — ${m.phal}/50</td></tr>
+            <tr><td>6. Test Marks %</td><td>25</td><td><b>${m.p6}</b></td></tr>
+            <tr><td>7. Accuracy % (${accPct}%)</td><td>15</td><td><b>${m.p7}</b></td></tr>
+            <tr><td>8. Negative Marking Control</td><td>10</td><td><b>${m.p8}</b></td></tr>
+            <tr class="tot"><td>Total Score (कर्म + फल)</td><td>100</td><td>${m.total}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vk-zones">
+        <div class="vk-z siddh ${m.zone==='siddh'?'active':''}"><b>${m.zone==='siddh'?'☑':'☐'} सिद्ध (On Track / Mastery Achiever)</b><div style="font-size:11.2px;color:#475569;margin-top:3px;">Strong concepts &amp; high accuracy (including Class-Ready Fast Achievers).</div></div>
+        <div class="vk-z sadhak ${m.zone==='sadhak'?'active':''}"><b>${m.zone==='sadhak'?'☑':'☐'} साधक (Sincere Climber)</b><div style="font-size:11.2px;color:#475569;margin-top:3px;">Sincere 3D &amp; Notes effort is on track; polish PYQ traps to boost score.</div></div>
+        <div class="vk-z drifter ${m.zone==='drifter'?'active':''}"><b>${m.zone==='drifter'?'☑':'☐'} Drifter (Inconsistent)</b><div style="font-size:11.2px;color:#475569;margin-top:3px;">Decent recall, but skipping visuals/notes on weak topics costs marks.</div></div>
+        <div class="vk-z avruddh ${m.zone==='avruddh'?'active':''}"><b>${m.zone==='avruddh'?'☑':'☐'} अवरुद्ध (Needs Guided Support)</b><div style="font-size:11.2px;color:#475569;margin-top:3px;">Low accuracy without using 3D visuals/notes — start 15 min/day guided review.</div></div>
+      </div>`;
+  }
+
+  document.getElementById('vk-close').onclick = () => kOverlay.classList.remove('open');
+  document.getElementById('vk-wa').onclick = () => {
+    const m = computeMetrics(), stu = resolveStudent();
+    if (!m.unlocked) return;
+    const msg = `A Stem Lounge — Academic Kundali\nStudent: ${stu.name} (${stu.batch})\nTotal Score: ${m.total}/100 (Karma ${m.karma}/50 | Phal ${m.phal}/50)\nChapters Tracked: ${m.chList.length}`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  };
+  document.getElementById('vk-dl').onclick = () => {
+    const m = computeMetrics(), stu = resolveStudent();
+    if (!m.unlocked) return;
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, 1200, 900);
+    ctx.fillStyle = '#A3001F'; ctx.fillRect(0, 0, 1200, 16);
+    ctx.fillStyle = '#C89B3C'; ctx.fillRect(0, 16, 1200, 5);
+    ctx.fillStyle = '#A3001F'; ctx.font = 'bold 44px Georgia, serif'; ctx.fillText('A Stem Lounge — Academic Kundali', 56, 86);
+    ctx.fillStyle = '#475569'; ctx.font = 'bold 20px sans-serif'; ctx.fillText(`Student: ${stu.name}  |  Target: ${stu.batch}  |  Chapters: ${m.chList.length}`, 56, 136);
+    ctx.fillStyle = '#A3001F'; ctx.font = 'bold 54px Georgia, serif'; ctx.fillText(`Total Score: ${m.total} / 100`, 56, 226);
+    ctx.fillStyle = '#1E293B'; ctx.font = 'bold 24px sans-serif'; ctx.fillText(`Karma (Effort & Mastery): ${m.karma}/50   |   Phal (Accuracy & Test): ${m.phal}/50`, 56, 280);
+    const a = document.createElement('a'); a.download = `Academic_Kundali_${stu.name.replace(/\s+/g,'_')}.png`; a.href = c.toDataURL('image/png'); a.click();
+  };
+
+  // Relabel & hook existing diagnostic / Kundali button to "<svg class="kundali-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;flex-shrink:0;margin-right:2px;"><rect x="2" y="2" width="20" height="20" rx="2" fill="#FFF8E7" stroke="#A3001F" stroke-width="1.9"/><line x1="2" y1="2" x2="22" y2="22" stroke="#C89B3C" stroke-width="1.35"/><line x1="22" y1="2" x2="2" y2="22" stroke="#C89B3C" stroke-width="1.35"/><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="#A3001F" stroke-width="1.5"/><circle cx="12" cy="7.2" r="1.2" fill="#A3001F"/><circle cx="16.8" cy="12" r="1.1" fill="#C89B3C"/><circle cx="7.2" cy="12" r="1.1" fill="#C89B3C"/><circle cx="12" cy="16.8" r="1.2" fill="#A3001F"/></svg> Academic Kundali"
+  function setupKundaliButton() {
+    let diagBtn = document.getElementById('btn-open-diag') || document.getElementById('diagBtn');
+    if (diagBtn) {
+      const badge = document.getElementById('diag-hdr-badge');
+      if (badge) {
+        diagBtn.innerHTML = '<svg class="kundali-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;flex-shrink:0;margin-right:2px;"><rect x="2" y="2" width="20" height="20" rx="2" fill="#FFF8E7" stroke="#A3001F" stroke-width="1.9"/><line x1="2" y1="2" x2="22" y2="22" stroke="#C89B3C" stroke-width="1.35"/><line x1="22" y1="2" x2="2" y2="22" stroke="#C89B3C" stroke-width="1.35"/><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="#A3001F" stroke-width="1.5"/><circle cx="12" cy="7.2" r="1.2" fill="#A3001F"/><circle cx="16.8" cy="12" r="1.1" fill="#C89B3C"/><circle cx="7.2" cy="12" r="1.1" fill="#C89B3C"/><circle cx="12" cy="16.8" r="1.2" fill="#A3001F"/></svg> Academic Kundali ';
+        diagBtn.appendChild(badge);
+      } else {
+        diagBtn.innerHTML = '<svg class="kundali-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;flex-shrink:0;margin-right:2px;"><rect x="2" y="2" width="20" height="20" rx="2" fill="#FFF8E7" stroke="#A3001F" stroke-width="1.9"/><line x1="2" y1="2" x2="22" y2="22" stroke="#C89B3C" stroke-width="1.35"/><line x1="22" y1="2" x2="2" y2="22" stroke="#C89B3C" stroke-width="1.35"/><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="#A3001F" stroke-width="1.5"/><circle cx="12" cy="7.2" r="1.2" fill="#A3001F"/><circle cx="16.8" cy="12" r="1.1" fill="#C89B3C"/><circle cx="7.2" cy="12" r="1.1" fill="#C89B3C"/><circle cx="12" cy="16.8" r="1.2" fill="#A3001F"/></svg> Academic Kundali <span id="diag-hdr-badge" style="font-size:10px;background:#F7EFE0;color:#7A0017;padding:1px 6px;border-radius:999px;border:1px solid #C89B3C;margin-left:4px;">🔒 0/5 Qs</span>';
+      }
+      diagBtn.style.borderColor = '#C89B3C';
+      const revBtn = document.getElementById('revBtn');
+      if (revBtn) revBtn.innerHTML = '📖 Concept Notes';
+      const actWrap = diagBtn.parentElement;
+      /* ASL Gold v25 Rule 1: clean header — Brand + Title + Academic Kundali only */
+      // Put Academic Kundali first in top-actions to match IIT-JEE & modern NEET button order
+      if (actWrap && diagBtn && revBtn && revBtn.nextElementSibling === diagBtn) {
+        actWrap.insertBefore(diagBtn, revBtn);
+      }
+      const chPill = document.querySelector('#top-bar .chapter-pill');
+      const bName = document.querySelector('#top-bar .brand-name');
+      const bSub = document.querySelector('#top-bar .brand-sub');
+      if (chPill && bName) {
+        const cleanCh = (chPill.textContent || '').replace(/\(?NMC\s*20\d\d\)?/gi, '').replace(/CLASS\s*1[12]\s*PHYSICS\s*[·•-]?\s*/i, '').trim();
+        if (cleanCh) bName.textContent = cleanCh + ' · 3D CONCEPT LAB';
+      }
+      if (bSub) {
+        bSub.textContent = (bSub.textContent || '').replace(/NEET-UG\s*20\d\d/gi, 'NEET-UG').replace(/NMC\s*20\d\d/gi, 'NMC').replace(/NEET-UG\s*[·•-]?\s*NEET-UG/gi, 'NEET-UG');
+      }
+      diagBtn.addEventListener('click', e => {
+        e.preventDefault(); e.stopImmediatePropagation();
+        renderV25Kundali();
+        kOverlay.classList.add('open');
+      }, true);
+    }
+  }
+  setupKundaliButton();
+
+  polishEvergreenText();
+  updateV25KundaliBadge();
+})();
+</script>
+
+
+<!-- === ASL GOLD v25 FULL LAYOUT, SYNC & PARALLEL ROW === -->
+<style id="asl-gold-v25-layout-css">
+  /* Rule 2: Balanced Normal-View 3D Viewport Height */
+  body:not(.focus-study-mode) #viewport-wrap {
+    min-height: 300px !important;
+    height: clamp(300px, 44vh, 420px) !important;
+  }
+
+  /* Rule 4: Parallel 50/50 Row for Quick Concept Check + Hidden Doubt? */
+  #cc-hd-parallel-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+  }
+  .asl-half-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 11px 12px !important;
+    background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E6 100%) !important;
+    border: 1.5px solid #DEC9A4 !important;
+    border-radius: 13px !important;
+    margin: 0 !important;
+  }
+  .asl-half-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .asl-half-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #7A0017;
+    line-height: 1.25;
+  }
+  .asl-score-pill {
+    font-size: 10px;
+    font-weight: 800;
+    color: #7A0017;
+    background: #F5E6CC;
+    border: 1px solid #C89B3C;
+    border-radius: 999px;
+    padding: 1px 7px;
+    flex-shrink: 0;
+  }
+  .asl-half-desc {
+    font-size: 10.8px;
+    color: #475569;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  .asl-half-btn {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .asl-btn-crimson { background: #A3001F; color: #FFFDF9; }
+  .asl-btn-crimson:hover { background: #7A0017; }
+  .asl-btn-gold { background: #C89B3C; color: #1E1408; }
+  .asl-btn-gold:hover { background: #B0842A; }
+  .asl-hd-chev { font-size: 12px; color: #7A0017; font-weight: 900; transition: transform 0.18s ease; }
+  #hd-expanded-panel {
+    background: #FFFDF8 !important;
+    border: 1.5px solid #C89B3C !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+  }
+  .asl-hd-opts { display: flex; flex-direction: column; gap: 6px; }
+  .asl-hd-opt {
+    width: 100%; text-align: left;
+    padding: 8px 11px; border-radius: 9px;
+    border: 1px solid #E5D4B3; background: #FBF8F3;
+    color: #1E293B; font-size: 11.8px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .asl-hd-opt:hover { background: #F5E6CC; border-color: #C89B3C; color: #7A0017; }
+
+  /* Rule 5 & 6: Clean Live Sync Bar (NO raw speed numbers!) */
+  #v25-sync-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: #FFFDF8; border: 1.5px solid #E5D4B3; border-radius: 12px;
+    padding: 7px 12px; margin-bottom: 6px; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  #v25-sync-playbtn {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: #A3001F; color: #FFFDF9; font-size: 14px; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 2px 6px rgba(163,0,31,0.35);
+  }
+  #v25-sync-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  #v25-sync-toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #v25-sync-label { font-size: 11.8px; font-weight: 800; color: #1E293B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #v25-sync-timer { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #7A0017; flex-shrink: 0; }
+  #v25-sync-prog-wrap {
+    width: 100%; height: 7px; background: #EFE5D4; border-radius: 999px;
+    overflow: hidden; cursor: pointer; position: relative;
+  }
+  #v25-sync-prog-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #A3001F, #D97706);
+    border-radius: 999px; transition: width 0.08s linear;
+  }
+  #v25-speed-group { display: flex; gap: 4px; flex-shrink: 0; }
+  .v25-spd-btn {
+    padding: 4px 9px; border-radius: 999px; border: 1px solid #D8C7A8;
+    background: #FBF8F3; color: #334155; font-size: 10.5px; font-weight: 800;
+    cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+  }
+  .v25-spd-btn.active { background: #A3001F; color: #FFFDF9; border-color: #A3001F; }
+  @media (max-width: 680px) {
+    #v25-sync-bar { flex-wrap: wrap; padding: 6px 9px; gap: 7px; }
+    #v25-speed-group { width: 100%; justify-content: center; }
+    #cc-hd-parallel-row { gap: 7px; }
+    .asl-half-card { padding: 9px 9px !important; }
+  }
+</style>
+<script>
+(function(){
+  // ---- RULE 4: Ensure 50/50 Parallel Row (Quick Concept Check + Hidden Doubt?) right ABOVE Social Footer ----
+  function mountParallelRow() {
+    if (document.getElementById('cc-hd-parallel-row')) return;
+    const footer = document.getElementById('voice-share-card');
+    const oldCC = document.getElementById('cc-card');
+    const parent = (footer && footer.parentElement) || (oldCC && oldCC.parentElement);
+    if (!parent) return;
+
+    const scoreTxt = (document.getElementById('cc-score')?.textContent || '0/3').trim();
+    const row = document.createElement('div');
+    row.id = 'cc-hd-parallel-row';
+    row.innerHTML = `
+      <div id="cc-card-asl" class="card asl-half-card">
+        <div class="asl-half-top">
+          <span class="asl-half-kicker">⚡ Quick Concept Check</span>
+          <span id="cc-score-asl" class="mono asl-score-pill">${scoreTxt}</span>
+        </div>
+        <div class="asl-half-desc">Test this module with instant trap diagnosis</div>
+        <button id="btn-open-cc-asl" type="button" class="asl-half-btn asl-btn-crimson">Start Check →</button>
+      </div>
+      <div id="hd-wrap" class="card asl-half-card">
+        <div class="asl-half-top">
+          <span class="asl-half-kicker">💡 Hidden Doubt?</span>
+          <span id="hd-chev" class="asl-hd-chev">▾</span>
+        </div>
+        <div class="asl-half-desc">Stuck on a concept, formula or JEE trap?</div>
+        <button id="btn-hd-toggle" type="button" class="asl-half-btn asl-btn-gold">Open 2 Fixes</button>
+      </div>
+    `;
+    const panel = document.createElement('div');
+    panel.id = 'hd-expanded-panel';
+    panel.className = 'card';
+    panel.style.display = 'none';
+    panel.innerHTML = `
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.06em;color:#7A0017;text-transform:uppercase;margin-bottom:7px;">Choose Your Instant Doubt Resolver</div>
+      <div class="asl-hd-opts">
+        <button type="button" id="hd-opt-cc" class="asl-hd-opt">⚡ 1. Quick Concept Check (Clarity Check)</button>
+        <button type="button" id="hd-opt-mp" class="asl-hd-opt">📊 2. Mistake Pattern &amp; Fix</button>
+        <button type="button" id="hd-opt-notes" class="asl-hd-opt">📖 3. Full Classroom Notes</button>
+      </div>
+    `;
+
+    if (oldCC) oldCC.style.display = 'none';
+    if (footer) {
+      parent.insertBefore(row, footer);
+      parent.insertBefore(panel, footer);
+    } else {
+      parent.appendChild(row);
+      parent.appendChild(panel);
+    }
+
+    const openCC = () => {
+      const btn = document.getElementById('btn-open-cc');
+      if (btn) btn.click();
+      else if (typeof openConceptCheck === 'function') openConceptCheck();
+    };
+    const openMP = () => {
+      const btn = document.getElementById('btn-open-diag') || document.getElementById('diagBtn');
+      if (btn) btn.click();
+    };
+    const openNotes = () => {
+      const btn = document.getElementById('asl-hw-open-btn');
+      if (btn) btn.click();
+      else {
+        const ov = document.getElementById('notes-overlay');
+        if (ov) ov.classList.add('open');
+      }
+    };
+
+    document.getElementById('btn-open-cc-asl').onclick = openCC;
+    document.getElementById('btn-hd-toggle').onclick = () => {
+      const isOpen = panel.style.display === 'block';
+      panel.style.display = isOpen ? 'none' : 'block';
+      const chev = document.getElementById('hd-chev');
+      if (chev) chev.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      document.getElementById('btn-hd-toggle').textContent = isOpen ? 'Open 2 Fixes' : 'Close Fixes';
+    };
+    document.getElementById('hd-opt-cc').onclick = openCC;
+    document.getElementById('hd-opt-mp').onclick = openMP;
+    document.getElementById('hd-opt-notes').onclick = openNotes;
+
+    // Keep score pill mirrored
+    const syncScore = () => {
+      const s = document.getElementById('cc-score');
+      const d = document.getElementById('cc-score-asl');
+      if (s && d && d.textContent !== s.textContent) d.textContent = s.textContent;
+    };
+    setInterval(syncScore, 1200);
+  }
+  mountParallelRow();
+
+  // ---- RULE 5 & 6: Clean Live Sync Bar (NO raw speed numbers!) + Multi-Step 3D Chalkboard ----
+  const dock = document.getElementById('v25-focus-dock');
+  const pane = document.getElementById('v25-chalk-pane');
+  if (!dock || !pane) return;
+
+  const MODE_META = {
+    '0.9': { name: 'Foundation', cue: 'Step-by-step' },
+    '1.0': { name: 'Standard', cue: 'Exam-ready' },
+    '1.2': { name: 'Rapid Pro', cue: 'Quick revision' }
+  };
+
+  if (!document.getElementById('v25-sync-bar')) {
+    const bar = document.createElement('div');
+    bar.id = 'v25-sync-bar';
+    bar.innerHTML = `
+      <button id="v25-sync-playbtn" title="Play / Pause Synced 3D &amp; Chalkboard">⏸</button>
+      <div id="v25-sync-mid">
+        <div id="v25-sync-toprow">
+          <span id="v25-sync-label">Standard · Exam-ready</span>
+          <span id="v25-sync-timer">00:00 / 00:40</span>
+        </div>
+        <div id="v25-sync-prog-wrap" title="Click to jump synced step">
+          <div id="v25-sync-prog-fill"></div>
+        </div>
+      </div>
+      <div id="v25-speed-group" title="Adaptive Learning Mode">
+        <button class="v25-spd-btn" data-spd="0.9">🌱 Foundation</button>
+        <button class="v25-spd-btn active" data-spd="1.0">🎯 Standard</button>
+        <button class="v25-spd-btn" data-spd="1.2">⚡ Rapid Pro</button>
+      </div>
+    `;
+    pane.parentNode.insertBefore(bar, pane);
+  }
+
+  let gSteps = [], gIdx = 0, gTime = 0, gDur = 40, gPlaying = false, gSpeedKey = '1.0', gSpeed = 1.0, gTimer = null, gLastTs = 0, gLastSyncedSub = -1;
+
+  function fmtSafe(s) {
+    try { return (typeof fmtMath === 'function') ? fmtMath(s) : String(s || ''); }
+    catch (_) { return String(s || ''); }
+  }
+
+  function getActiveModObj() {
+    if (typeof MODULES === 'undefined' || !MODULES) return null;
+    const isArr = Array.isArray(MODULES);
+    const list = isArr ? MODULES : Object.keys(MODULES).map(k => ({ id: k, ...MODULES[k] }));
+    if (!list.length) return null;
+    if (typeof STATE !== 'undefined' && STATE && STATE.mod) {
+      const m = list.find(x => x.id === STATE.mod);
+      if (m) return m;
+    }
+    const actTab = document.querySelector('#mod-tabs .mod-btn.active, .mod-btn.active');
+    if (actTab && actTab.dataset && actTab.dataset.mod) {
+      const m = list.find(x => x.id === actTab.dataset.mod);
+      if (m) return m;
+    }
+    return list[0];
+  }
+
+  function buildGoldSteps() {
+    const mod = getActiveModObj();
+    const out = [];
+    if (mod) {
+      const subs = Array.isArray(mod.submodules) ? mod.submodules : (Array.isArray(mod.subs) ? mod.subs : []);
+      const cards = (mod.notes && Array.isArray(mod.notes.cards)) ? mod.notes.cards
+                  : (Array.isArray(mod.notes) ? mod.notes.map((n, idx) => ({ title: `Key Point ${idx + 1}`, body: String(n) })) : []);
+      const count = Math.max(subs.length, Math.min(5, cards.length));
+      for (let i = 0; i < Math.min(5, count); i++) {
+        const sub = subs[i] || subs[subs.length - 1];
+        const card = cards[i] || cards[cards.length - 1];
+        const rawTitle = sub ? (sub.label || card?.title || `Step ${i + 1}`) : (card?.title || `Concept Step ${i + 1}`);
+        let body = '';
+        if (sub && sub.desc) body += `<b style="color:#FDE68A;">${fmtSafe(sub.desc)}</b>`;
+        if (card && card.body) {
+          const cleanCard = String(card.body).split('\n').slice(0, 2).join(' · ');
+          body += (body ? '<br>' : '') + fmtSafe(cleanCard);
+        } else if (i === 0 && mod.eq) {
+          body += (body ? '<br>' : '') + `<b style="color:#FDE68A;">${mod.eq}</b>`;
+        }
+        if (!body) body = fmtSafe(mod.subtitle || mod.sub || mod.title || 'Interactive 3D Physics Concept');
+        out.push({ title: fmtSafe(rawTitle), html: body, subIdx: sub ? Math.min(i, subs.length - 1) : 0 });
+      }
+    }
+    if (out.length < 3) {
+      const domBtns = Array.from(document.querySelectorAll('#submod-bar button, .submod-btn'));
+      if (domBtns.length >= 2) {
+        out.length = 0;
+        domBtns.slice(0, 5).forEach((b, i) => {
+          out.push({ title: b.textContent.trim(), html: `Explore <b>${b.textContent.trim()}</b> directly in the synced 3D diagram above.`, subIdx: i });
+        });
+      }
+    }
+    if (!out.length) {
+      out.push({ title: 'Live 3D Visualization', html: 'Explore interactive 3D sliders &amp; vectors.', subIdx: 0 });
+    }
+    const per = 10;
+    gDur = per * out.length;
+    gSteps = out.map((s, i) => ({ ...s, t: i * per }));
+    if (gIdx >= gSteps.length) gIdx = 0;
+  }
+
+  function sync3DToStep(idx) {
+    const st = gSteps[idx];
+    if (!st || typeof st.subIdx !== 'number' || gLastSyncedSub === st.subIdx) return;
+    gLastSyncedSub = st.subIdx;
+    try {
+      if (typeof selectSubmodule === 'function') selectSubmodule(st.subIdx);
+      else {
+        const btns = document.querySelectorAll('#submod-bar button, .submod-btn');
+        if (btns[st.subIdx]) btns[st.subIdx].click();
+      }
+    } catch (_) {}
+  }
+
+  function fmtMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  function tokHtml(h) {
+    const out = []; let i = 0;
+    while (i < h.length) {
+      if (h[i] === '<') { const e = h.indexOf('>', i); if (e !== -1) { out.push({ tag: true, v: h.slice(i, e + 1) }); i = e + 1; continue; } }
+      if (h[i] === '&') { const sc = h.indexOf(';', i); if (sc !== -1 && sc - i <= 10) { out.push({ tag: false, v: h.slice(i, sc + 1) }); i = sc + 1; continue; } }
+      out.push({ tag: false, v: h[i++] });
+    }
+    return out;
+  }
+
+  function renderGoldChalk() {
+    if (!gSteps.length) buildGoldSteps();
+    const meta = MODE_META[gSpeedKey] || MODE_META['1.0'];
+    const lbl = document.getElementById('v25-step-lbl');
+    if (lbl) lbl.textContent = `${gIdx + 1}/${gSteps.length}`;
+    const tEl = document.getElementById('v25-sync-timer');
+    if (tEl) tEl.textContent = `${fmtMMSS(gTime)} / ${fmtMMSS(gDur)}`;
+    const fill = document.getElementById('v25-sync-prog-fill');
+    if (fill) fill.style.width = `${Math.min(100, (gTime / Math.max(1, gDur)) * 100)}%`;
+    const sLbl = document.getElementById('v25-sync-label');
+    if (sLbl) sLbl.textContent = `${meta.name} · ${meta.cue}`;
+    const p1 = document.getElementById('v25-sync-playbtn');
+    const p2 = document.getElementById('v25-play');
+    if (p1) p1.textContent = gPlaying ? '⏸' : '▶';
+    if (p2) { p2.textContent = gPlaying ? '⏸' : '▶'; p2.classList.toggle('active', gPlaying); }
+
+    const st = gSteps[gIdx];
+    const nextSt = gSteps[gIdx + 1];
+    const span = Math.max(2.5, ((nextSt ? nextSt.t : gDur) - st.t) * 0.72);
+    const frac = Math.max(0, Math.min(1, (gTime - st.t) / span));
+    const toks = tokHtml(st.html);
+    const vis = toks.filter(x => !x.tag).length;
+    const target = Math.round(frac * vis);
+    let acc = '', shown = 0;
+    for (let i = 0; i < toks.length; i++) {
+      if (toks[i].tag) acc += toks[i].v;
+      else if (shown < target) { acc += toks[i].v; shown++; }
+      else break;
+    }
+    const activeHtml = (target >= vis) ? st.html : (acc + '<span class="v25-cursor">✎</span>');
+
+    pane.innerHTML = gSteps.map((s, idx) => {
+      const mmss = fmtMMSS(s.t);
+      if (idx > gIdx) return `<div class="v25-bstep upcoming" data-gidx="${idx}"><div class="v25-btop" style="margin:0;"><span class="v25-bt">○ ${idx + 1}. ${s.title}</span><span class="v25-btime">${mmss}</span></div></div>`;
+      if (idx < gIdx) return `<div class="v25-bstep done" data-gidx="${idx}"><div class="v25-btop"><span class="v25-bt">✓ ${idx + 1}. ${s.title}</span><span class="v25-btime">${mmss}</span></div><div class="v25-btxt">${s.html}</div></div>`;
+      return `<div class="v25-bstep active" data-gidx="${idx}"><div class="v25-btop"><span class="v25-bt">${gPlaying ? '✎' : '▶'} ${idx + 1}. ${s.title}</span><span class="v25-btime" style="background:rgba(245,158,11,0.22);color:#FDE68A;padding:1px 7px;border-radius:999px;">Synced · ${mmss}</span></div><div class="v25-btxt">${activeHtml}</div></div>`;
+    }).join('');
+
+    pane.querySelectorAll('.v25-bstep').forEach(el => {
+      el.onclick = () => jumpToStep(Number(el.dataset.gidx || 0));
+    });
+  }
+
+  function jumpToStep(i) {
+    gIdx = Math.max(0, Math.min(gSteps.length - 1, i));
+    gTime = gSteps[gIdx].t + 0.15;
+    gLastSyncedSub = -1;
+    sync3DToStep(gIdx);
+    const aEl = document.getElementById('voice-audio');
+    if (aEl && aEl.src && !aEl.paused) { try { aEl.currentTime = gSteps[gIdx].t; } catch (_) {} }
+    renderGoldChalk();
+    const act = pane.querySelector('.v25-bstep.active');
+    if (act && act.scrollIntoView) act.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function tickGold() {
+    if (!gPlaying) return;
+    const now = performance.now();
+    const dt = Math.min(0.25, (now - gLastTs) / 1000) * gSpeed;
+    gLastTs = now;
+    const aEl = document.getElementById('voice-audio');
+    if (aEl && aEl.src && !aEl.paused && aEl.duration > 1) { gDur = aEl.duration; gTime = aEl.currentTime; }
+    else { gTime += dt; if (gTime >= gDur) { gTime = 0; gIdx = 0; gLastSyncedSub = -1; } }
+    let ni = 0;
+    for (let i = 0; i < gSteps.length; i++) if (gTime >= gSteps[i].t) ni = i;
+    if (ni !== gIdx) {
+      gIdx = ni; sync3DToStep(gIdx); renderGoldChalk();
+      const act = pane.querySelector('.v25-bstep.active');
+      if (act && act.scrollIntoView) act.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else renderGoldChalk();
+  }
+
+  function startGoldSync(reset = true) {
+    buildGoldSteps();
+    if (reset) { gIdx = 0; gTime = 0.25; gLastSyncedSub = -1; sync3DToStep(0); }
+    gPlaying = true; gLastTs = performance.now();
+    if (gTimer) clearInterval(gTimer);
+    gTimer = setInterval(tickGold, 75);
+    renderGoldChalk();
+  }
+
+  function stopGoldSync() {
+    gPlaying = false;
+    if (gTimer) { clearInterval(gTimer); gTimer = null; }
+    renderGoldChalk();
+  }
+
+  document.getElementById('v25-sync-playbtn').onclick = () => { if (gPlaying) stopGoldSync(); else startGoldSync(false); };
+  const oldPlay = document.getElementById('v25-play'); if (oldPlay) oldPlay.onclick = () => { if (gPlaying) stopGoldSync(); else startGoldSync(false); };
+  const oldPrev = document.getElementById('v25-prev'); if (oldPrev) oldPrev.onclick = () => jumpToStep(gIdx - 1);
+  const oldNext = document.getElementById('v25-next'); if (oldNext) oldNext.onclick = () => jumpToStep(gIdx + 1);
+
+  document.getElementById('v25-sync-prog-wrap').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    gTime = frac * gDur;
+    let ni = 0;
+    for (let i = 0; i < gSteps.length; i++) if (gTime >= gSteps[i].t) ni = i;
+    gIdx = ni; gLastSyncedSub = -1; sync3DToStep(gIdx); renderGoldChalk();
+  };
+
+  document.querySelectorAll('.v25-spd-btn').forEach(btn => {
+    btn.onclick = () => {
+      gSpeedKey = btn.dataset.spd || '1.0';
+      gSpeed = Number(gSpeedKey);
+      document.querySelectorAll('.v25-spd-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const aEl = document.getElementById('voice-audio');
+      if (aEl) { try { aEl.playbackRate = gSpeed; } catch (_) {} }
+      renderGoldChalk();
+    };
+  });
+
+  const origToggle = window.toggleV25FocusMode;
+  if (typeof origToggle === 'function') {
+    window.toggleV25FocusMode = function(force) {
+      origToggle(force);
+      const isFocus = document.body.classList.contains('focus-study-mode');
+      const toast = document.getElementById('v25-toast') || document.querySelector('.v25-toast');
+      if (toast && /studio recording|will be linked/i.test(toast.textContent || '')) toast.style.display = 'none';
+      if (isFocus) startGoldSync(true); else stopGoldSync();
+    };
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target && e.target.closest && e.target.closest('#mod-tabs .mod-btn')) {
+      setTimeout(() => {
+        buildGoldSteps(); gIdx = 0; gTime = 0.25; gLastSyncedSub = -1;
+        if (document.body.classList.contains('focus-study-mode')) renderGoldChalk();
+      }, 90);
+    }
+  });
+})();
+</script>
+
+
+
+<!-- === ASL GOLD v25 LOCKED CANONICAL EMBLEM & KUNDALI ENFORCER === -->
+<style id="asl-gold-v25-locked-css">
+  /* Rule 3: Seamless transparent Top-Left Official A Stem Lounge Tree SVG ONLY */
+  #vp-brand-wm {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    bottom: auto !important;
+    z-index: 25 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+  }
+  #vp-brand-wm span { display: none !important; }
+  #vp-brand-wm svg { width: 30px !important; height: 28px !important; display: block !important; }
+  #asl-vp-emblem, #focus-brand-emblem { display: none !important; }
+
+  /* Rule 9: Handwritten Notes 100% CLOSED by default — compact 1-row bar with Open Notes + Download */
+  #hw-notes-card {
+    padding: 9px 12px !important;
+    background: linear-gradient(135deg, #FFFDF8 0%, #FBF3E4 100%) !important;
+    border: 1.5px solid #D9C398 !important;
+    border-radius: 12px !important;
+  }
+  #hw-notes-card .notes-hdr {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    user-select: none !important;
+  }
+  #hw-notes-card .notes-eq,
+  #hw-notes-card .notes-list,
+  #hw-notes-card .notes-tip,
+  #hw-notes-card .notes-sign {
+    display: none !important;
+  }
+  .asl-hw-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .asl-hw-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid #A3001F;
+    transition: all 0.15s ease;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .asl-hw-open {
+    background: #A3001F;
+    color: #FFFDF9;
+  }
+  .asl-hw-open:hover { background: #7A0017; }
+  .asl-hw-dl {
+    background: #FFFDF9;
+    color: #7A0017;
+    border-color: #C89B3C;
+  }
+  .asl-hw-dl:hover { background: #F7EFE0; }
+
+
+  /* Rule 15: Always-Visible Teacher-Style Live Chalkboard + Fixed-Vertical-Position Spotlight Line + Bigger Animated Pen */
+  #v25-chalk-pane {
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    padding: 9px 12px !important;
+  }
+  .asl-step-strip {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    padding-bottom: 2px !important;
+    flex-shrink: 0 !important;
+  }
+  .asl-step-strip::-webkit-scrollbar { display: none; }
+  .asl-spill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,248,231,0.72);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .asl-spill.done {
+    border-color: rgba(74, 222, 128, 0.55);
+    color: #86EFAC;
+    background: rgba(22, 101, 52, 0.28);
+  }
+  .asl-spill.active {
+    border-color: #FDE68A;
+    background: linear-gradient(135deg, #A3001F 0%, #7A0017 100%);
+    color: #FFFDF9;
+    box-shadow: 0 2px 8px rgba(163, 0, 31, 0.45);
+  }
+  /* Hide stacked done/upcoming full cards so active writing is ALWAYS 100% visible at fixed vertical spotlight */
+  #v25-chalk-pane .v25-bstep.done,
+  #v25-chalk-pane .v25-bstep.upcoming {
+    display: none !important;
+  }
+  #v25-chalk-pane .v25-bstep.active {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+    padding: 10px 14px !important;
+    background: rgba(255,255,255,0.065) !important;
+    border: 1.5px solid rgba(253,230,138,0.75) !important;
+    border-left: 4px solid #F59E0B !important;
+    border-radius: 11px !important;
+  }
+  #v25-chalk-pane .v25-bstep.active .v25-btop {
+    flex-shrink: 0 !important;
+    margin-bottom: 6px !important;
+  }
+  #v25-chalk-pane .v25-bstep.active .v25-btxt {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  /* LOCKED FIXED-VERTICAL SPOTLIGHT WRITING SLOT (Pen NEVER moves down vertically!) */
+  .asl-active-write-slot {
+    flex: 0 0 auto !important;
+    height: 54px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+    border: 1px solid rgba(253, 230, 138, 0.42) !important;
+    font-family: 'Kalam', 'Patrick Hand', 'Poppins', sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    line-height: 1.32 !important;
+    color: #FFFDF7 !important;
+    letter-spacing: 0.01em !important;
+  }
+  .asl-active-write-inner {
+    display: inline !important;
+  }
+  /* COMPACT SMALLER COMPLETED LINES TUCKED CLEANLY BELOW THE FIXED PEN SLOT */
+  .asl-done-lines {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 2px 4px !important;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14) !important;
+  }
+  .asl-done-line {
+    font-family: 'Poppins', 'Kalam', sans-serif !important;
+    font-size: 12.2px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    color: rgba(255, 248, 231, 0.70) !important;
+  }
+  .asl-done-line::before {
+    content: '✓ ';
+    color: #4ADE80;
+    font-weight: 800;
+  }
+  @media (max-width: 680px) {
+    .asl-active-write-slot {
+      height: 46px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      padding: 6px 10px !important;
+      font-size: 17.5px !important;
+      line-height: 1.28 !important;
+    }
+    .asl-done-line {
+      font-size: 11.4px !important;
+      line-height: 1.3 !important;
+    }
+  }
+  /* BIGGER Attractive Animated Teacher Writing Pen Nib (Glides Horizontally on Fixed Vertical Band) */
+  .asl-pen-nib {
+    display: inline-flex !important;
+    align-items: center;
+    vertical-align: -7px;
+    margin-left: 4px;
+    position: relative;
+    transform-origin: 5px 33px;
+    animation: aslPenWrite 0.44s ease-in-out infinite;
+    filter: drop-shadow(0 0 9px rgba(253, 224, 71, 0.92));
+  }
+  .asl-pen-nib svg {
+    width: 38px !important;
+    height: 38px !important;
+    display: block !important;
+  }
+  @media (max-width: 680px) {
+    .asl-pen-nib {
+      vertical-align: -6px;
+      transform-origin: 4px 28px;
+    }
+    .asl-pen-nib svg {
+      width: 32px !important;
+      height: 32px !important;
+    }
+  }
+  .asl-pen-nib.resting {
+    animation: aslPenRest 1.5s ease-in-out infinite;
+  }
+  @keyframes aslPenWrite {
+    0%   { transform: translate(0px, 0px) rotate(-7deg); }
+    25%  { transform: translate(3px, -3px) rotate(6deg); }
+    50%  { transform: translate(1px, 1px) rotate(-4deg); }
+    75%  { transform: translate(3px, -2px) rotate(7deg); }
+    100% { transform: translate(0px, 0px) rotate(-7deg); }
+  }
+  @keyframes aslPenRest {
+    0%, 100% { transform: translate(0px, 0px) rotate(-2deg); opacity: 0.95; }
+    50%      { transform: translate(2px, -2px) rotate(3deg); opacity: 0.72; }
+  }
+</style>
+<script>
+(function(){
+  const OFFICIAL_KUNDALI = `<svg class="kundali-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;flex-shrink:0;margin-right:2px;"><rect x="2" y="2" width="20" height="20" rx="2" fill="#FFF8E7" stroke="#A3001F" stroke-width="1.9"/><line x1="2" y1="2" x2="22" y2="22" stroke="#C89B3C" stroke-width="1.35"/><line x1="22" y1="2" x2="2" y2="22" stroke="#C89B3C" stroke-width="1.35"/><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="#A3001F" stroke-width="1.5"/><circle cx="12" cy="7.2" r="1.2" fill="#A3001F"/><circle cx="16.8" cy="12" r="1.1" fill="#C89B3C"/><circle cx="7.2" cy="12" r="1.1" fill="#C89B3C"/><circle cx="12" cy="16.8" r="1.2" fill="#A3001F"/></svg>`;
+  const OFFICIAL_TREE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" width="30" height="28" style="display:block;flex-shrink:0;" aria-label="A Stem Lounge"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 80 C41 64, 48 52, 59 38 C64 31, 69 27, 73 24" stroke="#A3001F" stroke-width="7"/><path d="M40 78 L27 52 L21 55" stroke="#A3001F" stroke-width="6"/><path d="M51 54 C64 44, 80 41, 98 38" stroke="#A3001F" stroke-width="4.8"/><path d="M39 78 C32 86, 22 88, 16 92" stroke="#A3001F" stroke-width="3.4"/><path d="M42 79 C43 88, 45 96, 48 101" stroke="#A3001F" stroke-width="3"/><path d="M44 79 C52 84, 58 89, 64 89" stroke="#A3001F" stroke-width="3"/></g><path d="M45 36 C36 30, 34 21, 38 14 C46 16, 51 24, 45 36 Z" fill="#E39B2D"/><path d="M58 29 C57 17, 65 9, 77 7 C79 19, 71 27, 58 29 Z" fill="#E39B2D"/><path d="M90 38 C93 30, 102 25, 113 27 C109 36, 100 41, 90 38 Z" fill="#E39B2D"/><path d="M58 55 C62 49, 70 49, 76 54 C71 60, 63 60, 58 55 Z" fill="#E39B2D"/></svg>`;
+
+  function lockASLV25Identity() {
+    // 1. Enforce exact Official Tree SVG in #vp-brand-wm (top-left, icon only)
+    const fake = document.getElementById('asl-vp-emblem');
+    if (fake) fake.remove();
+    const vp = document.getElementById('viewport-wrap') || document.getElementById('canvas-wrap');
+    if (vp) {
+      let wm = document.getElementById('vp-brand-wm');
+      if (!wm) {
+        wm = document.createElement('div');
+        wm.id = 'vp-brand-wm';
+        vp.appendChild(wm);
+      }
+      wm.style.setProperty('display', 'inline-flex', 'important');
+      wm.innerHTML = OFFICIAL_TREE;
+    }
+
+    // 2. Enforce exact North-Indian Kundali Chart SVG (ZERO diya emoji) on Academic Kundali button
+    const diagBtn = document.getElementById('btn-open-diag') || document.getElementById('diagBtn');
+    if (diagBtn) {
+      const badge = document.getElementById('diag-hdr-badge');
+      diagBtn.innerHTML = OFFICIAL_KUNDALI + ' Academic Kundali ';
+      if (badge) diagBtn.appendChild(badge);
+    }
+
+    // 3. Rule 9: Enforce 100% CLOSED Handwritten Notes bar with Open Notes + 1-Click Download
+    const hwCard = document.getElementById('hw-notes-card') || document.querySelector('.card-notes');
+    if (hwCard) {
+      hwCard.classList.add('collapsed');
+      const hdr = hwCard.querySelector('.notes-hdr');
+      if (hdr && !document.getElementById('asl-hw-open-btn')) {
+        const titleSpan = hdr.querySelector('span');
+        if (titleSpan) {
+          titleSpan.innerHTML = '✍️ Handwritten Concept Notes';
+          titleSpan.style.cssText = 'font-size:12.5px;font-weight:800;color:#7A0017;letter-spacing:0.01em;';
+        }
+        // Hide old Full Sheet button if present
+        const oldBtn = hdr.querySelector('#btn-expand-notes, .preset-mini, .hw-launch-btn');
+        if (oldBtn) oldBtn.style.display = 'none';
+
+        const act = document.createElement('div');
+        act.className = 'asl-hw-actions';
+        act.innerHTML = '<button type="button" id="asl-hw-open-btn" class="asl-hw-btn asl-hw-open">📖 Open Notes</button>';
+        hdr.appendChild(act);
+
+        const openHandler = (e) => {
+          if (e) e.stopPropagation();
+          const ov = document.getElementById('notes-overlay') || document.getElementById('notes-modal') || document.getElementById('rev-modal') || document.getElementById('notesModal');
+          if (ov) {
+            if (typeof buildRevisionSheet === 'function') { try { buildRevisionSheet(); } catch(_) {} }
+            ov.classList.add('open');
+            ov.style.display = '';
+            if (getComputedStyle(ov).display === 'none') ov.style.display = 'flex';
+            const cb = document.getElementById('btn-close-notes');
+            if (cb && !cb.dataset.aslBound) { cb.dataset.aslBound='1'; cb.addEventListener('click', () => { ov.classList.remove('open'); ov.style.display = ''; }); }
+          } else {
+            const trigger = document.getElementById('btn-expand-notes') || document.getElementById('btn-open-notes') || document.getElementById('revBtn');
+            if (trigger) trigger.click();
+          }
+        };
+
+        const dlHandler = (e) => {
+          if (e) e.stopPropagation();
+          const slug = (typeof CHAPTER_META !== 'undefined' && CHAPTER_META.slug) ? CHAPTER_META.slug : 'physics_notes';
+          const title = (typeof CHAPTER_META !== 'undefined' && CHAPTER_META.title) ? CHAPTER_META.title : document.title;
+          let bodyHtml = '';
+          if (typeof MODULES !== 'undefined' && Array.isArray(MODULES)) {
+            bodyHtml = MODULES.map((m, idx) => {
+              const cards = (m.notes && Array.isArray(m.notes.cards)) ? m.notes.cards : [];
+              const cHtml = cards.map(c => `<div class="card"><h3>${c.title || ''}</h3><p>${String(c.body || '').replace(/\n/g,'<br>')}</p></div>`).join('');
+              const subHtml = (Array.isArray(m.submodules) ? m.submodules : []).map(s => `<li><b>${s.label || ''}:</b> ${s.desc || ''}</li>`).join('');
+              return `<section><h2>Module ${idx + 1}: ${m.title || ''}</h2>${subHtml ? `<ul>${subHtml}</ul>` : ''}${cHtml}</section>`;
+            }).join('');
+          } else {
+            const mBody = document.getElementById('notes-modal-body') || document.getElementById('rev-body') || hwCard;
+            bodyHtml = mBody ? mBody.innerHTML : '';
+          }
+          const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title} — Handwritten Revision Sheet | A Stem Lounge</title><style>body{font-family:Georgia,serif;background:#FFFDF8;color:#1E293B;max-width:860px;margin:28px auto;padding:20px 28px;line-height:1.6;}h1{color:#A3001F;border-bottom:2px solid #C89B3C;padding-bottom:8px;}h2{color:#7A0017;margin-top:24px;}h3{color:#0F172A;margin:10px 0 4px;}.card{background:#FFF;border:1px solid #E5D4B3;border-left:4px solid #A3001F;border-radius:8px;padding:10px 14px;margin:10px 0;}@media print{body{margin:0;}}</style></head><body><h1>${title} — Revision Notes</h1><p style="color:#7A0017;font-weight:bold;">A Stem Lounge · Beyond The Classroom Factory · ~ Prateek Sir</p>${bodyHtml}</body></html>`;
+          const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `A_Stem_Lounge_${slug}_Handwritten_Notes.html`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        };
+
+        document.getElementById('asl-hw-open-btn').addEventListener('click', openHandler);
+        window.__aslDownloadNotesSheet = dlHandler; const _oldDl = document.getElementById('asl-hw-dl-btn'); if (_oldDl) _oldDl.addEventListener('click', dlHandler);
+        hdr.addEventListener('click', openHandler);
+      }
+    }
+
+
+    // 4. Rule 15: Always-Visible Teacher-Style Live Chalkboard + Fixed-Vertical-Position Spotlight Line + Bigger Animated Writing Pen
+    const chalkPane = document.getElementById('v25-chalk-pane');
+    if (chalkPane && !chalkPane.dataset.aslRule15Obs) {
+      chalkPane.dataset.aslRule15Obs = '1';
+      const PEN_SVG = '<span class="asl-pen-nib" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 36 36" fill="none"><circle cx="5.5" cy="30.5" r="3.4" fill="#FDE047" opacity="0.92"/><path d="M6.5 29.5L12.6 25.4L30.6 7.4C31.9 6.1 31.9 4.0 30.6 2.7L33.3 5.4C32.0 4.1 29.9 4.1 28.6 5.4L10.6 23.4L6.5 29.5Z" fill="#F59E0B" stroke="#FFFDF7" stroke-width="1.5" stroke-linejoin="round"/><path d="M24.2 9.8L26.2 11.8" stroke="#A3001F" stroke-width="2.8" stroke-linecap="round"/><path d="M21.0 13.0L23.0 15.0" stroke="#A3001F" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 29.5L9.6 24.1L11.9 26.4L6.5 29.5Z" fill="#FFFDF7"/></svg></span>';
+
+      function splitBoardChunks(rawHtml) {
+        // Strip cursor span and split into crisp single-line clauses so the active line NEVER wraps & pen NEVER moves vertically!
+        let clean = rawHtml.replace(/<span[^>]*class=["']?v25-cursor["']?[^>]*>[\s\S]*?<\/span>/gi, '');
+        const maxVis = (window.innerWidth <= 680) ? 30 : 62;
+
+        // First split on <br>, semicolons, sentence breaks, or mid-dots
+        let rawParts = clean.split(/<br\s*\/?>|(?<=[.;])\s+|\s+·\s+/i).map(s => s.trim()).filter(Boolean);
+        const lines = [];
+
+        function pushWrapped(htmlSeg) {
+          // Tokenize preserving HTML tags (<sub>, <sup>, <b>, <span class=vec>) so we NEVER break inside a tag!
+          const toks = [];
+          let i = 0;
+          while (i < htmlSeg.length) {
+            if (htmlSeg[i] === '<') {
+              const e = htmlSeg.indexOf('>', i);
+              if (e !== -1) { toks.push({ tag: true, v: htmlSeg.slice(i, e + 1) }); i = e + 1; continue; }
+            }
+            if (htmlSeg[i] === '&') {
+              const sc = htmlSeg.indexOf(';', i);
+              if (sc !== -1 && sc - i <= 10) { toks.push({ tag: false, v: htmlSeg.slice(i, sc + 1) }); i = sc + 1; continue; }
+            }
+            toks.push({ tag: false, v: htmlSeg[i++] });
+          }
+          let cur = '', vis = 0, openTags = [];
+          function flushLine() {
+            if (!cur.trim()) return;
+            let closed = cur;
+            for (let k = openTags.length - 1; k >= 0; k--) closed += `</${openTags[k]}>`;
+            lines.push(closed.trim());
+            cur = openTags.map(t => `<${t}>`).join('');
+            vis = 0;
+          }
+          for (let k = 0; k < toks.length; k++) {
+            const tk = toks[k];
+            if (tk.tag) {
+              cur += tk.v;
+              const mOpen = tk.v.match(/^<([a-z]+)(?:\s|>)/i);
+              const mClose = tk.v.match(/^<\/([a-z]+)>/i);
+              if (mClose) {
+                const idx = openTags.lastIndexOf(mClose[1].toLowerCase());
+                if (idx !== -1) openTags.splice(idx, 1);
+              } else if (mOpen && !/\/>$/.test(tk.v) && !/^br$/i.test(mOpen[1])) {
+                openTags.push(mOpen[1].toLowerCase());
+              }
+            } else {
+              if (vis >= maxVis && tk.v === ' ') {
+                flushLine();
+                continue;
+              }
+              cur += tk.v;
+              vis++;
+            }
+          }
+          flushLine();
+        }
+
+        rawParts.forEach(pt => pushWrapped(pt));
+        return lines.length ? lines : ['Live 3D Concept'];
+      }
+
+      let upgrading = false;
+      function applyRule15Board() {
+        if (upgrading) return;
+        upgrading = true;
+        try {
+          const allSteps = Array.from(chalkPane.querySelectorAll('.v25-bstep'));
+          if (!allSteps.length) { upgrading = false; return; }
+
+          // Build compact clickable top step-pill strip
+          let strip = chalkPane.querySelector('.asl-step-strip');
+          if (!strip) {
+            strip = document.createElement('div');
+            strip.className = 'asl-step-strip';
+            chalkPane.insertBefore(strip, chalkPane.firstChild);
+          }
+          strip.innerHTML = allSteps.map((st, i) => {
+            const isAct = st.classList.contains('active');
+            const isDone = st.classList.contains('done');
+            const cls = isAct ? 'active' : (isDone ? 'done' : 'upcoming');
+            const icon = isAct ? '✎' : (isDone ? '✓' : '○');
+            const rawT = (st.querySelector('.v25-bt')?.textContent || `Step ${i + 1}`).replace(/^[✎▶✓○\s]*\d+\.\s*/, '').trim();
+            const shortT = rawT.length > 20 ? rawT.slice(0, 19) + '…' : rawT;
+            return `<button type="button" class="asl-spill ${cls}" data-sidx="${i}">${icon} ${i + 1}. ${shortT}</button>`;
+          }).join('');
+
+          strip.querySelectorAll('.asl-spill').forEach(btn => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              const targetIdx = Number(btn.dataset.sidx || 0);
+              const targetCard = allSteps[targetIdx];
+              if (targetCard) targetCard.click();
+            };
+          });
+
+          // Upgrade active card: LOCKED FIXED-VERTICAL SPOTLIGHT LINE (BIG) + BIG PEN + SMALLER COMPLETED LINES BELOW
+          const act = chalkPane.querySelector('.v25-bstep.active');
+          if (act) {
+            const btxt = act.querySelector('.v25-btxt');
+            if (btxt && !btxt.querySelector('.asl-active-write-slot')) {
+              const isWriting = !!btxt.querySelector('.v25-cursor');
+              const chunks = splitBoardChunks(btxt.innerHTML);
+              const currentLine = chunks[chunks.length - 1] || '';
+              const prevLines = chunks.slice(0, -1).slice(-2);
+              const penHtml = isWriting ? PEN_SVG : PEN_SVG.replace('asl-pen-nib', 'asl-pen-nib resting');
+
+              let htmlOut = `<div class="asl-active-write-slot"><span class="asl-active-write-inner">${currentLine}${penHtml}</span></div>`;
+              if (prevLines.length) {
+                htmlOut += `<div class="asl-done-lines">${prevLines.map(l => `<div class="asl-done-line">${l}</div>`).join('')}</div>`;
+              }
+              btxt.innerHTML = htmlOut;
+            }
+          }
+          chalkPane.scrollTop = 0;
+        } finally {
+          upgrading = false;
+        }
+      }
+
+      const mo = new MutationObserver(() => applyRule15Board());
+      mo.observe(chalkPane, { childList: true, subtree: false });
+      applyRule15Board();
+    }
+  }
+
+  lockASLV25Identity();
+  setTimeout(lockASLV25Identity, 250);
+  setTimeout(lockASLV25Identity, 900);
+})();
+</script>
+
+
+<!-- === ASL GOLD v25 RULES 16, 17, 18 LOCKED ENFORCER === -->
+<style id="asl-r16-17-18-css">
+  /* Rule 16: Clean Non-Clashing Top Header — Logo | Chapter Name + Track ONLY | Academic Kundali */
+  #top-bar, header.top-bar, .top-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 8px 14px !important;
+    flex-wrap: nowrap !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  .asl-r16-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .asl-r16-titles {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    line-height: 1.18 !important;
+  }
+  .asl-r16-chapter {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: clamp(13.5px, 3.6vw, 18.5px) !important;
+    font-weight: 800 !important;
+    color: #1E293B !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin: 0 !important;
+  }
+  .asl-r16-track {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: clamp(10.5px, 2.7vw, 12.5px) !important;
+    font-weight: 800 !important;
+    color: #A3001F !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    margin: 1px 0 0 0 !important;
+  }
+  .asl-r16-actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+  .asl-r16-actions button, #btn-open-diag, #diagBtn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: clamp(11px, 2.8vw, 13px) !important;
+    padding: 6px 10px !important;
+  }
+  @media (max-width: 480px) {
+    #top-bar, header.top-bar, .top-bar { padding: 7px 10px !important; gap: 6px !important; }
+    .asl-r16-brand { gap: 7px !important; }
+    .asl-r16-brand img, .asl-r16-brand svg.brand-logo-svg { max-height: 28px !important; width: auto !important; flex-shrink: 0 !important; }
+    .asl-r16-actions button, #btn-open-diag, #diagBtn { padding: 5px 8px !important; font-size: 11px !important; }
+  }
+
+  /* Rule 12: Compact #hud-top & single-row scrollable #submod-bar so 3D viewport is prominent above fold */
+  #hud-top, #hud-bar, .hud-card, .stage-hdr {
+    padding: 7px 12px !important; margin-bottom: 5px !important; gap: 3px !important;
+  }
+  #hud-top h1, #hud-top h2, #hud-top .hud-title, #hud-title {
+    font-size: 16px !important; line-height: 1.22 !important; margin: 1px 0 !important;
+  }
+  #hud-top p, #hud-top .hud-sub, #hud-sub, .hud-sub {
+    font-size: 11.8px !important; line-height: 1.28 !important; margin: 1px 0 !important;
+    display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #hud-top .live-check, #hud-top .hud-live, #hud-top .formula-pill, #live-check-box {
+    padding: 4px 9px !important; margin-top: 3px !important; font-size: 11.8px !important;
+  }
+  #submod-bar, .submod-bar {
+    display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch; gap: 6px !important; padding: 4px 2px !important;
+    scrollbar-width: thin;
+  }
+  #submod-bar button, .submod-bar button { flex: 0 0 auto !important; white-space: nowrap !important; padding: 5px 10px !important; font-size: 11.5px !important; }
+
+  /* Rule 17: Mandatory Interactive "What If?" Lab (Collapsed by default) */
+  #asl-whatif-wrap {
+    margin-top: 10px;
+    background: #FFFDF9;
+    border: 1.5px solid #E5D4B3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #asl-whatif-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, #FDF8EE, #FFFDF9);
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #7A0017;
+  }
+  #asl-whatif-body {
+    display: none;
+    padding: 10px 12px 12px;
+    border-top: 1px dashed #E5D4B3;
+  }
+  #asl-whatif-wrap.open #asl-whatif-body { display: block; }
+  .asl-whatif-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .asl-whatif-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #D8C7A8;
+    background: #FBF8F3;
+    color: #1E293B;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .asl-whatif-chip:hover, .asl-whatif-chip.active {
+    background: #A3001F;
+    color: #FFFDF9;
+    border-color: #A3001F;
+  }
+  #asl-whatif-result {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: #FEF9EC;
+    border-left: 3.5px solid #C89B3C;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #1E293B;
+    display: none;
+  }
+  #asl-whatif-result.show { display: block; }
+  /* Rule 20: Predict-First ("Pehle Guess, Fir Dikhey") Box */
+  #asl-whatif-predict {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #FFF9EB;
+    border: 1.5px dashed #C89B3C;
+    display: none;
+  }
+  #asl-whatif-predict.show { display: block; }
+  .asl-predict-q {
+    font-size: 12px;
+    font-weight: 800;
+    color: #7A0017;
+    margin-bottom: 7px;
+  }
+  .asl-guess-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .asl-guess-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #C89B3C;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .asl-guess-chip:hover { background: #FEF3C7; border-color: #A3001F; }
+  .asl-guess-chip.picked-ok { background: #DCFCE7; border-color: #15803D; color: #14532D; }
+  .asl-guess-chip.picked-no { background: #FEE2E2; border-color: #B91C1C; color: #7F1D1D; }
+
+  /* Rule 18: Authentic 2-Option Hidden Doubt? Panel */
+  .asl-hd-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .asl-hd-pill {
+    flex: 1 1 150px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #D8C7A8;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.2px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .asl-hd-pill.g { background: #ECFDF5; color: #065F46; border-color: #6EE7B7; }
+  .asl-hd-pill.y { background: #FFFBEB; color: #92400E; border-color: #FCD34D; }
+  .asl-hd-pill.r { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
+  .asl-hd-pill.active { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.12); outline: 2px solid #A3001F; }
+  #asl-hd-response {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #FFFDF9;
+    border: 1.5px solid #E5D4B3;
+    font-size: 12.4px;
+    line-height: 1.5;
+    color: #1E293B;
+    display: none;
+  }
+  #asl-hd-response.show { display: block; }
+  .asl-why-item {
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #FBF8F3;
+    border-left: 3px solid #D97706;
+    margin-top: 7px;
+  }
+</style>
+<script>
+(function(){
+  function enforceRules16_17_18() {
+    // --- RULE 16: Clean 2-Row Non-Clashing Header (Row 1: Logo + Academic Kundali Right | Row 2: Full-Width Chapter Name + Exam Track ONLY) ---
+    const topBar = document.getElementById('top-bar') || document.querySelector('header');
+    if (topBar && !topBar.dataset.r16Applied) {
+      topBar.dataset.r16Applied = '1';
+      let rawTitle = (typeof CHAPTER_META !== 'undefined' && CHAPTER_META.title) ? CHAPTER_META.title : (document.title || 'Physics Lab');
+      let chName = rawTitle.split('·')[0].split('|')[0].replace(/CH\s*\d+\s*:\s*/i, '').replace(/Complete\s+3D\s+Concept\s+Lab/i, '').trim();
+      if (!chName) chName = 'Physics Chapter';
+      let trackName = 'IIT-JEE';
+      if (/neet/i.test(document.title) || /neet_physics/i.test(location.pathname || '')) trackName = 'NEET-UG';
+      else if (/cbse|board/i.test(document.title)) trackName = 'CBSE Class 12 Board';
+
+      const logoEl = topBar.querySelector('img, svg.brand-logo-svg, .brand-logo');
+      const kundaliBtn = document.getElementById('btn-open-diag') || document.getElementById('diagBtn') || Array.from(topBar.querySelectorAll('button')).find(b => /kundali/i.test(b.textContent || ''));
+      const modTabsEl = topBar.querySelector('#mod-tabs, .mod-tabs, nav, .nav-tabs, #module-tabs, .tab-bar') || document.getElementById('mod-tabs');
+      const modTabsWasInside = !!(modTabsEl && topBar.contains(modTabsEl));
+
+      topBar.style.display = 'flex';
+      topBar.style.flexDirection = 'column';
+      topBar.style.alignItems = 'stretch';
+      topBar.style.gap = '6px';
+      topBar.style.padding = '8px 14px';
+
+      const row1 = document.createElement('div');
+      row1.className = 'asl-r16-row1';
+      row1.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;';
+      if (logoEl) {
+        logoEl.style.maxHeight = '32px';
+        logoEl.style.width = 'auto';
+        logoEl.style.flexShrink = '0';
+        row1.appendChild(logoEl);
+      }
+      if (kundaliBtn) {
+        kundaliBtn.style.flexShrink = '0';
+        kundaliBtn.style.marginLeft = 'auto';
+        row1.appendChild(kundaliBtn);
+      }
+
+      const row2 = document.createElement('div');
+      row2.className = 'asl-r16-row2';
+      row2.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding-top:2px;border-top:1px solid rgba(200,155,60,0.22);';
+      row2.innerHTML = `<div class="asl-r16-chapter" id="asl-r16-ch" style="font-family:Poppins,sans-serif;font-size:clamp(15px,2.2vw,19px);font-weight:800;color:#1E293B;line-height:1.25;">${chName}</div><span class="asl-r16-track" id="asl-r16-tr" style="font-size:11px;font-weight:800;color:#A3001F;background:#FDF2F4;border:1px solid rgba(163,0,31,0.28);padding:2px 9px;border-radius:999px;letter-spacing:0.04em;white-space:nowrap;">${trackName}</span>`;
+
+      topBar.innerHTML = '';
+      topBar.appendChild(row1);
+      topBar.appendChild(row2);
+      // --- RULE 19: Always preserve & display full scrollable Module Navigation Bar (Row 3) ---
+      if (modTabsEl) {
+        modTabsEl.classList.add('asl-r19-modbar');
+        modTabsEl.style.cssText = 'display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch;gap:6px;width:100%;padding:6px 2px 2px;margin:2px 0 0 0;border-top:1px solid rgba(200,155,60,0.22);scrollbar-width:thin;';
+        Array.from(modTabsEl.querySelectorAll('button, .mod-btn')).forEach(b => {
+          b.style.flex = '0 0 auto';
+          b.style.whiteSpace = 'nowrap';
+        });
+        if (modTabsWasInside) topBar.appendChild(modTabsEl);
+      }
+    }
+
+    // --- RULE 17 & RULE 20: Mandatory Interactive "What If?" Lab with Predict-First ("Pehle Guess, Fir Dikhey") ---
+    const ctrlCard = document.getElementById('controls-card') || document.querySelector('.controls-card, #ctrl-card, #controls-wrap') || document.querySelector('#sidebar, .sidebar');
+    if (ctrlCard && !document.getElementById('asl-whatif-wrap') && !document.querySelector('.whatif-wrap')) {
+      const wf = document.createElement('div');
+      wf.id = 'asl-whatif-wrap';
+      wf.innerHTML = `
+        <button type="button" id="asl-whatif-toggle">
+          <span>🤔 What If? — Pehle Guess, Fir 3D Proof</span>
+          <span id="asl-whatif-chev">▸</span>
+        </button>
+        <div id="asl-whatif-body">
+          <div class="asl-whatif-chips" id="asl-whatif-chips"></div>
+          <div id="asl-whatif-predict"></div>
+          <div id="asl-whatif-result"></div>
+        </div>
+      `;
+      ctrlCard.appendChild(wf);
+
+      document.getElementById('asl-whatif-toggle').onclick = () => {
+        const isOpen = wf.classList.toggle('open');
+        const ch = document.getElementById('asl-whatif-chev');
+        if (ch) ch.textContent = isOpen ? '▾' : '▸';
+      };
+
+      function refreshWhatIfChips() {
+        const chipsBox = document.getElementById('asl-whatif-chips');
+        const predBox  = document.getElementById('asl-whatif-predict');
+        const resBox   = document.getElementById('asl-whatif-result');
+        if (!chipsBox) return;
+        if (predBox) { predBox.innerHTML = ''; predBox.classList.remove('show'); }
+        if (resBox)  { resBox.innerHTML = '';  resBox.classList.remove('show'); }
+
+        const sliders = Array.from(document.querySelectorAll('input[type="range"]'));
+        const scenarios = [];
+        if (sliders.length >= 1) {
+          const s0 = sliders[0];
+          const lbl0 = (s0.closest('.slider-row, .ctrl-row, div')?.textContent || 'Parameter 1').split(/[:=]/)[0].trim().slice(0, 26);
+          scenarios.push({
+            label: `⚡ Max ${lbl0}`,
+            q: `🎯 Pehle Guess Karo — Agar ${lbl0} ko MAXIMUM kar dein, to kya hoga?`,
+            guesses: [
+              { text: '📈 Effect / Response strongly badhega', ok: true },
+              { text: '📉 Effect kam ho jayega', ok: false },
+              { text: '⚖️ Koi farq nahi padega', ok: false }
+            ],
+            run: () => { s0.value = s0.max; s0.dispatchEvent(new Event('input', {bubbles:true})); s0.dispatchEvent(new Event('change', {bubbles:true})); },
+            note: `<b>Live 3D Proof (Max ${lbl0}):</b> Dekhiye 3D diagram aur live readout turant extreme upper limit par shift ho gaya — isi limiting case se JEE questions aate hain!`
+          });
+          scenarios.push({
+            label: `❄️ Min ${lbl0}`,
+            q: `🎯 Pehle Guess Karo — Agar ${lbl0} ko MINIMUM kar dein, to 3D state kaisi hogi?`,
+            guesses: [
+              { text: '📉 Magnitude / response minimum boundary par aayega', ok: true },
+              { text: '📈 Magnitude double ho jayega', ok: false },
+              { text: '🔄 Direction ulat jayegi', ok: false }
+            ],
+            run: () => { s0.value = s0.min; s0.dispatchEvent(new Event('input', {bubbles:true})); s0.dispatchEvent(new Event('change', {bubbles:true})); },
+            note: `<b>Live 3D Proof (Min ${lbl0}):</b> Lower boundary case ko directly max state se compare kijiye — extreme limits check karna hi best shortcut hai.`
+          });
+        }
+        if (sliders.length >= 2) {
+          const s1 = sliders[1];
+          const lbl1 = (s1.closest('.slider-row, .ctrl-row, div')?.textContent || 'Parameter 2').split(/[:=]/)[0].trim().slice(0, 26);
+          scenarios.push({
+            label: `🔥 Boost ${lbl1}`,
+            q: `🎯 Pehle Guess Karo — ${lbl1} boost karne par system ka balance kaisa badlega?`,
+            guesses: [
+              { text: '⚡ Coupled variable aur 3D vectors shift honge', ok: true },
+              { text: '🧊 System bilkul static rahega', ok: false },
+              { text: '❌ Formula invalid ho jayega', ok: false }
+            ],
+            run: () => { s1.value = s1.max; s1.dispatchEvent(new Event('input', {bubbles:true})); s1.dispatchEvent(new Event('change', {bubbles:true})); },
+            note: `<b>Live 3D Proof (Boost ${lbl1}):</b> Dekhiye second variable badhate hi 3D geometry aur live telemetry real time mein update ho gayi.`
+          });
+        }
+        if (scenarios.length < 2) {
+          scenarios.push(
+            {
+              label: '⚡ Extreme Limiting Case',
+              q: '🎯 Pehle Guess Karo — Limiting sub-case mein governing law kaise behave karega?',
+              guesses: [
+                { text: '⚡ Boundary condition dominate karegi', ok: true },
+                { text: '⚖️ Base case jaisa hi rahega', ok: false }
+              ],
+              run: () => { const b = document.querySelectorAll('#submod-bar button'); if (b[1]) b[1].click(); },
+              note: '<b>Live 3D Proof (Limiting Case):</b> Contrasting 3D sub-case load ho gaya — boundary behavior directly dekhiye.'
+            },
+            {
+              label: '🔄 Reverse / Compare Case',
+              q: '🎯 Pehle Guess Karo — Base setup par wapas jaane se kaunsa parameter change hoga?',
+              guesses: [
+                { text: '🔄 Reference 3D state restore hogi for comparison', ok: true },
+                { text: '📈 Sab values infinite ho jayengi', ok: false }
+              ],
+              run: () => { const b = document.querySelectorAll('#submod-bar button'); if (b[0]) b[0].click(); },
+              note: '<b>Live 3D Proof (Direct Comparison):</b> Base 3D setup restore ho gaya taaki aap dono outcomes side-by-side compare kar sakein.'
+            }
+          );
+        }
+
+        chipsBox.innerHTML = scenarios.map((sc, i) => `<button type="button" class="asl-whatif-chip" data-widx="${i}">${sc.label}</button>`).join('');
+        chipsBox.querySelectorAll('.asl-whatif-chip').forEach(btn => {
+          btn.onclick = () => {
+            const i = Number(btn.dataset.widx || 0);
+            const sc = scenarios[i];
+            chipsBox.querySelectorAll('.asl-whatif-chip').forEach(b => b.classList.toggle('active', b === btn));
+            // STEP 1 (Rule #20): Lock reveal & 3D update until student picks a guess!
+            if (resBox) { resBox.classList.remove('show'); resBox.innerHTML = ''; }
+            if (predBox) {
+              predBox.innerHTML = `
+                <div class="asl-predict-q">${sc.q}</div>
+                <div class="asl-guess-row">
+                  ${sc.guesses.map((g, gi) => `<button type="button" class="asl-guess-chip" data-gi="${gi}">${g.text}</button>`).join('')}
+                </div>
+              `;
+              predBox.classList.add('show');
+              predBox.querySelectorAll('.asl-guess-chip').forEach(gbtn => {
+                gbtn.onclick = () => {
+                  const gi = Number(gbtn.dataset.gi || 0);
+                  const isOk = !!sc.guesses[gi].ok;
+                  predBox.querySelectorAll('.asl-guess-chip').forEach((b, bi) => {
+                    b.classList.remove('picked-ok', 'picked-no');
+                    if (bi === gi) b.classList.add(isOk ? 'picked-ok' : 'picked-no');
+                    else if (sc.guesses[bi].ok) b.classList.add('picked-ok');
+                  });
+                  // STEP 2 (Rule #20): Trigger live 3D simulation update + reveal feedback & intuition!
+                  try { sc.run(); } catch (_) {}
+                  const badge = isOk
+                    ? '<div style="color:#15803D;font-weight:800;margin-bottom:4px;">✅ Sahi Guess! Ab 3D mein live proof dekho:</div>'
+                    : '<div style="color:#B45309;font-weight:800;margin-bottom:4px;">💡 Dekho actually kya hota hai — 3D live proof:</div>';
+                  if (resBox) { resBox.innerHTML = badge + sc.note; resBox.classList.add('show'); }
+                };
+              });
+            }
+          };
+        });
+      }
+      refreshWhatIfChips();
+      document.addEventListener('click', e => {
+        if (e.target && e.target.closest && e.target.closest('#mod-tabs .mod-btn')) {
+          setTimeout(refreshWhatIfChips, 120);
+        }
+      });
+    }
+
+    // --- RULE 18: Authentic 2-Option Hidden Doubt? Panel (Targets ACTUAL visible #hd-expanded-panel first!) ---
+    const hdExpanded = document.getElementById('hd-expanded-panel');
+    const hdPanel = document.getElementById('hd-panel') || document.querySelector('#hd-wrap .hd-body, #hd-wrap .hd-panel');
+    const hdWrap = document.getElementById('hd-wrap') || document.getElementById('hd-card-asl');
+    let targetBox = hdExpanded || hdPanel;
+    if (hdExpanded && hdPanel && hdPanel !== hdExpanded) {
+      hdPanel.remove();
+    }
+    if (!targetBox && hdWrap) {
+      targetBox = document.createElement('div');
+      targetBox.id = 'hd-panel';
+      targetBox.style.display = 'none';
+      targetBox.style.marginTop = '8px';
+      hdWrap.appendChild(targetBox);
+    }
+    if (targetBox && (!targetBox.dataset.r18Applied || targetBox.querySelector('#hd-opt-cc, #hd-opt-mp, #hd-opt-notes'))) {
+      targetBox.dataset.r18Applied = '1';
+      targetBox.innerHTML = `
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.06em;color:#7A0017;text-transform:uppercase;margin-bottom:8px;">💡 Apna Doubt Choose Karo</div>
+        <div class="asl-hd-pills" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="asl-hd-pill y" id="asl-hd-why" style="flex:1 1 140px;justify-content:center;">🟡 Ek "Kyun?" Bacha Hai</button>
+          <button type="button" class="asl-hd-pill r" id="asl-hd-confused" style="flex:1 1 140px;justify-content:center;">🔴 Abhi Bhi Confused Hoon</button>
+        </div>
+        <div id="asl-hd-response"></div>
+      `;
+      const resp = targetBox.querySelector('#asl-hd-response');
+      const setAct = (id) => {
+        targetBox.querySelectorAll('.asl-hd-pill').forEach(b => b.classList.toggle('active', b.id === id));
+      };
+      targetBox.querySelector('#asl-hd-why').onclick = () => {
+        setAct('asl-hd-why');
+        const modTitle = (document.getElementById('hud-title') || {}).textContent || 'Current Module';
+        resp.innerHTML = `
+          <b style="color:#92400E;">🟡 Unspoken "Kyun?" Doubts — ${modTitle}</b>
+          <div class="asl-why-item"><b>Q1: Formula mein sign / factor aisa kyun aata hai?</b><br>Direction hamesha chosen coordinate axis aur physical cause (force/field/gradient) se aati hai — Focus View mein 3D arrows ko slow-motion (🌱 Foundation) mein dekho.</div>
+          <div class="asl-why-item"><b>Q2: Exam mein sabse bada trap kahan banta hai?</b><br>Boundary conditions (extreme angle, zero friction, ya limiting value) — upar <b>🤔 What If?</b> chips click karke turant verify karo!</div>
+        `;
+        resp.classList.add('show');
+      };
+      targetBox.querySelector('#asl-hd-confused').onclick = () => {
+        setAct('asl-hd-confused');
+        const chName = (document.getElementById('asl-r16-ch') || {}).textContent || 'Physics';
+        const waText = encodeURIComponent(`Hello Prateek Sir, mujhe ${chName} ke 3D Lab mein ek doubt hai — please help!`);
+        resp.innerHTML = `
+          <b style="color:#991B1B;">🔴 Tension mat lo — 2-Step Clarity Rescue:</b><br>
+          1. <b>Focus View</b> kholo aur <b>🌱 Foundation</b> mode par Step 1 se Live Chalkboard + 3D saath dekho.<br>
+          2. Phir bhi atak rahe ho? Apna exact doubt neeche bhejo:<br>
+          <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" style="display:inline-block;margin-top:7px;padding:6px 12px;border-radius:8px;background:#A3001F;color:#FFFDF9;font-weight:700;text-decoration:none;">💬 Ask Prateek Sir on WhatsApp →</a>
+        `;
+        resp.classList.add('show');
+      };
+    }
+  }
+
+  enforceRules16_17_18();
+  setTimeout(enforceRules16_17_18, 350);
+  setTimeout(enforceRules16_17_18, 1000);
+})();
+</script>
+
+
+<!-- === ASL GOLD v25 RULES 5, 24 & 25 LOCKED ENFORCER === -->
+<style id="asl-r5-24-25-css">
+  /* Rule 5: Always-Visible Adaptive Level Bar on Normal View (zero raw speed numbers) */
+  #asl-level-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 7px 10px !important;
+    margin: 6px 0 8px 0 !important;
+    background: linear-gradient(135deg, #FFFDF8 0%, #FBF3E4 100%) !important;
+    border: 1.5px solid #E5D4B3 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 6px rgba(122, 0, 23, 0.05) !important;
+  }
+  .asl-lvl-label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    color: #7A0017 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .asl-lvl-pills {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
+  }
+  .asl-lvl-btn {
+    flex: 1 1 0 !important;
+    max-width: 138px !important;
+    padding: 6px 8px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #D8C7A8 !important;
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    transition: all 0.16s ease !important;
+    line-height: 1.15 !important;
+  }
+  .asl-lvl-btn.active {
+    background: #A3001F !important;
+    color: #FFFDF9 !important;
+    border-color: #A3001F !important;
+    box-shadow: 0 2px 6px rgba(163, 0, 31, 0.25) !important;
+  }
+  @media (max-width: 520px) {
+    #asl-level-bar { flex-direction: row !important; padding: 6px 8px !important; gap: 5px !important; }
+    .asl-lvl-label { display: none !important; }
+    .asl-lvl-pills { justify-content: space-between !important; gap: 5px !important; }
+    .asl-lvl-btn { font-size: 11px !important; padding: 6px 6px !important; max-width: none !important; }
+  }
+  body.focus-study-mode #asl-level-bar { display: none !important; }
+
+  /* Rule 25: Single-Line Concept Notes & Formulas Bar (ONLY Open Notes button on bar; Download inside modal) */
+  #hw-notes-card, .asl-notes-bar-clean {
+    padding: 9px 12px !important;
+    background: linear-gradient(135deg, #FFFDF8 0%, #FBF3E4 100%) !important;
+    border: 1.5px solid #D9C398 !important;
+    border-radius: 13px !important;
+  }
+  #hw-notes-card .notes-hdr, .asl-notes-bar-clean .notes-hdr {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  #hw-notes-card .notes-hdr > span:first-child,
+  .asl-notes-bar-clean .notes-hdr > span:first-child {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    color: #7A0017 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+  }
+  #asl-hw-dl-btn, .asl-hw-dl-external { display: none !important; }
+  #asl-hw-open-btn, .asl-hw-open {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    background: #A3001F !important;
+    color: #FFFDF9 !important;
+    border: 1.5px solid #A3001F !important;
+    line-height: 1.15 !important;
+    cursor: pointer !important;
+  }
+  .asl-modal-dl-btn {
+    padding: 6px 13px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    background: #FBF3E4 !important;
+    color: #7A0017 !important;
+    border: 1.5px solid #C89B3C !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  .asl-modal-dl-btn:hover { background: #F3E3C3 !important; }
+
+  /* Rule 24: Symmetrical Zero-Wrap 50/50 Concept Check + Hidden Doubt Cards */
+  #cc-hd-parallel-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+    margin: 10px 0 !important;
+  }
+  #cc-hd-parallel-row .asl-half-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 12px 11px !important;
+    border-radius: 14px !important;
+    background: #FFFDF8 !important;
+    border: 1.5px solid #E5D4B3 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+  #cc-hd-parallel-row .asl-half-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+  #cc-hd-parallel-row .asl-half-kicker {
+    font-size: 12.2px !important;
+    font-weight: 800 !important;
+    color: #7A0017 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+  }
+  #cc-hd-parallel-row .asl-score-pill,
+  #cc-hd-parallel-row .asl-hd-pill-badge {
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    background: #FBF3E4 !important;
+    color: #7A0017 !important;
+    border: 1px solid #C89B3C !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  #cc-hd-parallel-row .asl-hd-caret,
+  #cc-hd-parallel-row #hd-caret { display: none !important; }
+  #cc-hd-parallel-row .asl-half-desc {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    color: #475569 !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  #cc-hd-parallel-row .asl-half-btn {
+    width: 100% !important;
+    padding: 9px 10px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    border: none !important;
+    cursor: pointer !important;
+    line-height: 1.15 !important;
+  }
+  #cc-hd-parallel-row .asl-btn-crimson { background: #A3001F !important; color: #FFFDF9 !important; }
+  #cc-hd-parallel-row .asl-btn-gold { background: #C89B3C !important; color: #1E1B18 !important; }
+  @media (max-width: 410px) {
+    #cc-hd-parallel-row { gap: 8px !important; }
+    #cc-hd-parallel-row .asl-half-card { padding: 10px 9px !important; }
+    #cc-hd-parallel-row .asl-half-kicker { font-size: 11.5px !important; }
+    #cc-hd-parallel-row .asl-score-pill,
+    #cc-hd-parallel-row .asl-hd-pill-badge { font-size: 10px !important; padding: 2px 6px !important; }
+  }
+</style>
+<script>
+(function(){
+  function runRules5_24_25() {
+    // 1. RULE 5: Always-Visible Adaptive Level Bar on Normal View (bidirectionally synced with Focus View)
+    if (!document.getElementById('asl-level-bar')) {
+      const anchor = document.getElementById('viewport-wrap') || document.querySelector('.vp-wrap, #stage-wrap, #canvas-wrap, canvas')?.parentElement;
+      if (anchor && anchor.parentElement) {
+        const bar = document.createElement('div');
+        bar.id = 'asl-level-bar';
+        bar.innerHTML = `
+          <span class="asl-lvl-label">Pace</span>
+          <div class="asl-lvl-pills" role="group" aria-label="Adaptive Learning Mode">
+            <button type="button" class="asl-lvl-btn" data-spd="0.9">🌱 Foundation</button>
+            <button type="button" class="asl-lvl-btn active" data-spd="1.0">🎯 Standard</button>
+            <button type="button" class="asl-lvl-btn" data-spd="1.2">⚡ Rapid Pro</button>
+          </div>
+        `;
+        anchor.parentElement.insertBefore(bar, anchor);
+
+        const syncLevel = (spd) => {
+          document.querySelectorAll('.asl-lvl-btn').forEach(b => b.classList.toggle('active', b.dataset.spd === String(spd)));
+          // Also sync Focus View buttons
+          document.querySelectorAll('#v25-speed-group .v25-spd-btn').forEach(b => {
+            if (b.dataset.spd === String(spd) && !b.classList.contains('active')) {
+              try { b.click(); } catch(_) {}
+            }
+          });
+          const aEl = document.getElementById('voice-audio');
+          if (aEl) { try { aEl.playbackRate = Number(spd); } catch(_) {} }
+        };
+
+        bar.querySelectorAll('.asl-lvl-btn').forEach(btn => {
+          btn.addEventListener('click', () => syncLevel(btn.dataset.spd));
+        });
+        document.addEventListener('click', e => {
+          const fb = e.target && e.target.closest && e.target.closest('#v25-speed-group .v25-spd-btn');
+          if (fb && fb.dataset.spd) {
+            document.querySelectorAll('.asl-lvl-btn').forEach(b => b.classList.toggle('active', b.dataset.spd === fb.dataset.spd));
+          }
+        });
+      }
+    }
+
+    // 2. RULE 25: Single-Line Concept Notes & Formulas Bar (ONLY Open Notes on bar; Save/Download INSIDE Open Notes modal)
+    // Handle both #hw-notes-card and any separate "Concept Notes & Formulas" bar
+    const allCards = Array.from(document.querySelectorAll('#hw-notes-card, .card-notes, .notes-bar, .hw-bar, .card'));
+    allCards.forEach(card => {
+      const txt = (card.textContent || '');
+      if (card.id === 'hw-notes-card' || (/Concept Notes\s*&\s*Formulas/i.test(txt) && txt.length < 180)) {
+        card.classList.add('asl-notes-bar-clean');
+        // Keep ONLY ONE Open Notes button (prefer #asl-hw-open-btn); hide any Download or duplicate Open Notes buttons
+        const btns = Array.from(card.querySelectorAll('button, a'));
+        const preferred = card.querySelector('#asl-hw-open-btn') || btns.find(b => /Open Notes/i.test(b.textContent || ''));
+        btns.forEach(btn => {
+          if (btn === preferred) {
+            btn.classList.add('asl-hw-open');
+            btn.innerHTML = '📖 Open Notes';
+            btn.style.display = 'inline-flex';
+          } else {
+            btn.remove();
+          }
+        });
+        // Ensure clean single-line header flex with crisp full title (no truncation on 390px)
+        const hdr = card.querySelector('.notes-hdr') || card.firstElementChild;
+        if (hdr) {
+          hdr.classList.add('notes-hdr');
+          const titleEl = Array.from(hdr.querySelectorAll('span, h3, h4, .notes-title, div')).find(el => !el.matches('button, a') && !el.querySelector('button, a') && /Concept|Notes|Formula/i.test(el.textContent || ''));
+          if (titleEl) {
+            titleEl.innerHTML = '📝 Concept Notes &amp; Formulas';
+          }
+        }
+      }
+    });
+
+    // Put Save / Download button cleanly INSIDE the Open Notes modal header
+    const ov = document.getElementById('notes-overlay') || document.getElementById('notes-modal') || document.getElementById('rev-modal') || document.getElementById('notesModal');
+    if (ov && !ov.querySelector('.asl-modal-dl-btn')) {
+      const mHdr = ov.querySelector('.modal-hdr, .notes-modal-hdr, .rev-hdr, .sheet-hdr, .modal-head') || ov.querySelector('button')?.parentElement;
+      if (mHdr) {
+        const dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'asl-modal-dl-btn';
+        dlBtn.innerHTML = '⬇ Save / Download';
+        dlBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (typeof window.__aslDownloadNotesSheet === 'function') {
+            window.__aslDownloadNotesSheet(e);
+          } else {
+            window.print();
+          }
+        };
+        const closeBtn = mHdr.querySelector('#btn-close-notes, .btn-close, button:last-child');
+        if (closeBtn && closeBtn.parentElement === mHdr) mHdr.insertBefore(dlBtn, closeBtn);
+        else mHdr.appendChild(dlBtn);
+      }
+    }
+
+    // 3. RULE 24: Symmetrical Zero-Wrap Concept Check + Hidden Doubt 50/50 Cards
+    const row = document.getElementById('cc-hd-parallel-row');
+    if (row) {
+      const fullTxt = (document.title + ' ' + (document.body.innerText || '').slice(0, 400));
+      const isBoard = /CBSE|Board|Class 12|Class 10/i.test(fullTxt);
+      const isNeet  = /NEET/i.test(fullTxt);
+      const trapWord = isBoard ? 'Board trap' : (isNeet ? 'NEET trap' : 'JEE trap');
+
+      const ccCard = document.getElementById('cc-card-asl') || row.children[0];
+      if (ccCard) {
+        const k = ccCard.querySelector('.asl-half-kicker');
+        if (k) k.innerHTML = '⚡ Concept Check';
+        const d = ccCard.querySelector('.asl-half-desc');
+        if (d) d.textContent = 'Test this module with instant trap diagnosis.';
+      }
+      const hdCard = document.getElementById('hd-card-asl') || row.children[1];
+      if (hdCard) {
+        const top = hdCard.querySelector('.asl-half-top');
+        if (top) {
+          const k = top.querySelector('.asl-half-kicker');
+          if (k) k.innerHTML = '💡 Hidden Doubt';
+          top.querySelectorAll('#hd-caret, .asl-hd-caret').forEach(el => el.remove());
+          Array.from(top.querySelectorAll('*')).forEach(el => {
+            const t = (el.textContent || '').trim();
+            if (/^[▾▼▲▸►⌄]$/.test(t) || /caret|arrow/i.test((el.id || '') + ' ' + (el.className || ''))) el.remove();
+          });
+          if (!top.querySelector('.asl-hd-pill-badge')) {
+            const b = document.createElement('span');
+            b.className = 'asl-hd-pill-badge';
+            b.textContent = '2 Fixes';
+            top.appendChild(b);
+          }
+        }
+        const d = hdCard.querySelector('.asl-half-desc');
+        if (d) d.textContent = `Stuck on a concept, formula or ${trapWord}?`;
+        const hdCta = hdCard.querySelector('button, .asl-half-cta');
+        if (hdCta && /3 Fixes/i.test(hdCta.textContent || '')) hdCta.textContent = 'Open 2 Fixes';
+        const oldBadge = hdCard.querySelector('.asl-hd-pill-badge');
+        if (oldBadge) oldBadge.textContent = '2 Fixes';
+      }
+    }
+  }
+
+  const boot = () => { setTimeout(runRules5_24_25, 160); setTimeout(runRules5_24_25, 600); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+<style id="asl-rule21-contrast-css">
+  /* Rule #21: High-Contrast UI Controls on Light Warm-Ivory Canvas (WCAG AA+ >= 4.5:1) */
+  button#btn-labels, button#btn-labels.active, button#btn-labels.on, .cam-btn.active, .cam-btn.on {
+    background: #92400E !important;
+    color: #FFFFFF !important;
+    border-color: #78350F !important;
+    box-shadow: 0 2px 6px rgba(120, 53, 15, 0.25) !important;
+  }
+  .cam-btn:hover {
+    border-color: #92400E !important;
+  }
+  .ro-pill:nth-child(4n+3) {
+    border-color: #B45309 !important;
+  }
+  .ro-pill:nth-child(4n+3) .ro-val {
+    color: #92400E !important;
+  }
+</style>
+<script id="asl-rule21-label-contrast">
+(function(){
+  const PALETTE = {
+    gold:   { bg: '#FEF3C7', fg: '#78350F', border: '#92400E' },
+    yellow: { bg: '#FFFBEB', fg: '#78350F', border: '#92400E' },
+    amber:  { bg: '#FEF3C7', fg: '#78350F', border: '#92400E' },
+    red:    { bg: '#A3001F', fg: '#FFFFFF', border: '#FDE68A' },
+    crimson:{ bg: '#A3001F', fg: '#FFFFFF', border: '#FDE68A' },
+    blue:   { bg: '#0369A1', fg: '#FFFFFF', border: '#BAE6FD' },
+    cyan:   { bg: '#E0F2FE', fg: '#0C4A6E', border: '#0369A1' },
+    green:  { bg: '#047857', fg: '#FFFFFF', border: '#A7F3D0' },
+    emerald:{ bg: '#047857', fg: '#FFFFFF', border: '#A7F3D0' },
+    purple: { bg: '#6D28D9', fg: '#FFFFFF', border: '#DDD6FE' },
+    dark:   { bg: 'rgba(15,23,42,0.94)', fg: '#FFFDF8', border: '#C89B3C' }
+  };
+  const BANNED_LIGHT_FG = /^#(ffff00|fde047|fef08a|fde68a|fcd34d|fbbf24|f59e0b|eab308|facc15|d97706|ca8a04|67e8f9|a5f3fc|86efac|bef264|ffffff)$/i;
+  window.__aslResolveLabelStyle = function(bg, fg) {
+    const key = String(bg || '').trim().toLowerCase();
+    if (PALETTE[key]) return PALETTE[key];
+    const isLightBg = /^#(f[0-9a-f]{5}|e[8-9a-f][0-9a-f]{4}|ffd700|eab308|facc15|fde68a|fef3c7)/i.test(key) || /rgba?\(\s*2[0-5]\d\s*,\s*2[0-5]\d/i.test(key);
+    if (isLightBg) {
+      const safeFg = (!fg || BANNED_LIGHT_FG.test(String(fg).trim())) ? '#78350F' : fg;
+      return { bg: bg, fg: safeFg, border: '#92400E' };
+    }
+    return { bg: bg || 'rgba(15,23,42,0.94)', fg: fg || '#FFFDF8', border: 'rgba(200,155,60,0.85)' };
+  };
+})();
+</script>
+
 </body>
 </html>
