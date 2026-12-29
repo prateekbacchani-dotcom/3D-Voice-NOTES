@@ -1867,7 +1867,7 @@ function buildM2() {
     load.position.set(2.4, 0.65, 0); world.add(load);
 
     world.add(makeArrow3D(new THREE.Vector3(-3.2, 2.2, 0), new THREE.Vector3(0, -1, 0), 1.1, 0x059669));
-    world.add(makeLabel(`Input F₁ = ${STATE.m2F1} N`, new THREE.Vector3(-3.2, 2.65, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.88));
+    world.add(makeLabel(`Input F₁ = ${STATE.m2F1} N`, new THREE.Vector3(-3.2, 2.65, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.88));
     world.add(makeLabel(`Output F₂ = ${(STATE.m2F1 * STATE.m2Ratio).toFixed(0)} N (×${STATE.m2Ratio})`, new THREE.Vector3(2.4, 2.45, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.94));
     simRefs = { type: 'm2_lift', p1, p2, load };
   } else {
@@ -1925,7 +1925,7 @@ function buildM3() {
 
     const status = STATE.m3RhoB >= STATE.m3RhoL ? 'SINKS (ρ_B > ρ_L) · 100% Submerged' : `FLOATS · ${(frac * 100).toFixed(0)}% Submerged`;
     world.add(makeLabel(status, new THREE.Vector3(0, 2.55, 0), '#1A1412', 'rgba(255,252,246,0.95)', '#C89B3C', 0.98));
-    world.add(makeLabel('Upthrust F_B = ρ_L V_sub g', new THREE.Vector3(3.6, blockY + 0.8, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.84));
+    world.add(makeLabel('Upthrust F_B = ρ_L V_sub g', new THREE.Vector3(3.6, blockY + 0.8, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.84));
     simRefs = { type: 'm3_float', block, baseY: blockY, sinks: STATE.m3RhoB >= STATE.m3RhoL };
   } else {
     const ice = new THREE.Mesh(
@@ -1938,7 +1938,7 @@ function buildM3() {
       iron.position.set(0, 0.2, 0); world.add(iron);
       world.add(makeLabel('Ice + Iron Ball Melts ⇒ Iron Sinks ⇒ Water Level FALLS!', new THREE.Vector3(0, 2.55, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.96));
     } else {
-      world.add(makeLabel('Pure Ice Melts in Water ⇒ Water Level STAYS UNCHANGED!', new THREE.Vector3(0, 2.55, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.96));
+      world.add(makeLabel('Pure Ice Melts in Water ⇒ Water Level STAYS UNCHANGED!', new THREE.Vector3(0, 2.55, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.96));
     }
     simRefs = { type: 'm3_float', block: ice, baseY: 0.3, sinks: false };
   }
@@ -2019,7 +2019,7 @@ function buildM5() {
 
     world.add(makeArrow3D(new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(0, 1, 0), 2.1, 0x059669));
     world.add(makeLabel('Faster Air Above ⇒ LOWER Pressure P_top', new THREE.Vector3(0, 2.65, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.94));
-    world.add(makeLabel('Upward Lift F = ½ρ(v_top² − v_bot²)A', new THREE.Vector3(3.4, 1.2, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.86));
+    world.add(makeLabel('Upward Lift F = ½ρ(v_top² − v_bot²)A', new THREE.Vector3(3.4, 1.2, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.86));
     const puffs = [];
     for (let i = 0; i < 24; i++) {
       const top = i % 2 === 0;
