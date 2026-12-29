@@ -1795,14 +1795,14 @@ function buildM1() {
     }
     world.add(makeArrow3D(new THREE.Vector3(1.8, 2.35, 0), new THREE.Vector3(-1, 0, 0), 3.6, 0xDC2626));
     world.add(makeArrow3D(new THREE.Vector3(-1.8, -0.95, 0), new THREE.Vector3(1, 0, 0), 3.6, 0x0284C7));
-    makeLabel('Electric Field E (Left) · Conventional I (Left)', 0, 3.1, 0, '#FEF2F2', '#A3001F', '#DC2626', 1.06);
-    makeLabel('Electrons Drift Right: v_d = e E τ / m', 0, -1.55, 1.8, '#EFF6FF', '#0369A1', '#0284C7', 1.02);
+    makeLabel('Electric Field E (Left) · Conventional I (Left)', 0, 3.1, 0, '#FEF2F2', '#A3001F', '#B91C1C', 1.06);
+    makeLabel('Electrons Drift Right: v_d = e E τ / m', 0, -1.55, 1.8, '#EFF6FF', '#0369A1', '#0369A1', 1.02);
   } else {
     // 1B: Tapered Wire (Wide Left -> Narrow Right)
     const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.55, 6.4, 32), new THREE.MeshStandardMaterial({ color: 0xEA580C, metalness: 0.72, roughness: 0.28 }));
     cone.rotation.z = Math.PI / 2; cone.position.set(0, 0.7, 0); world.add(cone);
-    makeLabel('Wide End (A₁): Slower v_d, Lower E', -2.4, 2.7, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.92);
-    makeLabel('Narrow End (A₂): Faster v_d, Higher E', 2.4, 2.7, 0, '#FEF2F2', '#DC2626', '#DC2626', 0.94);
+    makeLabel('Wide End (A₁): Slower v_d, Lower E', -2.4, 2.7, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.92);
+    makeLabel('Narrow End (A₂): Faster v_d, Higher E', 2.4, 2.7, 0, '#FEF2F2', '#B91C1C', '#B91C1C', 0.94);
     makeLabel('Steady Current I is CONSTANT Everywhere!', 0, -1.3, 2.0, '#FFFBEB', '#A3001F', '#C89B3C', 1.08);
   }
 }
@@ -1818,7 +1818,7 @@ function buildM2() {
 
     const w1 = new THREE.Mesh(new THREE.CylinderGeometry(0.42 / Math.sqrt(n), 0.42 / Math.sqrt(n), 2.8 * n, 24), new THREE.MeshStandardMaterial({ color: 0xEA580C, metalness: 0.75, roughness: 0.25 }));
     w1.rotation.z = Math.PI / 2; w1.position.set(0, -0.1, 0); world.add(w1);
-    makeLabel(`Stretched (${n}L, A/${n}) ⇒ R' = ${(n * n).toFixed(1)} R`, 0, -1.15, 1.4, '#FEF2F2', '#A3001F', '#DC2626', 1.04);
+    makeLabel(`Stretched (${n}L, A/${n}) ⇒ R' = ${(n * n).toFixed(1)} R`, 0, -1.15, 1.4, '#FEF2F2', '#A3001F', '#B91C1C', 1.04);
   } else {
     const specs = [
       { x: -3.5, col: 0xDC2626, h: 2.6, lbl: 'Metals (α > 0): T↑ ⇒ ρ↑' },
@@ -1854,8 +1854,8 @@ function buildM3() {
   });
   const I = (STATE.m3Volt / (STATE.m3R1 + STATE.m3R2)).toFixed(2);
   makeLabel(`KVL Loop: V = I(R₁ + R₂) ⇒ I = ${I} A`, 0, 3.2, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.08);
-  makeLabel(`R₁ = ${STATE.m3R1} Ω`, -2.0, 0.55, 0.9, '#FEF2F2', '#DC2626', '#DC2626', 0.78);
-  makeLabel(`R₂ = ${STATE.m3R2} Ω`, 2.0, 0.55, 0.9, '#EFF6FF', '#0284C7', '#0284C7', 0.78);
+  makeLabel(`R₁ = ${STATE.m3R1} Ω`, -2.0, 0.55, 0.9, '#FEF2F2', '#B91C1C', '#B91C1C', 0.78);
+  makeLabel(`R₂ = ${STATE.m3R2} Ω`, 2.0, 0.55, 0.9, '#EFF6FF', '#0369A1', '#0369A1', 0.78);
 }
 
 // --- M4: Rated Bulbs Brightness (Series vs Parallel) ---
@@ -1893,8 +1893,8 @@ function buildM5() {
 
   const I = 12 / (STATE.m5LoadR + 2.0);
   const P = I * I * STATE.m5LoadR;
-  makeLabel('Cell: E = 12 V, r = 2 Ω', -2.5, 2.55, 0, '#FEF2F2', '#A3001F', '#DC2626', 0.88);
-  makeLabel(`Load R = ${STATE.m5LoadR} Ω · P = ${P.toFixed(1)} W`, 2.5, 2.55, 0, '#EFF6FF', '#0369A1', '#0284C7', 0.92);
+  makeLabel('Cell: E = 12 V, r = 2 Ω', -2.5, 2.55, 0, '#FEF2F2', '#A3001F', '#B91C1C', 0.88);
+  makeLabel(`Load R = ${STATE.m5LoadR} Ω · P = ${P.toFixed(1)} W`, 2.5, 2.55, 0, '#EFF6FF', '#0369A1', '#0369A1', 0.92);
   makeLabel(Math.abs(STATE.m5LoadR - 2.0) < 0.1 ? '★ MAX POWER REACHED (R = r = 2 Ω, P_max = 18 W)!' : 'Adjust Load R to 2 Ω for Max Power (R = r)!', 0, -1.35, 2.0, '#FFFBEB', '#92400E', '#C89B3C', 1.08);
 }
 
@@ -1912,7 +1912,7 @@ function buildM6() {
     [[-1.65, 1.55, 'P'], [1.65, 1.55, 'Q'], [-1.65, -0.15, 'R'], [1.65, -0.15, 'S']].forEach(r => {
       const box = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.48, 0.48), new THREE.MeshStandardMaterial({ color: 0x0284C7 }));
       box.position.set(r[0], r[1], 0); world.add(box);
-      makeLabel(r[2], r[0], r[1] + 0.65, 0.4, '#FFFFFF', '#0369A1', '#0284C7', 0.55);
+      makeLabel(r[2], r[0], r[1] + 0.65, 0.4, '#FFFFFF', '#0369A1', '#0369A1', 0.55);
     });
     const galv = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.3, 24), matBrass);
     galv.rotation.x = Math.PI / 2; galv.position.set(0, 0.7, 0); world.add(galv);
@@ -1935,7 +1935,7 @@ function buildM6() {
 
     const S = (6.0 * (100 - STATE.m6JockeyL) / STATE.m6JockeyL).toFixed(2);
     makeLabel(`Metre Bridge: l = ${STATE.m6JockeyL} cm · Unknown S = ${S} Ω (R = 6 Ω)`, 0, 2.85, 0, '#FFFBEB', '#A3001F', '#C89B3C', 1.12);
-    makeLabel('R / S = l / (100 - l) · Min Error at l = 50 cm', 0, -0.2, 2.1, '#EFF6FF', '#0369A1', '#0284C7', 0.98);
+    makeLabel('R / S = l / (100 - l) · Min Error at l = 50 cm', 0, -0.2, 2.1, '#EFF6FF', '#0369A1', '#0369A1', 0.98);
   }
 }
 
