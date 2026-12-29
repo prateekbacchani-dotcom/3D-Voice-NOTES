@@ -1991,7 +1991,7 @@ function buildScene() {
       worldGroup.add(b1, b2, cm);
       animObjects.shift = { b1, b2, m1, m2 };
       worldGroup.add(makeMiniTag('COM Fixed!', new THREE.Vector3(0, -0.1, 0.6), '#B45309'));
-      worldGroup.add(makeLabel(`Keep COM Fixed: m₁d₁ = m₂d₂  ⇒  d₂ = (${m1}/${m2})d₁`, new THREE.Vector3(0, 2.35, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`Keep COM Fixed: m₁d₁ = m₂d₂  ⇒  d₂ = (${m1}/${m2})d₁`, new THREE.Vector3(0, 2.35, 0), '#0369A1'));
     } else if (sub === 'com_letter_f') {
       // Unused branch
       const s = 0.30, ox = -1.2, oy = -1.6;
@@ -2043,7 +2043,7 @@ function buildScene() {
       const xcm = -3.1 + 6.16 * (2 / 3);
       worldGroup.add(makeCOMMarker(new THREE.Vector3(xcm, -0.3, 0.55)));
       worldGroup.add(makeMiniTag('x_cm = 2L/3 (for λ = kx)', new THREE.Vector3(xcm, 0.65, 0.55), '#B45309'));
-      worldGroup.add(makeLabel('Continuous Integration: x_cm = ∫x dm / ∫dm', new THREE.Vector3(0, 2.35, 0), '#0284C7'));
+      worldGroup.add(makeLabel('Continuous Integration: x_cm = ∫x dm / ∫dm', new THREE.Vector3(0, 2.35, 0), '#0369A1'));
     } else if (sub === 'ring_disc') {
       const R = 1.9;
       // Left: Semicircular Ring (2R/pi)
@@ -2142,7 +2142,7 @@ function buildScene() {
       worldGroup.add(makeMiniTag(`m₁ = ${m1} kg`, new THREE.Vector3(-1.75, -0.35, 0), '#0284C7'));
       worldGroup.add(makeMiniTag(`m₂ = ${m2} kg`, new THREE.Vector3(1.75, -0.55, 0), '#B91C1C'));
       animObjects.atw = { b1, b2, sL, sR, pul, cm, h1, h2, m1, m2 };
-      worldGroup.add(makeLabel(`Atwood COM: a_cm = [(m₁−m₂)/(m₁+m₂)]² g = ${acm.toFixed(2)} m/s² ↓`, new THREE.Vector3(0, 2.75, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`Atwood COM: a_cm = [(m₁−m₂)/(m₁+m₂)]² g = ${acm.toFixed(2)} m/s² ↓`, new THREE.Vector3(0, 2.75, 0), '#0369A1'));
     } else if (sub === 'proj_explode') {
       worldGroup.add(makeFloor(-1.75, 11.4, 3.8, MAT.floor));
       // Full original parabola (gold COM path)
@@ -2177,7 +2177,7 @@ function buildScene() {
       worldGroup.add(plank, manA, manB, cm);
       animObjects.twoMen = { plank, manA, manB, M, mA };
       worldGroup.add(makeMiniTag('B Fixed w.r.t. Ground', new THREE.Vector3(0.2, 0.55, 0), '#0284C7'));
-      worldGroup.add(makeLabel(' Two Men on Plank: Δx_B = 0 ⇒ Plank shifts left by m_A d / M_plank', new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel(' Two Men on Plank: Δx_B = 0 ⇒ Plank shifts left by m_A d / M_plank', new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     } else {
       // 3D: Man walking on smooth plank/boat
       const M = STATE.m3PlankM, m = STATE.m3ManM;
@@ -2191,7 +2191,7 @@ function buildScene() {
       animObjects.plank = { plank, man, M, m };
       const shiftPct = ((m / (M + m)) * 100).toFixed(0);
       worldGroup.add(makeMiniTag('COM Never Moves!', new THREE.Vector3(0, 0.1, 0.85), '#B45309'));
-      worldGroup.add(makeLabel(`F_ext = 0 ⇒ Plank shifts back by mL/(M+m) = ${shiftPct}% of L`, new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`F_ext = 0 ⇒ Plank shifts back by mL/(M+m) = ${shiftPct}% of L`, new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     }
   }
 
@@ -2243,7 +2243,7 @@ function buildScene() {
       const spr = makeSpringCoil(2.8, 8, 0.24, 0x92400E, 'x');
       worldGroup.add(b1, b2, spr);
       animObjects.sp2 = { b1, b2, spr, m1, m2 };
-      worldGroup.add(makeLabel(`Two-Block Spring: μ = ${mu.toFixed(2)} kg  |  x_max = v_rel √(μ/k)`, new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`Two-Block Spring: μ = ${mu.toFixed(2)} kg  |  x_max = v_rel √(μ/k)`, new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     } else {
       // 4D: Ballistic Pendulum
       const ceil = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.25, 1.8), MAT.ceiling); ceil.position.set(0, 2.15, 0);
@@ -2304,7 +2304,7 @@ function buildScene() {
       }
       animObjects.bBall = { ball, e, h0 };
       const ratio = ((1 + e * e) / Math.max(0.05, 1 - e * e)).toFixed(2);
-      worldGroup.add(makeLabel(`Bouncing Ball (e = ${e.toFixed(2)}): H_tot = ${ratio} h  |  h_n = e^(2n) h`, new THREE.Vector3(0, 2.55, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`Bouncing Ball (e = ${e.toFixed(2)}): H_tot = ${ratio} h  |  h_n = e^(2n) h`, new THREE.Vector3(0, 2.55, 0), '#0369A1'));
     }
   }
 
@@ -2405,7 +2405,7 @@ function buildScene() {
       drawArc(-4.6 + R1 + R2, R3, 2.6 * Math.pow(e, 4), MAT.orange);
       worldGroup.add(makeMiniTag('R', new THREE.Vector3(-4.6 + R1 / 2, -2.15, 0), '#0284C7'));
       worldGroup.add(makeMiniTag('eR', new THREE.Vector3(-4.6 + R1 + R2 / 2, -2.15, 0), '#15803D'));
-      worldGroup.add(makeLabel(`Oblique Floor Bounce (e = ${e.toFixed(2)}): R, eR, e²R  |  tan α = e tan θ`, new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`Oblique Floor Bounce (e = ${e.toFixed(2)}): R, eR, e²R  |  tan α = e tan θ`, new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     } else {
       // 7D: C-Frame Zero Momentum
       worldGroup.add(makeFloor(-1.55, 10.6, 3.8, MAT.floor));
@@ -2455,7 +2455,7 @@ function buildScene() {
       const splashD = splashU.clone(); splashD.position.y = -0.9;
       worldGroup.add(plate, jet, splashU, splashD);
       worldGroup.add(makeArrow(new THREE.Vector3(2.4, 0, 0), new THREE.Vector3(1, 0, 0), 1.6, 0x0284C7));
-      worldGroup.add(makeLabel('Water Jet: Flat Plate F = ρAv²  |  180° Curved Vane F = 2ρAv²', new THREE.Vector3(0, 2.55, 0), '#0284C7'));
+      worldGroup.add(makeLabel('Water Jet: Flat Plate F = ρAv²  |  180° Curved Vane F = 2ρAv²', new THREE.Vector3(0, 2.55, 0), '#0369A1'));
     }
   }
 }
