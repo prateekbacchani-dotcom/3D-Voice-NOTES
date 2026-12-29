@@ -2184,7 +2184,7 @@ function buildM1() {
   rootGroup.add(dlBar);
 
   makeLabel(`Load F = ${STATE.m1_F.toFixed(0)} N`, [2.65, -0.75, 0], '#B91C1C');
-  makeLabel(`Y = ${STATE.m1_Y.toFixed(0)} GPa`, [0, 3.55, 0], '#0284C7');
+  makeLabel(`Y = ${STATE.m1_Y.toFixed(0)} GPa`, [0, 3.55, 0], '#0369A1');
   makeLabel('ΔL = FL / (AY)', [-2.55, 0.2, 0], '#92400E');
 
   animRefs = { type: 'm1', wire, jawBot, weight, baseY: pBot.y };
@@ -2311,7 +2311,7 @@ function buildM3() {
     rootGroup.add(makeArrow3D(orig, new THREE.Vector3(-dx, -dy, 0), 0.52, PAL.green, 0.09));
   });
 
-  makeLabel(`Shear φ = ${phi.toFixed(2)} rad`, [-2.45, 1.15, 0], '#0284C7');
+  makeLabel(`Shear φ = ${phi.toFixed(2)} rad`, [-2.45, 1.15, 0], '#0369A1');
   makeLabel(`Bulk ΔP = ${STATE.m3_P.toFixed(0)} MPa`, [2.55, 1.85, 0], '#15803D');
 
   animRefs = { type: 'm3', bulkSphere, compScale };
@@ -2365,7 +2365,7 @@ function buildM4() {
   rootGroup.add(makeArrow3D(new THREE.Vector3(0, loadY + 1.3, 0), new THREE.Vector3(0, -1, 0), 0.85, PAL.red, 0.13));
 
   makeLabel(`Central Load W = ${STATE.m4_W.toFixed(0)} N`, [0, loadY + 1.75, 0], '#B91C1C');
-  makeLabel(`Depth d = ${STATE.m4_d.toFixed(1)} cm (δ ∝ 1/d^3)`, [0, -1.55, 0], '#0284C7');
+  makeLabel(`Depth d = ${STATE.m4_d.toFixed(1)} cm (δ ∝ 1/d^3)`, [0, -1.55, 0], '#0369A1');
 
   animRefs = { type: 'm4', loadBlock, baseY: loadY };
 }
@@ -2427,7 +2427,7 @@ function buildM5() {
     beads.push(b);
   }
 
-  makeLabel(`Moving Plate v = ${STATE.m5_v.toFixed(1)} m/s`, [0, -1.0 + hVis + 0.4, 0], '#0284C7');
+  makeLabel(`Moving Plate v = ${STATE.m5_v.toFixed(1)} m/s`, [0, -1.0 + hVis + 0.4, 0], '#0369A1');
   makeLabel(`Oil Film h = ${STATE.m5_h.toFixed(1)} mm · η = ${STATE.m5_eta.toFixed(2)} Pa·s`, [0, -2.55, 1.8], '#92400E');
 
   animRefs = { type: 'm5', topPlate, pullArr, beads, hVis };
@@ -2532,7 +2532,7 @@ function buildM7() {
     }
   });
 
-  makeLabel(`Poiseuille Pipe (R = ${STATE.m7_R.toFixed(1)} mm) · Q ∝ R^4`, [0, 1.65, 0], '#0284C7');
+  makeLabel(`Poiseuille Pipe (R = ${STATE.m7_R.toFixed(1)} mm) · Q ∝ R^4`, [0, 1.65, 0], '#0369A1');
   makeLabel('Axis v_max = 2 v_avg (Red)', [0, -1.65, 0], '#B91C1C');
 
   animRefs = { type: 'm7', tracers };
@@ -2586,7 +2586,7 @@ function buildM8() {
   }
 
   makeLabel(`R_e = ${Re.toFixed(0)} (${regime})`, [0, 1.55, 0], Re < 1000 ? '#15803D' : (Re <= 2000 ? '#92400E' : '#B91C1C'));
-  makeLabel('Reynolds Dye Experiment', [-2.9, -1.65, 0], '#0284C7');
+  makeLabel('Reynolds Dye Experiment', [-2.9, -1.65, 0], '#0369A1');
 
   animRefs = { type: 'm8', dye, Re };
 }
