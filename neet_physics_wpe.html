@@ -2043,7 +2043,7 @@ function buildScene() {
       worldGroup.add(makeMiniTag('Path A (Slope)', new THREE.Vector3(-1.1, -0.35, -0.9), '#B91C1C'));
       worldGroup.add(makeMiniTag('Path B (Curve)', new THREE.Vector3(-0.3, -1.65 + H * 0.85, 0), '#0284C7'));
       worldGroup.add(makeMiniTag('Path C (Stairs)', new THREE.Vector3(1.2, -1.65 + H * 0.25, 0.9), '#15803D'));
-      worldGroup.add(makeLabel(`W_g = −mgh = −${(m * 10 * h).toFixed(0)} J (Same for ALL 3 paths!)`, new THREE.Vector3(0, 2.75, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`W_g = −mgh = −${(m * 10 * h).toFixed(0)} J (Same for ALL 3 paths!)`, new THREE.Vector3(0, 2.75, 0), '#0369A1'));
     } else if (sub === 'var_force') {
       const k = STATE.m1K, xmax = STATE.m1X;
       worldGroup.add(makeFloor(-1.45, 10.6, 3.8, MAT.floor));
@@ -2162,7 +2162,7 @@ function buildScene() {
       worldGroup.add(blk);
       animObjects.sm = { blk, spr, maxComp: Math.min(2.1, xmax * 0.45) };
       worldGroup.add(makeMiniTag(`k = ${k} N/m`, new THREE.Vector3(2.4, 0.1, 0), '#B45309'));
-      worldGroup.add(makeLabel(`½mv² = ½kx_max²  ⇒  x_max = ${xmax.toFixed(2)} m`, new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`½mv² = ½kx_max²  ⇒  x_max = ${xmax.toFixed(2)} m`, new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     }
   }
 
@@ -2195,7 +2195,7 @@ function buildScene() {
       worldGroup.add(arr);
       animObjects.gradBall = { ball, arr };
       worldGroup.add(makeMiniTag('F_x = −dU/dx (downhill!)', new THREE.Vector3(0, -1.9, 0), '#15803D'));
-      worldGroup.add(makeLabel('F→ = −∇U = −(∂U/∂x î + ∂U/∂y ĵ + ∂U/∂z k^)', new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel('F→ = −∇U = −(∂U/∂x î + ∂U/∂y ĵ + ∂U/∂z k^)', new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     } else if (sub === 'spring_pe') {
       const x = STATE.m3X;
       worldGroup.add(makeFloor(-1.55, 10.6, 3.8, MAT.floor));
@@ -2239,7 +2239,7 @@ function buildScene() {
       worldGroup.add(makeMiniTag('U', new THREE.Vector3(3.2, 1.35, -1.4), '#0284C7'));
       worldGroup.add(makeMiniTag('E=K+U', new THREE.Vector3(4.0, 1.35, -1.4), '#B45309'));
       animObjects.mech = { ball, barK, barU, pts };
-      worldGroup.add(makeLabel('W_nc = 0  ⇒  K_i + U_i = K_f + U_f = Constant!', new THREE.Vector3(0, 2.6, 0), '#0D9488'));
+      worldGroup.add(makeLabel('W_nc = 0  ⇒  K_i + U_i = K_f + U_f = Constant!', new THREE.Vector3(0, 2.6, 0), '#0F766E'));
     }
   }
 
@@ -2290,7 +2290,7 @@ function buildScene() {
       const fDir = new THREE.Vector3(Math.cos(rad), Math.sin(rad), 0);
       worldGroup.add(makeArrow(new THREE.Vector3(-0.4, -0.85, 0), fDir, 2.2, 0xB91C1C));
       worldGroup.add(makeMiniTag(`F = ${f} N`, new THREE.Vector3(-0.4 + fDir.x * 2.7, -0.85 + fDir.y * 2.7, 0), '#B91C1C'));
-      worldGroup.add(makeLabel(`P = F→·v→ = Fv cos θ = ${P.toFixed(1)} W`, new THREE.Vector3(0, 2.45, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`P = F→·v→ = Fv cos θ = ${P.toFixed(1)} W`, new THREE.Vector3(0, 2.45, 0), '#0369A1'));
     } else if (sub === 'const_pow') {
       const P = STATE.m5P;
       worldGroup.add(makeFloor(-1.55, 11.4, 4.0, MAT.floor));
@@ -2322,7 +2322,7 @@ function buildScene() {
         worldGroup.add(d); drops.push(d);
       }
       animObjects.drops = { drops, h };
-      worldGroup.add(makeLabel(`P_pump = (m/t)(gh + ½v²) / η`, new THREE.Vector3(0, 2.65, 0), '#0284C7'));
+      worldGroup.add(makeLabel(`P_pump = (m/t)(gh + ½v²) / η`, new THREE.Vector3(0, 2.65, 0), '#0369A1'));
     } else {
       const th = 22, rad = th * Math.PI / 180;
       const w = makeWedge(7.8, 7.8 * Math.tan(rad), 2.8, MAT.wood);
@@ -2336,7 +2336,7 @@ function buildScene() {
       worldGroup.add(makeArrow(car.position.clone(), new THREE.Vector3(-Math.cos(rad), -Math.sin(rad), 0), 1.5, 0xB91C1C));
       worldGroup.add(makeMiniTag('mg sin θ + f', car.position.clone().add(new THREE.Vector3(-1.8, -0.5, 0.4)), '#B91C1C'));
       worldGroup.add(makeMiniTag('F_engine = P / v', car.position.clone().add(new THREE.Vector3(1.6, 1.0, 0.4)), '#15803D'));
-      worldGroup.add(makeLabel('Slope Climb: P = (mg sin θ + f)·v', new THREE.Vector3(0, 2.65, 0), '#EA580C'));
+      worldGroup.add(makeLabel('Slope Climb: P = (mg sin θ + f)·v', new THREE.Vector3(0, 2.65, 0), '#B43809'));
     }
   }
 
@@ -2477,7 +2477,7 @@ function buildScene() {
       worldGroup.add(blk);
       animObjects.sDrop = { blk, spr };
       worldGroup.add(makeMiniTag('x_eq = mg/k', new THREE.Vector3(1.6, 0.0, 0), '#15803D'));
-      worldGroup.add(makeLabel('Spring Drop: mg(h + x) = ½kx²  (x_max > x_eq!)', new THREE.Vector3(0, 2.75, 0), '#0284C7'));
+      worldGroup.add(makeLabel('Spring Drop: mg(h + x) = ½kx²  (x_max > x_eq!)', new THREE.Vector3(0, 2.75, 0), '#0369A1'));
     } else if (sub === 'adv_spring_pul') {
       const ceil = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.28, 2.4), MAT.ceiling);
       ceil.position.set(0, 2.0, 0);
