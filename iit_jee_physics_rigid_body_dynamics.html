@@ -2376,7 +2376,7 @@ function buildScene() {
       worldGroup.add(makeArrow(new THREE.Vector3(0, -1, 0), pB, Math.min(2.6, vBperp * sc), 0xC89B3C));
 
       worldGroup.add(makeLabel('A (vₐ=' + vA.toFixed(1) + ')', new THREE.Vector3(pA.x - 0.3, pA.y + 1.55, 0.3), '#A3001F'));
-      worldGroup.add(makeLabel('B (vᵦ=' + vB.toFixed(1) + ')', new THREE.Vector3(pB.x + 0.5, pB.y - 1.55, 0.3), '#0284C7'));
+      worldGroup.add(makeLabel('B (vᵦ=' + vB.toFixed(1) + ')', new THREE.Vector3(pB.x + 0.5, pB.y - 1.55, 0.3), '#0369A1'));
       worldGroup.add(makeLabel('vₛₑₚ = 0 (Same v∥)', new THREE.Vector3(0, 0.55, 0.3), '#15803D'));
     } else if (STATE.m1Sub === 'pure_rot') {
       // Fixed Axis of Rotation — ALL particle circle centers O1, O2, O3 lie on this ONE axis!
@@ -2460,8 +2460,8 @@ function buildScene() {
       const vB = STATE.m1Vb, vA = vB / Math.tan(th);
       worldGroup.add(makeArrow(new THREE.Vector3(1, 0, 0), pB.position, Math.min(2.2, vB * 0.45), 0xC89B3C));
       worldGroup.add(makeArrow(new THREE.Vector3(0, -1, 0), pA.position, Math.min(2.2, vA * 0.45), 0x0284C7));
-      worldGroup.add(makeLabel('v_B = ' + vB.toFixed(1) + ' m/s', new THREE.Vector3(xB + 0.9, -1.5, 0), '#9A7222'));
-      worldGroup.add(makeLabel('v_A = ' + vA.toFixed(2) + ' m/s', new THREE.Vector3(-1.0, yA + 0.35, 0), '#0284C7'));
+      worldGroup.add(makeLabel('v_B = ' + vB.toFixed(1) + ' m/s', new THREE.Vector3(xB + 0.9, -1.5, 0), '#78510E'));
+      worldGroup.add(makeLabel('v_A = ' + vA.toFixed(2) + ' m/s', new THREE.Vector3(-1.0, yA + 0.35, 0), '#0369A1'));
     }
   }
   else if (m === 'm2') {
@@ -2600,7 +2600,7 @@ function buildScene() {
       kRing.position.y = 0.25;
       rotGroup.add(kRing);
       worldGroup.add(rotGroup);
-      worldGroup.add(makeLabel('K = ' + K.toFixed(2) + ' m', new THREE.Vector3(K + 0.5, 0.65, 0), '#9A7222'));
+      worldGroup.add(makeLabel('K = ' + K.toFixed(2) + ' m', new THREE.Vector3(K + 0.5, 0.65, 0), '#78510E'));
       S.rotGroup = rotGroup;
     } else if (STATE.m3Sub === 'parallel') {
       const d = STATE.m3D;
@@ -2618,7 +2618,7 @@ function buildScene() {
       rotGroup.add(rim);
       worldGroup.add(rotGroup);
       if (d > 0.08) worldGroup.add(makeArrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1.1, 0), d, 0xA3001F));
-      worldGroup.add(makeLabel('I_CM Axis', new THREE.Vector3(0, 2.2, 0), '#0284C7'));
+      worldGroup.add(makeLabel('I_CM Axis', new THREE.Vector3(0, 2.2, 0), '#0369A1'));
       worldGroup.add(makeLabel('Parallel Axis (d=' + d.toFixed(1) + ')', new THREE.Vector3(d + 0.6, 2.45, 0), '#A3001F'));
       S.rotGroup = rotGroup;
     } else if (STATE.m3Sub === 'perp') {
@@ -2631,7 +2631,7 @@ function buildScene() {
       worldGroup.add(makeArrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), R + 1.1, 0x0284C7));
       worldGroup.add(makeArrow(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), R + 1.1, 0x15803D));
       worldGroup.add(makeArrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), R + 1.2, 0xA3001F));
-      worldGroup.add(makeLabel('I_x (in plane)', new THREE.Vector3(R + 1.3, 0.25, 0), '#0284C7'));
+      worldGroup.add(makeLabel('I_x (in plane)', new THREE.Vector3(R + 1.3, 0.25, 0), '#0369A1'));
       worldGroup.add(makeLabel('I_y (in plane)', new THREE.Vector3(0, 0.25, R + 1.3), '#15803D'));
       worldGroup.add(makeLabel('I_z = I_x + I_y', new THREE.Vector3(0, R + 1.45, 0), '#A3001F'));
       S.rotGroup = rotGroup;
@@ -2652,7 +2652,7 @@ function buildScene() {
       ghost.position.set(dC, 0, 0);
       rotGroup.add(ghost);
       worldGroup.add(rotGroup);
-      worldGroup.add(makeLabel('Cavity (−σ)', new THREE.Vector3(dC, 0.65, 0), '#0284C7'));
+      worldGroup.add(makeLabel('Cavity (−σ)', new THREE.Vector3(dC, 0.65, 0), '#0369A1'));
       S.rotGroup = rotGroup;
     }
   }
@@ -2698,8 +2698,8 @@ function buildScene() {
       if (Math.abs(tau) > 0.1) {
         worldGroup.add(makeArrow(new THREE.Vector3(0, tau >= 0 ? 1 : -1, 0), new THREE.Vector3(0, 0.18, 0), Math.min(3.0, Math.abs(tau) * 0.045), 0xC89B3C));
       }
-      worldGroup.add(makeLabel('O (Pivot)', new THREE.Vector3(-0.6, 0.45, 0.3), '#9A7222'));
-      worldGroup.add(makeLabel('τ = r×F = ' + tau.toFixed(1) + ' N·m', new THREE.Vector3(0, 2.6, 0), '#9A7222'));
+      worldGroup.add(makeLabel('O (Pivot)', new THREE.Vector3(-0.6, 0.45, 0.3), '#78510E'));
+      worldGroup.add(makeLabel('τ = r×F = ' + tau.toFixed(1) + ' N·m', new THREE.Vector3(0, 2.6, 0), '#78510E'));
       worldGroup.add(makeLabel('F (' + F + ' N)', new THREE.Vector3(r + fDir.x * fLen, 0.45, fDir.z * fLen), '#A3001F'));
     } else {
       // Force Couple + Movable Reference Point A proving τ_A = Fd is independent of point A when F_net = 0!
@@ -2714,7 +2714,7 @@ function buildScene() {
       refPin.position.set(refX, 0.1, 0);
       worldGroup.add(refPin);
       worldGroup.add(makeArrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(refX, 0.3, 0), Math.min(2.8, F * d * 0.042), 0x15803D));
-      worldGroup.add(makeLabel('Ref Point A (x=' + refX.toFixed(1) + 'm)', new THREE.Vector3(refX, -0.75, 0.4), '#9A7222'));
+      worldGroup.add(makeLabel('Ref Point A (x=' + refX.toFixed(1) + 'm)', new THREE.Vector3(refX, -0.75, 0.4), '#78510E'));
       worldGroup.add(makeLabel('τ_A = F·d = ' + (F * d).toFixed(1) + ' N·m (SAME!)', new THREE.Vector3(refX, 2.55, 0), '#15803D'));
     }
   }
@@ -2748,7 +2748,7 @@ function buildScene() {
       plankGroup.rotation.z = tiltTarget;
       worldGroup.add(plankGroup);
       worldGroup.add(makeLabel('m₁=' + m1 + 'kg (x₁=' + x1.toFixed(1) + 'm)', new THREE.Vector3(-x1, 0.55, 0), '#A3001F'));
-      worldGroup.add(makeLabel('m₂=' + m2 + 'kg (x₂=' + x2.toFixed(1) + 'm)', new THREE.Vector3(x2, 0.55, 0), '#0284C7'));
+      worldGroup.add(makeLabel('m₂=' + m2 + 'kg (x₂=' + x2.toFixed(1) + 'm)', new THREE.Vector3(x2, 0.55, 0), '#0369A1'));
       worldGroup.add(makeLabel(Math.abs(netTau) < 4 ? '★ BALANCED (∑τ = 0)' : (netTau > 0 ? 'Tilts LEFT (m₁x₁ > m₂x₂)' : 'Tilts RIGHT (m₂x₂ > m₁x₁)'), new THREE.Vector3(0, 1.85, 0), Math.abs(netTau) < 4 ? '#15803D' : '#A3001F'));
     } else {
       // Ladder against smooth wall & rough floor
@@ -2783,7 +2783,7 @@ function buildScene() {
       worldGroup.add(makeArrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(xB, -1.98, 0), 1.5, 0x15803D));
       worldGroup.add(makeArrow(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(xB, -1.92, 0), 1.35, 0x92400E));
       worldGroup.add(makeArrow(new THREE.Vector3(0, -1, 0), new THREE.Vector3(cX, cY, 0), 1.2, 0xA3001F));
-      worldGroup.add(makeLabel('N_wall', new THREE.Vector3(-1.0, yA + 0.35, 0), '#0284C7'));
+      worldGroup.add(makeLabel('N_wall', new THREE.Vector3(-1.0, yA + 0.35, 0), '#0369A1'));
       worldGroup.add(makeLabel('f_s (←)', new THREE.Vector3(xB - 1.0, -1.5, 0), '#92400E'));
       worldGroup.add(makeLabel('N_floor (↑)', new THREE.Vector3(xB + 0.85, -0.9, 0), '#15803D'));
     }
@@ -2836,7 +2836,7 @@ function buildScene() {
 
       worldGroup.add(makeLabel('mg (at CM)', new THREE.Vector3(cmX + 0.55, cmY - 1.1, 0.2), '#A3001F'));
       worldGroup.add(makeLabel('Nᵣ=' + Nr.toFixed(1) + 'N', new THREE.Vector3(-1.25, 2.05, 0.2), '#15803D'));
-      worldGroup.add(makeLabel('Nₜ=' + Nt.toFixed(1) + 'N', new THREE.Vector3(1.05, 2.25, 0.2), '#0284C7'));
+      worldGroup.add(makeLabel('Nₜ=' + Nt.toFixed(1) + 'N', new THREE.Vector3(1.05, 2.25, 0.2), '#0369A1'));
     } else {
       const R = 1.1;
       const pulley = makeSpokedWheel(R, 0.14, MAT.steel, MAT.gold);
@@ -2853,7 +2853,7 @@ function buildScene() {
       s1.position.set(-R, 0.5, 0); s2.position.set(R, 0.5, 0);
       worldGroup.add(b1, b2, s1, s2);
       worldGroup.add(makeLabel('m₁ = ' + STATE.m6M1 + ' kg', new THREE.Vector3(-R - 1.1, -0.4, 0), '#A3001F'));
-      worldGroup.add(makeLabel('m₂ = ' + STATE.m6M2 + ' kg', new THREE.Vector3(R + 1.1, -0.4, 0), '#0284C7'));
+      worldGroup.add(makeLabel('m₂ = ' + STATE.m6M2 + ' kg', new THREE.Vector3(R + 1.1, -0.4, 0), '#0369A1'));
       S.pulley = pulley; S.b1 = b1; S.b2 = b2; S.atwoodY = 0; S.atwoodV = 0;
     }
   }
