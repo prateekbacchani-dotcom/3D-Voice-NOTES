@@ -1958,7 +1958,7 @@ function buildM6() {
 
   const mult = Math.pow(STATE.m6DropsN, 2 / 3);
   world.add(makeLabel(STATE.m6Sub === 'terminal' ? 'Terminal Velocity: v_T = 2r²(ρ−σ)g / (9η) ∝ r²' : `${STATE.m6DropsN} Drops Merge ⇒ v_new = ${mult.toFixed(1)}× v_old`, new THREE.Vector3(0, 2.95, 0), '#A3001F', 'rgba(255,241,242,0.95)', '#A3001F', 0.96));
-  world.add(makeLabel('6πηrv + Buoyancy = mg', new THREE.Vector3(3.4, 0.8, 0), '#059669', 'rgba(236,253,245,0.95)', '#059669', 0.85));
+  world.add(makeLabel('6πηrv + Buoyancy = mg', new THREE.Vector3(3.4, 0.8, 0), '#047857', 'rgba(236,253,245,0.95)', '#047857', 0.85));
   simRefs = { type: 'm6_stokes', ball, fUp, fDn };
 }
 
