@@ -388,15 +388,44 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       position: relative;
       overflow: hidden;
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 1200 / 630;
+      background: linear-gradient(135deg, #211815 0%, #3A1019 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.32s ease;
+    }
+
+    .chapter-card:hover .card-thumb img {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
     }
 
     .chapter-card::before {
@@ -744,106 +773,732 @@
 
     const PUBLISHED_CHAPTERS = [
       {
-        id: 'iit-jee-physics-rigid-body-dynamics',
-        title: 'Rigid Body Dynamics (Rotation)',
-        exam: 'IIT-JEE',
-        subject: 'Physics',
-        mentor: 'Prateek Sir',
-        tracks: 14,
-        file: 'iit_jee_physics_rigid_body_dynamics.html',
-        published: true
+            "id": "iit-jee-physics-mathematical-tools",
+            "title": "Mathematical Tools & Vectors",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_mathematical_tools.html",
+            "og": "og-mathematical_tools.jpeg",
+            "published": true
       },
       {
-        id: 'iit-jee-physics-shm',
-        title: 'Simple Harmonic Motion',
-        exam: 'IIT-JEE',
-        subject: 'Physics',
-        mentor: 'Prateek Sir',
-        tracks: 10,
-        file: 'iit_jee_physics_simple_harmonic_motion.html',
-        published: true
+            "id": "iit-jee-physics-units-dimensions",
+            "title": "Units, Dimensions & Errors",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_units_dimensions.html",
+            "og": "og-units_dimensions.jpeg",
+            "published": true
       },
       {
-        id: 'class10-boards-physics-light',
-        title: 'Light: Reflection & Refraction',
-        exam: 'Class 9-10',
-        subject: 'Physics',
-        mentor: 'Prateek Sir',
-        tracks: 9,
-        file: 'class10_boards_physics_light.html',
-        published: true
+            "id": "iit-jee-physics-kinematics-1d",
+            "title": "Kinematics 1D (Rectilinear Motion)",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_kinematics_1d.html",
+            "og": "og-kinematics_1d.jpeg",
+            "published": true
       },
       {
-        id: 'class10-boards-physics-magnetic-effects',
-        title: 'Magnetic Effects of Electric Current',
-        exam: 'Class 9-10',
-        subject: 'Physics',
-        mentor: 'Prateek Sir',
-        tracks: 12,
-        file: 'class10_boards_physics_magnetic_effects.html',
-        published: true
+            "id": "iit-jee-physics-projectile-2d",
+            "title": "Projectile Motion 2D",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_projectile_2d.html",
+            "og": "og-projectile_2d.jpeg",
+            "published": true
       },
       {
-        id: 'class10-boards-physics-electricity',
-        title: 'Electricity (Current Electricity)',
-        exam: 'Class 9-10',
-        subject: 'Physics',
-        mentor: 'Prateek Sir',
-        tracks: 9,
-        file: 'class10_boards_physics_electricity.html',
-        published: true
+            "id": "iit-jee-physics-relative-motion",
+            "title": "Relative Motion",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_relative_motion.html",
+            "og": "og-relative_motion.jpeg",
+            "published": true
       },
       {
-        id: 'iit-jee-physics-waves',
-        title: 'Waves',
-        exam: 'IIT-JEE',
-        subject: 'Physics',
-        mentor: 'Prateek Sir',
-        tracks: 10,
-        file: 'iit_jee_physics_waves.html',
-        published: true
+            "id": "iit-jee-physics-nlm-friction",
+            "title": "Newton's Laws of Motion & Friction",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 14,
+            "file": "iit_jee_physics_nlm_friction.html",
+            "og": "og-nlm-friction.jpeg",
+            "published": true
       },
       {
-        id: 'iit-jee-maths-vectors',
-        title: 'Vectors',
-        exam: 'IIT-JEE',
-        subject: 'Mathematics',
-        mentor: 'Sachin Sir',
-        tracks: 6,
-        file: 'iit_jee_mathematics_vectors.html',
-        published: false
+            "id": "iit-jee-physics-circular-motion",
+            "title": "Circular Motion",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_circular_motion.html",
+            "og": "og-circular-motion.jpeg",
+            "published": true
       },
       {
-        id: 'iit-jee-maths-3d-geometry',
-        title: '3D Geometry',
-        exam: 'IIT-JEE',
-        subject: 'Mathematics',
-        mentor: 'Sachin Sir',
-        tracks: 6,
-        file: 'iit_jee_mathematics_3d_geometry.html',
-        published: true
+            "id": "iit-jee-physics-wpe",
+            "title": "Work, Power & Energy",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_wpe.html",
+            "og": "og-wpe.jpeg",
+            "published": true
       },
       {
-        id: 'iit-jee-chemistry-atomic-structure',
-        title: 'Atomic Structure',
-        exam: 'IIT-JEE',
-        subject: 'Chemistry',
-        mentor: "Dalima Ma'am",
-        tracks: 6,
-        file: 'iit_jee_chemistry_atomic_structure.html',
-        published: false
+            "id": "iit-jee-physics-com-collisions",
+            "title": "Center of Mass & Collisions",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_com_collisions.html",
+            "og": "og-com-collisions.jpeg",
+            "published": true
       },
       {
-        id: 'iit-jee-chemistry-chemical-equilibrium',
-        title: 'Chemical Equilibrium',
-        exam: 'IIT-JEE',
-        subject: 'Chemistry',
-        mentor: "Dalima Ma'am",
-        tracks: 6,
-        file: 'iit_jee_chemistry_chemical_equilibrium.html',
-        published: false
+            "id": "iit-jee-physics-rigid-body-dynamics",
+            "title": "Rigid Body Dynamics (Rotation)",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 14,
+            "file": "iit_jee_physics_rigid_body_dynamics.html",
+            "og": "og-rbd.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-gravitation",
+            "title": "Gravitation",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_gravitation.html",
+            "og": "og-gravitation.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-elasticity-viscosity",
+            "title": "Elasticity & Viscosity",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_elasticity_viscosity.html",
+            "og": "og-elasticity_viscosity.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-fluid-mechanics",
+            "title": "Fluid Mechanics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 14,
+            "file": "iit_jee_physics_fluid_mechanics.html",
+            "og": "og-fluid-mechanics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-surface-tension",
+            "title": "Surface Tension",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_surface_tension.html",
+            "og": "og-surface_tension.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-thermal-properties",
+            "title": "Thermal Properties & Heat Transfer",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_thermal_properties.html",
+            "og": "og-thermal_properties.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-ktg-thermodynamics",
+            "title": "KTG & Thermodynamics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_ktg_thermodynamics.html",
+            "og": "og-ktg_thermodynamics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-simple-harmonic-motion",
+            "title": "Simple Harmonic Motion",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_simple_harmonic_motion.html",
+            "og": "og-labs.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-waves",
+            "title": "Waves",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_waves.html",
+            "og": "og-waves.jpg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-electrostatics",
+            "title": "Electrostatics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_electrostatics.html",
+            "og": "og-electrostatics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-capacitance",
+            "title": "Capacitance & RC Circuits",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_capacitance.html",
+            "og": "og-capacitance.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-current-electricity",
+            "title": "Current Electricity",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_current_electricity.html",
+            "og": "og-current_electricity.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-magnetism-emf",
+            "title": "Magnetism & Moving Charges",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_magnetism_emf.html",
+            "og": "og-magnetism_emf.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-emi",
+            "title": "Electromagnetic Induction (EMI)",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_emi.html",
+            "og": "og-emi.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-alternating-current",
+            "title": "Alternating Current",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_alternating_current.html",
+            "og": "og-alternating_current.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-emw",
+            "title": "Electromagnetic Waves",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_emw.html",
+            "og": "og-emw.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-geometrical-optics",
+            "title": "Geometrical Optics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_geometrical_optics.html",
+            "og": "og-geometrical_optics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-wave-optics",
+            "title": "Wave Optics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_wave_optics.html",
+            "og": "og-wave_optics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-modern-physics",
+            "title": "Modern Physics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_modern_physics.html",
+            "og": "og-modern_physics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-nuclear-physics",
+            "title": "Nuclear Physics",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_nuclear_physics.html",
+            "og": "og-nuclear_physics.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-physics-semiconductors",
+            "title": "Semiconductors",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "iit_jee_physics_semiconductors.html",
+            "og": "og-semiconductors.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-units-dimensions",
+            "title": "Units, Dimensions & Errors",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_units_dimensions.html",
+            "og": "og-neet-units_dimensions.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-kinematics-1d",
+            "title": "Motion in a Straight Line (1D Kinematics)",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_kinematics_1d.html",
+            "og": "og-neet-kinematics_1d.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-projectile-2d",
+            "title": "Motion in a Plane (Vectors & Projectile)",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_projectile_2d.html",
+            "og": "og-neet-projectile_2d.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-relative-motion",
+            "title": "Relative Velocity (1D, River–Boat & Rain–Man)",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_relative_motion.html",
+            "og": "og-neet-relative_motion.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-nlm-friction",
+            "title": "Laws of Motion & Friction",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 14,
+            "file": "neet_physics_nlm_friction.html",
+            "og": "og-neet-nlm_friction.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-circular-motion",
+            "title": "Circular Motion & Banking of Roads",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_circular_motion.html",
+            "og": "og-neet-circular_motion.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-wpe",
+            "title": "Work, Energy & Power",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_wpe.html",
+            "og": "og-neet-wpe.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-com-collisions",
+            "title": "Centre of Mass & Collisions",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_com_collisions.html",
+            "og": "og-neet-com_collisions.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-rigid-body-dynamics",
+            "title": "Rotational Motion",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 16,
+            "file": "neet_physics_rigid_body_dynamics.html",
+            "og": "og-neet-rigid_body_dynamics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-gravitation",
+            "title": "Gravitation",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_gravitation.html",
+            "og": "og-neet-gravitation.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-elasticity-viscosity",
+            "title": "Mechanical Properties of Solids & Viscosity",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_elasticity_viscosity.html",
+            "og": "og-neet-elasticity_viscosity.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-fluid-mechanics",
+            "title": "Fluid Mechanics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_fluid_mechanics.html",
+            "og": "og-neet-fluid_mechanics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-surface-tension",
+            "title": "Surface Tension & Capillarity",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_surface_tension.html",
+            "og": "og-neet-surface_tension.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-thermal-properties",
+            "title": "Thermal Properties of Matter",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_thermal_properties.html",
+            "og": "og-neet-thermal_properties.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-ktg-thermodynamics",
+            "title": "Kinetic Theory of Gases & Thermodynamics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_ktg_thermodynamics.html",
+            "og": "og-neet-ktg_thermodynamics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-shm",
+            "title": "Simple Harmonic Motion (SHM)",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_shm.html",
+            "og": "og-neet-shm.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-waves",
+            "title": "Waves & Sound",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_waves.html",
+            "og": "og-neet-waves.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-electrostatics",
+            "title": "Electrostatics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 10,
+            "file": "neet_physics_electrostatics.html",
+            "og": "og-neet-electrostatics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-capacitance",
+            "title": "Electrostatic Capacitance & Dielectrics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_capacitance.html",
+            "og": "og-neet-capacitance.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-current-electricity",
+            "title": "Current Electricity",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_current_electricity.html",
+            "og": "og-neet-current_electricity.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-magnetism-emf",
+            "title": "Moving Charges & Magnetism",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_magnetism_emf.html",
+            "og": "og-neet-magnetism_emf.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-emi",
+            "title": "Electromagnetic Induction",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_emi.html",
+            "og": "og-neet-emi.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-alternating-current",
+            "title": "Alternating Current",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_alternating_current.html",
+            "og": "og-neet-alternating_current.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-emw",
+            "title": "Electromagnetic Waves",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 6,
+            "file": "neet_physics_emw.html",
+            "og": "og-neet-emw.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-geometrical-optics",
+            "title": "Ray Optics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 8,
+            "file": "neet_physics_geometrical_optics.html",
+            "og": "og-neet-geometrical_optics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-wave-optics",
+            "title": "Wave Optics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 7,
+            "file": "neet_physics_wave_optics.html",
+            "og": "og-neet-wave_optics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-modern-physics",
+            "title": "Dual Nature & Bohr Atom",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 7,
+            "file": "neet_physics_modern_physics.html",
+            "og": "og-neet-modern_physics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-nuclear-physics",
+            "title": "Nuclei",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 7,
+            "file": "neet_physics_nuclear_physics.html",
+            "og": "og-neet-nuclear_physics.jpeg",
+            "published": true
+      },
+      {
+            "id": "neet-physics-semiconductors",
+            "title": "Semiconductor Electronics",
+            "exam": "NEET",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 7,
+            "file": "neet_physics_semiconductors.html",
+            "og": "og-neet-semiconductors.jpeg",
+            "published": true
+      },
+      {
+            "id": "class10-boards-physics-light",
+            "title": "Light: Reflection & Refraction",
+            "exam": "Class 9-10",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 9,
+            "file": "class10_boards_physics_light.html",
+            "og": "og-light.jpeg",
+            "published": true
+      },
+      {
+            "id": "class10-boards-physics-magnetic-effects",
+            "title": "Magnetic Effects of Electric Current",
+            "exam": "Class 9-10",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 12,
+            "file": "class10_boards_physics_magnetic_effects.html",
+            "og": "og-magnetic.jpeg",
+            "published": true
+      },
+      {
+            "id": "class10-boards-physics-electricity",
+            "title": "Electricity (Current Electricity)",
+            "exam": "Class 9-10",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "tracks": 9,
+            "file": "class10_boards_physics_electricity.html",
+            "og": "og-electricity.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-maths-3d-geometry",
+            "title": "3D Geometry",
+            "exam": "IIT-JEE",
+            "subject": "Mathematics",
+            "mentor": "Sachin Sir",
+            "tracks": 6,
+            "file": "iit_jee_mathematics_3d_geometry.html",
+            "og": "og-labs.jpeg",
+            "published": true
+      },
+      {
+            "id": "iit-jee-maths-vectors",
+            "title": "Vectors",
+            "exam": "IIT-JEE",
+            "subject": "Mathematics",
+            "mentor": "Sachin Sir",
+            "tracks": 6,
+            "file": "iit_jee_mathematics_vectors.html",
+            "og": "og-labs.jpeg",
+            "published": false
+      },
+      {
+            "id": "iit-jee-chemistry-atomic-structure",
+            "title": "Atomic Structure",
+            "exam": "IIT-JEE",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "tracks": 6,
+            "file": "iit_jee_chemistry_atomic_structure.html",
+            "og": "og-labs.jpeg",
+            "published": false
+      },
+      {
+            "id": "iit-jee-chemistry-chemical-equilibrium",
+            "title": "Chemical Equilibrium",
+            "exam": "IIT-JEE",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "tracks": 6,
+            "file": "iit_jee_chemistry_chemical_equilibrium.html",
+            "og": "og-labs.jpeg",
+            "published": false
       }
-    ];
+];
 
     const SUBJECT_STYLES = {
       Physics: { accent: '#A3001F', bg: '#FDF2F4' },
@@ -933,30 +1588,36 @@
         .map((ch) => {
           const palette = SUBJECT_STYLES[ch.subject] || SUBJECT_STYLES.Physics;
           const url = LABS_BASE_URL + ch.file;
+          const ogUrl = ch.og ? LABS_BASE_URL + ch.og : LABS_BASE_URL + 'og-labs.jpeg';
           return `
             <article class="chapter-card" style="--card-accent:${palette.accent}; --card-accent-bg:${palette.bg};">
-              <div class="card-top">
-                <div class="card-badges">
-                  <span class="badge-subject">${escapeHtml(ch.subject)}</span>
-                  <span class="badge-exam">${escapeHtml(ch.exam)}</span>
-                </div>
-                <h2 class="card-title">${escapeHtml(ch.title)}</h2>
-                <div class="card-meta">
-                  <div class="meta-line">
-                    <span class="mentor-dot" aria-hidden="true"></span>
-                    <span>Guided by <strong>${escapeHtml(ch.mentor)}</strong></span>
-                  </div>
-                  <div class="card-features">
-                    <span class="feature-chip">3D Stage</span>
-                    <span class="feature-chip">${ch.tracks} Voice Tracks</span>
-                    <span class="feature-chip">Handwritten Notes</span>
-                    <span class="feature-chip">PYQs</span>
-                  </div>
-                </div>
+              <div class="card-thumb">
+                <img src="${escapeHtml(ogUrl)}" alt="${escapeHtml(ch.title)} — 3D Concept Lab" loading="lazy" onerror="this.onerror=null;this.src='${LABS_BASE_URL}og-labs.jpeg';" />
               </div>
-              <a class="card-cta" href="${escapeHtml(url)}" target="_blank" rel="noopener">
-                Open 3D Concept Lab &rarr;
-              </a>
+              <div class="card-body">
+                <div class="card-top">
+                  <div class="card-badges">
+                    <span class="badge-subject">${escapeHtml(ch.subject)}</span>
+                    <span class="badge-exam">${escapeHtml(ch.exam)}</span>
+                  </div>
+                  <h2 class="card-title">${escapeHtml(ch.title)}</h2>
+                  <div class="card-meta">
+                    <div class="meta-line">
+                      <span class="mentor-dot" aria-hidden="true"></span>
+                      <span>Guided by <strong>${escapeHtml(ch.mentor)}</strong></span>
+                    </div>
+                    <div class="card-features">
+                      <span class="feature-chip">3D Stage</span>
+                      <span class="feature-chip">${ch.tracks} Voice Tracks</span>
+                      <span class="feature-chip">Handwritten Notes</span>
+                      <span class="feature-chip">PYQs</span>
+                    </div>
+                  </div>
+                </div>
+                <a class="card-cta" href="${escapeHtml(url)}" target="_blank" rel="noopener">
+                  Open 3D Concept Lab &rarr;
+                </a>
+              </div>
             </article>
           `;
         })
