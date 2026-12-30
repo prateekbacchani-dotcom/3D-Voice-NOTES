@@ -447,6 +447,36 @@ body.focus-study-mode #vp-graph-popover { bottom: 46px !important; }
     }
   }
 </style>
+<style>
+/* === ASL GOLD v25.2 BUTTON & MOBILE FOCUS POLISH === */
+body:not(.focus-study-mode) #v25-focus-dock { display: none !important; }
+body.focus-study-mode .vp-pill,
+body.v25-focus-mode .vp-pill,
+body.focus-mode .vp-pill {
+  left: 46px !important;
+  right: 126px !important;
+  transform: none !important;
+  max-width: calc(100% - 176px) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  padding: 5px 10px !important;
+  z-index: 20 !important;
+}
+body.focus-study-mode #btn-vp-focus,
+body.v25-focus-mode #btn-vp-focus,
+body.focus-mode #btn-vp-focus {
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+#v25-focus-dock .v25-tab,
+#v25-focus-dock .v25-btn,
+#v25-sync-bar button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+</style>
 </head>
 <body>
 
@@ -1650,7 +1680,7 @@ loadModule('m1', 0);
       fb2.dataset.aslGoldWired = '1';
       fb2.addEventListener('click', () => {
         setTimeout(() => {
-          const isF = document.body.classList.contains('focus-study-mode') || document.body.classList.contains('v25-focus-mode') || document.body.classList.contains('focus-mode') || dk2.style.display === 'block';
+          const isF = document.body.classList.contains('focus-study-mode') || document.body.classList.contains('v25-focus-mode') || document.body.classList.contains('focus-mode');
           if (isF) {
             dk2.style.display = 'block';
             try { if (typeof startGoldSync === 'function') startGoldSync(true); } catch(_){}
@@ -1853,6 +1883,8 @@ loadModule('m1', 0);
   }
 
   function jumpToStep(i) {
+    if (!gSteps.length) buildGoldSteps();
+    if (!gSteps.length) return;
     gIdx = Math.max(0, Math.min(gSteps.length - 1, i));
     gTime = gSteps[gIdx].t + 0.15;
     gLastSyncedSub = -1;
@@ -1898,6 +1930,11 @@ loadModule('m1', 0);
 
   document.getElementById('v25-sync-playbtn').onclick = () => { if (gPlaying) stopGoldSync(); else startGoldSync(false); };
   const oldPlay = document.getElementById('v25-play'); if (oldPlay) oldPlay.onclick = () => { if (gPlaying) stopGoldSync(); else startGoldSync(false); };
+  window.__goldStart = (r) => startGoldSync(r);
+  window.__goldStop = () => stopGoldSync();
+  window.__goldTogglePlay = () => { if (gPlaying) stopGoldSync(); else startGoldSync(false); };
+  window.__goldStepPrev = () => jumpToStep(gIdx - 1);
+  window.__goldStepNext = () => jumpToStep(gIdx + 1);
   const oldPrev = document.getElementById('v25-prev'); if (oldPrev) oldPrev.onclick = () => jumpToStep(gIdx - 1);
   const oldNext = document.getElementById('v25-next'); if (oldNext) oldNext.onclick = () => jumpToStep(gIdx + 1);
 
@@ -2282,7 +2319,113 @@ loadModule('m1', 0);
             const mBody = document.getElementById('notes-modal-body') || document.getElementById('rev-body') || hwCard;
             bodyHtml = mBody ? mBody.innerHTML : '';
           }
-          const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title} — Handwritten Revision Sheet | A Stem Lounge</title><style>body{font-family:Georgia,serif;background:#FFFDF8;color:#1E293B;max-width:860px;margin:28px auto;padding:20px 28px;line-height:1.6;}h1{color:#A3001F;border-bottom:2px solid #C89B3C;padding-bottom:8px;}h2{color:#7A0017;margin-top:24px;}h3{color:#0F172A;margin:10px 0 4px;}.card{background:#FFF;border:1px solid #E5D4B3;border-left:4px solid #A3001F;border-radius:8px;padding:10px 14px;margin:10px 0;}@media print{body{margin:0;}}</style></head><body><h1>${title} — Revision Notes</h1><p style="color:#7A0017;font-weight:bold;">A Stem Lounge · Beyond The Classroom Factory · ~ Prateek Sir</p>${bodyHtml}</body></html>`;
+          const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title} — Handwritten Revision Sheet | A Stem Lounge</title><style>body{font-family:Georgia,serif;background:#FFFDF8;color:#1E293B;max-width:860px;margin:28px auto;padding:20px 28px;line-height:1.6;}h1{color:#A3001F;border-bottom:2px solid #C89B3C;padding-bottom:8px;}h2{color:#7A0017;margin-top:24px;}h3{color:#0F172A;margin:10px 0 4px;}.card{background:#FFF;border:1px solid #E5D4B3;border-left:4px solid #A3001F;border-radius:8px;padding:10px 14px;margin:10px 0;}@media print{body{margin:0;}}</style></head><body><h1>${title} — Revision Notes</h1><p style="color:#7A0017;font-weight:bold;">A Stem Lounge · Beyond The Classroom Factory · ~ Prateek Sir</p>${bodyHtml}
+<script id="asl-v25-2-button-fix">
+(function(){
+  if (window.__aslV252FixApplied) return;
+  window.__aslV252FixApplied = true;
+
+  function cleanReplace(id) {
+    const el = document.getElementById(id);
+    if (!el || !el.parentNode) return null;
+    const fresh = el.cloneNode(true);
+    el.parentNode.replaceChild(fresh, el);
+    return fresh;
+  }
+
+  function wireAllButtons() {
+    const dock = document.getElementById('v25-focus-dock');
+    const chalkPane = document.getElementById('v25-chalk-pane');
+    const ctrlPane = document.getElementById('v25-ctrl-pane');
+
+    // 1. Bulletproof Focus View / Exit Focus toggle (single source of truth)
+    const fBtn = cleanReplace('btn-vp-focus');
+    if (fBtn) {
+      fBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const isCurrentlyFocus = document.body.classList.contains('focus-study-mode');
+        if (isCurrentlyFocus) {
+          // EXIT FOCUS
+          document.body.classList.remove('focus-study-mode', 'v25-focus-mode', 'focus-mode');
+          if (dock) { dock.style.setProperty('display', 'none', 'important'); dock.classList.remove('open'); }
+          fBtn.textContent = '⛶ Focus View';
+          try { if (typeof window.__goldStop === 'function') window.__goldStop(); } catch(_){}
+          const aEl = document.getElementById('voice-audio');
+          if (aEl) { try { aEl.pause(); } catch(_){} }
+          if (typeof window.onResize === 'function') setTimeout(() => { try { window.onResize(); } catch(_){} }, 60);
+          window.dispatchEvent(new Event('resize'));
+        } else {
+          // ENTER FOCUS
+          document.body.classList.add('focus-study-mode');
+          if (dock) { dock.style.setProperty('display', 'flex', 'important'); dock.classList.add('open'); }
+          fBtn.textContent = '✕ Exit Focus';
+          // Default to Live Board tab
+          const tc = document.getElementById('v25-tab-board') || document.getElementById('v25-tab-chalk');
+          const tct = document.getElementById('v25-tab-ctrl');
+          if (tc) tc.classList.add('active');
+          if (tct) tct.classList.remove('active');
+          if (chalkPane) chalkPane.style.display = 'block';
+          if (ctrlPane) ctrlPane.style.display = 'none';
+          const sb = document.getElementById('v25-sync-bar');
+          if (sb) sb.style.display = 'flex';
+          try { if (typeof window.__goldStart === 'function') window.__goldStart(true); } catch(_){}
+          if (typeof window.onResize === 'function') setTimeout(() => { try { window.onResize(); } catch(_){} }, 60);
+          window.dispatchEvent(new Event('resize'));
+        }
+      });
+    }
+
+    // 2. Bulletproof Live Board / Controls tab switcher
+    const tabChalk = cleanReplace('v25-tab-board') || cleanReplace('v25-tab-chalk');
+    const tabCtrl = cleanReplace('v25-tab-ctrl');
+    function switchDockTab(which) {
+      const sb = document.getElementById('v25-sync-bar');
+      if (which === 'controls') {
+        if (tabChalk) tabChalk.classList.remove('active');
+        if (tabCtrl) tabCtrl.classList.add('active');
+        if (chalkPane) chalkPane.style.display = 'none';
+        if (sb) sb.style.display = 'none';
+        if (ctrlPane) ctrlPane.style.display = 'block';
+      } else {
+        if (tabChalk) tabChalk.classList.add('active');
+        if (tabCtrl) tabCtrl.classList.remove('active');
+        if (chalkPane) chalkPane.style.display = 'block';
+        if (sb) sb.style.display = 'flex';
+        if (ctrlPane) ctrlPane.style.display = 'none';
+      }
+    }
+    if (tabChalk) tabChalk.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); switchDockTab('chalk'); });
+    if (tabCtrl) tabCtrl.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); switchDockTab('controls'); });
+
+    // 3. Bulletproof < Prev, Next >, and Play/Pause buttons (ONLY call Gold Sync, never legacy startChalkSequence)
+    const pBtn = cleanReplace('v25-prev');
+    const nBtn = cleanReplace('v25-next');
+    const playBtn = cleanReplace('v25-play');
+    if (pBtn) pBtn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (typeof window.__goldStepPrev === 'function') window.__goldStepPrev();
+    });
+    if (nBtn) nBtn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (typeof window.__goldStepNext === 'function') window.__goldStepNext();
+    });
+    if (playBtn) playBtn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (typeof window.__goldTogglePlay === 'function') window.__goldTogglePlay();
+    });
+  }
+
+  // Wait until Gold Sync's 150ms setup has run, then take clean control
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(wireAllButtons, 220));
+  } else {
+    setTimeout(wireAllButtons, 220);
+  }
+})();
+</script>
+
+</body></html>`;
           const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
