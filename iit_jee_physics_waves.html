@@ -289,6 +289,14 @@
   .rad-over { border-top: 1.45px solid currentColor; padding: 0.05em 3px 0 2px; line-height: 1.12; display: inline-block; }
   sup { font-size: 0.74em; line-height: 0; vertical-align: super; font-weight: 700; }
   sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
+
+/* === ASL CRISP VECTOR / HAT / OVERLINE GLYPHS (ZERO TOFU BOXES) === */
+.vec { position: relative; display: inline-block; font-style: normal; padding-top: 0.14em; }
+.vec::after { content: "→"; position: absolute; left: 50%; transform: translateX(-50%); top: -0.46em; font-size: 0.62em; line-height: 1; font-weight: 700; pointer-events: none; }
+.hat { position: relative; display: inline-block; font-style: normal; padding-top: 0.10em; }
+.hat::after { content: "^"; position: absolute; left: 50%; transform: translateX(-50%); top: -0.38em; font-size: 0.72em; line-height: 1; font-weight: 700; pointer-events: none; }
+.bar { text-decoration: overline; text-decoration-thickness: 1.5px; }
+
 </style>
 </head>
 <body>
@@ -2237,6 +2245,60 @@
   if (closeQuizBtn) closeQuizBtn.onclick = () => switchMod('m1');
   resize(); switchMod('m1'); requestAnimationFrame(animate);
 })();
+
+/* === ASL UNIVERSAL 3D PAN & FREE-TILT ENHANCEMENT === */
+(function(){
+  function get3DRoot() {
+    if (typeof worldGroup !== 'undefined' && worldGroup) return worldGroup;
+    if (typeof sceneGroup !== 'undefined' && sceneGroup) return sceneGroup;
+    if (typeof rootGroup !== 'undefined' && rootGroup) return rootGroup;
+    return null;
+  }
+  window._aslPan = { x: 0, y: 0 };
+  function applyPan() {
+    const r = get3DRoot();
+    if (r) { r.position.x = window._aslPan.x; r.position.y = window._aslPan.y; }
+  }
+  function nudgePan(dx, dy) {
+    window._aslPan.x = Math.max(-5, Math.min(5, window._aslPan.x + dx));
+    window._aslPan.y = Math.max(-4, Math.min(4, window._aslPan.y + dy));
+    applyPan();
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    const camBar = document.getElementById('cam-bar');
+    if (camBar && !document.getElementById('btn-pan-up')) {
+      const mkBtn = (id, txt, title, fn) => {
+        const b = document.createElement('button');
+        b.id = id; b.className = 'cam-btn'; b.textContent = txt; b.title = title;
+        b.style.cssText = 'padding:4px 8px;font-weight:700;cursor:pointer;';
+        b.onclick = fn; return b;
+      };
+      camBar.appendChild(mkBtn('btn-pan-up', '⬆', 'Move 3D Diagram Up', () => nudgePan(0, 0.55)));
+      camBar.appendChild(mkBtn('btn-pan-down', '⬇', 'Move 3D Diagram Down', () => nudgePan(0, -0.55)));
+      camBar.appendChild(mkBtn('btn-pan-left', '⬅', 'Move 3D Diagram Left', () => nudgePan(-0.55, 0)));
+      camBar.appendChild(mkBtn('btn-pan-right', '➡', 'Move 3D Diagram Right', () => nudgePan(0.55, 0)));
+    }
+    const rst = document.getElementById('btn-reset-cam');
+    if (rst) rst.addEventListener('click', () => { window._aslPan = { x: 0, y: 0 }; applyPan(); });
+    const host = document.getElementById('canvas-host');
+    if (host) {
+      let panning = false, px = 0, py = 0;
+      host.addEventListener('contextmenu', e => e.preventDefault());
+      host.addEventListener('pointerdown', e => {
+        if (e.button === 2 || e.shiftKey) { panning = true; px = e.clientX; py = e.clientY; e.stopPropagation(); }
+      }, true);
+      window.addEventListener('pointermove', e => {
+        if (!panning) return;
+        nudgePan((e.clientX - px) * 0.014, -(e.clientY - py) * 0.014);
+        px = e.clientX; py = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { panning = false; });
+    }
+    // Re-apply pan whenever scene rebuilds
+    setInterval(applyPan, 250);
+  });
+})();
+
 </script>
 </body>
 </html>
