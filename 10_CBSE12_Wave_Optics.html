@@ -794,7 +794,7 @@ function init3D() {
   scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xE7DCC8, 0.95));
   const key = new THREE.DirectionalLight(0xFFFBF2, 1.15);
   key.position.set(8, 13, 10); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xBAE6FD, 0.72);
+  const rim = new THREE.DirectionalLight(0x0369A1, 0.72);
   rim.position.set(-9, 4, -8); scene.add(rim);
   const warmFill = new THREE.PointLight(0x92400E, 0.45, 25);
   warmFill.position.set(0, 5, 5); scene.add(warmFill);
@@ -1134,7 +1134,7 @@ function buildScene() {
   } else {
     const wall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.6, 2.6), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
     wall.position.set(-2.4, 0, 0); rootGroup.add(wall);
-    const gap = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.55 * st.a, 2.4), new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0284C7 }));
+    const gap = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.55 * st.a, 2.4), new THREE.MeshStandardMaterial({ color: 0x0284C7, emissive: 0x0284C7 }));
     gap.position.set(-2.4, 0, 0); rootGroup.add(gap);
     const scr = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.8, 2.6), new THREE.MeshStandardMaterial({ color: 0x0F172A }));
     scr.position.set(2.4, 0, 0); rootGroup.add(scr);
