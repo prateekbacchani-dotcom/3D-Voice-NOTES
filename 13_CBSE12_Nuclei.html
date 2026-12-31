@@ -762,7 +762,7 @@ const CTRL_STATE = {
 
 // === STUDIO 3D ENGINE WITH FLOATING LABELS, CURVED FIELD TUBES & LIVE BOARD GRAPHS ===
 let scene, camera, renderer, rootGroup, animObjs = [];
-let camTheta = 0.55, camPhi = 1.18, camRad = 8.8, camTarget = null;
+let camTheta = 0.40, camPhi = 1.24, camRad = 12.8, camTarget = null;
 let isDrag = false, dragStartX = 0, dragStartY = 0, dragMoved = 0, downTime = 0;
 
 function init3D() {
@@ -843,20 +843,107 @@ function resize3D() {
 }
 function updateCam() {
   if (!camera || !camTarget) return;
+  const aspect = (camera.aspect && isFinite(camera.aspect)) ? camera.aspect : 1.6;
+  const portraitBoost = aspect < 1.15 ? (1.26 / Math.max(0.58, aspect)) : 1.0;
+  const effRad = camRad * portraitBoost;
   camera.position.set(
-    camTarget.x + camRad * Math.sin(camPhi) * Math.sin(camTheta),
-    camTarget.y + camRad * Math.cos(camPhi),
-    camTarget.z + camRad * Math.sin(camPhi) * Math.cos(camTheta)
+    camTarget.x + effRad * Math.sin(camPhi) * Math.sin(camTheta),
+    camTarget.y + effRad * Math.cos(camPhi),
+    camTarget.z + effRad * Math.sin(camPhi) * Math.cos(camTheta)
   );
   camera.lookAt(camTarget);
 }
 function setCamPreset(p) {
-  if (p === 'iso') { camTheta = 0.55; camPhi = 1.18; camRad = 8.8; }
-  if (p === 'front') { camTheta = 0.0; camPhi = Math.PI / 2; camRad = 8.5; }
-  if (p === 'top') { camTheta = 0.0; camPhi = 0.22; camRad = 9.0; }
+  if (p === 'iso') { camTheta = 0.40; camPhi = 1.24; camRad = 12.8; }
+  if (p === 'front') { camTheta = 0.0; camPhi = Math.PI / 2; camRad = 12.4; }
+  if (p === 'top') { camTheta = 0.0; camPhi = 0.22; camRad = 13.4; }
   updateCam();
 }
-function zoomCam(f) { camRad = Math.max(4.0, Math.min(18.0, camRad * f)); updateCam(); }
+function zoomCam(f) { camRad = Math.max(5.5, Math.min(24.0, camRad * f)); updateCam(); }
+
+function addArrowTo(from, to, color) {
+  const diff = to.clone().sub(from);
+  const len = diff.length();
+  if (len < 0.05) return null;
+  return addArrow(from, diff.normalize(), len, color);
+}
+function addPill(text, x, y, z, theme = 'dark', scale = 1.0) {
+  const themes = {
+    dark:  ['rgba(26,20,18,0.90)', '#FDE68A'],
+    gold:  ['rgba(120,53,15,0.92)', '#FEF3C7'],
+    red:   ['rgba(163,0,31,0.92)', '#FFFFFF'],
+    blue:  ['rgba(3,105,161,0.92)', '#FFFFFF'],
+    green: ['rgba(4,120,87,0.92)', '#FFFFFF']
+  };
+  const [bg, fg] = themes[theme] || themes.dark;
+  return addLabel(text, x, y, z, bg, fg, scale);
+}
+function addHaloAt(x, y, z, r, color, opacity = 0.16, rings = 2) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  const glass = new THREE.Mesh(
+    new THREE.SphereGeometry(r, 36, 28),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.15, metalness: 0.08, transparent: true, opacity, depthWrite: false })
+  );
+  g.add(glass);
+  const ringMat = new THREE.MeshStandardMaterial({
+    color, emissive: new THREE.Color(color), emissiveIntensity: 0.35, roughness: 0.25, transparent: true, opacity: 0.72
+  });
+  if (rings >= 1) {
+    const eq = new THREE.Mesh(new THREE.TorusGeometry(r, 0.02, 12, 64), ringMat);
+    eq.rotation.x = Math.PI / 2; g.add(eq);
+  }
+  if (rings >= 2) {
+    const mer = new THREE.Mesh(new THREE.TorusGeometry(r, 0.016, 12, 64), ringMat);
+    g.add(mer);
+  }
+  rootGroup.add(g);
+  return g;
+}
+function addWaveSegment(p0, p1, amp, cycles, color, radius = 0.036, normalAxis = null) {
+  const dir = p1.clone().sub(p0);
+  const len = dir.length();
+  const u = dir.clone().normalize();
+  const perp = normalAxis ? normalAxis.clone().normalize() : new THREE.Vector3(-u.y, u.x, 0).normalize();
+  if (perp.lengthSq() < 0.01) perp.set(0, 0, 1);
+  const pts = [];
+  const N = Math.max(36, Math.round(cycles * 14));
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const base = p0.clone().lerp(p1, t);
+    const env = Math.sin(t * Math.PI);
+    const off = amp * (0.25 + 0.75 * env) * Math.sin(t * cycles * Math.PI * 2);
+    pts.push(base.addScaledVector(perp, off));
+  }
+  return addCurveTube(pts, color, radius, true);
+}
+function addNucleonCluster(cx, cy, cz, A, maxR, targetGroup) {
+  const grp = targetGroup || rootGroup;
+  const cnt = Math.min(34, Math.max(4, Math.round(A <= 16 ? A : 12 + Math.pow(A, 0.45) * 2.2)));
+  const rBall = Math.max(0.14, Math.min(0.24, maxR * 0.28));
+  for (let i = 0; i < cnt; i++) {
+    const phi = Math.acos(1 - 2 * (i + 0.5) / cnt);
+    const th = Math.PI * (1 + Math.sqrt(5)) * i;
+    const shell = (cnt <= 6) ? 0.52 : (0.35 + 0.55 * ((i % 3) / 2));
+    const rr = Math.max(0.1, (maxR - rBall * 0.7) * shell);
+    const isProton = (i % 2 === 0);
+    const col = isProton ? 0xDC2626 : 0x0284C7;
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(rBall, 20, 16),
+      new THREE.MeshStandardMaterial({
+        color: col, roughness: 0.24, metalness: 0.22,
+        emissive: new THREE.Color(col), emissiveIntensity: 0.16
+      })
+    );
+    m.position.set(
+      cx + rr * Math.sin(phi) * Math.cos(th),
+      cy + rr * Math.cos(phi),
+      cz + rr * Math.sin(phi) * Math.sin(th)
+    );
+    grp.add(m);
+  }
+}
+
 
 function clearScene() {
   if (!rootGroup) return;
@@ -1025,51 +1112,136 @@ function buildScene() {
   clearScene();
   const st = CTRL_STATE[CUR_MOD] || {};
   if (CUR_MOD === 'm1' || CUR_MOD === 'm2' || CUR_MOD === 'm3') {
-    const A = CUR_MOD === 'm2' ? (st.Z + st.N) : (st.A || 56);
-    const R = 0.55 * Math.pow(A, 1/3);
-    addGaussianSphere(0, 0, 0, Math.min(2.4, R), 0x92400E, 0.16);
-    const cnt = Math.min(28, Math.max(4, Math.round(A / 3)));
-    for (let i = 0; i < cnt; i++) {
-      const phi = Math.acos(1 - 2 * (i + 0.5) / cnt);
-      const th = Math.PI * (1 + Math.sqrt(5)) * i;
-      const rr = Math.min(1.9, R * 0.68) * (0.5 + 0.5 * ((i % 3) / 2));
-      addSphere(rr*Math.sin(phi)*Math.cos(th), rr*Math.cos(phi), rr*Math.sin(phi)*Math.sin(th), 0.24, i % 2 === 0 ? 0xA3001F : 0x0284C7);
-    }
-    addLabel(`Nucleus A = ${A} | R = R₀ A^(1/3)`, 0, 2.5, 0, "gold");
-    addLabel("Protons (Red) & Neutrons (Blue)", 0, -2.2, 0, "blue");
-  } else if (CUR_MOD === 'm4') {
-    const d = st.r * 1.4;
-    addSphere(-d/2, 0, 0, 0.42, 0xA3001F);
-    addSphere(d/2, 0, 0, 0.42, 0x0284C7);
-    if (st.r < 0.8) {
-      addArrow(new THREE.Vector3(-d/2, 0.7, 0), new THREE.Vector3(-d/2 - 1.1, 0.7, 0), 0xA3001F);
-      addArrow(new THREE.Vector3(d/2, 0.7, 0), new THREE.Vector3(d/2 + 1.1, 0.7, 0), 0xA3001F);
-      addLabel("r < 0.8 fm: STRONGLY REPULSIVE CORE!", 0, 1.8, 0, "red");
-    } else if (st.r < 2.4) {
-      addArrow(new THREE.Vector3(-d/2, 0.7, 0), new THREE.Vector3(-0.15, 0.7, 0), 0x047857);
-      addArrow(new THREE.Vector3(d/2, 0.7, 0), new THREE.Vector3(0.15, 0.7, 0), 0x047857);
-      addLabel("0.8 < r < 2.5 fm: STRONG NUCLEAR ATTRACTION", 0, 1.8, 0, "green");
+    const A = CUR_MOD === 'm2' ? ((st.Z || 2) + (st.N || 2)) : (st.A || 56);
+    const R = Math.min(2.2, 0.58 * Math.pow(A, 1 / 3));
+
+    // Slowly rotating 3D Liquid-Drop Nucleus Cluster
+    const nucGrp = new THREE.Group();
+    addNucleonCluster(0, 0, 0, A, R, nucGrp);
+    rootGroup.add(nucGrp);
+    animObjs.push({ type: 'spinY', mesh: nucGrp, spd: 0.42 });
+
+    // Golden nuclear surface boundary shell
+    addHaloAt(0, 0, 0, R * 1.12, 0xD97706, 0.15, 2);
+
+    if (CUR_MOD === 'm2') {
+      // Show binding energy release arrow to the right
+      addArrowTo(new THREE.Vector3(R + 0.5, 0, 0), new THREE.Vector3(R + 2.3, 0, 0), 0x059669);
+      addPill('Δm c² → Binding Energy', R + 1.5, 0.75, 0, 'green', 0.85);
+      addPill(`Mass Defect Δm | Z=${st.Z || 2}, N=${st.N || 2}, A=${A}`, 0, 2.75, 0, 'gold', 1.0);
+    } else if (CUR_MOD === 'm3') {
+      addPill(`Nucleus A = ${A} | Fe-56 Peak Stability (8.75 MeV/A)`, 0, 2.75, 0, 'gold', 1.0);
     } else {
-      addLabel("r > 2.5 fm: Nuclear Force ≈ 0 (Short-Range)", 0, 1.8, 0, "blue");
+      addPill(`Nucleus A = ${A} | R = R₀ A^(1/3) | ρ ≈ Constant`, 0, 2.75, 0, 'gold', 1.0);
     }
+    addPill('Protons (Red) & Neutrons (Blue)', 0, -2.55, 0, 'blue', 0.92);
+  } else if (CUR_MOD === 'm4') {
+    const rVal = st.r || 0.8;
+    const d = Math.max(0.85, rVal * 1.45);
+
+    // 3D Potential Energy Well U(r) rendered below the nucleons
+    const uPts = [];
+    for (let i = 0; i <= 50; i++) {
+      const rv = 0.45 + (i / 50) * 3.05;
+      const x = -3.6 + (i / 50) * 7.2;
+      const U = rv < 0.8 ? (1.4 * Math.pow((0.8 - rv) / 0.35, 1.7) - 1.35) : (-1.35 * Math.exp(-1.15 * (rv - 0.8)));
+      uPts.push(new THREE.Vector3(x, -1.05 + U * 0.65, -0.6));
+    }
+    addCurveTube(uPts, 0x7C3AED, 0.042, false);
+
+    // Live marker on U(r) curve
+    const tPos = Math.max(0, Math.min(1, (rVal - 0.45) / 3.05));
+    const mx = -3.6 + tPos * 7.2;
+    const mU = rVal < 0.8 ? (1.4 * Math.pow((0.8 - rVal) / 0.35, 1.7) - 1.35) : (-1.35 * Math.exp(-1.15 * (rVal - 0.8)));
+    addSphere(mx, -1.05 + mU * 0.65, -0.6, 0.14, 0xD97706, 1, 0.2);
+
+    // Two Nucleons (Proton + Neutron) above the curve
+    addSphere(-d / 2, 0.75, 0, 0.46, 0xDC2626, 1, 0.22);
+    addSphere(d / 2, 0.75, 0, 0.46, 0x0284C7, 1, 0.22);
+
+    if (rVal < 0.8) {
+      addArrowTo(new THREE.Vector3(-d / 2, 1.55, 0), new THREE.Vector3(-d / 2 - 1.3, 1.55, 0), 0xDC2626);
+      addArrowTo(new THREE.Vector3(d / 2, 1.55, 0), new THREE.Vector3(d / 2 + 1.3, 1.55, 0), 0xDC2626);
+      addPill('r < 0.8 fm: STRONGLY REPULSIVE CORE!', 0, 2.55, 0, 'red', 1.0);
+    } else if (rVal < 2.5) {
+      addArrowTo(new THREE.Vector3(-d / 2, 1.55, 0), new THREE.Vector3(-0.18, 1.55, 0), 0x059669);
+      addArrowTo(new THREE.Vector3(d / 2, 1.55, 0), new THREE.Vector3(0.18, 1.55, 0), 0x059669);
+      // Glowing attraction meson-exchange bond
+      const bond = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.10, 0.10, Math.max(0.2, d - 0.7), 16),
+        new THREE.MeshStandardMaterial({ color: 0x10B981, emissive: 0x059669, emissiveIntensity: 0.45, transparent: true, opacity: 0.75 })
+      );
+      bond.rotation.z = Math.PI / 2; bond.position.set(0, 0.75, 0); rootGroup.add(bond);
+      addPill('0.8 < r < 2.5 fm: STRONG NUCLEAR ATTRACTION', 0, 2.55, 0, 'green', 1.0);
+    } else {
+      addPill('r > 2.5 fm: Nuclear Force ≈ 0 (Short-Range)', 0, 2.55, 0, 'blue', 1.0);
+    }
+    addPill('Potential Well U(r) — Min at r₀ ≈ 0.8 fm', 0, -2.55, 0, 'dark', 0.9);
   } else {
     if (st.mode === 'fission') {
-      addSphere(-2.6, 0, 0, 0.16, 0x0284C7);
-      addArrow(new THREE.Vector3(-2.3, 0, 0), new THREE.Vector3(-1.0, 0, 0), 0x0284C7);
-      addSphere(-0.2, 0, 0, 0.65, 0x92400E);
-      addArrow(new THREE.Vector3(0.5, 0.3, 0), new THREE.Vector3(2.2, 1.3, 0), 0xA3001F);
-      addArrow(new THREE.Vector3(0.5, -0.3, 0), new THREE.Vector3(2.2, -1.3, 0), 0x047857);
-      addSphere(2.4, 1.4, 0, 0.42, 0xA3001F);
-      addSphere(2.4, -1.4, 0, 0.36, 0x047857);
-      addLabel("U-235 + n → Ba-141 + Kr-92 + 3n + 200 MeV", 0, 2.3, 0, "gold");
+      // Animated thermal neutron hitting U-235
+      const nIn = addSphere(-4.0, 0, 0, 0.16, 0x0284C7, 1, 0.2);
+      animObjs.push({ type: 'lerpLoop', mesh: nIn, p0: new THREE.Vector3(-4.1, 0, 0), p1: new THREE.Vector3(-1.15, 0, 0), spd: 0.42, phase: 0 });
+      addArrowTo(new THREE.Vector3(-3.8, 0, 0), new THREE.Vector3(-1.25, 0, 0), 0x0284C7);
+      addPill('Slow n', -3.6, -0.75, 0, 'blue', 0.8);
+
+      // U-235 parent cluster
+      const uGrp = new THREE.Group();
+      uGrp.position.set(-0.4, 0, 0);
+      addNucleonCluster(0, 0, 0, 26, 0.82, uGrp);
+      rootGroup.add(uGrp);
+      animObjs.push({ type: 'spinY', mesh: uGrp, spd: 0.35 });
+      addHaloAt(-0.4, 0, 0, 1.05, 0xD97706, 0.16, 1);
+      addPill('U-235', -0.4, -1.45, 0, 'gold', 0.88);
+
+      // Daughter clusters Ba-141 & Kr-92
+      addArrowTo(new THREE.Vector3(0.55, 0.45, 0), new THREE.Vector3(2.35, 1.55, 0), 0xDC2626);
+      addArrowTo(new THREE.Vector3(0.55, -0.45, 0), new THREE.Vector3(2.35, -1.55, 0), 0x059669);
+
+      const baGrp = new THREE.Group(); baGrp.position.set(2.95, 1.75, 0);
+      addNucleonCluster(0, 0, 0, 16, 0.58, baGrp); rootGroup.add(baGrp);
+      animObjs.push({ type: 'spinY', mesh: baGrp, spd: 0.55 });
+      addPill('Ba-141', 2.95, 2.65, 0, 'red', 0.82);
+
+      const krGrp = new THREE.Group(); krGrp.position.set(2.95, -1.75, 0);
+      addNucleonCluster(0, 0, 0, 12, 0.48, krGrp); rootGroup.add(krGrp);
+      animObjs.push({ type: 'spinY', mesh: krGrp, spd: -0.55 });
+      addPill('Kr-92', 2.95, -2.65, 0, 'green', 0.82);
+
+      // 3 fast emitted neutrons animated outward
+      for (const ny of [-0.55, 0, 0.55]) {
+        const fn = addSphere(0.7, ny, 0, 0.13, 0x0284C7, 1, 0.2);
+        animObjs.push({ type: 'lerpLoop', mesh: fn, p0: new THREE.Vector3(0.5, ny * 0.4, 0), p1: new THREE.Vector3(4.1, ny * 1.4, 0), spd: 0.55, phase: Math.abs(ny) });
+        addArrowTo(new THREE.Vector3(0.8, ny * 0.5, 0), new THREE.Vector3(3.6, ny * 1.2, 0), 0x0284C7);
+      }
+      addPill('3 Fast n', 3.7, 0.0, 0, 'blue', 0.78);
+      addPill('Nuclear Fission: U-235 + n → Ba-141 + Kr-92 + 3n + 200 MeV', 0, 3.25, 0, 'gold', 0.96);
     } else {
-      addSphere(-2.2, 0.9, 0, 0.34, 0xA3001F);
-      addSphere(-2.2, -0.9, 0, 0.34, 0x0284C7);
-      addArrow(new THREE.Vector3(-1.7, 0.7, 0), new THREE.Vector3(-0.3, 0.1, 0), 0x92400E);
-      addArrow(new THREE.Vector3(-1.7, -0.7, 0), new THREE.Vector3(-0.3, -0.1, 0), 0x92400E);
-      addSphere(0.6, 0, 0, 0.54, 0x047857);
-      addGaussianSphere(0.6, 0, 0, 1.1, 0x92400E, 0.18);
-      addLabel("Thermonuclear Fusion: Light → He-4 + Energy", 0, 2.2, 0, "green");
+      // Thermonuclear Fusion: D + T -> He-4 + n + 17.6 MeV
+      const dGrp = new THREE.Group(); dGrp.position.set(-3.1, 1.15, 0);
+      addNucleonCluster(0, 0, 0, 4, 0.36, dGrp); rootGroup.add(dGrp);
+      addPill('Deuterium (²H)', -3.1, 1.95, 0, 'red', 0.82);
+
+      const tGrp = new THREE.Group(); tGrp.position.set(-3.1, -1.15, 0);
+      addNucleonCluster(0, 0, 0, 5, 0.40, tGrp); rootGroup.add(tGrp);
+      addPill('Tritium (³H)', -3.1, -1.95, 0, 'blue', 0.82);
+
+      addArrowTo(new THREE.Vector3(-2.45, 0.9, 0), new THREE.Vector3(-0.6, 0.2, 0), 0xD97706);
+      addArrowTo(new THREE.Vector3(-2.45, -0.9, 0), new THREE.Vector3(-0.6, -0.2, 0), 0xD97706);
+
+      // Glowing Thermonuclear Core -> He-4 + Fast Neutron
+      const heGrp = new THREE.Group(); heGrp.position.set(1.2, 0.45, 0);
+      addNucleonCluster(0, 0, 0, 6, 0.56, heGrp); rootGroup.add(heGrp);
+      animObjs.push({ type: 'spinY', mesh: heGrp, spd: 0.65 });
+      addHaloAt(1.2, 0.45, 0, 1.18, 0xF59E0B, 0.20, 2);
+      addPill('He-4 (α) + 17.6 MeV', 1.35, 2.05, 0, 'green', 0.9);
+
+      const nOut = addSphere(1.5, -0.8, 0, 0.16, 0x0284C7, 1, 0.2);
+      animObjs.push({ type: 'lerpLoop', mesh: nOut, p0: new THREE.Vector3(0.4, -0.2, 0), p1: new THREE.Vector3(3.9, -1.5, 0), spd: 0.52, phase: 0 });
+      addArrowTo(new THREE.Vector3(0.7, -0.35, 0), new THREE.Vector3(3.5, -1.35, 0), 0x0284C7);
+      addPill('Fast n', 3.5, -1.95, 0, 'blue', 0.82);
+
+      addPill('Thermonuclear Fusion: ²H + ³H → ⁴He + n + Energy (Sun/Stars)', 0, 3.0, 0, 'green', 0.96);
     }
   }
   updateBoardGraph();
@@ -1082,10 +1254,26 @@ function animate3D() {
   requestAnimationFrame(animate3D);
   tAnim += 0.016;
   animObjs.forEach(o => {
-    if (o.type === 'oscY') o.mesh.position.y = Math.sin(tAnim * o.spd) * o.amp;
-    else if (o.type === 'slideX') o.mesh.position.x = o.x0 + ((tAnim * o.spd) % 1) * (o.x1 - o.x0);
-    else if (o.type === 'pulse') { const sc = 1 + 0.08 * Math.sin(tAnim * 2.6); o.mesh.scale.set(sc, sc, sc); }
-    else if (o.type === 'curve' && o.curve) {
+    if (o.type === 'oscY') o.mesh.position.y = o.y0 + Math.sin(tAnim * o.spd + (o.phase || 0)) * o.amp;
+    else if (o.type === 'slideX') o.mesh.position.x = o.x0 + ((tAnim * o.spd + (o.phase || 0)) % 1) * (o.x1 - o.x0);
+    else if (o.type === 'pulse') { const sc = 1 + 0.08 * Math.sin(tAnim * 2.6 + (o.phase || 0)); o.mesh.scale.set(sc, sc, sc); }
+    else if (o.type === 'spinY') o.mesh.rotation.y += o.spd * 0.016;
+    else if (o.type === 'orbit') {
+      const ang = tAnim * o.spd + (o.phase || 0);
+      o.mesh.position.set(o.cx + o.R * Math.cos(ang), o.cy, o.cz + o.R * Math.sin(ang));
+    } else if (o.type === 'lerpLoop') {
+      const u = (tAnim * o.spd + (o.phase || 0)) % 1;
+      o.mesh.position.lerpVectors(o.p0, o.p1, u);
+    } else if (o.type === 'standingWave' && o.mesh && o.mesh.geometry) {
+      const pos = o.mesh.geometry.attributes.position;
+      const pulse = Math.cos(tAnim * 3.0);
+      for (let i = 0; i < pos.count; i++) {
+        const th = (i / (pos.count - 1)) * Math.PI * 2;
+        const r = o.R + o.amp * Math.sin(o.n * th) * pulse;
+        pos.setXYZ(i, r * Math.cos(th), 0, r * Math.sin(th));
+      }
+      pos.needsUpdate = true;
+    } else if (o.type === 'curve' && o.curve) {
       const u = (o.phase + tAnim * o.spd) % 1;
       o.mesh.position.copy(o.curve.getPointAt(u));
     }
