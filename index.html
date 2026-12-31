@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>3D Concept Lab · A Stem Lounge — Interactive 3D Notes &amp; Faculty Voice</title>
-<meta name="description" content="A Stem Lounge 3D Concept Lab — Interactive 3D Physics, Chemistry &amp; Maths visualizations with Prateek Sir's voice notes, handwritten concept sheets, and JEE/NEET practice quizzes." />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="A Stem Lounge · 3D Concept Lab" />
-<meta property="og:title" content="3D Concept Lab · A Stem Lounge | IIT-JEE &amp; NEET Interactive Library" />
-<meta property="og:description" content="Explore interactive 3D Physics, Chemistry &amp; Maths labs with faculty voice notes, handwritten PDFs, and high-yield JEE/NEET quizzes." />
-<meta property="og:url" content="https://labs.astemlounge.com/" />
-<meta property="og:image" content="https://labs.astemlounge.com/og-labs.jpeg" />
-<meta property="og:image:secure_url" content="https://labs.astemlounge.com/og-labs.jpeg" />
-<link rel="image_src" href="https://labs.astemlounge.com/og-labs.jpeg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="3D Concept Lab · A Stem Lounge | IIT-JEE &amp; NEET" />
-<meta name="twitter:description" content="Interactive 3D Physics, Chemistry &amp; Maths labs with Prateek Sir's voice notes &amp; concept sheets." />
-<meta name="twitter:image" content="https://labs.astemlounge.com/og-labs.jpeg" />
+  <title>3D Concept Labs &amp; 3D Cinema · A Stem Lounge — Interactive 3D Notes &amp; Visual Lectures</title>
+  <meta name="description" content="A Stem Lounge 3D Concept Labs &amp; 3D Cinema — Interactive 3D Physics, Chemistry, Maths &amp; Biology simulations and auto-play 3D visual lectures with faculty voice narration, handwritten concept sheets, and JEE/NEET PYQs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="A Stem Lounge · 3D Concept Labs &amp; 3D Cinema" />
+  <meta property="og:title" content="3D Concept Labs &amp; 3D Cinema · A Stem Lounge | IIT-JEE, NEET &amp; Boards" />
+  <meta property="og:description" content="Explore interactive 3D Concept Labs and auto-play 3D Cinema visual lectures across Physics, Chemistry, Maths &amp; Biology." />
+  <meta property="og:url" content="https://labs.astemlounge.com/" />
+  <meta property="og:image" content="https://labs.astemlounge.com/og-labs.jpeg" />
+  <meta property="og:image:secure_url" content="https://labs.astemlounge.com/og-labs.jpeg" />
+  <link rel="image_src" href="https://labs.astemlounge.com/og-labs.jpeg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="3D Concept Labs &amp; 3D Cinema · A Stem Lounge" />
+  <meta name="twitter:description" content="Interactive 3D Concept Labs &amp; Auto-Play 3D Cinema lectures with faculty voice narration." />
+  <meta name="twitter:image" content="https://labs.astemlounge.com/og-labs.jpeg" />
   <meta name="theme-color" content="#A3001F" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +30,7 @@
       --crimson-dark: #7A0017;
       --crimson-soft: #FDF2F4;
       --gold: #C89B3C;
+      --gold-dark: #9B7420;
       --gold-light: #F7EFE0;
       --ink: #1A1412;
       --ink-muted: #5A504B;
@@ -44,9 +45,12 @@
       --maths-bg: #FFFBEB;
       --biology: #15803D;
       --biology-bg: #F0FDF4;
+      --cinema-dark: #1E1316;
+      --cinema-surface: #2B1A1F;
       --radius: 14px;
       --shadow-sm: 0 2px 8px rgba(26, 20, 18, 0.05);
       --shadow-md: 0 10px 28px rgba(26, 20, 18, 0.09);
+      --shadow-lg: 0 18px 40px rgba(26, 20, 18, 0.14);
     }
 
     * {
@@ -77,26 +81,26 @@
 
     .wrap {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* Header */
     .site-header {
-      background: rgba(251, 248, 243, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(251, 248, 243, 0.95);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       min-height: 70px;
       padding: 10px 0;
     }
@@ -105,6 +109,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -136,27 +141,72 @@
     }
 
     .brand-sub {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
+    /* Header compact mode pill */
+    .header-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #EFE7DB;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .header-mode-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .header-mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .header-mode-btn.active {
+      background: var(--crimson);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(163, 0, 31, 0.24);
+    }
+
+    .header-mode-btn.active[data-mode="cinema"] {
+      background: var(--cinema-dark);
+      color: #FDE68A;
+      box-shadow: 0 2px 10px rgba(30, 19, 22, 0.28);
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .nav-link {
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--ink-muted);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
       transition: color 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
     }
 
     .nav-link:hover {
@@ -171,12 +221,13 @@
       gap: 6px;
       background: var(--gold);
       color: #1A1412;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, background 0.18s ease;
       box-shadow: 0 3px 10px rgba(200, 155, 60, 0.25);
+      white-space: nowrap;
     }
 
     .btn-gold:hover {
@@ -186,11 +237,25 @@
 
     /* Hero */
     .hero {
-      padding: 46px 0 34px;
+      padding: 42px 0 32px;
       background:
-        radial-gradient(circle at 85% 15%, rgba(200, 155, 60, 0.14), transparent 42%),
-        radial-gradient(circle at 10% 80%, rgba(163, 0, 31, 0.07), transparent 45%);
+        radial-gradient(circle at 86% 14%, rgba(200, 155, 60, 0.16), transparent 44%),
+        radial-gradient(circle at 10% 82%, rgba(163, 0, 31, 0.08), transparent 46%);
       border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease;
+    }
+
+    body.mode-cinema .hero {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(200, 155, 60, 0.22), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(163, 0, 31, 0.12), transparent 48%),
+        linear-gradient(180deg, #FBF6EE 0%, #F6EFE3 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
     .eyebrow {
@@ -203,20 +268,27 @@
       text-transform: uppercase;
       color: var(--crimson);
       background: var(--crimson-soft);
-      border: 1px solid rgba(163, 0, 31, 0.15);
-      padding: 5px 12px;
+      border: 1px solid rgba(163, 0, 31, 0.16);
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    body.mode-cinema .eyebrow {
+      background: var(--cinema-dark);
+      color: #FDE68A;
+      border-color: rgba(200, 155, 60, 0.4);
     }
 
     .hero-title {
       font-family: 'DM Serif Display', Georgia, serif;
       font-size: clamp(2rem, 4.2vw, 3.1rem);
       font-weight: 400;
-      line-height: 1.15;
+      line-height: 1.14;
       color: var(--ink);
-      max-width: 720px;
-      margin-bottom: 14px;
+      max-width: 760px;
+      margin-bottom: 12px;
     }
 
     .hero-title em {
@@ -225,10 +297,10 @@
     }
 
     .hero-desc {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--ink-muted);
-      max-width: 650px;
-      margin-bottom: 26px;
+      max-width: 680px;
+      margin-bottom: 22px;
     }
 
     .stats-row {
@@ -261,12 +333,267 @@
       color: var(--ink-muted);
     }
 
-    /* Controls */
+    /* Dual-Mode Showcase Switcher */
+    .dual-mode-bar {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mode-card-btn {
+      font-family: inherit;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-card-btn:hover {
+      border-color: #D2C0AA;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mode-card-btn.active[data-mode="labs"] {
+      border-color: var(--crimson);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F4 100%);
+      box-shadow: 0 8px 24px rgba(163, 0, 31, 0.13);
+    }
+
+    .mode-card-btn.active[data-mode="cinema"] {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #1E1316 0%, #341720 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(30, 19, 22, 0.24);
+    }
+
+    .mode-card-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .mode-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      transition: all 0.2s ease;
+    }
+
+    .mode-card-btn[data-mode="cinema"] .mode-icon {
+      background: rgba(200, 155, 60, 0.16);
+      color: var(--gold-dark);
+    }
+
+    .mode-card-btn.active[data-mode="labs"] .mode-icon {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .mode-card-btn.active[data-mode="cinema"] .mode-icon {
+      background: var(--gold);
+      color: #1A1412;
+    }
+
+    .mode-card-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-card-btn.active[data-mode="cinema"] .mode-card-title {
+      color: #FFFFFF;
+    }
+
+    .mode-card-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .mode-card-btn.active[data-mode="cinema"] .mode-card-sub {
+      color: #E2D5C8;
+    }
+
+    .mode-count-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      color: var(--crimson);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mode-card-btn.active[data-mode="labs"] .mode-count-badge {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .mode-card-btn.active[data-mode="cinema"] .mode-count-badge {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1A1412;
+    }
+
+    .new-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #7D5A12;
+    }
+
+    .mode-card-btn.active[data-mode="cinema"] .new-tag {
+      background: rgba(253, 230, 138, 0.2);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    /* Library Section */
     .library-section {
-      padding: 32px 0 60px;
+      padding: 28px 0 64px;
       flex: 1;
     }
 
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.active {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cinema Subject Tabs (Physics, Chemistry, Maths, Biology) */
+    .cinema-subject-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cinema-subj-tab {
+      font-family: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cinema-subj-tab:hover {
+      border-color: var(--tab-accent, var(--crimson));
+      transform: translateY(-1px);
+    }
+
+    .cinema-subj-tab.active {
+      background: var(--tab-bg, var(--crimson-soft));
+      border-color: var(--tab-accent, var(--crimson));
+      box-shadow: 0 6px 18px rgba(26, 20, 18, 0.08);
+    }
+
+    .cinema-subj-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cinema-subj-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--tab-bg, var(--crimson-soft));
+      color: var(--tab-accent, var(--crimson));
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cinema-subj-tab.active .cinema-subj-dot {
+      background: var(--tab-accent, var(--crimson));
+      color: #FFFFFF;
+    }
+
+    .cinema-subj-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .cinema-subj-tab.active .cinema-subj-name {
+      color: var(--tab-accent, var(--crimson));
+    }
+
+    .cinema-subj-meta {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+
+    .cinema-subj-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ivory);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .cinema-subj-tab.active .cinema-subj-count {
+      background: var(--tab-accent, var(--crimson));
+      border-color: var(--tab-accent, var(--crimson));
+      color: #FFFFFF;
+    }
+
+    /* Controls */
     .controls-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -380,7 +707,7 @@
     /* Chapter Cards Grid */
     .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 20px;
     }
 
@@ -398,6 +725,23 @@
       overflow: hidden;
     }
 
+    .chapter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--crimson));
+      z-index: 2;
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #D8C9B5;
+    }
+
     .card-thumb {
       width: 100%;
       aspect-ratio: 1200 / 630;
@@ -407,7 +751,42 @@
       position: relative;
     }
 
+    .card-thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(200, 155, 60, 0.28), transparent 52%),
+        linear-gradient(135deg, #1E1316 0%, #4A0E1B 100%);
+      color: #FBF8F3;
+      pointer-events: none;
+    }
+
+    .card-thumb-fallback-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      margin-bottom: 6px;
+    }
+
+    .card-thumb-fallback-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: #FFFFFF;
+      max-width: 90%;
+    }
+
     .card-thumb img {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -419,6 +798,75 @@
       transform: scale(1.03);
     }
 
+    /* Cinema Play Overlay on Thumb */
+    .cinema-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(20, 12, 14, 0.12) 0%, rgba(20, 12, 14, 0.56) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(163, 0, 31, 0.92);
+      border: 2px solid rgba(253, 230, 138, 0.85);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .chapter-card:hover .cinema-play-circle {
+      transform: scale(1.08);
+      background: var(--crimson);
+    }
+
+    .cinema-duration-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 12, 14, 0.84);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .cinema-live-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #15803D;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .cinema-live-pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #86EFAC;
+    }
+
     .card-body {
       padding: 18px 20px 20px;
       display: flex;
@@ -428,26 +876,10 @@
       flex: 1;
     }
 
-    .chapter-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--card-accent, var(--crimson));
-    }
-
-    .chapter-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: #D8C9B5;
-    }
-
     .card-top {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .card-badges {
@@ -480,9 +912,9 @@
 
     .card-title {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 400;
-      line-height: 1.25;
+      line-height: 1.24;
       color: var(--ink);
     }
 
@@ -544,7 +976,55 @@
       background: var(--crimson-dark);
     }
 
-    /* Empty state */
+    .card-cta-cinema {
+      background: var(--cinema-dark);
+      color: #FDE68A;
+      border: 1px solid rgba(200, 155, 60, 0.35);
+    }
+
+    .card-cta-cinema:hover {
+      background: #341720;
+      color: #FFFFFF;
+    }
+
+    /* Staged Cinema Banner */
+    .staged-banner {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF4E8 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .staged-banner h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .staged-banner p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    .staged-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Empty / Coming Soon state */
     .empty-state {
       grid-column: 1 / -1;
       background: var(--surface);
@@ -554,9 +1034,24 @@
       text-align: center;
     }
 
+    .empty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--empty-bg, var(--crimson-soft));
+      color: var(--empty-accent, var(--crimson));
+      margin-bottom: 12px;
+    }
+
     .empty-state h3 {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.4rem;
+      font-size: 1.55rem;
       font-weight: 400;
       color: var(--ink);
       margin-bottom: 8px;
@@ -565,8 +1060,15 @@
     .empty-state p {
       font-size: 0.92rem;
       color: var(--ink-muted);
-      max-width: 460px;
+      max-width: 520px;
       margin: 0 auto 18px;
+    }
+
+    .empty-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn-outline {
@@ -584,6 +1086,24 @@
 
     .btn-outline:hover {
       background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-primary-pill {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--cinema-dark);
+      background: var(--cinema-dark);
+      color: #FDE68A;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary-pill:hover {
+      background: #341720;
       color: #FFFFFF;
     }
 
@@ -651,12 +1171,31 @@
       gap: 10px;
     }
 
+    @media (max-width: 900px) {
+      .cinema-subject-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .header-mode-pill {
+        display: none;
+      }
+    }
+
     @media (max-width: 640px) {
       .header-inner {
         flex-wrap: wrap;
       }
       .hero {
-        padding: 32px 0 26px;
+        padding: 30px 0 24px;
+      }
+      .dual-mode-bar {
+        grid-template-columns: 1fr;
+      }
+      .cinema-subject-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .cinema-subj-tab {
+        padding: 10px 11px;
       }
       .filter-label {
         width: 100%;
@@ -671,9 +1210,19 @@
         <span class="brand-mark" aria-hidden="true">&#8730;</span>
         <span class="brand-text">
           <span class="brand-name">a stem lounge</span>
-          <span class="brand-sub">3D Concept Lab</span>
+          <span class="brand-sub" id="brandSub">3D Concept Labs</span>
         </span>
       </a>
+
+      <div class="header-mode-pill" role="tablist" aria-label="Switch Experience">
+        <button type="button" class="header-mode-btn active" data-mode="labs" role="tab" aria-selected="true">
+          3D Concept Labs
+        </button>
+        <button type="button" class="header-mode-btn" data-mode="cinema" role="tab" aria-selected="false">
+          3D Cinema
+        </button>
+      </div>
+
       <div class="header-actions">
         <a class="nav-link" href="https://www.astemlounge.com" target="_blank" rel="noopener">&larr; Main Website</a>
         <a class="btn-gold" href="https://www.astemlounge.com/study-check" target="_blank" rel="noopener">Free Study Check</a>
@@ -683,56 +1232,193 @@
 
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Beyond The Classroom Factory &middot; 3D Concept Lab</div>
-      <h1 class="hero-title">See the Concept. <em>Hear Your Mentor.</em></h1>
-      <p class="hero-desc">
-        Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE &amp; NEET PYQs — built for focused, distraction-free revision.
-      </p>
-      <div class="stats-row" id="statsRow"></div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow" id="heroEyebrow">Beyond The Classroom Factory &middot; 3D Concept Labs</div>
+          <h1 class="hero-title" id="heroTitle">See the Concept. <em>Hear Your Mentor.</em></h1>
+          <p class="hero-desc" id="heroDesc">
+            Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE &amp; NEET PYQs — built for focused, distraction-free revision.
+          </p>
+          <div class="stats-row" id="statsRow"></div>
+        </div>
+
+        <div class="dual-mode-bar" id="dualModeBar" role="tablist" aria-label="Choose 3D Learning Mode">
+          <button type="button" class="mode-card-btn active" data-mode="labs" role="tab" aria-selected="true">
+            <div class="mode-card-left">
+              <div class="mode-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="mode-card-title">3D Concept Labs</div>
+                <div class="mode-card-sub">Interactive 3D models, sliders, handwritten notes &amp; PYQ practice</div>
+              </div>
+            </div>
+            <span class="mode-count-badge" id="labsModeCount">0 Live</span>
+          </button>
+
+          <button type="button" class="mode-card-btn" data-mode="cinema" role="tab" aria-selected="false">
+            <div class="mode-card-left">
+              <div class="mode-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="mode-card-title">3D Cinema <span class="new-tag">New</span></div>
+                <div class="mode-card-sub">Auto-play 3D visual lectures with live chalkboard derivations</div>
+              </div>
+            </div>
+            <span class="mode-count-badge" id="cinemaModeCount">0 Live</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
   <main class="library-section">
     <div class="wrap">
-      <div class="controls-panel">
-        <div class="search-row">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="Search chapter, subject, or mentor (e.g. SHM, Vectors, Dalima Ma'am)..."
-              aria-label="Search chapters"
-            />
-          </div>
-          <div class="result-count" id="resultCount">Showing 0 chapters</div>
+      <!-- MODE 1: 3D CONCEPT LABS (Physics, Chemistry, Maths, Biology Tabs) -->
+      <section class="mode-panel active" id="labsPanel" aria-label="3D Concept Labs Library">
+        <div class="cinema-subject-tabs" id="labsSubjectTabs" role="tablist" aria-label="3D Concept Labs Subject Tabs">
+          <button type="button" class="cinema-subj-tab active" data-labs-subject="Physics" role="tab" aria-selected="true" style="--tab-accent:#A3001F; --tab-bg:#FDF2F4;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&#9883;</span>
+              <div class="cinema-subj-name">Physics</div>
+            </div>
+            <span class="cinema-subj-count" id="labsCountPhysics">0</span>
+          </button>
+
+          <button type="button" class="cinema-subj-tab" data-labs-subject="Chemistry" role="tab" aria-selected="false" style="--tab-accent:#0F766E; --tab-bg:#F0FDFA;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&#9879;</span>
+              <div class="cinema-subj-name">Chemistry</div>
+            </div>
+            <span class="cinema-subj-count" id="labsCountChemistry">0</span>
+          </button>
+
+          <button type="button" class="cinema-subj-tab" data-labs-subject="Mathematics" role="tab" aria-selected="false" style="--tab-accent:#B45309; --tab-bg:#FFFBEB;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&int;</span>
+              <div class="cinema-subj-name">Maths</div>
+            </div>
+            <span class="cinema-subj-count" id="labsCountMathematics">0</span>
+          </button>
+
+          <button type="button" class="cinema-subj-tab" data-labs-subject="Biology" role="tab" aria-selected="false" style="--tab-accent:#15803D; --tab-bg:#F0FDF4;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&#10047;</span>
+              <div class="cinema-subj-name">Biology</div>
+            </div>
+            <span class="cinema-subj-count" id="labsCountBiology">0</span>
+          </button>
         </div>
 
-        <div class="filter-groups">
-          <div class="filter-row" id="examFilters" role="group" aria-label="Filter by Exam">
-            <span class="filter-label">Exam</span>
-            <button type="button" class="pill-btn active" data-exam="All">All Exams</button>
-            <button type="button" class="pill-btn" data-exam="IIT-JEE">IIT-JEE</button>
-            <button type="button" class="pill-btn" data-exam="NEET">NEET</button>
-            <button type="button" class="pill-btn" data-exam="Class 12 Boards">Class 12 Boards</button>
-            <button type="button" class="pill-btn" data-exam="Class 9-10">Class 9&ndash;10</button>
+        <div class="controls-panel">
+          <div class="search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search chapter or track (e.g. Electrostatics, Rotational Motion, Ray Optics)..."
+                aria-label="Search 3D Concept Labs"
+              />
+            </div>
+            <div class="result-count" id="resultCount">Showing 0 chapters</div>
           </div>
-          <div class="filter-row" id="subjectFilters" role="group" aria-label="Filter by Subject">
-            <span class="filter-label">Subject</span>
-            <button type="button" class="pill-btn active" data-subject="All">All Subjects</button>
-            <button type="button" class="pill-btn" data-subject="Physics">Physics</button>
-            <button type="button" class="pill-btn" data-subject="Chemistry">Chemistry</button>
-            <button type="button" class="pill-btn" data-subject="Mathematics">Mathematics</button>
-            <button type="button" class="pill-btn" data-subject="Biology">Biology</button>
+
+          <div class="filter-groups">
+            <div class="filter-row" id="examFilters" role="group" aria-label="Filter by Exam">
+              <span class="filter-label">Exam</span>
+              <button type="button" class="pill-btn active" data-exam="All">All Exams</button>
+              <button type="button" class="pill-btn" data-exam="IIT-JEE">IIT-JEE</button>
+              <button type="button" class="pill-btn" data-exam="NEET">NEET</button>
+              <button type="button" class="pill-btn" data-exam="Class 12 Boards">Class 12 Boards</button>
+              <button type="button" class="pill-btn" data-exam="Class 9-10">Class 9&ndash;10</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="chapters-grid" id="chaptersGrid"></div>
+        <div class="chapters-grid" id="chaptersGrid"></div>
+      </section>
+
+      <!-- MODE 2: 3D CINEMA (Physics, Chemistry, Maths, Biology Tabs) -->
+      <section class="mode-panel" id="cinemaPanel" aria-label="3D Cinema Library">
+        <div class="cinema-subject-tabs" id="cinemaSubjectTabs" role="tablist" aria-label="3D Cinema Subject Tabs">
+          <button type="button" class="cinema-subj-tab active" data-cinema-subject="Physics" role="tab" aria-selected="true" style="--tab-accent:#A3001F; --tab-bg:#FDF2F4;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&#9883;</span>
+              <div class="cinema-subj-name">Physics</div>
+            </div>
+            <span class="cinema-subj-count" id="cinemaCountPhysics">0</span>
+          </button>
+
+          <button type="button" class="cinema-subj-tab" data-cinema-subject="Chemistry" role="tab" aria-selected="false" style="--tab-accent:#0F766E; --tab-bg:#F0FDFA;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&#9879;</span>
+              <div class="cinema-subj-name">Chemistry</div>
+            </div>
+            <span class="cinema-subj-count" id="cinemaCountChemistry">0</span>
+          </button>
+
+          <button type="button" class="cinema-subj-tab" data-cinema-subject="Mathematics" role="tab" aria-selected="false" style="--tab-accent:#B45309; --tab-bg:#FFFBEB;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&int;</span>
+              <div class="cinema-subj-name">Maths</div>
+            </div>
+            <span class="cinema-subj-count" id="cinemaCountMathematics">0</span>
+          </button>
+
+          <button type="button" class="cinema-subj-tab" data-cinema-subject="Biology" role="tab" aria-selected="false" style="--tab-accent:#15803D; --tab-bg:#F0FDF4;">
+            <div class="cinema-subj-left">
+              <span class="cinema-subj-dot" aria-hidden="true">&#10047;</span>
+              <div class="cinema-subj-name">Biology</div>
+            </div>
+            <span class="cinema-subj-count" id="cinemaCountBiology">0</span>
+          </button>
+        </div>
+
+        <div class="controls-panel">
+          <div class="search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="cinemaSearchInput"
+                class="search-input"
+                placeholder="Search 3D Cinema lectures (e.g. Gravitation, Light, Electric Charges)..."
+                aria-label="Search 3D Cinema lectures"
+              />
+            </div>
+            <div class="result-count" id="cinemaResultCount">Showing 0 films</div>
+          </div>
+
+          <div class="filter-groups">
+            <div class="filter-row" id="cinemaExamFilters" role="group" aria-label="Filter 3D Cinema by Class or Exam">
+              <span class="filter-label">Track</span>
+              <button type="button" class="pill-btn active" data-cinema-exam="All">All Tracks</button>
+              <button type="button" class="pill-btn" data-cinema-exam="IIT-JEE">IIT-JEE</button>
+              <button type="button" class="pill-btn" data-cinema-exam="NEET">NEET</button>
+              <button type="button" class="pill-btn" data-cinema-exam="Class 12 Boards">Class 12 Boards</button>
+              <button type="button" class="pill-btn" data-cinema-exam="Class 9-10">Class 9&ndash;10</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapters-grid" id="cinemaGrid"></div>
+        <div id="cinemaStagedNotice"></div>
+      </section>
     </div>
   </main>
 
@@ -757,17 +1443,17 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 A Stem Lounge, Jaipur. All rights reserved.</span>
-        <span>3D Concept Lab &middot; labs.astemlounge.com</span>
+        <span>3D Concept Labs &amp; 3D Cinema &middot; labs.astemlounge.com</span>
       </div>
     </div>
   </footer>
 
   <script>
     /* =====================================================================
-       CURATED CHAPTER LIST (100% FACULTY-CONTROLLED)
-       - Sirf wahi chapters students ko dikhenge jo yahan published: true hain.
-       - Naya verified chapter add karne ke liye neeche 1 block copy-paste karein.
-       - Kisi chapter ko hide karna ho toh bas published: false kar dein.
+       CURATED CHAPTER LISTS (100% FACULTY-CONTROLLED)
+       - Mode 1: PUBLISHED_CHAPTERS -> Interactive 3D Concept Labs
+       - Mode 2: CINEMA_CHAPTERS    -> Auto-Play 3D Cinema Visual Lectures
+       - Flip published: true on any staged chapter once uploaded to live.
        ===================================================================== */
     const LABS_BASE_URL = 'https://labs.astemlounge.com/';
 
@@ -1654,42 +2340,224 @@
       }
 ];
 
+    const CINEMA_CHAPTERS = [
+      {
+            "id": "cinema-physics-class12-ch01-electric-charges-and-fields",
+            "title": "Ch 01 · Electric Charges & Fields",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch01_Electric_Charges_and_Fields.html",
+            "og": "og-electrostatics.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-physics-class11-iitjee-gravitation",
+            "title": "Gravitation — Complete Visual Lecture",
+            "exam": "IIT-JEE",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 8,
+            "duration": "Auto-Play 3D",
+            "file": "Physics_3D_Cinema_11th_IITJEE_Gravitation_FINAL.html",
+            "og": "og-gravitation.jpeg",
+            "accentTag": "Class 11 · IIT-JEE",
+            "published": true
+      },
+      {
+            "id": "cinema-physics-class10-light-reflection-refraction",
+            "title": "Light — Reflection & Refraction",
+            "exam": "Class 9-10",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "Physics_3D_Cinema_10th_Light_FINAL.html",
+            "og": "og-geometrical_optics.jpeg",
+            "accentTag": "Class 10 · Foundation",
+            "published": true
+      },
+      {
+            "id": "cinema-physics-class12-ch02-electrostatic-potential",
+            "title": "Ch 02 · Electrostatic Potential & Capacitance",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch02_Electrostatic_Potential_and_Capacitance.html",
+            "og": "og-capacitance.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch03-current-electricity",
+            "title": "Ch 03 · Current Electricity",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch03_Current_Electricity.html",
+            "og": "og-current_electricity.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch04-moving-charges-magnetism",
+            "title": "Ch 04 · Moving Charges & Magnetism",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch04_Moving_Charges_and_Magnetism.html",
+            "og": "og-magnetism_emf.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch05-magnetism-and-matter",
+            "title": "Ch 05 · Magnetism & Matter",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch05_Magnetism_and_Matter.html",
+            "og": "og-labs.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch06-electromagnetic-induction",
+            "title": "Ch 06 · Electromagnetic Induction",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch06_Electromagnetic_Induction.html",
+            "og": "og-emi.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch07-alternating-current",
+            "title": "Ch 07 · Alternating Current",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch07_Alternating_Current.html",
+            "og": "og-alternating_current.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch08-electromagnetic-waves",
+            "title": "Ch 08 · Electromagnetic Waves",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch08_Electromagnetic_Waves.html",
+            "og": "og-emw.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch09-ray-optics",
+            "title": "Ch 09 · Ray Optics & Optical Instruments",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 7,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch09_Ray_Optics_and_Optical_Instruments.html",
+            "og": "og-geometrical_optics.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch10-wave-optics",
+            "title": "Ch 10 · Wave Optics",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 5,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch10_Wave_Optics.html",
+            "og": "og-wave_optics.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch11-dual-nature",
+            "title": "Ch 11 · Dual Nature of Radiation & Matter",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 5,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch11_Dual_Nature_of_Radiation_and_Matter.html",
+            "og": "og-modern_physics.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch12-atoms",
+            "title": "Ch 12 · Atoms",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 5,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch12_Atoms.html",
+            "og": "og-modern_physics.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      },
+      {
+            "id": "cinema-physics-class12-ch13-nuclei",
+            "title": "Ch 13 · Nuclei",
+            "exam": "Class 12 Boards",
+            "subject": "Physics",
+            "mentor": "Prateek Sir",
+            "scenes": 5,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Physics_Cinema_Ch13_Nuclei.html",
+            "og": "og-nuclear_physics.jpeg",
+            "accentTag": "Class 12 · Staged",
+            "published": false
+      }
+];
+
     const SUBJECT_STYLES = {
-      Physics: { accent: '#A3001F', bg: '#FDF2F4' },
-      Chemistry: { accent: '#0F766E', bg: '#F0FDFA' },
-      Mathematics: { accent: '#B45309', bg: '#FFFBEB' },
-      Biology: { accent: '#15803D', bg: '#F0FDF4' }
+      Physics: { accent: '#A3001F', bg: '#FDF2F4', mentor: 'Prateek Sir' },
+      Chemistry: { accent: '#0F766E', bg: '#F0FDFA', mentor: "Dalima Ma'am" },
+      Mathematics: { accent: '#B45309', bg: '#FFFBEB', mentor: 'Sachin Sir' },
+      Biology: { accent: '#15803D', bg: '#F0FDF4', mentor: 'A Stem Lounge Biology Faculty' }
     };
 
     const state = {
+      mode: 'labs',
       exam: 'All',
-      subject: 'All',
-      query: ''
+      subject: 'Physics',
+      query: '',
+      cinemaSubject: 'Physics',
+      cinemaExam: 'All',
+      cinemaQuery: ''
     };
 
     const liveChapters = PUBLISHED_CHAPTERS.filter((c) => c.published);
-
-    function renderStats() {
-      const statsRow = document.getElementById('statsRow');
-      const totalChapters = liveChapters.length;
-      const totalTracks = liveChapters.reduce((sum, c) => sum + (c.tracks || 0), 0);
-      const uniqueSubjects = new Set(liveChapters.map((c) => c.subject)).size;
-
-      statsRow.innerHTML = `
-        <div class="stat-pill">
-          <span class="stat-num">${totalChapters}</span>
-          <span class="stat-label">Verified 3D Chapters</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-num">${totalTracks}</span>
-          <span class="stat-label">Faculty Voice Tracks</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-num">${uniqueSubjects}</span>
-          <span class="stat-label">Core Subjects Live</span>
-        </div>
-      `;
-    }
+    const liveCinema = CINEMA_CHAPTERS.filter((c) => c.published);
+    const stagedCinema = CINEMA_CHAPTERS.filter((c) => !c.published);
 
     function escapeHtml(str) {
       return String(str)
@@ -1699,42 +2567,161 @@
         .replace(/"/g, '&quot;');
     }
 
+    function updateModeCounts() {
+      document.getElementById('labsModeCount').textContent = `${liveChapters.length} Live`;
+      document.getElementById('cinemaModeCount').textContent = `${liveCinema.length} Live`;
+
+      ['Physics', 'Chemistry', 'Mathematics', 'Biology'].forEach((subj) => {
+        const labCount = liveChapters.filter((c) => c.subject === subj).length;
+        const labEl = document.getElementById('labsCount' + subj);
+        if (labEl) labEl.textContent = labCount > 0 ? `${labCount} Live` : 'Soon';
+
+        const count = liveCinema.filter((c) => c.subject === subj).length;
+        const el = document.getElementById('cinemaCount' + subj);
+        if (el) el.textContent = count > 0 ? `${count} Live` : 'Soon';
+      });
+    }
+
+    function renderHeroAndStats() {
+      const eyebrow = document.getElementById('heroEyebrow');
+      const title = document.getElementById('heroTitle');
+      const desc = document.getElementById('heroDesc');
+      const brandSub = document.getElementById('brandSub');
+      const statsRow = document.getElementById('statsRow');
+
+      if (state.mode === 'cinema') {
+        document.body.classList.add('mode-cinema');
+        brandSub.textContent = '3D Cinema';
+        eyebrow.innerHTML = 'Auto-Play Visual Lectures &middot; 3D Cinema';
+        title.innerHTML = 'Watch Concepts Unfold. <em>Zero Friction.</em>';
+        desc.textContent =
+          'Auto-playing 3D visual lectures with live chalkboard derivations, synced 3D focus beacons, and modern Hinglish mentor narration — press Play and absorb the complete chapter.';
+
+        const totalScenes = liveCinema.reduce((sum, c) => sum + (c.scenes || 0), 0);
+        statsRow.innerHTML = `
+          <div class="stat-pill">
+            <span class="stat-num">${liveCinema.length}</span>
+            <span class="stat-label">Live 3D Cinema Films</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">${totalScenes}</span>
+            <span class="stat-label">Synced 3D Scenes</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">${stagedCinema.length}</span>
+            <span class="stat-label">More in Faculty Staging</span>
+          </div>
+        `;
+      } else {
+        document.body.classList.remove('mode-cinema');
+        brandSub.textContent = '3D Concept Labs';
+        eyebrow.innerHTML = 'Beyond The Classroom Factory &middot; 3D Concept Labs';
+        title.innerHTML = 'See the Concept. <em>Hear Your Mentor.</em>';
+        desc.textContent =
+          'Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE & NEET PYQs — built for focused, distraction-free revision.';
+
+        const totalChapters = liveChapters.length;
+        const totalTracks = liveChapters.reduce((sum, c) => sum + (c.tracks || 0), 0);
+        const uniqueSubjects = new Set(liveChapters.map((c) => c.subject)).size;
+
+        statsRow.innerHTML = `
+          <div class="stat-pill">
+            <span class="stat-num">${totalChapters}</span>
+            <span class="stat-label">Verified 3D Chapters</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">${totalTracks}</span>
+            <span class="stat-label">Faculty Voice Tracks</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">${uniqueSubjects}</span>
+            <span class="stat-label">Core Subjects Live</span>
+          </div>
+        `;
+      }
+    }
+
+    function setMode(nextMode, updateHash = true) {
+      state.mode = nextMode === 'cinema' ? 'cinema' : 'labs';
+
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
+        const isActive = btn.dataset.mode === state.mode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      document.getElementById('labsPanel').classList.toggle('active', state.mode === 'labs');
+      document.getElementById('cinemaPanel').classList.toggle('active', state.mode === 'cinema');
+
+      renderHeroAndStats();
+      if (state.mode === 'cinema') {
+        renderCinema();
+      } else {
+        renderChapters();
+      }
+
+      if (updateHash) {
+        try {
+          history.replaceState(null, '', state.mode === 'cinema' ? '#cinema' : '#labs');
+        } catch (e) {}
+      }
+    }
+
     function renderChapters() {
       const grid = document.getElementById('chaptersGrid');
       const resultCount = document.getElementById('resultCount');
       const q = state.query.trim().toLowerCase();
 
-      const filtered = liveChapters.filter((ch) => {
+      const subj = state.subject;
+      const palette = SUBJECT_STYLES[subj] || SUBJECT_STYLES.Physics;
+      const subjLabel = subj === 'Mathematics' ? 'Maths' : subj;
+      const subjectPool = liveChapters.filter((ch) => ch.subject === subj);
+
+      const filtered = subjectPool.filter((ch) => {
         const matchExam = state.exam === 'All' || ch.exam === state.exam;
-        const matchSubject = state.subject === 'All' || ch.subject === state.subject;
         const matchQuery =
           !q ||
           ch.title.toLowerCase().includes(q) ||
           ch.subject.toLowerCase().includes(q) ||
           ch.exam.toLowerCase().includes(q) ||
           ch.mentor.toLowerCase().includes(q);
-        return matchExam && matchSubject && matchQuery;
+        return matchExam && matchQuery;
       });
 
       resultCount.textContent =
         filtered.length === 1
-          ? 'Showing 1 chapter'
-          : `Showing ${filtered.length} of ${liveChapters.length} chapters`;
+          ? `Showing 1 ${subjLabel} chapter`
+          : `Showing ${filtered.length} ${subjLabel} chapters`;
 
       if (filtered.length === 0) {
+        const hasAnyInSubject = subjectPool.length > 0;
         grid.innerHTML = `
-          <div class="empty-state">
-            <h3>Coming Soon</h3>
+          <div class="empty-state" style="--empty-accent:${palette.accent}; --empty-bg:${palette.bg};">
+            <div class="empty-badge">3D Concept Labs &middot; ${escapeHtml(subjLabel)}</div>
+            <h3>${hasAnyInSubject ? 'No Matching Chapters' : `${escapeHtml(subjLabel)} 3D Concept Labs Coming Soon`}</h3>
             <p>
-              Is filter ke liye abhi naye 3D Voice Capsules faculty review me hain. Baaki verified chapters dekhne ke liye filters reset karein.
+              ${
+                hasAnyInSubject
+                  ? `No ${escapeHtml(subjLabel)} 3D Concept Labs match your current exam or search filter.`
+                  : `Interactive ${escapeHtml(subjLabel)} 3D Concept Labs with voice explanations, handwritten revision sheets, and PYQs are currently in studio production.`
+              }
             </p>
-            <button type="button" class="btn-outline" id="resetFiltersBtn">Show All Verified Chapters</button>
+            <div class="empty-actions">
+              ${
+                hasAnyInSubject
+                  ? `<button type="button" class="btn-outline" id="resetFiltersBtn">Show All ${escapeHtml(subjLabel)} Chapters</button>`
+                  : `<button type="button" class="btn-primary-pill" id="jumpPhysicsLabsBtn">Explore Live Physics Labs</button>
+                     <button type="button" class="btn-outline" id="jumpCinemaModeBtn">Watch 3D Cinema</button>`
+              }
+            </div>
           </div>
         `;
         const resetBtn = document.getElementById('resetFiltersBtn');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', resetFilters);
-        }
+        if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+        const jumpPhys = document.getElementById('jumpPhysicsLabsBtn');
+        if (jumpPhys) jumpPhys.addEventListener('click', () => selectLabsSubject('Physics'));
+        const jumpCin = document.getElementById('jumpCinemaModeBtn');
+        if (jumpCin) jumpCin.addEventListener('click', () => setMode('cinema'));
         return;
       }
 
@@ -1746,7 +2733,11 @@
           return `
             <article class="chapter-card" style="--card-accent:${palette.accent}; --card-accent-bg:${palette.bg};">
               <div class="card-thumb">
-                <img src="${escapeHtml(ogUrl)}" alt="${escapeHtml(ch.title)} — 3D Concept Lab" loading="lazy" onerror="this.onerror=null;this.src='${LABS_BASE_URL}og-labs.jpeg';" />
+                <div class="card-thumb-fallback" aria-hidden="true">
+                  <span class="card-thumb-fallback-tag">${escapeHtml(ch.subject)} &middot; ${escapeHtml(ch.exam)}</span>
+                  <span class="card-thumb-fallback-title">${escapeHtml(ch.title)}</span>
+                </div>
+                <img src="${escapeHtml(ogUrl)}" alt="${escapeHtml(ch.title)} — 3D Concept Lab" loading="lazy" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${LABS_BASE_URL}og-labs.jpeg';}else{this.style.display='none';}" />
               </div>
               <div class="card-body">
                 <div class="card-top">
@@ -1778,21 +2769,197 @@
         .join('');
     }
 
-    function resetFilters() {
+    function renderCinema() {
+      const grid = document.getElementById('cinemaGrid');
+      const resultCount = document.getElementById('cinemaResultCount');
+      const stagedBox = document.getElementById('cinemaStagedNotice');
+      const q = state.cinemaQuery.trim().toLowerCase();
+      const subj = state.cinemaSubject;
+      const palette = SUBJECT_STYLES[subj] || SUBJECT_STYLES.Physics;
+
+      const subjectPool = liveCinema.filter((ch) => ch.subject === subj);
+      const filtered = subjectPool.filter((ch) => {
+        const matchExam = state.cinemaExam === 'All' || ch.exam === state.cinemaExam;
+        const matchQuery =
+          !q ||
+          ch.title.toLowerCase().includes(q) ||
+          ch.exam.toLowerCase().includes(q) ||
+          ch.mentor.toLowerCase().includes(q);
+        return matchExam && matchQuery;
+      });
+
+      const subjLabel = subj === 'Mathematics' ? 'Maths' : subj;
+      resultCount.textContent =
+        filtered.length === 1
+          ? `Showing 1 ${subjLabel} film`
+          : `Showing ${filtered.length} ${subjLabel} films`;
+
+      if (filtered.length === 0) {
+        const hasAnyInSubject = subjectPool.length > 0;
+        grid.innerHTML = `
+          <div class="empty-state" style="--empty-accent:${palette.accent}; --empty-bg:${palette.bg};">
+            <div class="empty-badge">3D Cinema &middot; ${escapeHtml(subjLabel)}</div>
+            <h3>${hasAnyInSubject ? 'No Matching Films' : `${escapeHtml(subjLabel)} 3D Cinema Coming Soon`}</h3>
+            <p>
+              ${
+                hasAnyInSubject
+                  ? `No ${escapeHtml(subjLabel)} 3D Cinema films match your current track or search filter.`
+                  : `Auto-play 3D visual lectures with live chalkboard derivations for ${escapeHtml(subjLabel)} are currently in studio production.`
+              }
+            </p>
+            <div class="empty-actions">
+              ${
+                hasAnyInSubject
+                  ? `<button type="button" class="btn-outline" id="resetCinemaFiltersBtn">Show All ${escapeHtml(subjLabel)} Films</button>`
+                  : `<button type="button" class="btn-primary-pill" id="jumpPhysicsCinemaBtn">Watch Live Physics 3D Cinema</button>
+                     <button type="button" class="btn-outline" id="jumpConceptLabsBtn">Browse 3D Concept Labs</button>`
+              }
+            </div>
+          </div>
+        `;
+
+        const resetBtn = document.getElementById('resetCinemaFiltersBtn');
+        if (resetBtn) resetBtn.addEventListener('click', resetCinemaFilters);
+
+        const jumpPhys = document.getElementById('jumpPhysicsCinemaBtn');
+        if (jumpPhys) {
+          jumpPhys.addEventListener('click', () => {
+            selectCinemaSubject('Physics');
+          });
+        }
+
+        const jumpLabs = document.getElementById('jumpConceptLabsBtn');
+        if (jumpLabs) {
+          jumpLabs.addEventListener('click', () => {
+            setMode('labs');
+          });
+        }
+      } else {
+        grid.innerHTML = filtered
+          .map((ch) => {
+            const url = LABS_BASE_URL + ch.file;
+            const ogUrl = ch.og ? LABS_BASE_URL + ch.og : LABS_BASE_URL + 'og-labs.jpeg';
+            return `
+              <article class="chapter-card" style="--card-accent:${palette.accent}; --card-accent-bg:${palette.bg};">
+                <a class="card-thumb" href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="Watch ${escapeHtml(ch.title)} in 3D Cinema">
+                  <div class="card-thumb-fallback" aria-hidden="true">
+                    <span class="card-thumb-fallback-tag">3D Cinema &middot; ${escapeHtml(ch.exam)}</span>
+                    <span class="card-thumb-fallback-title">${escapeHtml(ch.title)}</span>
+                  </div>
+                  <img src="${escapeHtml(ogUrl)}" alt="${escapeHtml(ch.title)} — 3D Cinema" loading="lazy" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${LABS_BASE_URL}og-labs.jpeg';}else{this.style.display='none';}" />
+                  <div class="cinema-thumb-overlay">
+                    <span class="cinema-live-pill">Live</span>
+                    <span class="cinema-play-circle" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                    </span>
+                    <span class="cinema-duration-pill">${ch.scenes} 3D Scenes &middot; ${escapeHtml(ch.duration)}</span>
+                  </div>
+                </a>
+                <div class="card-body">
+                  <div class="card-top">
+                    <div class="card-badges">
+                      <span class="badge-subject">${escapeHtml(ch.subject)} Cinema</span>
+                      <span class="badge-exam">${escapeHtml(ch.exam)}</span>
+                    </div>
+                    <h2 class="card-title">${escapeHtml(ch.title)}</h2>
+                    <div class="card-meta">
+                      <div class="card-features">
+                        <span class="feature-chip">Auto-Play 3D</span>
+                        <span class="feature-chip">Live Whiteboard</span>
+                        <span class="feature-chip">Synced Focus Beacons</span>
+                        <span class="feature-chip">Hinglish Audio</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="card-cta card-cta-cinema" href="${escapeHtml(url)}" target="_blank" rel="noopener">
+                    &#9654; Watch 3D Cinema &rarr;
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Show upcoming staged chapters banner under Physics Cinema
+      const stagedForSubj = stagedCinema.filter((c) => c.subject === subj);
+      if (stagedForSubj.length > 0) {
+        stagedBox.innerHTML = `
+          <div class="staged-banner">
+            <div>
+              <h3>Next Up in ${escapeHtml(subjLabel)} 3D Cinema (${stagedForSubj.length} Chapters Ready in Studio)</h3>
+              <p>These complete Class 12 chapters are in final faculty review and will go live here automatically.</p>
+              <div class="staged-chips">
+                ${stagedForSubj.map((c) => `<span class="feature-chip">${escapeHtml(c.title)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        stagedBox.innerHTML = '';
+      }
+    }
+
+    function selectCinemaSubject(subj) {
+      state.cinemaSubject = subj;
+      state.cinemaExam = 'All';
+      state.cinemaQuery = '';
+      document.getElementById('cinemaSearchInput').value = '';
+      document.querySelectorAll('#cinemaSubjectTabs .cinema-subj-tab').forEach((tab) => {
+        const active = tab.dataset.cinemaSubject === subj;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('#cinemaExamFilters .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cinemaExam === 'All');
+      });
+      renderCinema();
+    }
+
+    function selectLabsSubject(subj) {
+      state.subject = subj;
       state.exam = 'All';
-      state.subject = 'All';
       state.query = '';
       document.getElementById('searchInput').value = '';
-
+      document.querySelectorAll('#labsSubjectTabs .cinema-subj-tab').forEach((tab) => {
+        const active = tab.dataset.labsSubject === subj;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
       document.querySelectorAll('#examFilters .pill-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.exam === 'All');
-      });
-      document.querySelectorAll('#subjectFilters .pill-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.subject === 'All');
       });
       renderChapters();
     }
 
+    function resetFilters() {
+      state.exam = 'All';
+      state.query = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('#examFilters .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.exam === 'All');
+      });
+      renderChapters();
+    }
+
+    function resetCinemaFilters() {
+      state.cinemaExam = 'All';
+      state.cinemaQuery = '';
+      document.getElementById('cinemaSearchInput').value = '';
+      document.querySelectorAll('#cinemaExamFilters .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cinemaExam === 'All');
+      });
+      renderCinema();
+    }
+
+    // Dual-Mode Switcher listeners (Header pill + Hero showcase cards)
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    // Concept Labs listeners
     document.getElementById('searchInput').addEventListener('input', (e) => {
       state.query = e.target.value;
       renderChapters();
@@ -1808,18 +2975,38 @@
       renderChapters();
     });
 
-    document.getElementById('subjectFilters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.pill-btn');
-      if (!btn) return;
-      state.subject = btn.dataset.subject;
-      document.querySelectorAll('#subjectFilters .pill-btn').forEach((b) => {
-        b.classList.toggle('active', b === btn);
-      });
-      renderChapters();
+    document.getElementById('labsSubjectTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.cinema-subj-tab');
+      if (!tab) return;
+      selectLabsSubject(tab.dataset.labsSubject);
     });
 
-    renderStats();
-    renderChapters();
+    // 3D Cinema listeners
+    document.getElementById('cinemaSubjectTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.cinema-subj-tab');
+      if (!tab) return;
+      selectCinemaSubject(tab.dataset.cinemaSubject);
+    });
+
+    document.getElementById('cinemaSearchInput').addEventListener('input', (e) => {
+      state.cinemaQuery = e.target.value;
+      renderCinema();
+    });
+
+    document.getElementById('cinemaExamFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      state.cinemaExam = btn.dataset.cinemaExam;
+      document.querySelectorAll('#cinemaExamFilters .pill-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      renderCinema();
+    });
+
+    // Initialize from URL hash if present (#cinema)
+    updateModeCounts();
+    const initialMode = window.location.hash === '#cinema' ? 'cinema' : 'labs';
+    setMode(initialMode, false);
   </script>
 </body>
 </html>
