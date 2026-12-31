@@ -1354,7 +1354,7 @@ function init3D() {
   scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xE7DCC8, 0.95));
   const key = new THREE.DirectionalLight(0xFFFBF2, 1.15);
   key.position.set(8, 13, 10); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xBAE6FD, 0.72);
+  const rim = new THREE.DirectionalLight(0x0369A1, 0.72);
   rim.position.set(-9, 4, -8); scene.add(rim);
   const warmFill = new THREE.PointLight(0x92400E, 0.45, 25);
   warmFill.position.set(0, 5, 5); scene.add(warmFill);
@@ -1804,7 +1804,7 @@ function buildScene() {
     addLabel(`q₁ = ${s.q1 >= 0 ? '+' : ''}${s.q1} μC`, -half, 1.0, 0, 'rgba(163,0,31,0.9)', '#fff');
     addLabel(`q₂ = ${s.q2 >= 0 ? '+' : ''}${s.q2} μC`, half, 1.0, 0, 'rgba(2,132,199,0.9)', '#fff');
     if (sub === 1 && s.dielec > 1) {
-      rootGroup.add(new THREE.Mesh(new THREE.BoxGeometry(half * 1.35, 2.7, 2.3), new THREE.MeshStandardMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.3 })));
+      rootGroup.add(new THREE.Mesh(new THREE.BoxGeometry(half * 1.35, 2.7, 2.3), new THREE.MeshStandardMaterial({ color: 0x0284C7, transparent: true, opacity: 0.3 })));
       addLabel(`Medium Dielectric Constant K = ${s.dielec}`, 0, 1.8, 0, 'rgba(2,132,199,0.92)', '#fff');
     }
     const prod = s.q1 * s.q2, rep = prod > 0;
@@ -2083,7 +2083,7 @@ function buildScene() {
     } else if (sub === 1) {
       if (s.sheetMode === 0) {
         rootGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.12, 4.2, 3.8), new THREE.MeshStandardMaterial({ color: 0xDC2626, transparent: true, opacity: 0.65 })));
-        const pill = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 4.0, 24), new THREE.MeshStandardMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.3 }));
+        const pill = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 4.0, 24), new THREE.MeshStandardMaterial({ color: 0x0284C7, transparent: true, opacity: 0.3 }));
         pill.rotation.z = Math.PI / 2; rootGroup.add(pill);
         addArrow(new THREE.Vector3(2.0, 0, 0), new THREE.Vector3(1, 0, 0), 1.3, 0xA3001F);
         addArrow(new THREE.Vector3(-2.0, 0, 0), new THREE.Vector3(-1, 0, 0), 1.3, 0xA3001F);
