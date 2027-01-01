@@ -842,6 +842,9 @@
   .vk-chap { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5D7C3; font-size: 11px; font-weight: 700; color: #334155; }
 </style>
 
+<style id="asl-v25-1-audit-fix">
+.asl-step-strip, .v25-bstep.active .v25-btop, .v25-bstep.active .v25-bt { display: none !important; }
+</style>
 </head>
 <body>
 <div id="app-shell">
@@ -5323,7 +5326,7 @@ window.addEventListener('DOMContentLoaded', () => {
         vp.appendChild(wm);
       }
       wm.style.setProperty('display', 'inline-flex', 'important');
-      wm.innerHTML = OFFICIAL_TREE;
+      if (!wm.querySelector('img.asl-tree-icon')) wm.innerHTML = OFFICIAL_TREE;
     }
 
     // 2. Enforce exact North-Indian Kundali Chart SVG (ZERO diya emoji) on Academic Kundali button
@@ -6132,6 +6135,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyBranding();
   setTimeout(applyBranding, 200);
   setTimeout(applyBranding, 700);
+  setTimeout(applyBranding, 1400);
 
   // Bulletproof Cross-Device Blob-URL Audio Engine (iOS Safari / Android / Desktop)
   const blobCache = {};
