@@ -3509,7 +3509,7 @@ loadModule('m1', 0);
     if (p2) p2.textContent = isPlaying ? '⏸' : '▶';
   }
 
-  function playFocusAudio(restart = true) { if (window.__aslMasterSync) return; // delegated to single owner
+  function playFocusAudio(restart = true) {
     stopLegacyAudios();
     const src = resolveVoiceSrc();
     if (!src) return false;
@@ -3754,7 +3754,187 @@ loadModule('m1', 0);
   setTimeout(applyTransparentBranding, 600);
   window.addEventListener('load', applyTransparentBranding);
 
-    // Audio delegated cleanly to single-owner asl-master-sync-v26
+  // --- 2. Bulletproof Cross-Device Audio Engine (Blob URLs for iOS Safari / Android / Desktop) ---
+  const blobCache = {};
+  function dataUriToBlobUrl(key, dataUri) {
+    if (!dataUri || typeof dataUri !== 'string') return '';
+    if (blobCache[key]) return blobCache[key];
+    if (!dataUri.startsWith('data:audio/')) return dataUri;
+    try {
+      const comma = dataUri.indexOf(',');
+      const meta = dataUri.slice(5, comma);
+      const mime = (meta.split(';')[0] || 'audio/mpeg').trim();
+      const b64 = dataUri.slice(comma + 1);
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: mime });
+      const url = URL.createObjectURL(blob);
+      blobCache[key] = url;
+      return url;
+    } catch (err) {
+      return dataUri;
+    }
+  }
+
+  let audioEl = document.getElementById('voice-audio') || document.getElementById('asl-focus-audio');
+  if (!audioEl) {
+    audioEl = document.createElement('audio');
+    audioEl.id = 'voice-audio';
+    audioEl.preload = 'auto';
+    audioEl.setAttribute('playsinline', '');
+    audioEl.setAttribute('webkit-playsinline', '');
+    audioEl.style.display = 'none';
+    document.body.appendChild(audioEl);
+  } else {
+    audioEl.setAttribute('playsinline', '');
+    audioEl.setAttribute('webkit-playsinline', '');
+  }
+
+  function stopOtherAudios() {
+    document.querySelectorAll('audio').forEach(a => {
+      if (a !== audioEl) {
+        try { a.pause(); a.currentTime = 0; } catch (_) {}
+      }
+    });
+  }
+
+  function getVoicesMap() {
+    try {
+      if (typeof VOICES !== 'undefined' && VOICES && typeof VOICES === 'object') return VOICES;
+      if (window.VOICES && typeof window.VOICES === 'object') return window.VOICES;
+    } catch (_) {}
+    return null;
+  }
+
+  function resolveTrackForIndex(forcedIdx) {
+    const vMap = getVoicesMap();
+    if (!vMap) return null;
+    const tabs = Array.from(document.querySelectorAll('#mod-tabs .mod-tab, .mod-tab, #mod-tabs .mod-btn, .mod-tabs .mod-btn, .mod-btn'));
+    const idx = (typeof forcedIdx === 'number' && forcedIdx >= 0)
+      ? forcedIdx
+      : Math.max(0, tabs.findIndex(b => b.classList.contains('active')));
+    let modId = null;
+    if (tabs[idx] && tabs[idx].dataset && tabs[idx].dataset.mod) modId = tabs[idx].dataset.mod;
+    if (modId === 'm8' || modId === 'm9') return null;
+    const mKey = 'm' + (idx + 1);
+    const candidates = [modId, mKey, String(idx + 1), 'm1'];
+    for (const k of candidates) {
+      if (k && vMap[k] && typeof vMap[k] === 'string' && vMap[k].length > 20) {
+        return { key: k, url: dataUriToBlobUrl(k, vMap[k]) };
+      }
+    }
+    return null;
+  }
+
+  function getSpeed() {
+    const b = document.querySelector('.v25-spd-btn.active, .asl-lvl-btn.active');
+    const v = b ? Number(b.dataset.spd || b.dataset.speed || 1.0) : 1.0;
+    return (v >= 0.5 && v <= 2.0) ? v : 1.0;
+  }
+
+  function syncPlayIcon(playing) {
+    const p1 = document.getElementById('v25-sync-playbtn');
+    if (p1) p1.textContent = playing ? '⏸' : '▶';
+    const p2 = document.getElementById('v25-play');
+    if (p2) p2.textContent = playing ? '⏸' : '▶';
+  }
+
+  function playTrack(restart = true, forcedIdx = null) {
+    stopOtherAudios();
+    const tr = resolveTrackForIndex(forcedIdx);
+    if (!tr || !tr.url) return false;
+    const changed = audioEl.getAttribute('data-v252-key') !== tr.key;
+    if (changed || !audioEl.src) {
+      audioEl.src = tr.url;
+      audioEl.setAttribute('data-v252-key', tr.key);
+      try { audioEl.load(); } catch (_) {}
+    }
+    if (restart || changed) {
+      try { audioEl.currentTime = 0; } catch (_) {}
+    }
+    try { audioEl.playbackRate = getSpeed(); } catch (_) {}
+    const pr = audioEl.play();
+    if (pr && typeof pr.then === 'function') {
+      pr.then(() => syncPlayIcon(true)).catch(() => syncPlayIcon(false));
+    } else {
+      syncPlayIcon(!audioEl.paused);
+    }
+    return true;
+  }
+
+  function pauseTrack(reset = false) {
+    stopOtherAudios();
+    try {
+      audioEl.pause();
+      if (reset) audioEl.currentTime = 0;
+    } catch (_) {}
+    syncPlayIcon(false);
+  }
+
+  // Override window.__aslFocusAudio so all callers use Blob URLs
+  window.__aslFocusAudio = {
+    el: audioEl,
+    resolveVoiceSrc: () => {
+      const tr = resolveTrackForIndex(null);
+      return tr ? tr.url : '';
+    },
+    play: (restart = true) => playTrack(restart, null),
+    pause: (reset = false) => pauseTrack(reset)
+  };
+
+  audioEl.addEventListener('play', () => syncPlayIcon(true));
+  audioEl.addEventListener('pause', () => syncPlayIcon(false));
+  audioEl.addEventListener('ended', () => syncPlayIcon(false));
+  audioEl.addEventListener('timeupdate', () => {
+    if (!document.body.classList.contains('focus-study-mode')) return;
+    if (audioEl.duration > 1 && isFinite(audioEl.duration)) {
+      const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
+      const tEl = document.getElementById('v25-sync-timer');
+      if (tEl) tEl.textContent = fmt(audioEl.currentTime) + ' / ' + fmt(audioEl.duration);
+      const fill = document.getElementById('v25-sync-prog-fill');
+      if (fill) fill.style.width = Math.min(100, (audioEl.currentTime / audioEl.duration) * 100) + '%';
+    }
+  });
+
+  // Unified single-owner Play/Pause button handler (capture phase eliminates double-toggle fights!)
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest && e.target.closest('#v25-sync-playbtn');
+    if (!btn) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    if (!audioEl.paused) {
+      pauseTrack(false);
+    } else {
+      playTrack(audioEl.ended || audioEl.currentTime < 0.05, null);
+    }
+  }, true);
+
+  // Synchronous user-gesture playback when switching modules inside Focus View (iOS Safari safe!)
+  document.addEventListener('click', e => {
+    const modBtn = e.target && e.target.closest && e.target.closest('#mod-tabs .mod-btn, .mod-tabs .mod-btn, .mod-btn');
+    if (!modBtn) return;
+    const tabs = Array.from(document.querySelectorAll('#mod-tabs .mod-tab, .mod-tab, #mod-tabs .mod-btn, .mod-tabs .mod-btn, .mod-btn'));
+    const clickedIdx = tabs.indexOf(modBtn);
+    if (document.body.classList.contains('focus-study-mode') && clickedIdx >= 0) {
+      playTrack(true, clickedIdx);
+    } else {
+      pauseTrack(true);
+    }
+  }, true);
+
+  // Synchronous user-gesture playback when clicking Focus View button
+  document.addEventListener('click', e => {
+    const fBtn = e.target && e.target.closest && e.target.closest('#btn-vp-focus');
+    if (!fBtn) return;
+    const enteringFocus = !document.body.classList.contains('focus-study-mode');
+    if (enteringFocus) {
+      playTrack(true, null);
+    } else {
+      pauseTrack(true);
+    }
+  }, true);
 })();
 </script>
 <!-- /ASL-V25.2-BRAND-AUDIO-FIX -->
@@ -3833,7 +4013,7 @@ loadModule('m1', 0);
     }
   }
 
-  function getRawVoiceForMod(modId) {
+  function resolveVoiceForMod(modId) {
     let vMap = null;
     try {
       if (typeof VOICES !== 'undefined' && VOICES) vMap = VOICES;
@@ -3841,11 +4021,7 @@ loadModule('m1', 0);
     } catch (_) {}
     if (!vMap || !modId || modId === 'm8' || modId === 'm9') return '';
     const raw = vMap[modId];
-    return (typeof raw === 'string' && raw.length > 20) ? raw : '';
-  }
-  function resolveVoiceForMod(modId) {
-    const raw = getRawVoiceForMod(modId);
-    if (raw) return dataUriToUrl(modId, raw);
+    if (typeof raw === 'string' && raw.length > 20) return dataUriToUrl(modId, raw);
     return '';
   }
 
@@ -4037,8 +4213,6 @@ loadModule('m1', 0);
       try { audio.playbackRate = getSpeed(); } catch (_) {}
       renderAtProgress(0, 0, (audio.duration && isFinite(audio.duration)) ? audio.duration : 32);
 
-      audio.muted = false;
-      audio.volume = 1.0;
       if (autoPlay) {
         const pr = audio.play();
         if (pr && typeof pr.then === 'function') {
@@ -4047,19 +4221,7 @@ loadModule('m1', 0);
             stopLoop();
             rafId = requestAnimationFrame(syncLoop);
           }).catch(() => {
-            const rawFallback = getRawVoiceForMod(activeMod);
-            if (rawFallback && audio.src !== rawFallback) {
-              audio.src = rawFallback;
-              audio.muted = false;
-              audio.volume = 1.0;
-              const pr2 = audio.play();
-              if (pr2 && pr2.then) {
-                pr2.then(() => { setPlayBtns(true); stopLoop(); rafId = requestAnimationFrame(syncLoop); })
-                   .catch(() => setPlayBtns(false));
-              }
-            } else {
-              setPlayBtns(false);
-            }
+            setPlayBtns(false);
           });
         } else {
           setPlayBtns(true);
@@ -4096,17 +4258,9 @@ loadModule('m1', 0);
       } else {
         if (audio.ended) { try { audio.currentTime = 0; } catch (_) {} }
         try { audio.playbackRate = getSpeed(); } catch (_) {}
-        audio.muted = false;
-        audio.volume = 1.0;
         const pr = audio.play();
         if (pr && typeof pr.then === 'function') {
-          pr.then(() => { setPlayBtns(true); stopLoop(); rafId = requestAnimationFrame(syncLoop); }).catch(() => {
-            const rawFb = getRawVoiceForMod(activeMod);
-            if (rawFb && audio.src !== rawFb) {
-              audio.src = rawFb; audio.muted = false; audio.volume = 1.0;
-              audio.play().then(() => { setPlayBtns(true); stopLoop(); rafId = requestAnimationFrame(syncLoop); }).catch(() => {});
-            }
-          });
+          pr.then(() => { setPlayBtns(true); stopLoop(); rafId = requestAnimationFrame(syncLoop); }).catch(() => {});
         } else {
           setPlayBtns(true);
           stopLoop();
@@ -4183,7 +4337,7 @@ loadModule('m1', 0);
       pauseAll();
       const res = origLoadModule.apply(this, arguments);
       const inFocus = document.body.classList.contains('focus-study-mode');
-      loadAndPlayMod(modId, inFocus);
+      setTimeout(() => loadAndPlayMod(modId, inFocus), 30);
       return res;
     };
   }
@@ -4195,7 +4349,7 @@ loadModule('m1', 0);
       const res = origToggleFocus.apply(this, arguments);
       const isOpen = document.body.classList.contains('focus-study-mode');
       if (isOpen) {
-        loadAndPlayMod(getActiveModId(), true);
+        setTimeout(() => loadAndPlayMod(getActiveModId(), true), 40);
       } else {
         pauseAll();
       }
@@ -4261,5 +4415,6 @@ loadModule('m1', 0);
 </style>
 <!-- /ASL-GOLD-V25.1-RULE15-CLEAN-LIVEBOARD -->
 
+<style id="asl-v25-1-r15-clean">body.focus-study-mode .asl-step-strip, body.focus-study-mode .v25-bstep.active .v25-btop, body.focus-study-mode .v25-bstep .v25-bt { display: none !important; }</style>
 </body>
 </html>
