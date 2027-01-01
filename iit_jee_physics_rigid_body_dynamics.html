@@ -795,6 +795,9 @@
   .vk-chap { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5D7C3; font-size: 11px; font-weight: 700; color: #334155; }
 </style>
 
+<style id="asl-v25-1-audit-fix">
+.asl-step-strip, .v25-bstep.active .v25-btop, .v25-bstep.active .v25-bt { display: none !important; }
+</style>
 </head>
 <body>
 <div id="app-shell">
@@ -2105,7 +2108,35 @@ function __stripAndParseLabelRuns(rawText) {
   return runs;
 }
 
-function makeLabel(text, colorHex = '#1E293B', bgHex = 'rgba(255,255,255,0.94)', scale = 1.0) {
+function makeLabel(text, arg2, arg3, arg4, arg5) {
+  let _pos = null, colorHex = '#1E293B', bgHex = 'rgba(255,253,248,0.96)', scale = 1.0;
+  if (Array.isArray(arg2) && arg2.length >= 3 && typeof arg2[0] === 'number') {
+    _pos = { x: arg2[0], y: arg2[1], z: arg2[2] };
+    colorHex = (typeof arg3 === 'string' && arg3) ? arg3 : '#1E293B';
+    if (typeof arg4 === 'number') { scale = arg4; }
+    else {
+      bgHex = (typeof arg4 === 'string' && arg4) ? arg4 : 'rgba(255,253,248,0.96)';
+      scale = (typeof arg5 === 'number') ? arg5 : 1.0;
+    }
+  } else if (arg2 && typeof arg2 === 'object' && typeof arg2.x === 'number') {
+    _pos = arg2;
+    colorHex = (typeof arg3 === 'string' && arg3) ? arg3 : '#1E293B';
+    if (typeof arg4 === 'number') { scale = arg4; }
+    else {
+      bgHex = (typeof arg4 === 'string' && arg4) ? arg4 : 'rgba(255,253,248,0.96)';
+      scale = (typeof arg5 === 'number') ? arg5 : 1.0;
+    }
+  } else {
+    colorHex = (typeof arg2 === 'string' && arg2) ? arg2 : '#1E293B';
+    if (typeof arg3 === 'number') { scale = arg3; }
+    else {
+      bgHex = (typeof arg3 === 'string' && arg3) ? arg3 : 'rgba(255,253,248,0.96)';
+      scale = (typeof arg4 === 'number') ? arg4 : 1.0;
+    }
+  }
+  if (/^#(ffff00|fde047|fef08a|fde68a|fcd34d|fbbf24|f59e0b|eab308|facc15|d97706|ca8a04|ffffff)$/i.test(String(colorHex).trim())) {
+    colorHex = '#92400E';
+  }
   const c = document.createElement('canvas');
   c.width = 512; c.height = 128;
   const ctx = c.getContext('2d');
@@ -2180,6 +2211,7 @@ function makeLabel(text, colorHex = '#1E293B', bgHex = 'rgba(255,255,255,0.94)',
   sp.scale.set(2.4 * scale, 0.6 * scale, 1);
   sp.renderOrder = 999;
   sp.userData.isLabel = true;
+  if (_pos) sp.position.set(_pos.x, _pos.y, _pos.z);
   return sp;
 }
 
@@ -6434,7 +6466,7 @@ requestAnimationFrame(animate);
         vp.appendChild(wm);
       }
       wm.style.setProperty('display', 'inline-flex', 'important');
-      wm.innerHTML = OFFICIAL_TREE;
+      if (!wm.querySelector('img.asl-tree-icon')) wm.innerHTML = OFFICIAL_TREE;
     }
 
     // 2. Enforce exact North-Indian Kundali Chart SVG (ZERO diya emoji) on Academic Kundali button
