@@ -1225,6 +1225,313 @@
         width: 100%;
       }
     }
+  
+    /* === OPTION 1: INTERACTIVE 3D STEM SHOWCASE HERO === */
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-3d-stage {
+      position: relative;
+      height: 310px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(163, 0, 31, 0.08), transparent 52%),
+        radial-gradient(circle at 84% 82%, rgba(200, 155, 60, 0.16), transparent 56%),
+        linear-gradient(145deg, #FFFFFF 0%, #FBF8F3 52%, #F4EBDD 100%);
+      border: 1.5px solid #E5D7C3;
+      box-shadow:
+        0 16px 38px rgba(163, 0, 31, 0.09),
+        0 4px 12px rgba(26, 20, 18, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .hero-3d-stage:active {
+      cursor: grabbing;
+    }
+
+    .hero-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-3d-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hero-3d-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(163, 0, 31, 0.22);
+      box-shadow: 0 3px 10px rgba(163, 0, 31, 0.08);
+      color: #A3001F;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hero-3d-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #A3001F;
+      box-shadow: 0 0 8px rgba(163, 0, 31, 0.55);
+      animation: heroPulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes heroPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .hero-3d-hint {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #5A504B;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #E5D7C3;
+      box-shadow: 0 2px 6px rgba(26, 20, 18, 0.05);
+    }
+
+    .hero-3d-switcher {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #E5D7C3;
+      box-shadow: 0 6px 18px rgba(26, 20, 18, 0.09);
+      z-index: 4;
+    }
+
+    .hero-3d-pill {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #5A504B;
+      background: transparent;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .hero-3d-pill:hover {
+      color: #A3001F;
+      background: #FDF2F4;
+    }
+
+    .hero-3d-pill.active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #A3001F 0%, #7A0017 100%);
+      box-shadow: 0 3px 10px rgba(163, 0, 31, 0.32);
+    }
+
+    /* === OPTION 3: ANIMATED 3D PORTAL CARDS === */
+    .dual-mode-bar {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      perspective: 1100px;
+    }
+
+    .portal-card-3d {
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      font-family: inherit;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+      transition: transform 0.16s ease-out, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .portal-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(200, 155, 60, 0.22),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .portal-card-3d:hover::before {
+      opacity: 1;
+    }
+
+    .portal-card-3d:hover {
+      border-color: #D2B48C;
+      box-shadow: 0 18px 38px rgba(26, 20, 18, 0.14);
+    }
+
+    .portal-card-3d.active[data-mode="labs"] {
+      border-color: var(--crimson);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F4 60%, #FBF5EC 100%);
+      box-shadow: 0 14px 34px rgba(163, 0, 31, 0.16);
+    }
+
+    .portal-card-3d.active[data-mode="cinema"] {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #1B1115 0%, #31161F 60%, #1F1418 100%);
+      color: #FFFFFF;
+      box-shadow: 0 16px 38px rgba(28, 16, 20, 0.32);
+    }
+
+    .portal-card-3d.active[data-mode="cinema"]::before {
+      background: radial-gradient(
+        360px circle at var(--mx) var(--my),
+        rgba(253, 230, 138, 0.24),
+        transparent 60%
+      );
+    }
+
+    .portal-card-body {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+      position: relative;
+      z-index: 2;
+      transform: translateZ(18px);
+    }
+
+    .portal-viewport {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1A0F14 0%, #2C1520 100%);
+      border: 1.5px solid rgba(200, 155, 60, 0.35);
+      box-shadow:
+        0 8px 20px rgba(26, 20, 18, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transform: translateZ(26px);
+    }
+
+    .portal-card-3d[data-mode="labs"] .portal-viewport {
+      background: linear-gradient(145deg, #250A12 0%, #4A0D1D 100%);
+      border-color: rgba(163, 0, 31, 0.48);
+    }
+
+    .portal-card-3d[data-mode="cinema"] .portal-viewport {
+      background: linear-gradient(145deg, #130D14 0%, #2D1D12 100%);
+      border-color: rgba(200, 155, 60, 0.55);
+    }
+
+    .portal-mini-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .portal-card-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+      transform: translateZ(22px);
+      flex-shrink: 0;
+    }
+
+    .portal-enter-hint {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--crimson);
+      opacity: 0.82;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .portal-card-3d:hover .portal-enter-hint {
+      transform: translateX(3px);
+    }
+
+    .portal-card-3d.active[data-mode="cinema"] .portal-enter-hint {
+      color: #FDE68A;
+    }
+
+    @media (max-width: 960px) {
+      .hero-top {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .hero-3d-stage {
+        height: 265px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .dual-mode-bar {
+        grid-template-columns: 1fr;
+      }
+      .portal-viewport {
+        width: 58px;
+        height: 58px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1257,46 +1564,67 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-grid">
-        <div>
-          <div class="eyebrow" id="heroEyebrow">Beyond The Classroom Factory &middot; 3D Concept Labs</div>
-          <h1 class="hero-title" id="heroTitle">See the Concept. <em>Hear Your Mentor.</em></h1>
-          <p class="hero-desc" id="heroDesc">
-            Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE &amp; NEET PYQs — built for focused, distraction-free revision.
-          </p>
-          <div class="stats-row" id="statsRow"></div>
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow" id="heroEyebrow">Beyond The Classroom Factory &middot; 3D Concept Labs</div>
+            <h1 class="hero-title" id="heroTitle">See the Concept. <em>Hear Your Mentor.</em></h1>
+            <p class="hero-desc" id="heroDesc">
+              Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE &amp; NEET PYQs — built for focused, distraction-free revision.
+            </p>
+            <div class="stats-row" id="statsRow"></div>
+          </div>
+
+          <!-- OPTION 1: INTERACTIVE 3D STEM SHOWCASE HERO -->
+          <div class="hero-3d-stage" id="hero3dStage" aria-label="Interactive 3D STEM Model Showcase">
+            <canvas class="hero-3d-canvas" id="hero3dCanvas"></canvas>
+            <div class="hero-3d-hud-top">
+              <span class="hero-3d-badge">
+                <span class="hero-3d-pulse" aria-hidden="true"></span>
+                <span id="hero3dLabel">Physics &middot; Rotation &amp; Newton&#39;s Laws</span>
+              </span>
+              <span class="hero-3d-hint">Drag to Orbit</span>
+            </div>
+            <div class="hero-3d-switcher" role="group" aria-label="Switch 3D STEM Model">
+              <button type="button" class="hero-3d-pill active" data-3d-model="Physics">Physics</button>
+              <button type="button" class="hero-3d-pill" data-3d-model="Chemistry">Chemistry</button>
+              <button type="button" class="hero-3d-pill" data-3d-model="Mathematics">Maths</button>
+              <button type="button" class="hero-3d-pill" data-3d-model="Biology">Biology</button>
+            </div>
+          </div>
         </div>
 
+        <!-- OPTION 3: ANIMATED 3D PORTAL CARDS -->
         <div class="dual-mode-bar" id="dualModeBar" role="tablist" aria-label="Choose 3D Learning Mode">
-          <button type="button" class="mode-card-btn active" data-mode="labs" role="tab" aria-selected="true">
-            <div class="mode-card-left">
-              <div class="mode-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
+          <button type="button" class="mode-card-btn portal-card-3d active" data-mode="labs" role="tab" aria-selected="true">
+            <div class="portal-card-body">
+              <div class="portal-viewport" aria-hidden="true">
+                <canvas class="portal-mini-canvas" id="portalLabsCanvas"></canvas>
               </div>
               <div>
                 <div class="mode-card-title">3D Concept Labs</div>
                 <div class="mode-card-sub">Interactive 3D models, sliders, handwritten notes &amp; PYQ practice</div>
               </div>
             </div>
-            <span class="mode-count-badge" id="labsModeCount">0 Live</span>
+            <div class="portal-card-meta">
+              <span class="mode-count-badge" id="labsModeCount">0 Live</span>
+              <span class="portal-enter-hint">Explore Labs &rarr;</span>
+            </div>
           </button>
 
-          <button type="button" class="mode-card-btn" data-mode="cinema" role="tab" aria-selected="false">
-            <div class="mode-card-left">
-              <div class="mode-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
+          <button type="button" class="mode-card-btn portal-card-3d" data-mode="cinema" role="tab" aria-selected="false">
+            <div class="portal-card-body">
+              <div class="portal-viewport" aria-hidden="true">
+                <canvas class="portal-mini-canvas" id="portalCinemaCanvas"></canvas>
               </div>
               <div>
                 <div class="mode-card-title">3D Cinema <span class="new-tag">New</span></div>
                 <div class="mode-card-sub">Auto-play 3D visual lectures with live chalkboard derivations</div>
               </div>
             </div>
-            <span class="mode-count-badge" id="cinemaModeCount">0 Live</span>
+            <div class="portal-card-meta">
+              <span class="mode-count-badge" id="cinemaModeCount">0 Live</span>
+              <span class="portal-enter-hint">Watch Cinema &rarr;</span>
+            </div>
           </button>
         </div>
       </div>
@@ -3785,5 +4113,933 @@
     const initialMode = window.location.hash === '#cinema' ? 'cinema' : 'labs';
     setMode(initialMode, false);
   </script>
+
+  <script>
+  (function initASL3DShowcaseAndPortals() {
+    'use strict';
+
+    // --- 3D Math Helpers ---
+    function rotX(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+    }
+    function rotY(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+    }
+    function rotZ(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+    }
+    function project(p, cx, cy, fov, dist) {
+      const z = p[2] + dist;
+      const scale = fov / Math.max(0.4, z);
+      return { x: cx + p[0] * scale, y: cy - p[1] * scale, z: z, s: scale };
+    }
+
+    // =========================================================================
+    // OPTION 1: INTERACTIVE 3D STEM SHOWCASE HERO
+    // =========================================================================
+    const heroStage = document.getElementById('hero3dStage');
+    const heroCanvas = document.getElementById('hero3dCanvas');
+    const heroLabel = document.getElementById('hero3dLabel');
+    const heroPills = Array.from(document.querySelectorAll('.hero-3d-pill'));
+
+    const MODEL_META = {
+      Physics:     { label: "Physics · Rotation & Newton's Laws", accent: '#A3001F', gold: '#C89B3C', glow: 'rgba(163,0,31,0.10)' },
+      Chemistry:   { label: 'Chemistry · 3D Atomic Structure',    accent: '#0F766E', gold: '#C89B3C', glow: 'rgba(15,118,110,0.11)' },
+      Mathematics: { label: 'Maths · 3D Geometry',                accent: '#B45309', gold: '#C89B3C', glow: 'rgba(200,155,60,0.14)' },
+      Biology:     { label: 'Biology · 3D DNA Double Helix',      accent: '#15803D', gold: '#A3001F', glow: 'rgba(21,128,61,0.11)' }
+    };
+
+    let activeModel = 'Physics';
+    let yaw = 0.48, pitch = 0.28;
+    let velYaw = 0.0055, velPitch = 0;
+    let isDragging = false, lastX = 0, lastY = 0;
+
+    function setHeroModel(subj) {
+      if (!MODEL_META[subj]) return;
+      activeModel = subj;
+      if (heroLabel) heroLabel.textContent = MODEL_META[subj].label;
+      heroPills.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset['3dModel'] === subj);
+      });
+    }
+
+    heroPills.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHeroModel(btn.dataset['3dModel']);
+        velYaw = 0.022;
+      });
+    });
+
+    // Sync hero 3D model whenever user clicks a subject tab below
+    document.querySelectorAll('[data-labs-subject], [data-cinema-subject]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const s = tab.dataset.labsSubject || tab.dataset.cinemaSubject;
+        if (s && MODEL_META[s]) setHeroModel(s);
+      });
+    });
+
+    if (heroStage && heroCanvas) {
+      heroStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.hero-3d-switcher')) return;
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        heroStage.setPointerCapture(e.pointerId);
+      });
+      heroStage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        yaw += dx * 0.009;
+        pitch = Math.max(-1.15, Math.min(1.15, pitch + dy * 0.009));
+        velYaw = dx * 0.0025;
+        velPitch = dy * 0.0025;
+      });
+      const endDrag = () => { isDragging = false; };
+      heroStage.addEventListener('pointerup', endDrag);
+      heroStage.addEventListener('pointercancel', endDrag);
+    }
+
+    // Precompute subtle warm editorial bokeh particles
+    const stars = Array.from({ length: 34 }, (_, i) => ({
+      p: [
+        Math.sin(i * 12.989) * 3.4,
+        Math.cos(i * 78.233) * 2.1,
+        Math.sin(i * 39.425) * 3.4
+      ],
+      r: 0.9 + (i % 3) * 0.55,
+      crimson: i % 3 === 0
+    }));
+
+    function drawSphere(ctx, x, y, r, colorCore, colorEdge) {
+      const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.1, x, y, r);
+      g.addColorStop(0, '#FFFFFF');
+      g.addColorStop(0.35, colorCore);
+      g.addColorStop(1, colorEdge);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawArrow2D(ctx, x1, y1, x2, y2, color, width, label) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) return;
+      const ux = dx / len, uy = dy / len;
+      const head = Math.min(9, len * 0.32);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width || 2.3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2 - ux * head * 0.6, y2 - uy * head * 0.6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - ux * head - uy * head * 0.5, y2 - uy * head + ux * head * 0.5);
+      ctx.lineTo(x2 - ux * head + uy * head * 0.5, y2 - uy * head - ux * head * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      if (label) {
+        ctx.font = '700 11.5px "Poppins", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255, 253, 249, 0.92)';
+        ctx.strokeText(label, x2 + ux * 12, y2 + uy * 12);
+        ctx.fillText(label, x2 + ux * 12, y2 + uy * 12);
+      }
+      ctx.restore();
+    }
+
+    function renderHero3D(t) {
+      if (!heroCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = heroCanvas.clientWidth;
+      const h = heroCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+      if (heroCanvas.width !== Math.round(w * dpr) || heroCanvas.height !== Math.round(h * dpr)) {
+        heroCanvas.width = Math.round(w * dpr);
+        heroCanvas.height = Math.round(h * dpr);
+      }
+      const ctx = heroCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      if (!isDragging) {
+        yaw += velYaw;
+        pitch += velPitch;
+        velYaw = velYaw * 0.94 + 0.0055 * 0.06;
+        velPitch *= 0.92;
+      }
+
+      const cx = w * 0.5;
+      const cy = h * 0.49;
+      const fov = Math.min(w, h) * 1.18;
+      const dist = 5.3;
+      const meta = MODEL_META[activeModel];
+
+      const xform = (pt) => project(rotX(rotY(pt, yaw), pitch), cx, cy, fov, dist);
+
+      // Subtle warm center studio aura on cream-white canvas
+      const aura = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.min(w, h) * 0.48);
+      aura.addColorStop(0, meta.glow);
+      aura.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle 3D warm gold & crimson floating dust motes
+      stars.forEach((st) => {
+        const q = xform(st.p);
+        const alpha = Math.max(0.08, Math.min(0.28, (7.2 - q.z) / 9));
+        ctx.fillStyle = st.crimson
+          ? 'rgba(163, 0, 31, ' + (alpha * 0.65).toFixed(2) + ')'
+          : 'rgba(180, 128, 36, ' + alpha.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const drawList = [];
+
+      if (activeModel === 'Physics') {
+        // =====================================================================
+        // PHYSICS: ROTATION & NEWTON'S LAWS (Inclined Plane + Rolling Rigid
+        // Spoked Wheel + Apex Pulley + Hanging Mass + Live Force & Torque Vectors)
+        // =====================================================================
+        const xL = -1.45, xR = 0.72, yB = -0.82, yT = 0.62, zHalf = 0.48;
+        const dxW = xR - xL, dyW = yT - yB;
+        const slopeLen = Math.hypot(dxW, dyW);
+        const ux = dxW / slopeLen, uy = dyW / slopeLen;
+        const nx = -uy, ny = ux;
+
+        // 1. 3D Wedge (Inclined Plane) faces in A Stem Lounge Crimson & Warm Cream
+        const wf = [
+          [xL, yB, zHalf], [xR, yB, zHalf], [xR, yT, zHalf]
+        ];
+        const wb = [
+          [xL, yB, -zHalf], [xR, yB, -zHalf], [xR, yT, -zHalf]
+        ];
+        const wedgeFaces = [
+          { pts: wf, fill: 'rgba(163, 0, 31, 0.10)', stroke: 'rgba(163, 0, 31, 0.48)' },
+          { pts: wb, fill: 'rgba(163, 0, 31, 0.06)', stroke: 'rgba(163, 0, 31, 0.30)' },
+          { pts: [wf[0], wf[2], wb[2], wb[0]], fill: 'rgba(163, 0, 31, 0.18)', stroke: 'rgba(163, 0, 31, 0.80)' },
+          { pts: [wf[1], wf[2], wb[2], wb[1]], fill: 'rgba(200, 155, 60, 0.16)', stroke: 'rgba(155, 116, 32, 0.45)' },
+          { pts: [wf[0], wf[1], wb[1], wb[0]], fill: 'rgba(26, 20, 18, 0.08)', stroke: 'rgba(155, 116, 32, 0.35)' }
+        ];
+        wedgeFaces.forEach((f) => {
+          const qp = f.pts.map(xform);
+          const avgZ = qp.reduce((a, p) => a + p.z, 0) / qp.length;
+          drawList.push({
+            z: avgZ,
+            draw: () => {
+              ctx.beginPath();
+              qp.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+              ctx.closePath();
+              ctx.fillStyle = f.fill;
+              ctx.fill();
+              ctx.strokeStyle = f.stroke;
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+            }
+          });
+        });
+
+        // 2. Smooth oscillating motion of rolling rigid wheel along incline
+        const wheelR = 0.34;
+        const sFrac = 0.50 + 0.26 * Math.sin(t * 1.35);
+        const sDist = sFrac * slopeLen;
+        const contactX = xL + ux * sDist;
+        const contactY = yB + uy * sDist;
+        const wcX = contactX + nx * wheelR;
+        const wcY = contactY + ny * wheelR;
+        const rollAngle = -sDist / wheelR;
+
+        const rimN = 24;
+        const wZ = 0.22;
+        const rimFront = [], rimBack = [];
+        for (let i = 0; i <= rimN; i++) {
+          const a = (i / rimN) * Math.PI * 2 + rollAngle;
+          const rx = wcX + Math.cos(a) * wheelR;
+          const ry = wcY + Math.sin(a) * wheelR;
+          rimFront.push(xform([rx, ry, wZ]));
+          rimBack.push(xform([rx, ry, -wZ]));
+        }
+        const wcProj = xform([wcX, wcY, 0]);
+        drawList.push({
+          z: wcProj.z - 0.08,
+          draw: () => {
+            ctx.strokeStyle = 'rgba(155, 116, 32, 0.58)';
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            rimBack.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(163, 0, 31, 0.34)';
+            ctx.lineWidth = 1.25;
+            for (let i = 0; i < rimN; i += 3) {
+              ctx.beginPath();
+              ctx.moveTo(rimFront[i].x, rimFront[i].y);
+              ctx.lineTo(rimBack[i].x, rimBack[i].y);
+              ctx.stroke();
+            }
+
+            const hubF = xform([wcX, wcY, wZ]);
+            const hubB = xform([wcX, wcY, -wZ]);
+            ctx.strokeStyle = '#9B7420';
+            ctx.lineWidth = 1.75;
+            for (let k = 0; k < 6; k++) {
+              const a = rollAngle + (k / 6) * Math.PI * 2;
+              const px = wcX + Math.cos(a) * wheelR;
+              const py = wcY + Math.sin(a) * wheelR;
+              const qF = xform([px, py, wZ]);
+              const qB = xform([px, py, -wZ]);
+              ctx.beginPath(); ctx.moveTo(hubB.x, hubB.y); ctx.lineTo(qB.x, qB.y); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(hubF.x, hubF.y); ctx.lineTo(qF.x, qF.y); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#A3001F';
+            ctx.lineWidth = 2.9;
+            ctx.beginPath();
+            rimFront.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+
+            drawSphere(ctx, hubF.x, hubF.y, Math.max(4.8, hubF.s * 0.115), '#C89B3C', '#7A0017');
+          }
+        });
+
+        // 3. Apex Pulley + Taut String + Hanging Mass Block
+        const pulR = 0.19;
+        const pulX = xR + 0.14, pulY = yT + 0.24;
+        const pulAngle = -sDist / pulR;
+        const pulProj = xform([pulX, pulY, 0]);
+        drawList.push({
+          z: pulProj.z,
+          draw: () => {
+            const apex = xform([xR, yT, 0]);
+            ctx.strokeStyle = '#5A504B';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.moveTo(apex.x, apex.y); ctx.lineTo(pulProj.x, pulProj.y); ctx.stroke();
+
+            ctx.strokeStyle = '#9B7420';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (let i = 0; i <= 20; i++) {
+              const a = (i / 20) * Math.PI * 2;
+              const q = xform([pulX + Math.cos(a) * pulR, pulY + Math.sin(a) * pulR, 0]);
+              if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(163, 0, 31, 0.80)';
+            ctx.lineWidth = 1.6;
+            for (let k = 0; k < 4; k++) {
+              const a = pulAngle + (k / 4) * Math.PI * 2;
+              const q = xform([pulX + Math.cos(a) * pulR, pulY + Math.sin(a) * pulR, 0]);
+              ctx.beginPath(); ctx.moveTo(pulProj.x, pulProj.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+            }
+            drawSphere(ctx, pulProj.x, pulProj.y, Math.max(3.6, pulProj.s * 0.085), '#F5D07B', '#7A0017');
+          }
+        });
+
+        const hangX = pulX + pulR;
+        const hangY = 0.05 - (sFrac - 0.50) * 1.15;
+        const bS = 0.21;
+        const bVerts = [
+          [hangX - bS, hangY - bS, bS], [hangX + bS, hangY - bS, bS], [hangX + bS, hangY + bS, bS], [hangX - bS, hangY + bS, bS],
+          [hangX - bS, hangY - bS, -bS], [hangX + bS, hangY - bS, -bS], [hangX + bS, hangY + bS, -bS], [hangX - bS, hangY + bS, -bS]
+        ];
+        const bFaces = [
+          [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]
+        ];
+        bFaces.forEach((idxs) => {
+          const qp = idxs.map((i) => xform(bVerts[i]));
+          const avgZ = qp.reduce((a, p) => a + p.z, 0) / 4;
+          drawList.push({
+            z: avgZ,
+            draw: () => {
+              ctx.beginPath();
+              qp.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+              ctx.closePath();
+              ctx.fillStyle = 'rgba(200, 155, 60, 0.28)';
+              ctx.fill();
+              ctx.strokeStyle = '#92400E';
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+            }
+          });
+        });
+
+        const strA = xform([wcX, wcY, 0]);
+        const strPulTop = xform([pulX - 0.06, pulY + pulR * 0.88, 0]);
+        const strPulRight = xform([hangX, pulY, 0]);
+        const strBlockTop = xform([hangX, hangY + bS, 0]);
+        drawList.push({
+          z: (strA.z + strBlockTop.z) * 0.5 - 0.1,
+          draw: () => {
+            ctx.strokeStyle = '#7A5416';
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(strA.x, strA.y);
+            ctx.lineTo(strPulTop.x, strPulTop.y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(strPulRight.x, strPulRight.y);
+            ctx.lineTo(strBlockTop.x, strBlockTop.y);
+            ctx.stroke();
+          }
+        });
+
+        // 4. 3D Force & Torque Vectors (mg, N, T, τ, ω)
+        const vOrigin = xform([wcX, wcY, 0]);
+        const vMg = xform([wcX, wcY - 0.72, 0]);
+        const vN = xform([wcX + nx * 0.68, wcY + ny * 0.68, 0]);
+        const vT = xform([wcX + ux * 0.68, wcY + uy * 0.68, 0]);
+        const vTauStart = xform([wcX, wcY, wZ]);
+        const vTauEnd = xform([wcX, wcY, wZ + 0.65]);
+        drawList.push({
+          z: vOrigin.z - 0.35,
+          draw: () => {
+            drawArrow2D(ctx, vOrigin.x, vOrigin.y, vMg.x, vMg.y, '#A3001F', 2.4, 'mg');
+            drawArrow2D(ctx, vOrigin.x, vOrigin.y, vN.x, vN.y, '#0284C7', 2.3, 'N');
+            drawArrow2D(ctx, vOrigin.x, vOrigin.y, vT.x, vT.y, '#B45309', 2.3, 'T');
+            drawArrow2D(ctx, vTauStart.x, vTauStart.y, vTauEnd.x, vTauEnd.y, '#15803D', 2.4, 'τ, ω');
+          }
+        });
+
+      } else if (activeModel === 'Chemistry') {
+        // =====================================================================
+        // CHEMISTRY: 3D ATOMIC STRUCTURE (Quantum p-Orbital Lobes +
+        // 3D Bohr Shells + Multi-Nucleon Nucleus + Electron Trails)
+        // =====================================================================
+        const axes = [
+          { dir: [1, 0, 0], color: 'rgba(15, 118, 110, 0.28)' },
+          { dir: [0, 1, 0], color: 'rgba(2, 132, 199, 0.25)' },
+          { dir: [0, 0, 1], color: 'rgba(163, 0, 31, 0.22)' }
+        ];
+        axes.forEach((ax) => {
+          [-1, 1].forEach((sgn) => {
+            const lobeRings = 6;
+            for (let rIdx = 1; rIdx <= lobeRings; rIdx++) {
+              const frac = rIdx / (lobeRings + 1);
+              const distAlong = sgn * frac * 1.18;
+              const rad = Math.sin(frac * Math.PI) * 0.36;
+              ctx.strokeStyle = ax.color;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              for (let k = 0; k <= 24; k++) {
+                const a = (k / 24) * Math.PI * 2;
+                let p;
+                if (ax.dir[0]) p = [distAlong, Math.cos(a) * rad, Math.sin(a) * rad];
+                else if (ax.dir[1]) p = [Math.cos(a) * rad, distAlong, Math.sin(a) * rad];
+                else p = [Math.cos(a) * rad, Math.sin(a) * rad, distAlong];
+                const q = xform(p);
+                if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+              }
+              ctx.stroke();
+            }
+          });
+        });
+
+        const shells = [
+          { r: 1.48, rx: 0.42, rz: 0.18, speed: 1.55, phase: 0.3, color: '#0F766E', edge: '#115E59' },
+          { r: 1.48, rx: -0.92, rz: 0.78, speed: -1.25, phase: 2.2, color: '#A3001F', edge: '#7A0017' },
+          { r: 1.48, rx: 1.18, rz: -0.82, speed: 1.75, phase: 4.1, color: '#0284C7', edge: '#0369A1' },
+          { r: 1.02, rx: 0.12, rz: -0.45, speed: -2.15, phase: 1.1, color: '#B45309', edge: '#78350F' }
+        ];
+        shells.forEach((sh) => {
+          ctx.strokeStyle = 'rgba(15, 118, 110, 0.38)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 52; i++) {
+            const ang = (i / 52) * Math.PI * 2;
+            let p = [Math.cos(ang) * sh.r, 0, Math.sin(ang) * sh.r];
+            p = rotX(p, sh.rx);
+            p = rotZ(p, sh.rz);
+            const q = xform(p);
+            if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+          }
+          ctx.stroke();
+
+          const eAng = t * sh.speed + sh.phase;
+          const trailPts = [];
+          for (let tr = 5; tr >= 0; tr--) {
+            const a = eAng - tr * 0.09 * Math.sign(sh.speed);
+            let tp = [Math.cos(a) * sh.r, 0, Math.sin(a) * sh.r];
+            tp = rotX(tp, sh.rx);
+            tp = rotZ(tp, sh.rz);
+            trailPts.push(xform(tp));
+          }
+          const head = trailPts[trailPts.length - 1];
+          drawList.push({
+            z: head.z,
+            draw: () => {
+              for (let tr = 0; tr < trailPts.length - 1; tr++) {
+                ctx.strokeStyle = sh.color;
+                ctx.globalAlpha = (tr + 1) / (trailPts.length + 1) * 0.65;
+                ctx.lineWidth = 1.6 + tr * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(trailPts[tr].x, trailPts[tr].y);
+                ctx.lineTo(trailPts[tr + 1].x, trailPts[tr + 1].y);
+                ctx.stroke();
+              }
+              ctx.globalAlpha = 1;
+              ctx.save();
+              ctx.shadowColor = sh.color;
+              ctx.shadowBlur = 10;
+              drawSphere(ctx, head.x, head.y, Math.max(4.8, head.s * 0.135), sh.color, sh.edge);
+              ctx.restore();
+            }
+          });
+        });
+
+        const nucleons = [
+          [0, 0, 0, '#0F766E', '#134E4A'],
+          [0.15, 0.11, 0.09, '#A3001F', '#7A0017'],
+          [-0.14, 0.12, -0.09, '#C89B3C', '#78350F'],
+          [0.11, -0.14, -0.11, '#0F766E', '#134E4A'],
+          [-0.11, -0.11, 0.14, '#A3001F', '#7A0017'],
+          [0.02, 0.16, -0.04, '#C89B3C', '#78350F'],
+          [-0.04, -0.15, -0.05, '#0284C7', '#0C4A6E']
+        ];
+        nucleons.forEach((n) => {
+          const q = xform([n[0], n[1], n[2]]);
+          drawList.push({
+            z: q.z,
+            draw: () => drawSphere(ctx, q.x, q.y, Math.max(5.6, q.s * 0.165), n[3], n[4])
+          });
+        });
+
+      } else if (activeModel === 'Mathematics') {
+        // =====================================================================
+        // MATHEMATICS: 3D GEOMETRY (Cartesian X-Y-Z Axes + Tilted 3D Plane
+        // r·n = d + Normal Vector n + 3D Line r = a + λb + Shortest Distance ⊥)
+        // =====================================================================
+        const axLen = 1.68;
+        const oPt = xform([0, 0, 0]);
+        const xEnd = xform([axLen, 0, 0]), xNeg = xform([-axLen * 0.65, 0, 0]);
+        const yEnd = xform([0, axLen, 0]), yNeg = xform([0, -axLen * 0.65, 0]);
+        const zEnd = xform([0, 0, axLen]), zNeg = xform([0, 0, -axLen * 0.65]);
+
+        drawList.push({
+          z: oPt.z + 0.5,
+          draw: () => {
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = 'rgba(26, 20, 18, 0.22)';
+            ctx.lineWidth = 1.2;
+            [[oPt, xNeg], [oPt, yNeg], [oPt, zNeg]].forEach(([a, b]) => {
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            });
+            ctx.restore();
+            drawArrow2D(ctx, oPt.x, oPt.y, xEnd.x, xEnd.y, '#A3001F', 2.0, 'X');
+            drawArrow2D(ctx, oPt.x, oPt.y, yEnd.x, yEnd.y, '#15803D', 2.0, 'Y');
+            drawArrow2D(ctx, oPt.x, oPt.y, zEnd.x, zEnd.y, '#0284C7', 2.0, 'Z');
+          }
+        });
+
+        const planePt = (u, v) => {
+          const x = u * 1.22;
+          const z = v * 1.12;
+          const y = -0.32 * x + 0.16 * z - 0.04;
+          return [x, y, z];
+        };
+        const qCorners = [planePt(-1, -1), planePt(1, -1), planePt(1, 1), planePt(-1, 1)].map(xform);
+        const planeAvgZ = qCorners.reduce((a, p) => a + p.z, 0) / 4;
+        drawList.push({
+          z: planeAvgZ,
+          draw: () => {
+            ctx.beginPath();
+            qCorners.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(200, 155, 60, 0.18)';
+            ctx.fill();
+            ctx.strokeStyle = '#9B7420';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(155, 116, 32, 0.34)';
+            ctx.lineWidth = 1.05;
+            for (let g = -0.6; g <= 0.61; g += 0.4) {
+              const a1 = xform(planePt(g, -1)), b1 = xform(planePt(g, 1));
+              const a2 = xform(planePt(-1, g)), b2 = xform(planePt(1, g));
+              ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(b1.x, b1.y); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(a2.x, a2.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+            }
+          }
+        });
+
+        const nMag = Math.hypot(0.32, 1, -0.16);
+        const nVec = [0.32 / nMag, 1 / nMag, -0.16 / nMag];
+        const pCenter = [0, -0.04, 0];
+        const nTip = [pCenter[0] + nVec[0] * 1.15, pCenter[1] + nVec[1] * 1.15, pCenter[2] + nVec[2] * 1.15];
+        const qPC = xform(pCenter), qNT = xform(nTip);
+        const sqU = [0.20, -0.064, 0];
+        const sqN = [nVec[0] * 0.20, nVec[1] * 0.20, nVec[2] * 0.20];
+        const sq1 = xform([pCenter[0] + sqU[0], pCenter[1] + sqU[1], pCenter[2] + sqU[2]]);
+        const sq2 = xform([pCenter[0] + sqU[0] + sqN[0], pCenter[1] + sqU[1] + sqN[1], pCenter[2] + sqU[2] + sqN[2]]);
+        const sq3 = xform([pCenter[0] + sqN[0], pCenter[1] + sqN[1], pCenter[2] + sqN[2]]);
+        drawList.push({
+          z: (qPC.z + qNT.z) * 0.5 - 0.2,
+          draw: () => {
+            ctx.strokeStyle = '#92400E';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(sq1.x, sq1.y); ctx.lineTo(sq2.x, sq2.y); ctx.lineTo(sq3.x, sq3.y);
+            ctx.stroke();
+            drawArrow2D(ctx, qPC.x, qPC.y, qNT.x, qNT.y, '#92400E', 2.4, 'n̂');
+          }
+        });
+
+        const linePt = (lam) => [-0.85 + lam * 1.75, 0.92 - lam * 0.36, -0.75 + lam * 1.50];
+        const qL1 = xform(linePt(-0.15));
+        const qL2 = xform(linePt(1.15));
+        const lamNow = 0.5 + 0.36 * Math.sin(t * 1.25);
+        const P3 = linePt(lamNow);
+        const dropVal = (0.32 * P3[0] + P3[1] - 0.16 * P3[2] + 0.04) / (nMag * nMag);
+        const Foot3 = [P3[0] - dropVal * 0.32, P3[1] - dropVal * 1.0, P3[2] + dropVal * 0.16];
+        const qP = xform(P3), qFoot = xform(Foot3);
+        drawList.push({
+          z: Math.min(qP.z, qFoot.z) - 0.25,
+          draw: () => {
+            ctx.strokeStyle = '#0284C7';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(qL1.x, qL1.y); ctx.lineTo(qL2.x, qL2.y); ctx.stroke();
+
+            ctx.save();
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = '#A3001F';
+            ctx.lineWidth = 2.1;
+            ctx.beginPath(); ctx.moveTo(qP.x, qP.y); ctx.lineTo(qFoot.x, qFoot.y); ctx.stroke();
+            ctx.restore();
+
+            drawSphere(ctx, qP.x, qP.y, Math.max(5.4, qP.s * 0.135), '#0284C7', '#0C4A6E');
+            drawSphere(ctx, qFoot.x, qFoot.y, Math.max(4.4, qFoot.s * 0.105), '#A3001F', '#7A0017');
+          }
+        });
+
+      } else if (activeModel === 'Biology') {
+        // =====================================================================
+        // BIOLOGY: SCULPTED 3D DNA DOUBLE HELIX (Antiparallel 5'→3' Crimson &
+        // 3'→5' Botanical Emerald Sugar-Phosphate Backbones + 14 Complementary
+        // A=T & G≡C Base-Pair Rungs with H-Bond Dots + Live Replication Pulse)
+        // =====================================================================
+        const helixSteps = 44;
+        const helixLen = 2.75;
+        const helixR = 0.62;
+        const turns = 1.65;
+        const phaseOffset = 2.35; // realistic major & minor groove asymmetry (~135°)
+        const tiltZ = 0.42;       // elegant diagonal presentation across the canvas
+
+        const helixPoint = (u, strandIdx) => {
+          const x0 = (u - 0.5) * helixLen;
+          const ang = u * Math.PI * 2 * turns + t * 0.85 + (strandIdx === 1 ? phaseOffset : 0);
+          const y0 = Math.cos(ang) * helixR;
+          const z0 = Math.sin(ang) * helixR;
+          // Gentle diagonal tilt in XY so the double helix fills the frame gracefully
+          const c = Math.cos(tiltZ), s = Math.sin(tiltZ);
+          return [x0 * c - y0 * s, x0 * s + y0 * c, z0];
+        };
+
+        const pulseU = (t * 0.36) % 1.0;
+
+        // 1. Two continuous 3D Sugar-Phosphate Backbones (depth-sorted ribbon segments)
+        const strandPts = [[], []];
+        for (let i = 0; i <= helixSteps; i++) {
+          const u = i / helixSteps;
+          strandPts[0].push({ u, p: xform(helixPoint(u, 0)) });
+          strandPts[1].push({ u, p: xform(helixPoint(u, 1)) });
+        }
+
+        for (let sIdx = 0; sIdx < 2; sIdx++) {
+          const isCrimson = sIdx === 0;
+          for (let i = 0; i < helixSteps; i++) {
+            const a = strandPts[sIdx][i];
+            const b = strandPts[sIdx][i + 1];
+            const avgZ = (a.p.z + b.p.z) * 0.5;
+            const depthBoost = Math.max(0.55, Math.min(1.25, (6.4 - avgZ) / 2.2));
+            const pulseHit = Math.exp(-Math.pow((a.u - pulseU) / 0.08, 2));
+            drawList.push({
+              z: avgZ,
+              draw: () => {
+                ctx.save();
+                ctx.lineCap = 'round';
+                // Subtle outer ribbon body
+                ctx.strokeStyle = isCrimson
+                  ? (pulseHit > 0.35 ? '#DC2626' : '#A3001F')
+                  : (pulseHit > 0.35 ? '#16A34A' : '#15803D');
+                ctx.lineWidth = (3.8 + pulseHit * 1.6) * depthBoost;
+                ctx.beginPath();
+                ctx.moveTo(a.p.x, a.p.y);
+                ctx.lineTo(b.p.x, b.p.y);
+                ctx.stroke();
+
+                // Glossy highlight filament along backbone
+                ctx.strokeStyle = isCrimson
+                  ? 'rgba(255, 228, 230, 0.55)'
+                  : 'rgba(220, 252, 231, 0.55)';
+                ctx.lineWidth = 1.15 * depthBoost;
+                ctx.beginPath();
+                ctx.moveTo(a.p.x, a.p.y - 0.8);
+                ctx.lineTo(b.p.x, b.p.y - 0.8);
+                ctx.stroke();
+                ctx.restore();
+              }
+            });
+          }
+        }
+
+        // 2. 14 Complementary Base-Pair Rungs (A=T Crimson-Gold, G≡C Emerald-Teal)
+        const numRungs = 14;
+        for (let r = 0; r < numRungs; r++) {
+          const u = (r + 0.5) / numRungs;
+          const pA3 = helixPoint(u, 0);
+          const pB3 = helixPoint(u, 1);
+          const mid3 = [(pA3[0] + pB3[0]) * 0.5, (pA3[1] + pB3[1]) * 0.5, (pA3[2] + pB3[2]) * 0.5];
+          const qA = xform(pA3);
+          const qB = xform(pB3);
+          const qM = xform(mid3);
+          const isAT = r % 2 === 0;
+          const pulseHit = Math.exp(-Math.pow((u - pulseU) / 0.09, 2));
+
+          // Base-pair rung + hydrogen bond center dots
+          drawList.push({
+            z: qM.z + 0.02,
+            draw: () => {
+              ctx.save();
+              ctx.lineCap = 'round';
+              // Half-rung 1 (Purine side)
+              ctx.strokeStyle = isAT ? '#A3001F' : '#15803D';
+              ctx.lineWidth = 2.6 + pulseHit * 1.2;
+              ctx.beginPath();
+              ctx.moveTo(qA.x, qA.y);
+              ctx.lineTo(qM.x, qM.y);
+              ctx.stroke();
+
+              // Half-rung 2 (Pyrimidine side)
+              ctx.strokeStyle = isAT ? '#C89B3C' : '#0F766E';
+              ctx.lineWidth = 2.6 + pulseHit * 1.2;
+              ctx.beginPath();
+              ctx.moveTo(qM.x, qM.y);
+              ctx.lineTo(qB.x, qB.y);
+              ctx.stroke();
+
+              // Central H-bond bead (glowing gold when replication pulse passes)
+              const beadR = Math.max(2.6, qM.s * 0.068) + pulseHit * 1.8;
+              if (pulseHit > 0.25) {
+                ctx.shadowColor = '#C89B3C';
+                ctx.shadowBlur = 10;
+              }
+              drawSphere(
+                ctx,
+                qM.x,
+                qM.y,
+                beadR,
+                pulseHit > 0.25 ? '#FDE68A' : '#FFFFFF',
+                isAT ? '#9B7420' : '#0F766E'
+              );
+              ctx.restore();
+            }
+          });
+
+          // Glossy Phosphate-Sugar nucleotide spheres on both strands
+          drawList.push({
+            z: qA.z - 0.04,
+            draw: () => drawSphere(ctx, qA.x, qA.y, Math.max(4.4, qA.s * 0.115), '#E11D48', '#7A0017')
+          });
+          drawList.push({
+            z: qB.z - 0.04,
+            draw: () => drawSphere(ctx, qB.x, qB.y, Math.max(4.4, qB.s * 0.115), '#22C55E', '#14532D')
+          });
+        }
+
+        // 3. Clean 3D Scientific Micro-Labels (5', 3', A=T, G≡C)
+        const lbl5 = xform(helixPoint(0.02, 0));
+        const lbl3 = xform(helixPoint(0.98, 0));
+        const lblAT = xform(helixPoint(4.5 / numRungs, 0));
+        const lblGC = xform(helixPoint(9.5 / numRungs, 1));
+        drawList.push({
+          z: -2.0,
+          draw: () => {
+            const drawTag = (pt, text, color, dx, dy) => {
+              ctx.save();
+              ctx.font = '700 11px "Poppins", system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.lineWidth = 3.2;
+              ctx.strokeStyle = 'rgba(255, 253, 249, 0.94)';
+              ctx.strokeText(text, pt.x + dx, pt.y + dy);
+              ctx.fillStyle = color;
+              ctx.fillText(text, pt.x + dx, pt.y + dy);
+              ctx.restore();
+            };
+            drawTag(lbl5, "5'", '#A3001F', -14, -10);
+            drawTag(lbl3, "3'", '#A3001F', 14, 10);
+            drawTag(lblAT, 'A = T', '#9B7420', 0, -16);
+            drawTag(lblGC, 'G ≡ C', '#0F766E', 0, 16);
+          }
+        });
+      }
+
+      // Painter's algorithm Z-sort (far to near)
+      drawList.sort((a, b) => b.z - a.z);
+      drawList.forEach((item) => item.draw());
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // OPTION 3: ANIMATED 3D PORTAL CARDS (TILT + MINI 3D CANVASES)
+    // =========================================================================
+    const portalCards = Array.from(document.querySelectorAll('.portal-card-3d'));
+    portalCards.forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const ry = (px - 0.5) * 11;
+        const rx = (0.5 - py) * 9;
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+
+    const labsPortalCanvas = document.getElementById('portalLabsCanvas');
+    const cinemaPortalCanvas = document.getElementById('portalCinemaCanvas');
+
+    const cubeVerts = [
+      [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+      [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+    ];
+    const cubeEdges = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+
+    function renderMiniPortals(t) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // 1) Labs Mini 3D Portal: Rotating Isometric Cube + Gyro Ring
+      if (labsPortalCanvas) {
+        const w = labsPortalCanvas.clientWidth, h = labsPortalCanvas.clientHeight;
+        if (w > 0 && h > 0) {
+          if (labsPortalCanvas.width !== Math.round(w * dpr)) {
+            labsPortalCanvas.width = Math.round(w * dpr);
+            labsPortalCanvas.height = Math.round(h * dpr);
+          }
+          const ctx = labsPortalCanvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w * 0.5, cy = h * 0.5, fov = w * 1.05, dist = 4.2;
+          const xform = (p) => project(rotX(rotY(p, t * 0.85), 0.55 + Math.sin(t * 0.7) * 0.18), cx, cy, fov, dist);
+
+          // Glowing gyro ring
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 32; i++) {
+            const a = (i / 32) * Math.PI * 2;
+            const q = xform(rotZ([Math.cos(a) * 1.45, 0, Math.sin(a) * 1.45], 0.5));
+            if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+          }
+          ctx.stroke();
+
+          // Wireframe cube
+          const proj = cubeVerts.map((v) => xform([v[0] * 0.76, v[1] * 0.76, v[2] * 0.76]));
+          ctx.strokeStyle = '#FB7185';
+          ctx.lineWidth = 1.6;
+          cubeEdges.forEach(([a, b]) => {
+            ctx.beginPath();
+            ctx.moveTo(proj[a].x, proj[a].y);
+            ctx.lineTo(proj[b].x, proj[b].y);
+            ctx.stroke();
+          });
+
+          // Core sphere
+          drawSphere(ctx, cx, cy, w * 0.11, '#FDE68A', '#A3001F');
+          ctx.restore();
+        }
+      }
+
+      // 2) Cinema Mini 3D Portal: Floating Play Prism + Orbiting Golden Halo
+      if (cinemaPortalCanvas) {
+        const w = cinemaPortalCanvas.clientWidth, h = cinemaPortalCanvas.clientHeight;
+        if (w > 0 && h > 0) {
+          if (cinemaPortalCanvas.width !== Math.round(w * dpr)) {
+            cinemaPortalCanvas.width = Math.round(w * dpr);
+            cinemaPortalCanvas.height = Math.round(h * dpr);
+          }
+          const ctx = cinemaPortalCanvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w * 0.5, cy = h * 0.5, fov = w * 1.05, dist = 4.2;
+          const xform = (p) => project(rotX(rotY(p, -t * 0.75), 0.4), cx, cy, fov, dist);
+
+          // Twin cinematic halo rings
+          [0.35, -0.55].forEach((tilt, idx) => {
+            ctx.strokeStyle = idx === 0 ? 'rgba(253, 230, 138, 0.75)' : 'rgba(244, 63, 94, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for (let i = 0; i <= 32; i++) {
+              const a = (i / 32) * Math.PI * 2;
+              const q = xform(rotX([Math.cos(a) * 1.38, Math.sin(a) * 1.38, 0], tilt));
+              if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+            }
+            ctx.stroke();
+          });
+
+          // Floating 3D golden Play triangle
+          const r = w * 0.2;
+          const pulse = 1 + Math.sin(t * 2.6) * 0.06;
+          ctx.save();
+          ctx.translate(cx + 2, cy);
+          ctx.scale(pulse, pulse);
+          ctx.shadowColor = '#FDE68A';
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = '#FDE68A';
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.65, -r * 0.85);
+          ctx.lineTo(r * 0.95, 0);
+          ctx.lineTo(-r * 0.65, r * 0.85);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          ctx.restore();
+        }
+      }
+    }
+
+    // Main 60fps loop
+    function tick(now) {
+      const t = now * 0.001;
+      renderHero3D(t);
+      renderMiniPortals(t);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  </script>
+
 </body>
 </html>
