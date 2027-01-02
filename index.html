@@ -585,6 +585,7 @@
       color: var(--ink-muted);
       border: 1px solid var(--border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .cinema-subj-tab.active .cinema-subj-count {
@@ -1192,10 +1193,33 @@
       }
       .cinema-subject-tabs {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+        gap: 10px;
       }
       .cinema-subj-tab {
-        padding: 10px 11px;
+        padding: 11px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 7px;
+      }
+      .cinema-subj-left {
+        width: 100%;
+        gap: 8px;
+      }
+      .cinema-subj-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 0.92rem;
+      }
+      .cinema-subj-name {
+        font-size: 0.92rem;
+        white-space: nowrap;
+      }
+      .cinema-subj-count {
+        font-size: 0.72rem;
+        padding: 2px 10px;
+        margin-left: 38px;
       }
       .filter-label {
         width: 100%;
@@ -1458,1238 +1482,1535 @@
     const LABS_BASE_URL = 'https://labs.astemlounge.com/';
 
     const PUBLISHED_CHAPTERS = [
-      {
-            "id": "iit-jee-physics-mathematical-tools",
-            "title": "Mathematical Tools & Vectors",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_mathematical_tools.html",
-            "og": "og-mathematical_tools.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-units-dimensions",
-            "title": "Units, Dimensions & Errors",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_units_dimensions.html",
-            "og": "og-units_dimensions.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-kinematics-1d",
-            "title": "Kinematics 1D (Rectilinear Motion)",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_kinematics_1d.html",
-            "og": "og-kinematics_1d.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-projectile-2d",
-            "title": "Projectile Motion 2D",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_projectile_2d.html",
-            "og": "og-projectile_2d.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-relative-motion",
-            "title": "Relative Motion",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_relative_motion.html",
-            "og": "og-relative_motion.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-nlm-friction",
-            "title": "Newton's Laws of Motion & Friction",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 14,
-            "file": "iit_jee_physics_nlm_friction.html",
-            "og": "og-nlm-friction.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-circular-motion",
-            "title": "Circular Motion",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_circular_motion.html",
-            "og": "og-circular-motion.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-wpe",
-            "title": "Work, Power & Energy",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_wpe.html",
-            "og": "og-wpe.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-com-collisions",
-            "title": "Center of Mass & Collisions",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_com_collisions.html",
-            "og": "og-com-collisions.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-rigid-body-dynamics",
-            "title": "Rigid Body Dynamics (Rotation)",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 14,
-            "file": "iit_jee_physics_rigid_body_dynamics.html",
-            "og": "og-rbd.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-gravitation",
-            "title": "Gravitation",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_gravitation.html",
-            "og": "og-gravitation.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-elasticity-viscosity",
-            "title": "Elasticity & Viscosity",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_elasticity_viscosity.html",
-            "og": "og-elasticity_viscosity.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-fluid-mechanics",
-            "title": "Fluid Mechanics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 14,
-            "file": "iit_jee_physics_fluid_mechanics.html",
-            "og": "og-fluid-mechanics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-surface-tension",
-            "title": "Surface Tension",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_surface_tension.html",
-            "og": "og-surface_tension.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-thermal-properties",
-            "title": "Thermal Properties & Heat Transfer",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_thermal_properties.html",
-            "og": "og-thermal_properties.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-ktg-thermodynamics",
-            "title": "KTG & Thermodynamics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_ktg_thermodynamics.html",
-            "og": "og-ktg_thermodynamics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-simple-harmonic-motion",
-            "title": "Simple Harmonic Motion",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_simple_harmonic_motion.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-waves",
-            "title": "Waves",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_waves.html",
-            "og": "og-waves.jpg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-electrostatics",
-            "title": "Electrostatics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_electrostatics.html",
-            "og": "og-electrostatics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-capacitance",
-            "title": "Capacitance & RC Circuits",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_capacitance.html",
-            "og": "og-capacitance.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-current-electricity",
-            "title": "Current Electricity",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_current_electricity.html",
-            "og": "og-current_electricity.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-magnetism-emf",
-            "title": "Magnetism & Moving Charges",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_magnetism_emf.html",
-            "og": "og-magnetism_emf.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-emi",
-            "title": "Electromagnetic Induction (EMI)",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_emi.html",
-            "og": "og-emi.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-alternating-current",
-            "title": "Alternating Current",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_alternating_current.html",
-            "og": "og-alternating_current.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-emw",
-            "title": "Electromagnetic Waves",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_emw.html",
-            "og": "og-emw.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-geometrical-optics",
-            "title": "Geometrical Optics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_geometrical_optics.html",
-            "og": "og-geometrical_optics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-wave-optics",
-            "title": "Wave Optics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_wave_optics.html",
-            "og": "og-wave_optics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-modern-physics",
-            "title": "Modern Physics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_modern_physics.html",
-            "og": "og-modern_physics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-nuclear-physics",
-            "title": "Nuclear Physics",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_nuclear_physics.html",
-            "og": "og-nuclear_physics.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-physics-semiconductors",
-            "title": "Semiconductors",
-            "exam": "IIT-JEE",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "iit_jee_physics_semiconductors.html",
-            "og": "og-semiconductors.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-units-dimensions",
-            "title": "Units, Dimensions & Errors",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_units_dimensions.html",
-            "og": "og-neet-units_dimensions.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-kinematics-1d",
-            "title": "Motion in a Straight Line (1D Kinematics)",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_kinematics_1d.html",
-            "og": "og-neet-kinematics_1d.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-projectile-2d",
-            "title": "Motion in a Plane (Vectors & Projectile)",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_projectile_2d.html",
-            "og": "og-neet-projectile_2d.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-relative-motion",
-            "title": "Relative Velocity (1D, River–Boat & Rain–Man)",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_relative_motion.html",
-            "og": "og-neet-relative_motion.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-nlm-friction",
-            "title": "Laws of Motion & Friction",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 14,
-            "file": "neet_physics_nlm_friction.html",
-            "og": "og-neet-nlm_friction.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-circular-motion",
-            "title": "Circular Motion & Banking of Roads",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_circular_motion.html",
-            "og": "og-neet-circular_motion.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-wpe",
-            "title": "Work, Energy & Power",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_wpe.html",
-            "og": "og-neet-wpe.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-com-collisions",
-            "title": "Centre of Mass & Collisions",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_com_collisions.html",
-            "og": "og-neet-com_collisions.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-rigid-body-dynamics",
-            "title": "Rotational Motion",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 16,
-            "file": "neet_physics_rigid_body_dynamics.html",
-            "og": "og-neet-rigid_body_dynamics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-gravitation",
-            "title": "Gravitation",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_gravitation.html",
-            "og": "og-neet-gravitation.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-elasticity-viscosity",
-            "title": "Mechanical Properties of Solids & Viscosity",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_elasticity_viscosity.html",
-            "og": "og-neet-elasticity_viscosity.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-fluid-mechanics",
-            "title": "Fluid Mechanics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_fluid_mechanics.html",
-            "og": "og-neet-fluid_mechanics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-surface-tension",
-            "title": "Surface Tension & Capillarity",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_surface_tension.html",
-            "og": "og-neet-surface_tension.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-thermal-properties",
-            "title": "Thermal Properties of Matter",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_thermal_properties.html",
-            "og": "og-neet-thermal_properties.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-ktg-thermodynamics",
-            "title": "Kinetic Theory of Gases & Thermodynamics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_ktg_thermodynamics.html",
-            "og": "og-neet-ktg_thermodynamics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-shm",
-            "title": "Simple Harmonic Motion (SHM)",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_shm.html",
-            "og": "og-neet-shm.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-waves",
-            "title": "Waves & Sound",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_waves.html",
-            "og": "og-neet-waves.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-electrostatics",
-            "title": "Electrostatics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 10,
-            "file": "neet_physics_electrostatics.html",
-            "og": "og-neet-electrostatics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-capacitance",
-            "title": "Electrostatic Capacitance & Dielectrics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_capacitance.html",
-            "og": "og-neet-capacitance.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-current-electricity",
-            "title": "Current Electricity",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_current_electricity.html",
-            "og": "og-neet-current_electricity.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-magnetism-emf",
-            "title": "Moving Charges & Magnetism",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_magnetism_emf.html",
-            "og": "og-neet-magnetism_emf.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-emi",
-            "title": "Electromagnetic Induction",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_emi.html",
-            "og": "og-neet-emi.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-alternating-current",
-            "title": "Alternating Current",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_alternating_current.html",
-            "og": "og-neet-alternating_current.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-emw",
-            "title": "Electromagnetic Waves",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 6,
-            "file": "neet_physics_emw.html",
-            "og": "og-neet-emw.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-geometrical-optics",
-            "title": "Ray Optics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 8,
-            "file": "neet_physics_geometrical_optics.html",
-            "og": "og-neet-geometrical_optics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-wave-optics",
-            "title": "Wave Optics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "neet_physics_wave_optics.html",
-            "og": "og-neet-wave_optics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-modern-physics",
-            "title": "Dual Nature & Bohr Atom",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "neet_physics_modern_physics.html",
-            "og": "og-neet-modern_physics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-nuclear-physics",
-            "title": "Nuclei",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "neet_physics_nuclear_physics.html",
-            "og": "og-neet-nuclear_physics.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-physics-semiconductors",
-            "title": "Semiconductor Electronics",
-            "exam": "NEET",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "neet_physics_semiconductors.html",
-            "og": "og-neet-semiconductors.jpeg",
-            "published": true
-      },
-      {
-            "id": "class10-boards-physics-light",
-            "title": "Light: Reflection & Refraction",
-            "exam": "Class 9-10",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 9,
-            "file": "class10_boards_physics_light.html",
-            "og": "og-light.jpeg",
-            "published": true
-      },
-      {
-            "id": "class10-boards-physics-magnetic-effects",
-            "title": "Magnetic Effects of Electric Current",
-            "exam": "Class 9-10",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 12,
-            "file": "class10_boards_physics_magnetic_effects.html",
-            "og": "og-magnetic.jpeg",
-            "published": true
-      },
-      {
-            "id": "class10-boards-physics-electricity",
-            "title": "Electricity (Current Electricity)",
-            "exam": "Class 9-10",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 9,
-            "file": "class10_boards_physics_electricity.html",
-            "og": "og-electricity.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-maths-3d-geometry",
-            "title": "3D Geometry",
-            "exam": "IIT-JEE",
-            "subject": "Mathematics",
-            "mentor": "Sachin Sir",
-            "tracks": 6,
-            "file": "iit_jee_mathematics_3d_geometry.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "iit-jee-maths-vectors",
-            "title": "Vectors",
-            "exam": "IIT-JEE",
-            "subject": "Mathematics",
-            "mentor": "Sachin Sir",
-            "tracks": 6,
-            "file": "iit_jee_mathematics_vectors.html",
-            "og": "og-labs.jpeg",
-            "published": false
-      },
-      {
-            "id": "iit-jee-chemistry-atomic-structure",
-            "title": "Atomic Structure",
-            "exam": "IIT-JEE",
-            "subject": "Chemistry",
-            "mentor": "Dalima Ma'am",
-            "tracks": 6,
-            "file": "iit_jee_chemistry_atomic_structure.html",
-            "og": "og-labs.jpeg",
-            "published": false
-      },
-      {
-            "id": "iit-jee-chemistry-chemical-equilibrium",
-            "title": "Chemical Equilibrium",
-            "exam": "IIT-JEE",
-            "subject": "Chemistry",
-            "mentor": "Dalima Ma'am",
-            "tracks": 6,
-            "file": "iit_jee_chemistry_chemical_equilibrium.html",
-            "og": "og-labs.jpeg",
-            "published": false
-      },
-      {
-            "id": "cbse12-physics-01-electric-charges-and-fields",
-            "title": "Ch 01 · Electric Charges & Fields",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "01_CBSE12_Electric_Charges_and_Fields.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-02-electrostatic-potential-and-capacitance",
-            "title": "Ch 02 · Electrostatic Potential & Capacitance",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 6,
-            "file": "02_CBSE12_Electrostatic_Potential_and_Capacitance.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-03-current-electricity",
-            "title": "Ch 03 · Current Electricity",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "03_CBSE12_Current_Electricity.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-04-moving-charges-and-magnetism",
-            "title": "Ch 04 · Moving Charges & Magnetism",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "04_CBSE12_Moving_Charges_and_Magnetism.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-05-magnetism-and-matter",
-            "title": "Ch 05 · Magnetism & Matter",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "05_CBSE12_Magnetism_and_Matter.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-06-electromagnetic-induction",
-            "title": "Ch 06 · Electromagnetic Induction",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "06_CBSE12_Electromagnetic_Induction.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-07-alternating-current",
-            "title": "Ch 07 · Alternating Current",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "07_CBSE12_Alternating_Current.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-08-electromagnetic-waves",
-            "title": "Ch 08 · Electromagnetic Waves",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "08_CBSE12_Electromagnetic_Waves.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-09-ray-optics-and-optical-instruments",
-            "title": "Ch 09 · Ray Optics & Optical Instruments",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 7,
-            "file": "09_CBSE12_Ray_Optics_and_Optical_Instruments.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-10-wave-optics",
-            "title": "Ch 10 · Wave Optics",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 5,
-            "file": "10_CBSE12_Wave_Optics.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-11-dual-nature-of-radiation-and-matter",
-            "title": "Ch 11 · Dual Nature of Radiation & Matter",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 5,
-            "file": "11_CBSE12_Dual_Nature_of_Radiation_and_Matter.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-12-atoms",
-            "title": "Ch 12 · Atoms",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 5,
-            "file": "12_CBSE12_Atoms.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-13-nuclei",
-            "title": "Ch 13 · Nuclei",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 5,
-            "file": "13_CBSE12_Nuclei.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "cbse12-physics-14-semiconductor-electronics",
-            "title": "Ch 14 · Semiconductor Electronics",
-            "exam": "Class 12 Boards",
-            "subject": "Physics",
-            "mentor": "Prateek Sir",
-            "tracks": 5,
-            "file": "14_CBSE12_Semiconductor_Electronics.html",
-            "og": "og-labs.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-the-living-world",
-            "title": "The Living World",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_the_living_world.html",
-            "og": "og-bio-the_living_world.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-biological-classification",
-            "title": "Biological Classification",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_biological_classification.html",
-            "og": "og-bio-biological_classification.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-plant-kingdom",
-            "title": "Plant Kingdom",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_plant_kingdom.html",
-            "og": "og-bio-plant_kingdom.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-animal-kingdom",
-            "title": "Animal Kingdom",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_animal_kingdom.html",
-            "og": "og-bio-animal_kingdom.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-morphology-flowering-plants",
-            "title": "Morphology of Flowering Plants",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_morphology_of_flowering_plants.html",
-            "og": "og-bio-morphology_of_flowering_plants.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-anatomy-flowering-plants",
-            "title": "Anatomy of Flowering Plants",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_anatomy_of_flowering_plants.html",
-            "og": "og-bio-anatomy_of_flowering_plants.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-structural-organisation-animals",
-            "title": "Structural Organisation in Animals",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_structural_organisation_animals.html",
-            "og": "og-bio-structural_organisation_animals.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-cell-unit-of-life",
-            "title": "Cell: The Unit of Life",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_cell_unit_of_life.html",
-            "og": "og-bio-cell_unit_of_life.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-biomolecules",
-            "title": "Biomolecules",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_biomolecules.html",
-            "og": "og-bio-biomolecules.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-cell-cycle-cell-division",
-            "title": "Cell Cycle & Cell Division",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_cell_cycle_cell_division.html",
-            "og": "og-bio-cell_cycle_cell_division.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-photosynthesis-higher-plants",
-            "title": "Photosynthesis in Higher Plants",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_photosynthesis_higher_plants.html",
-            "og": "og-bio-photosynthesis_higher_plants.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-respiration-in-plants",
-            "title": "Respiration in Plants",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_respiration_in_plants.html",
-            "og": "og-bio-respiration_in_plants.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-plant-growth-development",
-            "title": "Plant Growth & Development",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_plant_growth_development.html",
-            "og": "og-bio-plant_growth_development.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-breathing-exchange-gases",
-            "title": "Breathing & Exchange of Gases",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_breathing_exchange_gases.html",
-            "og": "og-bio-breathing_exchange_gases.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-body-fluids-circulation",
-            "title": "Body Fluids & Circulation",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_body_fluids_circulation.html",
-            "og": "og-bio-body_fluids_circulation.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-excretory-products-elimination",
-            "title": "Excretory Products & Their Elimination",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_excretory_products_elimination.html",
-            "og": "og-bio-excretory_products_elimination.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-locomotion-and-movement",
-            "title": "Locomotion & Movement",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_locomotion_and_movement.html",
-            "og": "og-bio-locomotion_and_movement.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-neural-control-coordination",
-            "title": "Neural Control & Coordination",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_neural_control_coordination.html",
-            "og": "og-bio-neural_control_coordination.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-chemical-coordination-integration",
-            "title": "Chemical Coordination & Integration",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_chemical_coordination_integration.html",
-            "og": "og-bio-chemical_coordination_integration.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-sexual-reproduction-flowering-plants",
-            "title": "Sexual Reproduction in Flowering Plants",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_sexual_reproduction_flowering_plants.html",
-            "og": "og-bio-sexual_reproduction_flowering_plants.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-human-reproduction",
-            "title": "Human Reproduction",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_human_reproduction.html",
-            "og": "og-bio-human_reproduction.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-reproductive-health",
-            "title": "Reproductive Health",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_reproductive_health.html",
-            "og": "og-bio-reproductive_health.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-principles-inheritance-variation",
-            "title": "Principles of Inheritance & Variation",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_principles_inheritance_variation.html",
-            "og": "og-bio-principles_inheritance_variation.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-molecular-basis-inheritance",
-            "title": "Molecular Basis of Inheritance",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_molecular_basis_inheritance.html",
-            "og": "og-bio-molecular_basis_inheritance.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-evolution",
-            "title": "Evolution",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_evolution.html",
-            "og": "og-bio-evolution.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-human-health-disease",
-            "title": "Human Health & Disease",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_human_health_disease.html",
-            "og": "og-bio-human_health_disease.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-microbes-in-human-welfare",
-            "title": "Microbes in Human Welfare",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_microbes_in_human_welfare.html",
-            "og": "og-bio-microbes_in_human_welfare.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-biotechnology-principles-and-processes",
-            "title": "Biotechnology: Principles & Processes",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_biotechnology_principles_and_processes.html",
-            "og": "og-bio-biotechnology_principles_and_processes.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-biotechnology-and-its-applications",
-            "title": "Biotechnology & Its Applications",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_biotechnology_unit9.html",
-            "og": "og-bio-biotechnology_unit9.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-organisms-and-populations",
-            "title": "Organisms & Populations",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_organisms_and_populations.html",
-            "og": "og-bio-organisms_and_populations.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-ecosystem",
-            "title": "Ecosystem",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_ecosystem.html",
-            "og": "og-bio-ecosystem.jpeg",
-            "published": true
-      },
-      {
-            "id": "neet-biology-biodiversity-and-conservation",
-            "title": "Biodiversity & Conservation",
-            "exam": "NEET",
-            "subject": "Biology",
-            "mentor": "A Stem Lounge Biology Faculty",
-            "tracks": 10,
-            "file": "neet_biology_biodiversity_and_conservation.html",
-            "og": "og-bio-biodiversity_and_conservation.jpeg",
-            "published": true
-      }
+  {
+    "id": "iit-jee-physics-mathematical-tools",
+    "title": "Mathematical Tools & Vectors",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_mathematical_tools.html",
+    "og": "og-mathematical_tools.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-units-dimensions",
+    "title": "Units, Dimensions & Errors",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_units_dimensions.html",
+    "og": "og-units_dimensions.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-kinematics-1d",
+    "title": "Kinematics 1D (Rectilinear Motion)",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_kinematics_1d.html",
+    "og": "og-kinematics_1d.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-projectile-2d",
+    "title": "Projectile Motion 2D",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_projectile_2d.html",
+    "og": "og-projectile_2d.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-relative-motion",
+    "title": "Relative Motion",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_relative_motion.html",
+    "og": "og-relative_motion.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-nlm-friction",
+    "title": "Newton's Laws of Motion & Friction",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 14,
+    "file": "iit_jee_physics_nlm_friction.html",
+    "og": "og-nlm-friction.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-circular-motion",
+    "title": "Circular Motion",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_circular_motion.html",
+    "og": "og-circular-motion.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-wpe",
+    "title": "Work, Power & Energy",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_wpe.html",
+    "og": "og-wpe.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-com-collisions",
+    "title": "Center of Mass & Collisions",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_com_collisions.html",
+    "og": "og-com-collisions.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-rigid-body-dynamics",
+    "title": "Rigid Body Dynamics (Rotation)",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 14,
+    "file": "iit_jee_physics_rigid_body_dynamics.html",
+    "og": "og-rbd.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-gravitation",
+    "title": "Gravitation",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_gravitation.html",
+    "og": "og-gravitation.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-elasticity-viscosity",
+    "title": "Elasticity & Viscosity",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_elasticity_viscosity.html",
+    "og": "og-elasticity_viscosity.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-fluid-mechanics",
+    "title": "Fluid Mechanics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 14,
+    "file": "iit_jee_physics_fluid_mechanics.html",
+    "og": "og-fluid-mechanics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-surface-tension",
+    "title": "Surface Tension",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_surface_tension.html",
+    "og": "og-surface_tension.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-thermal-properties",
+    "title": "Thermal Properties & Heat Transfer",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_thermal_properties.html",
+    "og": "og-thermal_properties.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-ktg-thermodynamics",
+    "title": "KTG & Thermodynamics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_ktg_thermodynamics.html",
+    "og": "og-ktg_thermodynamics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-simple-harmonic-motion",
+    "title": "Simple Harmonic Motion",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_simple_harmonic_motion.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-waves",
+    "title": "Waves",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_waves.html",
+    "og": "og-waves.jpg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-electrostatics",
+    "title": "Electrostatics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_electrostatics.html",
+    "og": "og-electrostatics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-capacitance",
+    "title": "Capacitance & RC Circuits",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_capacitance.html",
+    "og": "og-capacitance.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-current-electricity",
+    "title": "Current Electricity",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_current_electricity.html",
+    "og": "og-current_electricity.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-magnetism-emf",
+    "title": "Magnetism & Moving Charges",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_magnetism_emf.html",
+    "og": "og-magnetism_emf.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-emi",
+    "title": "Electromagnetic Induction (EMI)",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_emi.html",
+    "og": "og-emi.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-alternating-current",
+    "title": "Alternating Current",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_alternating_current.html",
+    "og": "og-alternating_current.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-emw",
+    "title": "Electromagnetic Waves",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_emw.html",
+    "og": "og-emw.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-geometrical-optics",
+    "title": "Geometrical Optics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_geometrical_optics.html",
+    "og": "og-geometrical_optics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-wave-optics",
+    "title": "Wave Optics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_wave_optics.html",
+    "og": "og-wave_optics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-modern-physics",
+    "title": "Modern Physics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_modern_physics.html",
+    "og": "og-modern_physics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-nuclear-physics",
+    "title": "Nuclear Physics",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_nuclear_physics.html",
+    "og": "og-nuclear_physics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-physics-semiconductors",
+    "title": "Semiconductors",
+    "exam": "IIT-JEE",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "iit_jee_physics_semiconductors.html",
+    "og": "og-semiconductors.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-units-dimensions",
+    "title": "Units, Dimensions & Errors",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_units_dimensions.html",
+    "og": "og-neet-units_dimensions.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-kinematics-1d",
+    "title": "Motion in a Straight Line (1D Kinematics)",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_kinematics_1d.html",
+    "og": "og-neet-kinematics_1d.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-projectile-2d",
+    "title": "Motion in a Plane (Vectors & Projectile)",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_projectile_2d.html",
+    "og": "og-neet-projectile_2d.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-relative-motion",
+    "title": "Relative Velocity (1D, River–Boat & Rain–Man)",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_relative_motion.html",
+    "og": "og-neet-relative_motion.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-nlm-friction",
+    "title": "Laws of Motion & Friction",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 14,
+    "file": "neet_physics_nlm_friction.html",
+    "og": "og-neet-nlm_friction.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-circular-motion",
+    "title": "Circular Motion & Banking of Roads",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_circular_motion.html",
+    "og": "og-neet-circular_motion.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-wpe",
+    "title": "Work, Energy & Power",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_wpe.html",
+    "og": "og-neet-wpe.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-com-collisions",
+    "title": "Centre of Mass & Collisions",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_com_collisions.html",
+    "og": "og-neet-com_collisions.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-rigid-body-dynamics",
+    "title": "Rotational Motion",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 16,
+    "file": "neet_physics_rigid_body_dynamics.html",
+    "og": "og-neet-rigid_body_dynamics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-gravitation",
+    "title": "Gravitation",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_gravitation.html",
+    "og": "og-neet-gravitation.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-elasticity-viscosity",
+    "title": "Mechanical Properties of Solids & Viscosity",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_elasticity_viscosity.html",
+    "og": "og-neet-elasticity_viscosity.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-fluid-mechanics",
+    "title": "Fluid Mechanics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_fluid_mechanics.html",
+    "og": "og-neet-fluid_mechanics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-surface-tension",
+    "title": "Surface Tension & Capillarity",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_surface_tension.html",
+    "og": "og-neet-surface_tension.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-thermal-properties",
+    "title": "Thermal Properties of Matter",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_thermal_properties.html",
+    "og": "og-neet-thermal_properties.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-ktg-thermodynamics",
+    "title": "Kinetic Theory of Gases & Thermodynamics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_ktg_thermodynamics.html",
+    "og": "og-neet-ktg_thermodynamics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-shm",
+    "title": "Simple Harmonic Motion (SHM)",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_shm.html",
+    "og": "og-neet-shm.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-waves",
+    "title": "Waves & Sound",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_waves.html",
+    "og": "og-neet-waves.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-electrostatics",
+    "title": "Electrostatics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 10,
+    "file": "neet_physics_electrostatics.html",
+    "og": "og-neet-electrostatics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-capacitance",
+    "title": "Electrostatic Capacitance & Dielectrics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_capacitance.html",
+    "og": "og-neet-capacitance.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-current-electricity",
+    "title": "Current Electricity",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_current_electricity.html",
+    "og": "og-neet-current_electricity.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-magnetism-emf",
+    "title": "Moving Charges & Magnetism",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_magnetism_emf.html",
+    "og": "og-neet-magnetism_emf.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-emi",
+    "title": "Electromagnetic Induction",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_emi.html",
+    "og": "og-neet-emi.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-alternating-current",
+    "title": "Alternating Current",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_alternating_current.html",
+    "og": "og-neet-alternating_current.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-emw",
+    "title": "Electromagnetic Waves",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 6,
+    "file": "neet_physics_emw.html",
+    "og": "og-neet-emw.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-geometrical-optics",
+    "title": "Ray Optics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 8,
+    "file": "neet_physics_geometrical_optics.html",
+    "og": "og-neet-geometrical_optics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-wave-optics",
+    "title": "Wave Optics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "neet_physics_wave_optics.html",
+    "og": "og-neet-wave_optics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-modern-physics",
+    "title": "Dual Nature & Bohr Atom",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "neet_physics_modern_physics.html",
+    "og": "og-neet-modern_physics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-nuclear-physics",
+    "title": "Nuclei",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "neet_physics_nuclear_physics.html",
+    "og": "og-neet-nuclear_physics.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-physics-semiconductors",
+    "title": "Semiconductor Electronics",
+    "exam": "NEET",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "neet_physics_semiconductors.html",
+    "og": "og-neet-semiconductors.jpeg",
+    "published": true
+  },
+  {
+    "id": "class10-boards-physics-light",
+    "title": "Light: Reflection & Refraction",
+    "exam": "Class 9-10",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 9,
+    "file": "class10_boards_physics_light.html",
+    "og": "og-light.jpeg",
+    "published": true
+  },
+  {
+    "id": "class10-boards-physics-magnetic-effects",
+    "title": "Magnetic Effects of Electric Current",
+    "exam": "Class 9-10",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 12,
+    "file": "class10_boards_physics_magnetic_effects.html",
+    "og": "og-magnetic.jpeg",
+    "published": true
+  },
+  {
+    "id": "class10-boards-physics-electricity",
+    "title": "Electricity (Current Electricity)",
+    "exam": "Class 9-10",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 9,
+    "file": "class10_boards_physics_electricity.html",
+    "og": "og-electricity.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-maths-3d-geometry",
+    "title": "3D Geometry",
+    "exam": "IIT-JEE",
+    "subject": "Mathematics",
+    "mentor": "Sachin Sir",
+    "tracks": 6,
+    "file": "iit_jee_mathematics_3d_geometry.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-maths-vectors",
+    "title": "Vectors",
+    "exam": "IIT-JEE",
+    "subject": "Mathematics",
+    "mentor": "Sachin Sir",
+    "tracks": 6,
+    "file": "iit_jee_mathematics_vectors.html",
+    "og": "og-labs.jpeg",
+    "published": false
+  },
+  {
+    "id": "iit-jee-chemistry-atomic-structure",
+    "title": "Atomic Structure",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_atomic_structure.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-chemical-equilibrium",
+    "title": "Chemical Equilibrium",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_chemical_equilibrium.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-01-electric-charges-and-fields",
+    "title": "Ch 01 · Electric Charges & Fields",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "01_CBSE12_Electric_Charges_and_Fields.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-02-electrostatic-potential-and-capacitance",
+    "title": "Ch 02 · Electrostatic Potential & Capacitance",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 6,
+    "file": "02_CBSE12_Electrostatic_Potential_and_Capacitance.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-03-current-electricity",
+    "title": "Ch 03 · Current Electricity",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "03_CBSE12_Current_Electricity.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-04-moving-charges-and-magnetism",
+    "title": "Ch 04 · Moving Charges & Magnetism",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "04_CBSE12_Moving_Charges_and_Magnetism.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-05-magnetism-and-matter",
+    "title": "Ch 05 · Magnetism & Matter",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "05_CBSE12_Magnetism_and_Matter.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-06-electromagnetic-induction",
+    "title": "Ch 06 · Electromagnetic Induction",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "06_CBSE12_Electromagnetic_Induction.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-07-alternating-current",
+    "title": "Ch 07 · Alternating Current",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "07_CBSE12_Alternating_Current.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-08-electromagnetic-waves",
+    "title": "Ch 08 · Electromagnetic Waves",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "08_CBSE12_Electromagnetic_Waves.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-09-ray-optics-and-optical-instruments",
+    "title": "Ch 09 · Ray Optics & Optical Instruments",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 7,
+    "file": "09_CBSE12_Ray_Optics_and_Optical_Instruments.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-10-wave-optics",
+    "title": "Ch 10 · Wave Optics",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 5,
+    "file": "10_CBSE12_Wave_Optics.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-11-dual-nature-of-radiation-and-matter",
+    "title": "Ch 11 · Dual Nature of Radiation & Matter",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 5,
+    "file": "11_CBSE12_Dual_Nature_of_Radiation_and_Matter.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-12-atoms",
+    "title": "Ch 12 · Atoms",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 5,
+    "file": "12_CBSE12_Atoms.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-13-nuclei",
+    "title": "Ch 13 · Nuclei",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 5,
+    "file": "13_CBSE12_Nuclei.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "cbse12-physics-14-semiconductor-electronics",
+    "title": "Ch 14 · Semiconductor Electronics",
+    "exam": "Class 12 Boards",
+    "subject": "Physics",
+    "mentor": "Prateek Sir",
+    "tracks": 5,
+    "file": "14_CBSE12_Semiconductor_Electronics.html",
+    "og": "og-labs.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-the-living-world",
+    "title": "The Living World",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_the_living_world.html",
+    "og": "og-bio-the_living_world.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-biological-classification",
+    "title": "Biological Classification",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_biological_classification.html",
+    "og": "og-bio-biological_classification.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-plant-kingdom",
+    "title": "Plant Kingdom",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_plant_kingdom.html",
+    "og": "og-bio-plant_kingdom.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-animal-kingdom",
+    "title": "Animal Kingdom",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_animal_kingdom.html",
+    "og": "og-bio-animal_kingdom.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-morphology-flowering-plants",
+    "title": "Morphology of Flowering Plants",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_morphology_of_flowering_plants.html",
+    "og": "og-bio-morphology_of_flowering_plants.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-anatomy-flowering-plants",
+    "title": "Anatomy of Flowering Plants",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_anatomy_of_flowering_plants.html",
+    "og": "og-bio-anatomy_of_flowering_plants.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-structural-organisation-animals",
+    "title": "Structural Organisation in Animals",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_structural_organisation_animals.html",
+    "og": "og-bio-structural_organisation_animals.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-cell-unit-of-life",
+    "title": "Cell: The Unit of Life",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_cell_unit_of_life.html",
+    "og": "og-bio-cell_unit_of_life.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-biomolecules",
+    "title": "Biomolecules",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_biomolecules.html",
+    "og": "og-bio-biomolecules.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-cell-cycle-cell-division",
+    "title": "Cell Cycle & Cell Division",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_cell_cycle_cell_division.html",
+    "og": "og-bio-cell_cycle_cell_division.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-photosynthesis-higher-plants",
+    "title": "Photosynthesis in Higher Plants",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_photosynthesis_higher_plants.html",
+    "og": "og-bio-photosynthesis_higher_plants.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-respiration-in-plants",
+    "title": "Respiration in Plants",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_respiration_in_plants.html",
+    "og": "og-bio-respiration_in_plants.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-plant-growth-development",
+    "title": "Plant Growth & Development",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_plant_growth_development.html",
+    "og": "og-bio-plant_growth_development.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-breathing-exchange-gases",
+    "title": "Breathing & Exchange of Gases",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_breathing_exchange_gases.html",
+    "og": "og-bio-breathing_exchange_gases.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-body-fluids-circulation",
+    "title": "Body Fluids & Circulation",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_body_fluids_circulation.html",
+    "og": "og-bio-body_fluids_circulation.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-excretory-products-elimination",
+    "title": "Excretory Products & Their Elimination",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_excretory_products_elimination.html",
+    "og": "og-bio-excretory_products_elimination.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-locomotion-and-movement",
+    "title": "Locomotion & Movement",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_locomotion_and_movement.html",
+    "og": "og-bio-locomotion_and_movement.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-neural-control-coordination",
+    "title": "Neural Control & Coordination",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_neural_control_coordination.html",
+    "og": "og-bio-neural_control_coordination.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-chemical-coordination-integration",
+    "title": "Chemical Coordination & Integration",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_chemical_coordination_integration.html",
+    "og": "og-bio-chemical_coordination_integration.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-sexual-reproduction-flowering-plants",
+    "title": "Sexual Reproduction in Flowering Plants",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_sexual_reproduction_flowering_plants.html",
+    "og": "og-bio-sexual_reproduction_flowering_plants.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-human-reproduction",
+    "title": "Human Reproduction",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_human_reproduction.html",
+    "og": "og-bio-human_reproduction.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-reproductive-health",
+    "title": "Reproductive Health",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_reproductive_health.html",
+    "og": "og-bio-reproductive_health.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-principles-inheritance-variation",
+    "title": "Principles of Inheritance & Variation",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_principles_inheritance_variation.html",
+    "og": "og-bio-principles_inheritance_variation.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-molecular-basis-inheritance",
+    "title": "Molecular Basis of Inheritance",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_molecular_basis_inheritance.html",
+    "og": "og-bio-molecular_basis_inheritance.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-evolution",
+    "title": "Evolution",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_evolution.html",
+    "og": "og-bio-evolution.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-human-health-disease",
+    "title": "Human Health & Disease",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_human_health_disease.html",
+    "og": "og-bio-human_health_disease.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-microbes-in-human-welfare",
+    "title": "Microbes in Human Welfare",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_microbes_in_human_welfare.html",
+    "og": "og-bio-microbes_in_human_welfare.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-biotechnology-principles-and-processes",
+    "title": "Biotechnology: Principles & Processes",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_biotechnology_principles_and_processes.html",
+    "og": "og-bio-biotechnology_principles_and_processes.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-biotechnology-and-its-applications",
+    "title": "Biotechnology & Its Applications",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_biotechnology_unit9.html",
+    "og": "og-bio-biotechnology_unit9.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-organisms-and-populations",
+    "title": "Organisms & Populations",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_organisms_and_populations.html",
+    "og": "og-bio-organisms_and_populations.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-ecosystem",
+    "title": "Ecosystem",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_ecosystem.html",
+    "og": "og-bio-ecosystem.jpeg",
+    "published": true
+  },
+  {
+    "id": "neet-biology-biodiversity-and-conservation",
+    "title": "Biodiversity & Conservation",
+    "exam": "NEET",
+    "subject": "Biology",
+    "mentor": "A Stem Lounge Biology Faculty",
+    "tracks": 10,
+    "file": "neet_biology_biodiversity_and_conservation.html",
+    "og": "og-bio-biodiversity_and_conservation.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-mole-concept",
+    "title": "Mole Concept & Stoichiometry",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_mole_concept.html",
+    "og": "og-mole-concept.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-states-of-matter",
+    "title": "States of Matter",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_states_of_matter.html",
+    "og": "og-states-of-matter.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-thermodynamics",
+    "title": "Chemical Thermodynamics",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_thermodynamics.html",
+    "og": "og-thermodynamics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-equilibrium",
+    "title": "Equilibrium (Chemical & Ionic)",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_equilibrium.html",
+    "og": "og-equilibrium.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-redox-reactions",
+    "title": "Redox Reactions",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_redox_reactions.html",
+    "og": "og-redox-reactions.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-solutions",
+    "title": "Solutions",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_solutions.html",
+    "og": "og-solutions.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-electrochemistry",
+    "title": "Electrochemistry",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_electrochemistry.html",
+    "og": "og-electrochemistry.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-chemical-kinetics",
+    "title": "Chemical Kinetics",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_chemical_kinetics.html",
+    "og": "og-chemical-kinetics.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-surface-chemistry",
+    "title": "Surface Chemistry",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_surface_chemistry.html",
+    "og": "og-surface-chemistry.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-solid-state",
+    "title": "Solid State",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_solid_state.html",
+    "og": "og-solid-state.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-periodic-classification",
+    "title": "Periodic Classification",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_periodic_classification.html",
+    "og": "og-periodic-classification.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-chemical-bonding",
+    "title": "Chemical Bonding",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_chemical_bonding.html",
+    "og": "og-chemical-bonding.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-coordination-compounds",
+    "title": "Coordination Compounds",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_coordination_compounds.html",
+    "og": "og-coordination-compounds.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-gic-and-metallurgy",
+    "title": "GIC & Metallurgy",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_gic_and_metallurgy.html",
+    "og": "og-gic-and-metallurgy.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-iupac-nomenclature",
+    "title": "IUPAC & Nomenclature",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_iupac_nomenclature.html",
+    "og": "og-iupac-nomenclature.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-isomerism-stereochemistry",
+    "title": "Isomerism & Stereochemistry",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_isomerism_stereochemistry.html",
+    "og": "og-isomerism-stereochemistry.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-goc",
+    "title": "General Organic Chemistry (GOC)",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_goc.html",
+    "og": "og-goc.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-reaction-mechanism",
+    "title": "Reaction Mechanism",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_reaction_mechanism.html",
+    "og": "og-reaction-mechanism.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-hydrocarbons",
+    "title": "Hydrocarbons",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_hydrocarbons.html",
+    "og": "og-hydrocarbons.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-alkyl-halides",
+    "title": "Alkyl Halides",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_alkyl_halides.html",
+    "og": "og-alkyl-halides.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-alcohols",
+    "title": "Alcohols, Phenols & Ethers",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_alcohols.html",
+    "og": "og-alcohols.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-aldehydes-ketones",
+    "title": "Aldehydes & Ketones",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_aldehydes_ketones.html",
+    "og": "og-aldehydes-ketones.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-amines",
+    "title": "Amines",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_amines.html",
+    "og": "og-amines.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-organic-reagents",
+    "title": "Organic Reagents",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_organic_reagents.html",
+    "og": "og-organic-reagents.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-biomolecules",
+    "title": "Biomolecules",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_biomolecules.html",
+    "og": "og-biomolecules.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-polymers",
+    "title": "Polymers",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_polymers.html",
+    "og": "og-polymers.jpeg",
+    "published": true
+  },
+  {
+    "id": "iit-jee-chemistry-practical-chemistry",
+    "title": "Practical Chemistry",
+    "exam": "IIT-JEE",
+    "subject": "Chemistry",
+    "mentor": "Dalima Ma'am",
+    "tracks": 6,
+    "file": "iit_jee_chemistry_practical_chemistry.html",
+    "og": "og-practical-chemistry.jpeg",
+    "published": true
+  }
 ];
 
     const CINEMA_CHAPTERS = [
@@ -2742,8 +3063,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch02_Electrostatic_Potential_and_Capacitance.html",
             "og": "og-capacitance.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch03-current-electricity",
@@ -2755,8 +3076,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch03_Current_Electricity.html",
             "og": "og-current_electricity.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch04-moving-charges-magnetism",
@@ -2768,8 +3089,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch04_Moving_Charges_and_Magnetism.html",
             "og": "og-magnetism_emf.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch05-magnetism-and-matter",
@@ -2781,8 +3102,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch05_Magnetism_and_Matter.html",
             "og": "og-labs.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch06-electromagnetic-induction",
@@ -2794,8 +3115,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch06_Electromagnetic_Induction.html",
             "og": "og-emi.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch07-alternating-current",
@@ -2807,8 +3128,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch07_Alternating_Current.html",
             "og": "og-alternating_current.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch08-electromagnetic-waves",
@@ -2820,8 +3141,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch08_Electromagnetic_Waves.html",
             "og": "og-emw.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch09-ray-optics",
@@ -2833,8 +3154,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch09_Ray_Optics_and_Optical_Instruments.html",
             "og": "og-geometrical_optics.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch10-wave-optics",
@@ -2846,8 +3167,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch10_Wave_Optics.html",
             "og": "og-wave_optics.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch11-dual-nature",
@@ -2859,8 +3180,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch11_Dual_Nature_of_Radiation_and_Matter.html",
             "og": "og-modern_physics.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch12-atoms",
@@ -2872,8 +3193,8 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch12_Atoms.html",
             "og": "og-modern_physics.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       },
       {
             "id": "cinema-physics-class12-ch13-nuclei",
@@ -2885,8 +3206,112 @@
             "duration": "Auto-Play 3D",
             "file": "3D_Physics_Cinema_Ch13_Nuclei.html",
             "og": "og-nuclear_physics.jpeg",
-            "accentTag": "Class 12 · Staged",
-            "published": false
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch03-chemical-kinetics",
+            "title": "Ch 03 · Chemical Kinetics",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch03_Chemical_Kinetics.html",
+            "og": "og-chemical-kinetics.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch04-d-and-f-block-elements",
+            "title": "Ch 04 · d- & f-Block Elements",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch04_d_and_f_Block_Elements.html",
+            "og": "og-labs.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch05-coordination-compounds",
+            "title": "Ch 05 · Coordination Compounds",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch05_Coordination_Compounds.html",
+            "og": "og-coordination-compounds.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch06-haloalkanes-and-haloarenes",
+            "title": "Ch 06 · Haloalkanes & Haloarenes",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch06_Haloalkanes_and_Haloarenes.html",
+            "og": "og-alkyl-halides.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch07-alcohols-phenols-and-ethers",
+            "title": "Ch 07 · Alcohols, Phenols & Ethers",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch07_Alcohols_Phenols_and_Ethers.html",
+            "og": "og-alcohols.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch08-aldehydes-ketones-and-carboxylic-acids",
+            "title": "Ch 08 · Aldehydes, Ketones & Carboxylic Acids",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch08_Aldehydes_Ketones_and_Carboxylic_Acids.html",
+            "og": "og-aldehydes-ketones.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch09-amines",
+            "title": "Ch 09 · Amines",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch09_Amines.html",
+            "og": "og-amines.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
+      },
+      {
+            "id": "cinema-chemistry-class12-ch10-biomolecules",
+            "title": "Ch 10 · Biomolecules",
+            "exam": "Class 12 Boards",
+            "subject": "Chemistry",
+            "mentor": "Dalima Ma'am",
+            "scenes": 6,
+            "duration": "Auto-Play 3D",
+            "file": "3D_Chemistry_Cinema_Ch10_Biomolecules.html",
+            "og": "og-biomolecules.jpeg",
+            "accentTag": "Class 12 · Zero-Drift Sync",
+            "published": true
       }
 ];
 
