@@ -297,10 +297,10 @@
     }
 
     .hero-desc {
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--ink-muted);
-      max-width: 680px;
-      margin-bottom: 22px;
+      max-width: 560px;
+      margin-bottom: 0;
     }
 
     .stats-row {
@@ -1229,18 +1229,30 @@
     /* === OPTION 1: INTERACTIVE 3D STEM SHOWCASE HERO === */
     .hero-top {
       display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      grid-template-columns: minmax(0, 0.86fr) minmax(420px, 1.24fr);
       gap: 28px;
       align-items: center;
     }
 
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-copy-extra {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .hero-3d-stage {
       position: relative;
-      height: 310px;
+      height: 430px;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 18% 18%, rgba(163, 0, 31, 0.08), transparent 52%),
-        radial-gradient(circle at 84% 82%, rgba(200, 155, 60, 0.16), transparent 56%),
+        radial-gradient(circle at 18% 18%, rgba(163, 0, 31, 0.06), transparent 52%),
+        radial-gradient(circle at 84% 82%, rgba(200, 155, 60, 0.14), transparent 56%),
         linear-gradient(145deg, #FFFFFF 0%, #FBF8F3 52%, #F4EBDD 100%);
       border: 1.5px solid #E5D7C3;
       box-shadow:
@@ -1263,16 +1275,41 @@
       display: block;
     }
 
+    .hero-3d-brand-corner {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 42px;
+      height: 42px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .hero-3d-brand-corner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     .hero-3d-hud-top {
       position: absolute;
       top: 12px;
-      left: 14px;
-      right: 14px;
+      left: 58px;
+      right: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       pointer-events: none;
+      z-index: 5;
     }
 
     .hero-3d-badge {
@@ -1289,8 +1326,12 @@
       color: #A3001F;
       font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      max-width: calc(100% - 92px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hero-3d-pulse {
@@ -1300,6 +1341,7 @@
       background: #A3001F;
       box-shadow: 0 0 8px rgba(163, 0, 31, 0.55);
       animation: heroPulseDot 2s infinite ease-in-out;
+      flex-shrink: 0;
     }
 
     @keyframes heroPulseDot {
@@ -1310,13 +1352,14 @@
     .hero-3d-hint {
       font-size: 0.64rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: #5A504B;
       background: rgba(255, 255, 255, 0.88);
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid #E5D7C3;
       box-shadow: 0 2px 6px rgba(26, 20, 18, 0.05);
+      flex-shrink: 0;
     }
 
     .hero-3d-switcher {
@@ -1513,12 +1556,68 @@
     }
 
     @media (max-width: 960px) {
+      .hero {
+        padding: 18px 0 22px;
+      }
       .hero-top {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: stretch;
+      }
+      .hero-copy {
+        display: contents;
+      }
+      .hero-title {
+        order: 1;
+        margin-bottom: 0;
+        font-size: clamp(1.72rem, 6.2vw, 2.35rem);
+        line-height: 1.12;
       }
       .hero-3d-stage {
-        height: 265px;
+        order: 2;
+        height: clamp(380px, 53vh, 460px);
+        border-radius: 18px;
+      }
+      .hero-copy-extra {
+        order: 3;
+        gap: 10px;
+      }
+      .eyebrow {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 14px 0 20px;
+      }
+      .hero-3d-stage {
+        height: clamp(370px, 54vh, 440px);
+      }
+      .hero-3d-brand-corner {
+        top: 8px;
+        left: 8px;
+        width: 36px;
+        height: 36px;
+      }
+      .hero-3d-hud-top {
+        top: 10px;
+        left: 48px;
+        right: 10px;
+      }
+      .hero-3d-badge {
+        font-size: 0.6rem;
+        padding: 4px 9px;
+        max-width: calc(100% - 76px);
+      }
+      .hero-3d-hint {
+        font-size: 0.58rem;
+        padding: 3px 8px;
+      }
+      .hero-3d-pill {
+        font-size: 0.64rem;
+        padding: 5px 10px;
       }
     }
 
@@ -1531,7 +1630,6 @@
         height: 58px;
       }
     }
-
   </style>
 </head>
 <body>
@@ -1565,18 +1663,22 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-top">
-          <div>
-            <div class="eyebrow" id="heroEyebrow">Beyond The Classroom Factory &middot; 3D Concept Labs</div>
+          <div class="hero-copy">
             <h1 class="hero-title" id="heroTitle">See the Concept. <em>Hear Your Mentor.</em></h1>
-            <p class="hero-desc" id="heroDesc">
-              Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE &amp; NEET PYQs — built for focused, distraction-free revision.
-            </p>
-            <div class="stats-row" id="statsRow"></div>
+            <div class="hero-copy-extra">
+              <div class="eyebrow" id="heroEyebrow">Beyond The Classroom Factory &middot; 3D Concept Labs</div>
+              <p class="hero-desc" id="heroDesc">
+                Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE &amp; NEET PYQs — built for focused, distraction-free revision.
+              </p>
+            </div>
           </div>
 
           <!-- OPTION 1: INTERACTIVE 3D STEM SHOWCASE HERO -->
           <div class="hero-3d-stage" id="hero3dStage" aria-label="Interactive 3D STEM Model Showcase">
             <canvas class="hero-3d-canvas" id="hero3dCanvas"></canvas>
+            <div class="hero-3d-brand-corner" aria-hidden="true">
+              <img src="data:image/png;base64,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" alt="A Stem Lounge" />
+            </div>
             <div class="hero-3d-hud-top">
               <span class="hero-3d-badge">
                 <span class="hero-3d-pulse" aria-hidden="true"></span>
@@ -3692,7 +3794,6 @@
       const title = document.getElementById('heroTitle');
       const desc = document.getElementById('heroDesc');
       const brandSub = document.getElementById('brandSub');
-      const statsRow = document.getElementById('statsRow');
 
       if (state.mode === 'cinema') {
         document.body.classList.add('mode-cinema');
@@ -3701,22 +3802,6 @@
         title.innerHTML = 'Watch Concepts Unfold. <em>Zero Friction.</em>';
         desc.textContent =
           'Auto-playing 3D visual lectures with live chalkboard derivations, synced 3D focus beacons, and modern Hinglish mentor narration — press Play and absorb the complete chapter.';
-
-        const totalScenes = liveCinema.reduce((sum, c) => sum + (c.scenes || 0), 0);
-        statsRow.innerHTML = `
-          <div class="stat-pill">
-            <span class="stat-num">${liveCinema.length}</span>
-            <span class="stat-label">Live 3D Cinema Films</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num">${totalScenes}</span>
-            <span class="stat-label">Synced 3D Scenes</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num">${stagedCinema.length}</span>
-            <span class="stat-label">More in Faculty Staging</span>
-          </div>
-        `;
       } else {
         document.body.classList.remove('mode-cinema');
         brandSub.textContent = '3D Concept Labs';
@@ -3724,25 +3809,6 @@
         title.innerHTML = 'See the Concept. <em>Hear Your Mentor.</em>';
         desc.textContent =
           'Faculty-reviewed 3D simulations paired with mentor voice explanations, printable handwritten revision sheets, and year-wise JEE & NEET PYQs — built for focused, distraction-free revision.';
-
-        const totalChapters = liveChapters.length;
-        const totalTracks = liveChapters.reduce((sum, c) => sum + (c.tracks || 0), 0);
-        const uniqueSubjects = new Set(liveChapters.map((c) => c.subject)).size;
-
-        statsRow.innerHTML = `
-          <div class="stat-pill">
-            <span class="stat-num">${totalChapters}</span>
-            <span class="stat-label">Verified 3D Chapters</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num">${totalTracks}</span>
-            <span class="stat-label">Faculty Voice Tracks</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num">${uniqueSubjects}</span>
-            <span class="stat-label">Core Subjects Live</span>
-          </div>
-        `;
       }
     }
 
@@ -4147,9 +4213,9 @@
 
     const MODEL_META = {
       Physics:     { label: "Physics · Rotation & Newton's Laws", accent: '#A3001F', gold: '#C89B3C', glow: 'rgba(163,0,31,0.10)' },
-      Chemistry:   { label: 'Chemistry · 3D Atomic Structure',    accent: '#0F766E', gold: '#C89B3C', glow: 'rgba(15,118,110,0.11)' },
+      Chemistry:   { label: 'Chemistry · SN2 Umbrella Inversion', accent: '#0F766E', gold: '#C89B3C', glow: 'rgba(15,118,110,0.11)' },
       Mathematics: { label: 'Maths · 3D Geometry',                accent: '#B45309', gold: '#C89B3C', glow: 'rgba(200,155,60,0.14)' },
-      Biology:     { label: 'Biology · 3D DNA Double Helix',      accent: '#15803D', gold: '#A3001F', glow: 'rgba(21,128,61,0.11)' }
+      Biology:     { label: 'Biology · DNA Replication Fork',     accent: '#15803D', gold: '#A3001F', glow: 'rgba(21,128,61,0.11)' }
     };
 
     let activeModel = 'Physics';
@@ -4519,105 +4585,242 @@
 
       } else if (activeModel === 'Chemistry') {
         // =====================================================================
-        // CHEMISTRY: 3D ATOMIC STRUCTURE (Quantum p-Orbital Lobes +
-        // 3D Bohr Shells + Multi-Nucleon Nucleus + Electron Trails)
+        // CHEMISTRY: SN2 BACKSIDE ATTACK & WALDEN (UMBRELLA) INVERSION
+        // HO⁻ (180° Backside) + CH₃–Cl  →  [HO···C···Cl]‡ (Planar TS)  →  HO–CH₃ + Cl⁻
         // =====================================================================
-        const axes = [
-          { dir: [1, 0, 0], color: 'rgba(15, 118, 110, 0.28)' },
-          { dir: [0, 1, 0], color: 'rgba(2, 132, 199, 0.25)' },
-          { dir: [0, 0, 1], color: 'rgba(163, 0, 31, 0.22)' }
-        ];
-        axes.forEach((ax) => {
-          [-1, 1].forEach((sgn) => {
-            const lobeRings = 6;
-            for (let rIdx = 1; rIdx <= lobeRings; rIdx++) {
-              const frac = rIdx / (lobeRings + 1);
-              const distAlong = sgn * frac * 1.18;
-              const rad = Math.sin(frac * Math.PI) * 0.36;
-              ctx.strokeStyle = ax.color;
-              ctx.lineWidth = 1.2;
-              ctx.beginPath();
-              for (let k = 0; k <= 24; k++) {
-                const a = (k / 24) * Math.PI * 2;
-                let p;
-                if (ax.dir[0]) p = [distAlong, Math.cos(a) * rad, Math.sin(a) * rad];
-                else if (ax.dir[1]) p = [Math.cos(a) * rad, distAlong, Math.sin(a) * rad];
-                else p = [Math.cos(a) * rad, Math.sin(a) * rad, distAlong];
-                const q = xform(p);
-                if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
-              }
-              ctx.stroke();
-            }
-          });
+        // Smooth cyclic reaction progress u in [0, 1] with gentle dwell at TS & inverted state
+        const rawU = (t * 0.22) % 1.0;
+        let prog;
+        if (rawU < 0.72) {
+          prog = rawU / 0.72; // 0 -> 1 forward inversion
+        } else if (rawU < 0.86) {
+          prog = 1.0; // hold inverted product so students read the umbrella flip
+        } else {
+          prog = 1.0 - (rawU - 0.86) / 0.14; // smooth reset
+        }
+        // Smoothstep easing
+        const u = prog * prog * (3 - 2 * prog);
+        const tsGlow = Math.exp(-Math.pow((u - 0.5) / 0.14, 2)); // peaks at planar Transition State
+
+        // Reaction axis along X: Carbon at origin [0,0,0]
+        const cPos = [0, 0, 0];
+        // Incoming Nucleophile HO⁻ approaches from -X (180° backside): x from -1.95 -> -0.92
+        const nuX = -1.95 + u * 1.03;
+        const nuPos = [nuX, 0, 0];
+        // Leaving group Cl⁻ departs toward +X: x from +0.92 -> +2.02
+        const clX = 0.92 + u * 1.10;
+        const clPos = [clX, 0, 0];
+
+        // 3 Hydrogens flip like an umbrella!
+        // At u=0: angled toward -X (x = -0.34, r = 0.84) -> tetrahedral 109.5°
+        // At u=0.5: planar in YZ plane (x = 0, r = 0.92) -> sp² trigonal planar TS
+        // At u=1.0: flipped toward +X (x = +0.34, r = 0.84) -> inverted tetrahedral!
+        const hX = (u - 0.5) * 0.72;
+        const hRad = 0.84 + tsGlow * 0.09;
+        const hAngles = [0.25, 0.25 + (2 * Math.PI) / 3, 0.25 + (4 * Math.PI) / 3];
+        const hPositions = hAngles.map((ang) => [hX, Math.cos(ang) * hRad, Math.sin(ang) * hRad]);
+
+        const qC = xform(cPos);
+        const qNu = xform(nuPos);
+        const qCl = xform(clPos);
+
+        // Reaction axis guideline (180° linear trajectory)
+        drawList.push({
+          z: qC.z + 1.2,
+          draw: () => {
+            const axL = xform([-2.18, 0, 0]);
+            const axR = xform([2.18, 0, 0]);
+            ctx.save();
+            ctx.setLineDash([4, 5]);
+            ctx.strokeStyle = 'rgba(15, 118, 110, 0.22)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(axL.x, axL.y);
+            ctx.lineTo(axR.x, axR.y);
+            ctx.stroke();
+            ctx.restore();
+          }
         });
 
-        const shells = [
-          { r: 1.48, rx: 0.42, rz: 0.18, speed: 1.55, phase: 0.3, color: '#0F766E', edge: '#115E59' },
-          { r: 1.48, rx: -0.92, rz: 0.78, speed: -1.25, phase: 2.2, color: '#A3001F', edge: '#7A0017' },
-          { r: 1.48, rx: 1.18, rz: -0.82, speed: 1.75, phase: 4.1, color: '#0284C7', edge: '#0369A1' },
-          { r: 1.02, rx: 0.12, rz: -0.45, speed: -2.15, phase: 1.1, color: '#B45309', edge: '#78350F' }
-        ];
-        shells.forEach((sh) => {
-          ctx.strokeStyle = 'rgba(15, 118, 110, 0.38)';
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          for (let i = 0; i <= 52; i++) {
-            const ang = (i / 52) * Math.PI * 2;
-            let p = [Math.cos(ang) * sh.r, 0, Math.sin(ang) * sh.r];
-            p = rotX(p, sh.rx);
-            p = rotZ(p, sh.rz);
-            const q = xform(p);
-            if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
-          }
-          ctx.stroke();
-
-          const eAng = t * sh.speed + sh.phase;
-          const trailPts = [];
-          for (let tr = 5; tr >= 0; tr--) {
-            const a = eAng - tr * 0.09 * Math.sign(sh.speed);
-            let tp = [Math.cos(a) * sh.r, 0, Math.sin(a) * sh.r];
-            tp = rotX(tp, sh.rx);
-            tp = rotZ(tp, sh.rz);
-            trailPts.push(xform(tp));
-          }
-          const head = trailPts[trailPts.length - 1];
+        // Planar Transition State golden ring in YZ plane (lights up at u ≈ 0.5)
+        if (tsGlow > 0.08) {
           drawList.push({
-            z: head.z,
+            z: qC.z + 0.15,
             draw: () => {
-              for (let tr = 0; tr < trailPts.length - 1; tr++) {
-                ctx.strokeStyle = sh.color;
-                ctx.globalAlpha = (tr + 1) / (trailPts.length + 1) * 0.65;
-                ctx.lineWidth = 1.6 + tr * 0.45;
+              ctx.save();
+              ctx.strokeStyle = `rgba(200, 155, 60, ${(0.75 * tsGlow).toFixed(3)})`;
+              ctx.fillStyle = `rgba(200, 155, 60, ${(0.12 * tsGlow).toFixed(3)})`;
+              ctx.lineWidth = 2.0;
+              ctx.beginPath();
+              for (let k = 0; k <= 36; k++) {
+                const a = (k / 36) * Math.PI * 2;
+                const q = xform([0, Math.cos(a) * 1.05, Math.sin(a) * 1.05]);
+                if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        }
+
+        // Helper for 3D bond cylinder (solid or dashed partial bond)
+        const pushBond = (p1, p2, col, solidFrac, isPartial) => {
+          const q1 = xform(p1), q2 = xform(p2);
+          const avgZ = (q1.z + q2.z) * 0.5 + 0.04;
+          drawList.push({
+            z: avgZ,
+            draw: () => {
+              ctx.save();
+              ctx.lineCap = 'round';
+              if (isPartial) {
+                ctx.setLineDash([5, 5]);
+                ctx.strokeStyle = col;
+                ctx.globalAlpha = Math.max(0.25, Math.min(0.95, solidFrac));
+                ctx.lineWidth = 2.8;
+              } else {
+                ctx.strokeStyle = col;
+                ctx.lineWidth = 4.6;
+              }
+              ctx.beginPath();
+              ctx.moveTo(q1.x, q1.y);
+              ctx.lineTo(q2.x, q2.y);
+              ctx.stroke();
+              if (!isPartial) {
+                ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+                ctx.lineWidth = 1.4;
                 ctx.beginPath();
-                ctx.moveTo(trailPts[tr].x, trailPts[tr].y);
-                ctx.lineTo(trailPts[tr + 1].x, trailPts[tr + 1].y);
+                ctx.moveTo(q1.x, q1.y - 1.2);
+                ctx.lineTo(q2.x, q2.y - 1.2);
                 ctx.stroke();
               }
-              ctx.globalAlpha = 1;
+              ctx.restore();
+            }
+          });
+        };
+
+        // 3 C–H bonds + H spheres
+        hPositions.forEach((hp, idx) => {
+          pushBond(cPos, hp, '#475569', 1, false);
+          const qH = xform(hp);
+          drawList.push({
+            z: qH.z - 0.02,
+            draw: () => {
+              const r = Math.max(9.5, qH.s * 0.21);
+              drawSphere(ctx, qH.x, qH.y, r, '#E0F2FE', '#0284C7');
               ctx.save();
-              ctx.shadowColor = sh.color;
-              ctx.shadowBlur = 10;
-              drawSphere(ctx, head.x, head.y, Math.max(4.8, head.s * 0.135), sh.color, sh.edge);
+              ctx.font = '700 10px "Poppins", system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#0C4A6E';
+              ctx.fillText('H', qH.x, qH.y + 0.5);
               ctx.restore();
             }
           });
         });
 
-        const nucleons = [
-          [0, 0, 0, '#0F766E', '#134E4A'],
-          [0.15, 0.11, 0.09, '#A3001F', '#7A0017'],
-          [-0.14, 0.12, -0.09, '#C89B3C', '#78350F'],
-          [0.11, -0.14, -0.11, '#0F766E', '#134E4A'],
-          [-0.11, -0.11, 0.14, '#A3001F', '#7A0017'],
-          [0.02, 0.16, -0.04, '#C89B3C', '#78350F'],
-          [-0.04, -0.15, -0.05, '#0284C7', '#0C4A6E']
-        ];
-        nucleons.forEach((n) => {
-          const q = xform([n[0], n[1], n[2]]);
-          drawList.push({
-            z: q.z,
-            draw: () => drawSphere(ctx, q.x, q.y, Math.max(5.6, q.s * 0.165), n[3], n[4])
-          });
+        // Forming C···OH bond (dashed while approaching, solid after u > 0.72)
+        if (u > 0.12) {
+          pushBond(cPos, nuPos, '#A3001F', u, u < 0.76);
+        }
+        // Breaking C···Cl bond (solid initially, dashed while leaving)
+        if (u < 0.88) {
+          pushBond(cPos, clPos, '#0F766E', 1 - u, u > 0.24);
+        }
+
+        // Central Carbon atom
+        drawList.push({
+          z: qC.z - 0.04,
+          draw: () => {
+            const r = Math.max(15.5, qC.s * 0.34);
+            if (tsGlow > 0.2) {
+              ctx.save();
+              ctx.shadowColor = '#C89B3C';
+              ctx.shadowBlur = 14 * tsGlow;
+              drawSphere(ctx, qC.x, qC.y, r, '#334155', '#0F172A');
+              ctx.restore();
+            } else {
+              drawSphere(ctx, qC.x, qC.y, r, '#334155', '#0F172A');
+            }
+            ctx.save();
+            ctx.font = '700 12px "Poppins", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText('C', qC.x, qC.y + 0.5);
+            ctx.restore();
+          }
+        });
+
+        // Incoming Nucleophile (HO⁻)
+        drawList.push({
+          z: qNu.z - 0.04,
+          draw: () => {
+            const r = Math.max(14, qNu.s * 0.30);
+            ctx.save();
+            ctx.shadowColor = 'rgba(163, 0, 31, 0.35)';
+            ctx.shadowBlur = 10;
+            drawSphere(ctx, qNu.x, qNu.y, r, '#E11D48', '#881337');
+            ctx.restore();
+            ctx.save();
+            ctx.font = '700 10.5px "Poppins", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(u > 0.72 ? 'HO' : 'HO⁻', qNu.x, qNu.y + 0.5);
+            ctx.restore();
+          }
+        });
+
+        // Leaving Group (Cl⁻)
+        drawList.push({
+          z: qCl.z - 0.04,
+          draw: () => {
+            const r = Math.max(15, qCl.s * 0.32);
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 118, 110, 0.30)';
+            ctx.shadowBlur = 10;
+            drawSphere(ctx, qCl.x, qCl.y, r, '#14B8A6', '#115E59');
+            ctx.restore();
+            ctx.save();
+            ctx.font = '700 10.5px "Poppins", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(u < 0.28 ? 'Cl' : 'Cl⁻', qCl.x, qCl.y + 0.5);
+            ctx.restore();
+          }
+        });
+
+        // Pedagogical 3D Callout Labels + Live Reaction Stage Pill
+        drawList.push({
+          z: -3.0,
+          draw: () => {
+            const drawTag = (x, y, text, color) => {
+              ctx.save();
+              ctx.font = '700 11px "Poppins", system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.lineWidth = 3.5;
+              ctx.strokeStyle = 'rgba(255, 253, 249, 0.95)';
+              ctx.strokeText(text, x, y);
+              ctx.fillStyle = color;
+              ctx.fillText(text, x, y);
+              ctx.restore();
+            };
+
+            drawTag(qNu.x, qNu.y - 24, u < 0.45 ? '180° Backside Attack' : 'Bond Forms', '#A3001F');
+            drawTag(qCl.x, qCl.y - 26, u > 0.55 ? 'Leaving Group (Cl⁻)' : 'C–Cl Polar Bond', '#0F766E');
+
+            const phaseText = u < 0.35
+              ? 'Step 1 · Nucleophile attacks from 180° backside'
+              : (u < 0.65
+                  ? 'Step 2 · Planar Transition State [HO···C···Cl]‡'
+                  : 'Step 3 · 100% Walden (Umbrella) Inversion!');
+            const pillCol = u < 0.35 ? '#A3001F' : (u < 0.65 ? '#B45309' : '#0F766E');
+            drawTag(cx, h - 62, phaseText, pillCol);
+          }
         });
 
       } else if (activeModel === 'Mathematics') {
@@ -4730,68 +4933,70 @@
 
       } else if (activeModel === 'Biology') {
         // =====================================================================
-        // BIOLOGY: SCULPTED 3D DNA DOUBLE HELIX (Antiparallel 5'→3' Crimson &
-        // 3'→5' Botanical Emerald Sugar-Phosphate Backbones + 14 Complementary
-        // A=T & G≡C Base-Pair Rungs with H-Bond Dots + Live Replication Pulse)
+        // BIOLOGY: 3D DNA REPLICATION FORK (Helicase Ring Unzipping Double
+        // Helix + Complementary A=T / G≡C Base-Pairing + Leading & Lagging Strands)
         // =====================================================================
-        const helixSteps = 44;
-        const helixLen = 2.75;
-        const helixR = 0.62;
-        const turns = 1.65;
-        const phaseOffset = 2.35; // realistic major & minor groove asymmetry (~135°)
-        const tiltZ = 0.42;       // elegant diagonal presentation across the canvas
+        const totalSteps = 46;
+        const forkU = 0.46;          // fork position along X
+        const helixLen = 3.25;
+        const helixR = 0.54;
+        const turns = 1.35;
 
-        const helixPoint = (u, strandIdx) => {
-          const x0 = (u - 0.5) * helixLen;
-          const ang = u * Math.PI * 2 * turns + t * 0.85 + (strandIdx === 1 ? phaseOffset : 0);
-          const y0 = Math.cos(ang) * helixR;
-          const z0 = Math.sin(ang) * helixR;
-          // Gentle diagonal tilt in XY so the double helix fills the frame gracefully
-          const c = Math.cos(tiltZ), s = Math.sin(tiltZ);
-          return [x0 * c - y0 * s, x0 * s + y0 * c, z0];
+        // Parent strand 0 (3'->5' Crimson) & Parent strand 1 (5'->3' Emerald)
+        // For u <= forkU: coiled double helix. For u > forkU: smoothly unzips into Y-fork!
+        const strandPoint = (u, strandIdx) => {
+          const x = (u - 0.5) * helixLen;
+          if (u <= forkU) {
+            const ang = (u / forkU) * Math.PI * 2 * turns + t * 0.95 + (strandIdx === 1 ? Math.PI : 0);
+            const y = Math.cos(ang) * helixR;
+            const z = Math.sin(ang) * helixR;
+            return [x, y, z];
+          } else {
+            const du = (u - forkU) / (1.0 - forkU); // 0 -> 1 along unzipped arm
+            const sign = strandIdx === 0 ? 1 : -1;
+            const angFork = Math.PI * 2 * turns + t * 0.95 + (strandIdx === 1 ? Math.PI : 0);
+            const yStart = Math.cos(angFork) * helixR;
+            const zStart = Math.sin(angFork) * helixR;
+            const ease = 1 - Math.pow(1 - du, 2);
+            const yTarget = sign * (0.48 + du * 0.62);
+            const zTarget = Math.sin(du * 2.4 + t * 1.1 + strandIdx * 2.0) * 0.14;
+            const y = yStart * (1 - ease) + yTarget * ease;
+            const z = zStart * (1 - ease) + zTarget * ease;
+            return [x, y, z];
+          }
         };
 
-        const pulseU = (t * 0.36) % 1.0;
-
-        // 1. Two continuous 3D Sugar-Phosphate Backbones (depth-sorted ribbon segments)
-        const strandPts = [[], []];
-        for (let i = 0; i <= helixSteps; i++) {
-          const u = i / helixSteps;
-          strandPts[0].push({ u, p: xform(helixPoint(u, 0)) });
-          strandPts[1].push({ u, p: xform(helixPoint(u, 1)) });
+        // 1. Draw both continuous 3D parent Sugar-Phosphate backbones
+        const sPts = [[], []];
+        for (let i = 0; i <= totalSteps; i++) {
+          const u = i / totalSteps;
+          sPts[0].push({ u, p: xform(strandPoint(u, 0)) });
+          sPts[1].push({ u, p: xform(strandPoint(u, 1)) });
         }
 
         for (let sIdx = 0; sIdx < 2; sIdx++) {
-          const isCrimson = sIdx === 0;
-          for (let i = 0; i < helixSteps; i++) {
-            const a = strandPts[sIdx][i];
-            const b = strandPts[sIdx][i + 1];
+          const isTop = sIdx === 0;
+          for (let i = 0; i < totalSteps; i++) {
+            const a = sPts[sIdx][i];
+            const b = sPts[sIdx][i + 1];
             const avgZ = (a.p.z + b.p.z) * 0.5;
-            const depthBoost = Math.max(0.55, Math.min(1.25, (6.4 - avgZ) / 2.2));
-            const pulseHit = Math.exp(-Math.pow((a.u - pulseU) / 0.08, 2));
+            const depthBoost = Math.max(0.65, Math.min(1.25, (6.4 - avgZ) / 2.2));
             drawList.push({
               z: avgZ,
               draw: () => {
                 ctx.save();
                 ctx.lineCap = 'round';
-                // Subtle outer ribbon body
-                ctx.strokeStyle = isCrimson
-                  ? (pulseHit > 0.35 ? '#DC2626' : '#A3001F')
-                  : (pulseHit > 0.35 ? '#16A34A' : '#15803D');
-                ctx.lineWidth = (3.8 + pulseHit * 1.6) * depthBoost;
+                ctx.strokeStyle = isTop ? '#A3001F' : '#15803D';
+                ctx.lineWidth = 4.2 * depthBoost;
                 ctx.beginPath();
                 ctx.moveTo(a.p.x, a.p.y);
                 ctx.lineTo(b.p.x, b.p.y);
                 ctx.stroke();
-
-                // Glossy highlight filament along backbone
-                ctx.strokeStyle = isCrimson
-                  ? 'rgba(255, 228, 230, 0.55)'
-                  : 'rgba(220, 252, 231, 0.55)';
-                ctx.lineWidth = 1.15 * depthBoost;
+                ctx.strokeStyle = isTop ? 'rgba(255,228,230,0.58)' : 'rgba(220,252,231,0.58)';
+                ctx.lineWidth = 1.2 * depthBoost;
                 ctx.beginPath();
-                ctx.moveTo(a.p.x, a.p.y - 0.8);
-                ctx.lineTo(b.p.x, b.p.y - 0.8);
+                ctx.moveTo(a.p.x, a.p.y - 0.9);
+                ctx.lineTo(b.p.x, b.p.y - 0.9);
                 ctx.stroke();
                 ctx.restore();
               }
@@ -4799,94 +5004,179 @@
           }
         }
 
-        // 2. 14 Complementary Base-Pair Rungs (A=T Crimson-Gold, G≡C Emerald-Teal)
-        const numRungs = 14;
-        for (let r = 0; r < numRungs; r++) {
-          const u = (r + 0.5) / numRungs;
-          const pA3 = helixPoint(u, 0);
-          const pB3 = helixPoint(u, 1);
-          const mid3 = [(pA3[0] + pB3[0]) * 0.5, (pA3[1] + pB3[1]) * 0.5, (pA3[2] + pB3[2]) * 0.5];
-          const qA = xform(pA3);
-          const qB = xform(pB3);
-          const qM = xform(mid3);
+        // 2. Intact Base-Pair Rungs (A=T & G≡C) on the left zipped helix
+        const zippedRungs = 9;
+        for (let r = 0; r < zippedRungs; r++) {
+          const u = ((r + 0.5) / zippedRungs) * (forkU - 0.03);
+          const pA = strandPoint(u, 0);
+          const pB = strandPoint(u, 1);
+          const pM = [(pA[0] + pB[0]) * 0.5, (pA[1] + pB[1]) * 0.5, (pA[2] + pB[2]) * 0.5];
+          const qA = xform(pA), qB = xform(pB), qM = xform(pM);
           const isAT = r % 2 === 0;
-          const pulseHit = Math.exp(-Math.pow((u - pulseU) / 0.09, 2));
-
-          // Base-pair rung + hydrogen bond center dots
           drawList.push({
             z: qM.z + 0.02,
             draw: () => {
               ctx.save();
               ctx.lineCap = 'round';
-              // Half-rung 1 (Purine side)
               ctx.strokeStyle = isAT ? '#A3001F' : '#15803D';
-              ctx.lineWidth = 2.6 + pulseHit * 1.2;
-              ctx.beginPath();
-              ctx.moveTo(qA.x, qA.y);
-              ctx.lineTo(qM.x, qM.y);
-              ctx.stroke();
-
-              // Half-rung 2 (Pyrimidine side)
-              ctx.strokeStyle = isAT ? '#C89B3C' : '#0F766E';
-              ctx.lineWidth = 2.6 + pulseHit * 1.2;
-              ctx.beginPath();
-              ctx.moveTo(qM.x, qM.y);
-              ctx.lineTo(qB.x, qB.y);
-              ctx.stroke();
-
-              // Central H-bond bead (glowing gold when replication pulse passes)
-              const beadR = Math.max(2.6, qM.s * 0.068) + pulseHit * 1.8;
-              if (pulseHit > 0.25) {
-                ctx.shadowColor = '#C89B3C';
-                ctx.shadowBlur = 10;
-              }
-              drawSphere(
-                ctx,
-                qM.x,
-                qM.y,
-                beadR,
-                pulseHit > 0.25 ? '#FDE68A' : '#FFFFFF',
-                isAT ? '#9B7420' : '#0F766E'
-              );
+              ctx.lineWidth = 2.8;
+              ctx.beginPath(); ctx.moveTo(qA.x, qA.y); ctx.lineTo(qM.x, qM.y); ctx.stroke();
+              ctx.strokeStyle = isAT ? '#C89B3C' : '#0284C7';
+              ctx.lineWidth = 2.8;
+              ctx.beginPath(); ctx.moveTo(qM.x, qM.y); ctx.lineTo(qB.x, qB.y); ctx.stroke();
+              drawSphere(ctx, qM.x, qM.y, Math.max(2.6, qM.s * 0.065), '#FFFBEB', isAT ? '#B45309' : '#0369A1');
               ctx.restore();
             }
           });
+        }
 
-          // Glossy Phosphate-Sugar nucleotide spheres on both strands
+        // 3. Daughter Strands on the Right (Unzipped Arms):
+        // Top arm = Continuous Leading Strand (Gold 5'→3')
+        // Bottom arm = Discontinuous Okazaki Fragments (Sky Blue 5'→3')
+        const armSteps = 18;
+        const leadPts = [];
+        const lagPts = [];
+        for (let i = 0; i <= armSteps; i++) {
+          const du = i / armSteps;
+          const u = forkU + 0.05 + du * (0.94 - forkU);
+          const topP = strandPoint(u, 0);
+          const botP = strandPoint(u, 1);
+          leadPts.push([topP[0], topP[1] - 0.30, topP[2]]);
+          lagPts.push([botP[0], botP[1] + 0.30, botP[2]]);
+        }
+
+        // Continuous Leading Strand ribbon (Gold)
+        for (let i = 0; i < armSteps; i++) {
+          const q1 = xform(leadPts[i]), q2 = xform(leadPts[i + 1]);
           drawList.push({
-            z: qA.z - 0.04,
-            draw: () => drawSphere(ctx, qA.x, qA.y, Math.max(4.4, qA.s * 0.115), '#E11D48', '#7A0017')
-          });
-          drawList.push({
-            z: qB.z - 0.04,
-            draw: () => drawSphere(ctx, qB.x, qB.y, Math.max(4.4, qB.s * 0.115), '#22C55E', '#14532D')
+            z: (q1.z + q2.z) * 0.5,
+            draw: () => {
+              ctx.save();
+              ctx.lineCap = 'round';
+              ctx.strokeStyle = '#C89B3C';
+              ctx.lineWidth = 3.6;
+              ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+              ctx.restore();
+            }
           });
         }
 
-        // 3. Clean 3D Scientific Micro-Labels (5', 3', A=T, G≡C)
-        const lbl5 = xform(helixPoint(0.02, 0));
-        const lbl3 = xform(helixPoint(0.98, 0));
-        const lblAT = xform(helixPoint(4.5 / numRungs, 0));
-        const lblGC = xform(helixPoint(9.5 / numRungs, 1));
+        // Discontinuous Okazaki Fragments on Lagging Strand (Sky Blue, with visible gaps)
+        const okazakiRanges = [[1, 5], [7, 11], [13, 17]];
+        okazakiRanges.forEach(([sI, eI]) => {
+          for (let i = sI; i < eI; i++) {
+            const q1 = xform(lagPts[i]), q2 = xform(lagPts[i + 1]);
+            drawList.push({
+              z: (q1.z + q2.z) * 0.5,
+              draw: () => {
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#0284C7';
+                ctx.lineWidth = 3.6;
+                ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+                ctx.restore();
+              }
+            });
+          }
+        });
+
+        // Newly paired base rungs along Leading & Lagging strands
+        for (let i = 1; i <= armSteps; i += 2) {
+          const du = i / armSteps;
+          const u = forkU + 0.05 + du * (0.94 - forkU);
+          const qTopParent = xform(strandPoint(u, 0));
+          const qTopNew = xform(leadPts[i]);
+          drawList.push({
+            z: (qTopParent.z + qTopNew.z) * 0.5 + 0.03,
+            draw: () => {
+              ctx.strokeStyle = i % 4 === 1 ? '#D97706' : '#A3001F';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.moveTo(qTopParent.x, qTopParent.y); ctx.lineTo(qTopNew.x, qTopNew.y); ctx.stroke();
+            }
+          });
+          if (i !== 6 && i !== 12) {
+            const qBotParent = xform(strandPoint(u, 1));
+            const qBotNew = xform(lagPts[i]);
+            drawList.push({
+              z: (qBotParent.z + qBotNew.z) * 0.5 + 0.03,
+              draw: () => {
+                ctx.strokeStyle = i % 4 === 1 ? '#0284C7' : '#15803D';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.moveTo(qBotParent.x, qBotParent.y); ctx.lineTo(qBotNew.x, qBotNew.y); ctx.stroke();
+              }
+            });
+          }
+        }
+
+        // 4. Incoming Free Glowing Nucleotides snapping into the Leading Strand
+        for (let k = 0; k < 3; k++) {
+          const cyc = (t * 0.65 + k * 0.33) % 1.0;
+          const target = leadPts[2 + k * 4];
+          const startPos = [target[0] + 0.55, 0.04 * (k - 1), 0.45];
+          const curPos = [
+            startPos[0] + (target[0] - startPos[0]) * cyc,
+            startPos[1] + (target[1] - startPos[1]) * cyc,
+            startPos[2] + (target[2] - startPos[2]) * cyc
+          ];
+          const qN = xform(curPos);
+          const col = k === 0 ? '#D97706' : (k === 1 ? '#0284C7' : '#16A34A');
+          drawList.push({
+            z: qN.z - 0.05,
+            draw: () => {
+              ctx.save();
+              ctx.globalAlpha = Math.sin(cyc * Math.PI);
+              ctx.shadowColor = col;
+              ctx.shadowBlur = 10;
+              drawSphere(ctx, qN.x, qN.y, Math.max(4.6, qN.s * 0.115), col, '#1E293B');
+              ctx.restore();
+            }
+          });
+        }
+
+        // 5. Rotating Golden 3D HELICASE Enzyme Ring right at the Fork Junction
+        const forkX = (forkU - 0.5) * helixLen;
+        const helicaseR = 0.46;
+        const heliSubunits = 6;
+        for (let hIdx = 0; hIdx < heliSubunits; hIdx++) {
+          const ang = (hIdx / heliSubunits) * Math.PI * 2 + t * 1.9;
+          const hp = [forkX, Math.cos(ang) * helicaseR, Math.sin(ang) * helicaseR];
+          const qH = xform(hp);
+          drawList.push({
+            z: qH.z - 0.08,
+            draw: () => {
+              ctx.save();
+              ctx.shadowColor = 'rgba(200, 155, 60, 0.55)';
+              ctx.shadowBlur = 10;
+              drawSphere(ctx, qH.x, qH.y, Math.max(8.5, qH.s * 0.19), '#F59E0B', '#92400E');
+              ctx.restore();
+            }
+          });
+        }
+
+        // 6. Crisp Pedagogical 3D Labels (Helicase, Leading Strand, Okazaki Fragments, A=T · G≡C)
+        const qHeliLbl = xform([forkX, 0.58, 0]);
+        const qLeadLbl = xform(leadPts[Math.floor(armSteps * 0.65)]);
+        const qLagLbl = xform(lagPts[Math.floor(armSteps * 0.65)]);
+        const qHelixLbl = xform([(-0.32) * helixLen, -0.78, 0]);
         drawList.push({
-          z: -2.0,
+          z: -3.0,
           draw: () => {
-            const drawTag = (pt, text, color, dx, dy) => {
+            const drawTag = (x, y, text, color) => {
               ctx.save();
               ctx.font = '700 11px "Poppins", system-ui, sans-serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.lineWidth = 3.2;
-              ctx.strokeStyle = 'rgba(255, 253, 249, 0.94)';
-              ctx.strokeText(text, pt.x + dx, pt.y + dy);
+              ctx.lineWidth = 3.5;
+              ctx.strokeStyle = 'rgba(255, 253, 249, 0.96)';
+              ctx.strokeText(text, x, y);
               ctx.fillStyle = color;
-              ctx.fillText(text, pt.x + dx, pt.y + dy);
+              ctx.fillText(text, x, y);
               ctx.restore();
             };
-            drawTag(lbl5, "5'", '#A3001F', -14, -10);
-            drawTag(lbl3, "3'", '#A3001F', 14, 10);
-            drawTag(lblAT, 'A = T', '#9B7420', 0, -16);
-            drawTag(lblGC, 'G ≡ C', '#0F766E', 0, 16);
+            drawTag(qHeliLbl.x, qHeliLbl.y - 16, 'Helicase (Unzips)', '#B45309');
+            drawTag(qLeadLbl.x + 8, qLeadLbl.y - 24, "Leading (5'→3')", '#A3001F');
+            drawTag(qLagLbl.x + 8, qLagLbl.y + 24, 'Okazaki (Lagging)', '#0284C7');
+            drawTag(qHelixLbl.x, qHelixLbl.y + 12, 'A=T · G≡C', '#15803D');
           }
         });
       }
